@@ -79,6 +79,5 @@
 
 - Đã tạo đủ **9 thư mục** (`schematic/`, `sim/`, `layout/`, `verification/`, `scripts/`, `logs/`, `reports/`, `docs/`, `_quarantine/`) cùng các thư mục con chuẩn (`cell/`, `slice/`, `top/`, `tb/`, `pre_layout/`, `post_layout/`, `corners/`, `drc/`, `lvs/`, `pex/`) và **14 file `.gitkeep`** trong các thư mục rỗng (`L762–813`).
 - `timeout 30 git init` → thành công (`Initialized empty Git repository in /home/hanyuihanawa/VLSI/alu4/.git/`, `EXIT_CODE: 0`, L815–829).
-- `timeout 30 git config user.name` → `EXIT_CODE: 1` (chưa cấu hình, L831–834).
-- `timeout 30 git config user.email` → `EXIT_CODE: 1` (chưa cấu hình, L836–839).
-- Đã **DỪNG** trước bước `git commit` theo quy trình của Task Card `T00` để chờ người dùng cung cấp `user.name` và `user.email` đặt ở mức repo.
+- `timeout 30 git config user.name` & `user.email` mức repo đã đặt và xác nhận: `Hanyui Hanawa` / `182212565+Hanawa2005@users.noreply.github.com` (`EXIT_CODE: 0`, L843–864).
+- Đã stage và commit `"T00: kiểm tra môi trường"` thành công: `acf80720ee03fe97a2f5d89543530d97758c9e1b` (`27 files changed, 1776 insertions(+)`, L903–972); `T00` đã được Gemini phán quyết `PASS` (tag `pass-T00`).

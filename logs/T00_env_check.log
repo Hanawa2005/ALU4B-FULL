@@ -867,3 +867,111 @@ EXIT_CODE: 0
 ============================================================
 CMD: timeout 30 git add AGENTS.md CHANGELOG.md DECISIONS.md INBOX.md STATE.md TASKS.md docs logs reports scripts schematic sim layout verification _quarantine
 TIME: Sat Nov 28 20:30:53 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 git status --short
+TIME: Sat Nov 28 20:30:53 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+A  AGENTS.md
+A  CHANGELOG.md
+A  DECISIONS.md
+A  INBOX.md
+A  STATE.md
+A  TASKS.md
+A  _quarantine/.gitkeep
+A  docs/00_HUONG_DAN_QUY_TRINH.md
+A  docs/02_ANTIGRAVITY_BOOTSTRAP_PROMPT.md
+A  layout/cell/.gitkeep
+A  layout/slice/.gitkeep
+A  layout/top/.gitkeep
+AM logs/T00_env_check.log
+A  reports/RR_T00.md
+A  reports/RUN_REPORT_TEMPLATE.md
+A  reports/env_check.md
+A  schematic/cell/.gitkeep
+A  schematic/slice/.gitkeep
+A  schematic/top/.gitkeep
+A  scripts/run_eda.sh
+A  sim/corners/.gitkeep
+A  sim/post_layout/.gitkeep
+A  sim/pre_layout/.gitkeep
+A  sim/tb/.gitkeep
+A  verification/drc/.gitkeep
+A  verification/lvs/.gitkeep
+A  verification/pex/.gitkeep
+============================================================
+CMD: timeout 30 git commit -m "T00: kiểm tra môi trường"
+TIME: Sat Nov 28 20:30:53 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+[master (root-commit) acf8072] T00: kiểm tra môi trường
+ 27 files changed, 1776 insertions(+)
+ create mode 100644 AGENTS.md
+ create mode 100644 CHANGELOG.md
+ create mode 100644 DECISIONS.md
+ create mode 100644 INBOX.md
+ create mode 100644 STATE.md
+ create mode 100644 TASKS.md
+ create mode 100644 _quarantine/.gitkeep
+ create mode 100644 docs/00_HUONG_DAN_QUY_TRINH.md
+ create mode 100644 docs/02_ANTIGRAVITY_BOOTSTRAP_PROMPT.md
+ create mode 100644 layout/cell/.gitkeep
+ create mode 100644 layout/slice/.gitkeep
+ create mode 100644 layout/top/.gitkeep
+ create mode 100644 logs/T00_env_check.log
+ create mode 100644 reports/RR_T00.md
+ create mode 100644 reports/RUN_REPORT_TEMPLATE.md
+ create mode 100644 reports/env_check.md
+ create mode 100644 schematic/cell/.gitkeep
+ create mode 100644 schematic/slice/.gitkeep
+ create mode 100644 schematic/top/.gitkeep
+ create mode 100755 scripts/run_eda.sh
+ create mode 100644 sim/corners/.gitkeep
+ create mode 100644 sim/post_layout/.gitkeep
+ create mode 100644 sim/pre_layout/.gitkeep
+ create mode 100644 sim/tb/.gitkeep
+ create mode 100644 verification/drc/.gitkeep
+ create mode 100644 verification/lvs/.gitkeep
+ create mode 100644 verification/pex/.gitkeep
+============================================================
+CMD: timeout 30 git log -n 1 --stat
+TIME: Sat Nov 28 20:30:53 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+commit acf80720ee03fe97a2f5d89543530d97758c9e1b
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 20:30:53 2026 +0700
+
+    T00: kiểm tra môi trường
+
+ AGENTS.md                               |  77 +++
+ CHANGELOG.md                            |  14 +
+ DECISIONS.md                            |  53 ++
+ INBOX.md                                | 221 ++++++++
+ STATE.md                                |  36 ++
+ TASKS.md                                |  94 ++++
+ _quarantine/.gitkeep                    |   0
+ docs/00_HUONG_DAN_QUY_TRINH.md          |  31 ++
+ docs/02_ANTIGRAVITY_BOOTSTRAP_PROMPT.md |  26 +
+ layout/cell/.gitkeep                    |   0
+ layout/slice/.gitkeep                   |   0
+ layout/top/.gitkeep                     |   0
+ logs/T00_env_check.log                  | 869 ++++++++++++++++++++++++++++++++
+ reports/RR_T00.md                       | 163 ++++++
+ reports/RUN_REPORT_TEMPLATE.md          |  33 ++
+ reports/env_check.md                    |  84 +++
+ schematic/cell/.gitkeep                 |   0
+ schematic/slice/.gitkeep                |   0
+ schematic/top/.gitkeep                  |   0
+ scripts/run_eda.sh                      |  75 +++
+ sim/corners/.gitkeep                    |   0
+ sim/post_layout/.gitkeep                |   0
+ sim/pre_layout/.gitkeep                 |   0
+ sim/tb/.gitkeep                         |   0
+ verification/drc/.gitkeep               |   0
+ verification/lvs/.gitkeep               |   0
+ verification/pex/.gitkeep               |   0
+ 27 files changed, 1776 insertions(+)

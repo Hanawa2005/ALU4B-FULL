@@ -33,6 +33,7 @@ DOCKER_ARGS=(
     -e PDKPATH=/foss/pdks/sky130A
     -e STD_CELL_LIBRARY=sky130_fd_sc_hd
     -e SPICE_USERINIT_DIR=/foss/pdks/sky130A/libs.tech/ngspice
+    -e SPICE_SCRIPTS=/foss/pdks/sky130A/libs.tech/ngspice
     -e KLAYOUT_PATH=/foss/pdks/sky130A/libs.tech/klayout
 )
 
@@ -65,6 +66,7 @@ export PDK_ROOT=/foss/pdks
 export PDKPATH="$PDK_ROOT/$PDK"
 export STD_CELL_LIBRARY=sky130_fd_sc_hd
 export SPICE_USERINIT_DIR="$PDKPATH/libs.tech/ngspice"
+export SPICE_SCRIPTS="$PDKPATH/libs.tech/ngspice"
 export KLAYOUT_PATH="$PDKPATH/libs.tech/klayout"
 '
 

@@ -1,0 +1,2022 @@
+# T01 Smoke Test Log - Started Sat Nov 28 20:46:42 +07 2026
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'find "$PDKPATH/libs.tech/xschem" /foss/examples -maxdepth 3 \( -name "*.sch" -o -name "*nfet_01v8*" -o -name "*pfet_01v8*" \) 2>/dev/null | sort | head -n 40'
+TIME: Sat Nov 28 20:46:42 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/foss/examples/analog-course/xschem/bandgap_banba_res-13k.sch
+/foss/examples/analog-course/xschem/bandgap_banba_res-40k.sch
+/foss/examples/analog-course/xschem/bandgap_banba.sch
+/foss/examples/analog-course/xschem/bandgap_banba_tb.sch
+/foss/examples/analog-course/xschem/bandgap_simple_res-10k.sch
+/foss/examples/analog-course/xschem/bandgap_simple_res-37k5.sch
+/foss/examples/analog-course/xschem/bandgap_simple_res-6k.sch
+/foss/examples/analog-course/xschem/bandgap_simple.sch
+/foss/examples/analog-course/xschem/current_mirror_improved.sch
+/foss/examples/analog-course/xschem/current_mirror.sch
+/foss/examples/analog-course/xschem/current_mirror_variations.sch
+/foss/examples/analog-course/xschem/dc_hv_nmos.sch
+/foss/examples/analog-course/xschem/dc_hv_pmos.sch
+/foss/examples/analog-course/xschem/dc_lv_nmos.sch
+/foss/examples/analog-course/xschem/dc_lv_pmos.sch
+/foss/examples/analog-course/xschem/measurement_amplifier.sch
+/foss/examples/analog-course/xschem/mosfet_diode_impedance.sch
+/foss/examples/analog-course/xschem/mosfet_diode_loopgain.sch
+/foss/examples/analog-course/xschem/mosfet_diode_noise.sch
+/foss/examples/analog-course/xschem/mosfet_diode_settling.sch
+/foss/examples/analog-course/xschem/mosfet_diode_sizing.sch
+/foss/examples/analog-course/xschem/noisetest_sg13g2_lv_nmos.sch
+/foss/examples/analog-course/xschem/ota-5t.sch
+/foss/examples/analog-course/xschem/ota-5t_tb-ac.sch
+/foss/examples/analog-course/xschem/ota-5t_tb-loopgain.sch
+/foss/examples/analog-course/xschem/ota-5t_tb-noise.sch
+/foss/examples/analog-course/xschem/ota-5t_tb-tran.sch
+/foss/examples/analog-course/xschem/ota-diff.sch
+/foss/examples/analog-course/xschem/ota-diff_tb-acol.sch
+/foss/examples/analog-course/xschem/ota-improved.sch
+/foss/examples/analog-course/xschem/ota-improved_tb-ac.sch
+/foss/examples/analog-course/xschem/ota-improved_tb-loopgain.sch
+/foss/examples/analog-course/xschem/ota-improved_tb-noise.sch
+/foss/examples/analog-course/xschem/ota-improved_tb-tran.sch
+/foss/examples/analog-course/xschem/techsweep_sg13g2_lv_nmos.sch
+/foss/examples/analog-course/xschem/techsweep_sg13g2_lv_pmos.sch
+/foss/examples/demo_gf180mcuD/ana/inv.sch
+/foss/examples/demo_gf180mcuD/ana/inv_tb.sch
+/foss/examples/demo_sky130A/ana/inv.sch
+/foss/examples/demo_sky130A/ana/tb_inv_pex.sch
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'ls -la "$PDKPATH/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1.mag" "$PDKPATH/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"'
+TIME: Sat Nov 28 20:46:43 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+-rw-r--r-- 1 root root   3910 Apr 16  2026 /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1.mag
+-rw-r--r-- 1 root root 926412 Apr 16  2026 /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'cat /foss/examples/demo_sky130A/ana/inv.sch'
+TIME: Sat Nov 28 20:46:52 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+v {xschem version=3.0.0 file_version=1.2 }
+G {}
+K {}
+V {}
+S {}
+E {}
+N 720 -800 720 -760 { lab=VSS}
+N 720 -1020 720 -980 { lab=VDD}
+N 720 -950 790 -950 { lab=VDD}
+N 790 -1020 790 -950 { lab=VDD}
+N 720 -830 790 -830 { lab=VSS}
+N 790 -830 790 -760 { lab=VSS}
+N 720 -890 720 -860 { lab=out}
+N 660 -950 680 -950 { lab=in}
+N 660 -890 660 -830 { lab=in}
+N 660 -830 680 -830 { lab=in}
+N 720 -890 880 -890 { lab=out}
+N 720 -1020 790 -1020 { lab=VDD}
+N 720 -760 790 -760 { lab=VSS}
+N 660 -950 660 -890 { lab=in}
+N 720 -920 720 -890 { lab=out}
+N 560 -760 720 -760 { lab=VSS}
+N 560 -890 660 -890 { lab=in}
+N 560 -1020 720 -1020 { lab=VDD}
+C {devices/ipin.sym} 560 -890 0 0 {name=p1 lab=in}
+C {devices/opin.sym} 880 -890 0 0 {name=p2 lab=out
+}
+C {devices/ipin.sym} 560 -1020 0 0 {name=p3 lab=VDD
+}
+C {devices/ipin.sym} 560 -760 0 0 {name=p4 lab=VSS}
+C {sky130_fd_pr/pfet_g5v0d10v5.sym} 700 -950 0 0 {name=M10
+
+L=0.5
+W=8
+nf=2 mult=1
+model=pfet_g5v0d10v5
+spiceprefix=X
+}
+C {sky130_fd_pr/nfet_g5v0d10v5.sym} 700 -830 0 0 {name=M9
+
+L=0.5
+W=2
+nf=1 mult=1
+model=nfet_g5v0d10v5
+spiceprefix=X
+}
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" -o sim/tb -N smoke_xschem.spice /foss/examples/demo_sky130A/ana/inv.sch'
+TIME: Sat Nov 28 20:46:53 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 ls -la sim/tb/smoke_xschem.spice && cat sim/tb/smoke_xschem.spice
+TIME: Sat Nov 28 20:46:53 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 422 Nov 28 20:46 sim/tb/smoke_xschem.spice
+** sch_path: /foss/examples/demo_sky130A/ana/inv.sch
+**.subckt inv VDD in out VSS
+*.ipin in
+*.opin out
+*.ipin VDD
+*.ipin VSS
+XM10 out in VDD VDD sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=8 nf=2 ad=1.16 as=2.32 pd=8.58 ps=17.16 nrd=0.03625 nrs=0.03625 sa=0 sb=0
++ sd=0 mult=1
+XM9 out in VSS VSS sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2 nf=1 ad=0.58 as=0.58 pd=4.58 ps=4.58 nrd=0.145 nrs=0.145 sa=0 sb=0 sd=0
++ mult=1
+**.ends
+.end
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'cat "$PDKPATH/libs.tech/xschem/sky130_fd_pr/nfet_01v8.sym"'
+TIME: Sat Nov 28 20:47:03 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+v {xschem version=3.4.7RC file_version=1.2
+* Copyright 2021 Stefan Frederik Schippers
+* 
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     https://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+
+}
+G {}
+K {type=nmos
+lvs_format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W nf=@nf m=@mult"
+format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W
++ nf=@nf ad=@ad as=@as pd=@pd ps=@ps
++ nrd=@nrd nrs=@nrs sa=@sa sb=@sb sd=@sd 
++ mult=@mult m=@mult"
+template="name=M1
+W=1
+L=0.15
+nf=1 
+mult=1
+ad=\\"expr('int((@nf + 1)/2) * @W / @nf * 0.29')\\"
+pd=\\"expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')\\"
+as=\\"expr('int((@nf + 2)/2) * @W / @nf * 0.29')\\"
+ps=\\"expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')\\"
+nrd=\\"expr('0.29 / @W ')\\" nrs=\\"expr('0.29 / @W ')\\"
+sa=0 sb=0 sd=0
+model=nfet_01v8
+spiceprefix=X
+"
+drc="fet_drc \{@name\\\\\} \{@symname\\\\\} \{@model\\\\\} \{@W\\\\\} \{@L\\\\\} \{@nf\\\\\}"}
+V {}
+S {}
+E {}
+L 4 7.5 -22.5 7.5 22.5 {}
+L 4 -20 0 2.5 0 {}
+L 4 20 -30 20 -17.5 {}
+L 4 20 17.5 20 30 {}
+L 4 2.5 -15 2.5 15 {}
+L 4 7.5 -17.5 20 -17.5 {}
+L 4 7.5 17.5 15 17.5 {}
+B 5 17.5 -32.5 22.5 -27.5 {name=D dir=inout}
+B 5 -22.5 -2.5 -17.5 2.5 {name=G dir=in}
+B 5 17.5 27.5 22.5 32.5 {name=S dir=inout}
+B 5 19.921875 -0.078125 20.078125 0.078125 {name=B dir=in}
+P 4 4 15 15 20 17.5 15 20 15 15 {fill=true}
+P 5 4 20 -2.5 15 0 20 2.5 20 -2.5 {fill=true}
+T {@name} 5 -30 0 1 0.2 0.2 {}
+T {S} 22.5 17.5 0 0 0.15 0.15 {layer=7}
+T {D} 22.5 -17.5 2 1 0.15 0.15 {layer=7}
+T {B} 20 -10 0 0 0.15 0.15 {layer=7}
+T {G} -10 -10 0 1 0.15 0.15 {layer=7}
+T {@model} 30 -8.75 2 1 0.2 0.2 {}
+T {@mult x @W / @L} 31.25 13.75 0 0 0.2 0.2 { layer=13}
+T {nf=@nf} 31.25 1.25 0 0 0.2 0.2 { layer=13}
+T {id=@spice_get_node i(\\@m.@path@spiceprefix@name\\.msky130_fd_pr__@model\\[id])} 30 -30 0 0 0.15 0.15 {layer=17}
+T {gm=@spice_get_node \\@m.@path@spiceprefix@name\\.msky130_fd_pr__@model\\[gm]} 30 -10 0 0 0.15 0.15 {layer=15}
+T {vgs=expr(@#1:spice_get_voltage - @#2:spice_get_voltage )
+vds=expr(@#0:spice_get_voltage - @#2:spice_get_voltage )} 5 17.5 0 1 0.07 0.07 {layer=15}
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'cat "$PDKPATH/libs.tech/xschem/sky130_fd_pr/pfet_01v8.sym"'
+TIME: Sat Nov 28 20:47:03 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+v {xschem version=3.4.7RC file_version=1.2
+* Copyright 2021 Stefan Frederik Schippers
+* 
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     https://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+
+}
+G {}
+K {type=pmos
+lvs_format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W nf=@nf m=@mult"
+format="@spiceprefix@name @pinlist sky130_fd_pr__@model L=@L W=@W
++ nf=@nf ad=@ad as=@as pd=@pd ps=@ps
++ nrd=@nrd nrs=@nrs sa=@sa sb=@sb sd=@sd 
++ mult=@mult m=@mult"
+template="name=M1
+W=1
+L=0.15
+nf=1
+mult=1
+ad=\\"expr('int((@nf + 1)/2) * @W / @nf * 0.29')\\"
+pd=\\"expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')\\"
+as=\\"expr('int((@nf + 2)/2) * @W / @nf * 0.29')\\"
+ps=\\"expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')\\"
+nrd=\\"expr('0.29 / @W ')\\" nrs=\\"expr('0.29 / @W ')\\"
+sa=0 sb=0 sd=0
+model=pfet_01v8
+spiceprefix=X
+"
+drc="fet_drc \{@name\\\\\} \{@symname\\\\\} \{@model\\\\\} \{@W\\\\\} \{@L\\\\\} \{@nf\\\\\}"}
+V {}
+S {}
+E {}
+L 4 7.5 -22.5 7.5 22.5 {}
+L 4 20 -30 20 -17.5 {}
+L 4 20 17.5 20 30 {}
+L 4 2.5 -15 2.5 15 {}
+L 4 7.5 17.5 20 17.5 {}
+L 4 12.5 -17.5 20 -17.5 {}
+L 4 -20 0 -7.5 0 {}
+B 5 17.5 27.5 22.5 32.5 {name=D dir=inout}
+B 5 -22.5 -2.5 -17.5 2.5 {name=G dir=in}
+B 5 17.5 -32.5 22.5 -27.5 {name=S dir=inout}
+B 5 19.921875 -0.078125 20.078125 0.078125 {name=B dir=in}
+A 4 -2.5 0 5 180 360 {}
+P 4 4 12.5 -20 7.5 -17.5 12.5 -15 12.5 -20 {fill=true}
+P 5 4 15 -2.5 20 0 15 2.5 15 -2.5 {fill=true}
+T {@name} 5 -30 0 1 0.2 0.2 {}
+T {D} 22.5 17.5 0 0 0.15 0.15 {layer=7}
+T {S} 22.5 -17.5 2 1 0.15 0.15 {layer=7}
+T {B} 20 -10 0 0 0.15 0.15 {layer=7}
+T {G} -10 -10 0 1 0.15 0.15 {layer=7}
+T {@model} 30 -8.75 2 1 0.2 0.2 {}
+T {@mult x @W / @L} 31.25 13.75 0 0 0.2 0.2 { layer=13}
+T {nf=@nf} 31.25 1.25 0 0 0.2 0.2 { layer=13}
+T {id=@spice_get_node i(\\@m.@path@spiceprefix@name\\.msky130_fd_pr__@model\\[id])} 30 -30 0 0 0.15 0.15 {layer=17}
+T {gm=@spice_get_node \\@m.@path@spiceprefix@name\\.msky130_fd_pr__@model\\[gm]} 30 -10 0 0 0.15 0.15 {layer=15}
+T {vgs=expr(@#1:spice_get_voltage - @#2:spice_get_voltage )
+vds=expr(@#0:spice_get_voltage - @#2:spice_get_voltage )} 5 17.5 0 1 0.07 0.07 {layer=15}
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" -o sim/tb -N smoke_xschem.spice schematic/cell/smoke_inv.sch'
+TIME: Sat Nov 28 20:47:19 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 ls -la sim/tb/smoke_xschem.spice && cat sim/tb/smoke_xschem.spice
+TIME: Sat Nov 28 20:47:19 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 477 Nov 28 20:47 sim/tb/smoke_xschem.spice
+** sch_path: /foss/designs/schematic/cell/smoke_inv.sch
+**.subckt smoke_inv VDD in out VSS
+*.ipin VDD
+*.ipin in
+*.opin out
+*.ipin VSS
+XMp out in VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMn out in VSS VSS sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+**.ends
+.end
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh 'ngspice -b -o logs/T01_ngspice.log sim/tb/smoke_inv_tb.spice'
+TIME: Sat Nov 28 20:47:41 +07 2026
+EXIT_CODE: 124
+--- STDOUT/STDERR ---
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: logs/T01_ngspice.log
+============================================================
+CMD: timeout 30 grep -nE "(vout_low|vout_high|tphl|tplh|Error|error|Warning|warning)" logs/T01_ngspice.log
+TIME: Sat Nov 28 20:48:49 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+4:Warning: m=xx on .subckt line will override multiplier m hierarchy!
+32:vout_low            =  1.21631e-06
+33:vout_high           =  1.80000e+00
+34:tphl                =  7.93875e-11 targ=  5.12939e-09 trig=  5.05000e-09
+35:tplh                =  9.22853e-11 targ=  1.52423e-08 trig=  1.51500e-08
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'sed -n "1,40p" "$PDKPATH/libs.tech/ngspice/sky130.lib.spice" && echo "=== spinit ===" && cat "$PDKPATH/libs.tech/ngspice/spinit" && echo "=== tb_inv_pex.sch ===" && grep -nE "(spice|lib|ngspice)" /foss/examples/demo_sky130A/ana/tb_inv_pex.sch'
+TIME: Sat Nov 28 20:49:03 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+* Copyright 2020 The SkyWater PDK Authors
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     https://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+
+******* SkyWater sky130 model library *********
+
+* Typical corner (tt)
+.lib tt
+.param mc_mm_switch=0
+.param mc_pr_switch=0
+* MOSFET
+.include "corners/tt.spice"
+* Resistor/Capacitor
+.include "r+c/res_typical__cap_typical.spice"
+.include "r+c/res_typical__cap_typical__lin.spice"
+* Special cells
+.include "corners/tt/specialized_cells.spice"
+.endl tt
+
+* Slow-Fast corner (sf)
+.lib sf
+.param mc_mm_switch=0
+.param mc_pr_switch=0
+* MOSFET
+.include "corners/sf.spice"
+* Resistor/Capacitor
+.include "r+c/res_typical__cap_typical.spice"
+.include "r+c/res_typical__cap_typical__lin.spice"
+* Special cells
+.include "corners/sf/specialized_cells.spice"
+=== spinit ===
+* .spiceinit for use with Skywater PDK and ngspice KLU
+set ngbehavior=hsa     ; set compatibility for reading PDK libs
+set skywaterpdk        ; skip some checks for faster lib loading
+set ng_nomodcheck      ; don't check the model parameters
+set num_threads=8      ; CPU processor cores available
+option noinit          ; don't print operating point data
+option klu             ; select KLU as matrix solver
+* optran 0 0 0 100p 2n 0 ; don't use dc operating point, but transient op
+=== tb_inv_pex.sch ===
+81:* .lib \\\\$::SKYWATER_MODELS\\\\/models/sky130.lib.spice tt
+84:.lib \\\\$::SKYWATER_MODELS\\\\/sky130.lib.spice.tt.red tt
+89:spice_ignore=false}
+130:C {devices/spice_probe.sym} 660 -490 0 0 {name=p1 attrs=""}
+131:C {devices/spice_probe.sym} 740 -310 0 0 {name=p2 attrs=""}
+132:C {devices/spice_probe.sym} 1300 -330 0 0 {name=p3 attrs=""}
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'ls -la "$PDKPATH/libs.tech/ngspice"'
+TIME: Sat Nov 28 20:49:17 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+total 250408
+drwxr-xr-x 1 root root     4096 Apr 16  2026 .
+drwxr-xr-x 1 root root     4096 Apr 16  2026 ..
+-rw-r--r-- 1 root root     5358 Apr 16  2026 all.spice
+drwxr-xr-x 1 root root     4096 Apr 16  2026 capacitors
+drwxr-xr-x 1 root root     4096 Apr 16  2026 corners
+-rw-r--r-- 1 root root     3633 Apr 16  2026 correl1.spice
+-rw-r--r-- 1 root root     3633 Apr 16  2026 correl2.spice
+-rw-r--r-- 1 root root     3633 Apr 16  2026 correl3.spice
+-rw-r--r-- 1 root root     3633 Apr 16  2026 correl4.spice
+-rw-r--r-- 1 root root     2530 Apr 16  2026 custom.spice
+-rw-r--r-- 1 root root       21 Apr 16  2026 head.spice
+drwxr-xr-x 1 root root     4096 Apr 16  2026 parameters
+drwxr-xr-x 1 root root     4096 Apr 16  2026 parasitics
+drwxr-xr-x 1 root root     4096 Apr 16  2026 r+c
+-rw-r--r-- 1 root root     1696 Apr 16  2026 r+c.mrp1monte.spice
+-rw-r--r-- 1 root root     1090 Apr 16  2026 sky130_fd_pr__model__diode_pd2nw_11v0.model.spice
+-rw-r--r-- 1 root root     1090 Apr 16  2026 sky130_fd_pr__model__diode_pw2nd_11v0.model.spice
+-rw-r--r-- 1 root root      856 Apr 16  2026 sky130_fd_pr__model__inductors.model.spice
+-rw-r--r-- 1 root root     2292 Apr 16  2026 sky130_fd_pr__model__linear.model.spice
+-rw-r--r-- 1 root root    10900 Apr 16  2026 sky130_fd_pr__model__r+c.model.spice
+-rw-r--r-- 1 root root    16541 Apr 16  2026 sky130.lib.spice
+-rw-r--r-- 1 root root 61077754 Apr 16  2026 sky130.lib.spice.ff.red
+-rw-r--r-- 1 root root 60983154 Apr 16  2026 sky130.lib.spice.fs.red
+-rw-r--r-- 1 root root 61024354 Apr 16  2026 sky130.lib.spice.sf.red
+-rw-r--r-- 1 root root 61002394 Apr 16  2026 sky130.lib.spice.ss.red
+-rw-r--r-- 1 root root 12176942 Apr 16  2026 sky130.lib.spice.tt.red
+drwxr-xr-x 1 root root     4096 Apr 16  2026 sonos
+drwxr-xr-x 1 root root     4096 Apr 16  2026 sonos_e
+drwxr-xr-x 1 root root     4096 Apr 16  2026 sonos_p
+drwxr-xr-x 1 root root     4096 Apr 16  2026 sonos_see
+drwxr-xr-x 1 root root     4096 Apr 16  2026 sonos_see_e
+drwxr-xr-x 1 root root     4096 Apr 16  2026 sonos_see_p
+-rw-r--r-- 1 root root      482 Apr 16  2026 spinit
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'cat /foss/examples/demo_sky130A/ana/tb_inv_pex.sch | grep -A5 -B2 "spiceinit\|sky130.lib\|control\|tran"'
+TIME: Sat Nov 28 20:49:18 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+format="tcleval( @value )"
+value="** manual skywater pdks install (with patches applied)
+* .lib \\\\$::SKYWATER_MODELS\\\\/models/sky130.lib.spice tt
+
+** opencircuitdesign pdks install
+.lib \\\\$::SKYWATER_MODELS\\\\/sky130.lib.spice.tt.red tt
+
+.param mc_mm_switch=0
+.param mc_pr_switch=0
+"
+spice_ignore=false}
+--
+only_toplevel=true
+value="
+.control
+*set filetype=ascii
+*save all
+
+op
+tran 0.1n 1u
+
+write tb_inv.raw
+*exit
+
+.endc
+--
+C {devices/launcher.sym} 340 -140 0 0 {name=h5
+descr="Load waves" 
+tclcommand="xschem raw_read $netlist_dir/tb_inv.raw tran"
+}
+C {devices/title.sym} 160 -30 0 0 {name=l5 author="(c) 2024 Harald Pretl, ICD@JKU"}
+C {devices/spice_probe.sym} 660 -490 0 0 {name=p1 attrs=""}
+C {devices/spice_probe.sym} 740 -310 0 0 {name=p2 attrs=""}
+C {devices/spice_probe.sym} 1300 -330 0 0 {name=p3 attrs=""}
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'ls -la /headless/.spiceinit /foss/tools/ngspice/share/ngspice/scripts/spinit 2>&1; cat /foss/tools/ngspice/share/ngspice/scripts/spinit 2>/dev/null'
+TIME: Sat Nov 28 20:49:31 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+-rw-r--r-- 1 root root 1509 Apr 16  2026 /foss/tools/ngspice/share/ngspice/scripts/spinit
+-rw-rw-rw- 1 root root  278 Apr  7  2026 /headless/.spiceinit
+* Standard ngspice init file
+alias exit quit
+alias acct rusage all
+set x11lineararcs
+*set rndseed=12
+** ascii rawfile **
+*set filetype=ascii
+** frontend debug output **
+*set ngdebug
+** asking after quit **
+*set askquit
+** set the number of threads in openmp
+** default (if compiled with --enable-openmp) is: 2
+set num_threads=8
+
+* comment out if central osdi management is set up
+unset osdi_enabled
+
+* Load the codemodels
+if $?xspice_enabled
+
+ codemodel /foss/tools/ngspice/lib/ngspice/spice2poly.cm
+ codemodel /foss/tools/ngspice/lib/ngspice/analog.cm
+ codemodel /foss/tools/ngspice/lib/ngspice/digital.cm
+ codemodel /foss/tools/ngspice/lib/ngspice/xtradev.cm
+ codemodel /foss/tools/ngspice/lib/ngspice/xtraevt.cm
+ codemodel /foss/tools/ngspice/lib/ngspice/table.cm
+ codemodel /foss/tools/ngspice/lib/ngspice/tlines.cm
+
+end
+
+* Load the OpenVAF/OSDI models
+if $?osdi_enabled
+
+ osdi /foss/tools/ngspice/lib/ngspice/asmhemt.osdi
+ osdi /foss/tools/ngspice/lib/ngspice/bjt504t.osdi
+ osdi /foss/tools/ngspice/lib/ngspice/BSIMBULK107.osdi
+ osdi /foss/tools/ngspice/lib/ngspice/BSIMCMG.osdi
+ osdi /foss/tools/ngspice/lib/ngspice/HICUMl0-2.0.osdi
+ osdi /foss/tools/ngspice/lib/ngspice/psp103_nqs.osdi
+ osdi /foss/tools/ngspice/lib/ngspice/psp103.osdi
+ osdi /foss/tools/ngspice/lib/ngspice/r2_cmc.osdi
+ osdi /foss/tools/ngspice/lib/ngspice/vbic_4T_et_cf.osdi
+ 
+end
+
+osdi /foss/tools/ngspice/lib/ngspice/psp103_nqs.osdi
+osdi /foss/tools/ngspice/lib/ngspice/r3_cmc.osdi
+osdi /foss/tools/ngspice/lib/ngspice/bsimcmg.osdi
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'cat /headless/.spiceinit'
+TIME: Sat Nov 28 20:49:38 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+* Set to 4 threads, if not changed otherwise
+set num_threads=4
+* assert BSIM compatibility mode with "nf" vs. "W"
+set ngbehavior=hsa
+* "nomodcheck" speeds up loading time
+set ng_nomodcheck
+* sky130A uses behaviour resistor in models, make sure they add noise
+set enable_noisy_r
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh 'SPICE_SCRIPTS="$PDKPATH/libs.tech/ngspice" ngspice -b -o /tmp/t_spinit.log sim/tb/smoke_inv_tb.spice && tail -n 15 /tmp/t_spinit.log'
+TIME: Sat Nov 28 20:49:49 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: /tmp/t_spinit.log
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 2520
+
+  Measurements for Transient Analysis
+
+vout_low            =  1.21631e-06
+vout_high           =  1.80000e+00
+tphl                =  7.93875e-11 targ=  5.12939e-09 trig=  5.05000e-09
+tplh                =  9.22853e-11 targ=  1.52423e-08 trig=  1.51500e-08
+
+ngspice-46 done
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'sed -n "/^\.subckt sky130_fd_sc_hd__inv_1 /, /^\.ends/p" "$PDKPATH/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"'
+TIME: Sat Nov 28 20:51:05 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+.subckt sky130_fd_sc_hd__inv_1 A VGND VNB VPB VPWR Y
+X0 VGND A Y VNB sky130_fd_pr__nfet_01v8 w=650000u l=150000u
+X1 VPWR A Y VPB sky130_fd_pr__pfet_01v8_hvt w=1e+06u l=150000u
+.ends
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh 'ngspice -b -o logs/T01_ngspice.log sim/tb/smoke_inv_tb.spice'
+TIME: Sat Nov 28 20:51:25 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: logs/T01_ngspice.log
+============================================================
+CMD: timeout 30 grep -nE "(vout_low|vout_high|tphl|tplh|Error|error|Warning|warning|KLU)" logs/T01_ngspice.log
+TIME: Sat Nov 28 20:52:18 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+4:Warning: m=xx on .subckt line will override multiplier m hierarchy!
+12:Using KLU as Direct Linear Solver
+18:vout_low            =  1.21631e-06
+19:vout_high           =  1.80000e+00
+20:tphl                =  7.93875e-11 targ=  5.12939e-09 trig=  5.05000e-09
+21:tplh                =  9.22853e-11 targ=  1.52423e-08 trig=  1.51500e-08
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh 'mkdir -p /tmp/magic_smoke && cd /tmp/magic_smoke && xvfb-run -a magic -d NULL -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" << "EOF"
+load /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1
+select top cell
+drc check
+drc catchup
+drc count
+extract all
+ext2spice lvs
+ext2spice -o /foss/designs/verification/lvs/smoke_magic_ext.spice
+quit -noprompt
+EOF'
+TIME: Sat Nov 28 20:52:42 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Use openwrapper to create a new GUI-based layout window
+Use closewrapper to remove a new GUI-based layout window
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.575-2-g7b70722
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.000,  0.000), ( 0.010,  0.010)  0.000     
+lambda:     1.00 x 1.00    (  0.00,  0.00 ), (  1.00,  1.00 )  1.00      
+internal:      2 x 2       (     0,  0    ), (     2,  2    )  4         
+Cell sky130_fd_sc_hd__inv_1 read from path /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag
+Crosshair not in a valid window for this command
+Extracting sky130_fd_sc_hd__inv_1 into sky130_fd_sc_hd__inv_1.ext:
+exttospice finished.
+============================================================
+CMD: timeout 30 ls -la verification/lvs/smoke_magic_ext.spice && cat verification/lvs/smoke_magic_ext.spice
+TIME: Sat Nov 28 20:52:43 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 313 Nov 28 20:52 verification/lvs/smoke_magic_ext.spice
+* NGSPICE file created from sky130_fd_sc_hd__inv_1.ext - technology: sky130A
+
+.subckt sky130_fd_sc_hd__inv_1 A VGND VNB VPB VPWR Y
+X0 Y A VGND VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.169 ps=1.82 w=0.65 l=0.15
+X1 Y A VPWR VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.26 ps=2.52 w=1 l=0.15
+.ends
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh 'mkdir -p /tmp/magic_smoke && cd /tmp/magic_smoke && xvfb-run -a magic -d NULL -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" << "EOF"
+load /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1
+drc check
+drc catchup
+puts "DRC_COUNT_RAW=[drc count]"
+puts "DRC_COUNT_TOTAL=[drc count total]"
+extract all
+ext2spice lvs
+ext2spice -o /foss/designs/verification/lvs/smoke_magic_ext.spice
+quit -noprompt
+EOF'
+TIME: Sat Nov 28 20:52:56 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Use openwrapper to create a new GUI-based layout window
+Use closewrapper to remove a new GUI-based layout window
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.575-2-g7b70722
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.000,  0.000), ( 0.010,  0.010)  0.000     
+lambda:     1.00 x 1.00    (  0.00,  0.00 ), (  1.00,  1.00 )  1.00      
+internal:      2 x 2       (     0,  0    ), (     2,  2    )  4         
+Cell sky130_fd_sc_hd__inv_1 read from path /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag
+DRC_COUNT_RAW=
+DRC_COUNT_TOTAL=
+Extracting sky130_fd_sc_hd__inv_1 into sky130_fd_sc_hd__inv_1.ext:
+exttospice finished.
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh 'netgen -batch lvs "verification/lvs/smoke_magic_ext.spice sky130_fd_sc_hd__inv_1" "verification/lvs/smoke_magic_ext.spice sky130_fd_sc_hd__inv_1" "$PDKPATH/libs.tech/netgen/sky130A_setup.tcl" verification/lvs/smoke_lvs.out'
+TIME: Sat Nov 28 20:52:58 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Netgen 1.5.318 compiled on Thu Apr 16 09:02:45 PM CEST 2026
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Reading netlist file verification/lvs/smoke_magic_ext.spice for verification/lvs/smoke_magic_ext.spice sky130_fd_sc_hd__inv_1
+Call to undefined subcircuit sky130_fd_pr__nfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__pfet_01v8_hvt
+Creating placeholder cell definition.
+Both cells are in the same netlist:  Cannot compare!
+============================================================
+CMD: timeout 30 ls -la verification/lvs/smoke_lvs.out && grep -nE "(Final result|Circuits match|error|Error)" verification/lvs/smoke_lvs.out
+TIME: Sat Nov 28 20:52:58 +07 2026
+EXIT_CODE: 2
+--- STDOUT/STDERR ---
+ls: cannot access 'verification/lvs/smoke_lvs.out': No such file or directory
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'grep -nE "(drc|DRC|tech)" "$PDKPATH/libs.tech/magic/sky130A.magicrc"'
+TIME: Sat Nov 28 20:53:16 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+1:puts stdout "Sourcing design .magicrc for technology sky130A ..."
+6:set scalefac [tech lambda]
+11:# drc off
+12:drc euclidean on
+27:# loading technology
+28:tech load $PDK_ROOT/sky130A/libs.tech/magic/sky130A.tech
+31:if {[tech name] != "sky130A"} {quit -noprompt}
+34:source $PDK_ROOT/sky130A/libs.tech/magic/sky130A.tcl
+37:# source $PDK_ROOT/sky130A/libs.tech/magic/sky130A-BindKeys
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh 'mkdir -p /tmp/magic_smoke && cd /tmp/magic_smoke && xvfb-run -a magic -d NULL -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" << "EOF"
+load /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1
+drc on
+drc style drc(full)
+select top cell
+expand
+box
+drc check
+drc catchup
+drc count
+puts "LISTALL_COUNT=[drc listall count]"
+puts "LIST_COUNT=[drc list count]"
+drc why
+quit -noprompt
+EOF'
+TIME: Sat Nov 28 20:53:16 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Use openwrapper to create a new GUI-based layout window
+Use closewrapper to remove a new GUI-based layout window
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.575-2-g7b70722
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.000,  0.000), ( 0.010,  0.010)  0.000     
+lambda:     1.00 x 1.00    (  0.00,  0.00 ), (  1.00,  1.00 )  1.00      
+internal:      2 x 2       (     0,  0    ), (     2,  2    )  4         
+Cell sky130_fd_sc_hd__inv_1 read from path /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag
+DRC style is now "drc(full)"
+Crosshair not in a valid window for this command
+The box isn't in the same window as the cursor.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.000,  0.000), ( 0.010,  0.010)  0.000     
+lambda:     1.00 x 1.00    (  0.00,  0.00 ), (  1.00,  1.00 )  1.00      
+internal:      2 x 2       (     0,  0    ), (     2,  2    )  4         
+LISTALL_COUNT=
+LIST_COUNT=
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh 'netgen -batch lvs "verification/lvs/smoke_magic_ext.spice sky130_fd_sc_hd__inv_1" "$PDKPATH/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice sky130_fd_sc_hd__inv_1" "$PDKPATH/libs.tech/netgen/sky130A_setup.tcl" verification/lvs/smoke_lvs.out'
+TIME: Sat Nov 28 20:53:17 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Netgen 1.5.318 compiled on Thu Apr 16 09:02:45 PM CEST 2026
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Reading netlist file verification/lvs/smoke_magic_ext.spice for verification/lvs/smoke_magic_ext.spice sky130_fd_sc_hd__inv_1
+Call to undefined subcircuit sky130_fd_pr__nfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__pfet_01v8_hvt
+Creating placeholder cell definition.
+Reading netlist file /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice for /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice sky130_fd_sc_hd__inv_1
+Call to undefined subcircuit sky130_fd_pr__pfet_01v8_hvt
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__nfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__res_generic_po
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__special_nfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__diode_pw2nd_05v5
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__special_pfet_01v8_hvt
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_sc_hd__nand2_2
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_sc_hd__nor2_2
+Creating placeholder cell definition.
+
+Reading setup file /foss/pdks/sky130A/libs.tech/netgen/sky130A_setup.tcl
+
+Model sky130_fd_pr__res_generic_po pin 1 == 2
+No property value found for device sky130_fd_pr__res_generic_po
+No property mult found for device sky130_fd_pr__res_generic_po
+Model sky130_fd_pr__nfet_01v8 pin 1 == 3
+No property mult found for device sky130_fd_pr__nfet_01v8
+No property sa found for device sky130_fd_pr__nfet_01v8
+No property sb found for device sky130_fd_pr__nfet_01v8
+No property sd found for device sky130_fd_pr__nfet_01v8
+No property nf found for device sky130_fd_pr__nfet_01v8
+No property nrd found for device sky130_fd_pr__nfet_01v8
+No property nrs found for device sky130_fd_pr__nfet_01v8
+No property area found for device sky130_fd_pr__nfet_01v8
+No property perim found for device sky130_fd_pr__nfet_01v8
+No property topography found for device sky130_fd_pr__nfet_01v8
+Model sky130_fd_pr__nfet_01v8 pin 1 == 3
+No property as found for device sky130_fd_pr__nfet_01v8
+No property ad found for device sky130_fd_pr__nfet_01v8
+No property ps found for device sky130_fd_pr__nfet_01v8
+No property pd found for device sky130_fd_pr__nfet_01v8
+No property mult found for device sky130_fd_pr__nfet_01v8
+No property sa found for device sky130_fd_pr__nfet_01v8
+No property sb found for device sky130_fd_pr__nfet_01v8
+No property sd found for device sky130_fd_pr__nfet_01v8
+No property nf found for device sky130_fd_pr__nfet_01v8
+No property nrd found for device sky130_fd_pr__nfet_01v8
+No property nrs found for device sky130_fd_pr__nfet_01v8
+No property area found for device sky130_fd_pr__nfet_01v8
+No property perim found for device sky130_fd_pr__nfet_01v8
+No property topography found for device sky130_fd_pr__nfet_01v8
+Model sky130_fd_pr__pfet_01v8_hvt pin 1 == 3
+No property mult found for device sky130_fd_pr__pfet_01v8_hvt
+No property sa found for device sky130_fd_pr__pfet_01v8_hvt
+No property sb found for device sky130_fd_pr__pfet_01v8_hvt
+No property sd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nf found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrs found for device sky130_fd_pr__pfet_01v8_hvt
+No property area found for device sky130_fd_pr__pfet_01v8_hvt
+No property perim found for device sky130_fd_pr__pfet_01v8_hvt
+No property topography found for device sky130_fd_pr__pfet_01v8_hvt
+Model sky130_fd_pr__pfet_01v8_hvt pin 1 == 3
+No property as found for device sky130_fd_pr__pfet_01v8_hvt
+No property ad found for device sky130_fd_pr__pfet_01v8_hvt
+No property ps found for device sky130_fd_pr__pfet_01v8_hvt
+No property pd found for device sky130_fd_pr__pfet_01v8_hvt
+No property mult found for device sky130_fd_pr__pfet_01v8_hvt
+No property sa found for device sky130_fd_pr__pfet_01v8_hvt
+No property sb found for device sky130_fd_pr__pfet_01v8_hvt
+No property sd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nf found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrs found for device sky130_fd_pr__pfet_01v8_hvt
+No property area found for device sky130_fd_pr__pfet_01v8_hvt
+No property perim found for device sky130_fd_pr__pfet_01v8_hvt
+No property topography found for device sky130_fd_pr__pfet_01v8_hvt
+Model sky130_fd_pr__special_nfet_01v8 pin 1 == 3
+No property as found for device sky130_fd_pr__special_nfet_01v8
+No property ad found for device sky130_fd_pr__special_nfet_01v8
+No property ps found for device sky130_fd_pr__special_nfet_01v8
+No property pd found for device sky130_fd_pr__special_nfet_01v8
+No property mult found for device sky130_fd_pr__special_nfet_01v8
+No property sa found for device sky130_fd_pr__special_nfet_01v8
+No property sb found for device sky130_fd_pr__special_nfet_01v8
+No property sd found for device sky130_fd_pr__special_nfet_01v8
+No property nf found for device sky130_fd_pr__special_nfet_01v8
+No property nrd found for device sky130_fd_pr__special_nfet_01v8
+No property nrs found for device sky130_fd_pr__special_nfet_01v8
+No property area found for device sky130_fd_pr__special_nfet_01v8
+No property perim found for device sky130_fd_pr__special_nfet_01v8
+No property topography found for device sky130_fd_pr__special_nfet_01v8
+Model sky130_fd_pr__special_pfet_01v8_hvt pin 1 == 3
+No property as found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property ad found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property ps found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property pd found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property mult found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property sa found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property sb found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property sd found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property nf found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property nrd found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property nrs found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property area found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property perim found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property topography found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property value found for device sky130_fd_pr__diode_pw2nd_05v5
+No property mult found for device sky130_fd_pr__diode_pw2nd_05v5
+Comparison output logged to file verification/lvs/smoke_lvs.out
+Logging to file "verification/lvs/smoke_lvs.out" enabled
+Circuit sky130_fd_pr__nfet_01v8 contains no devices.
+Circuit sky130_fd_pr__pfet_01v8_hvt contains no devices.
+
+Contents of circuit 1:  Circuit: 'sky130_fd_sc_hd__inv_1'
+Circuit sky130_fd_sc_hd__inv_1 contains 2 device instances.
+  Class: sky130_fd_pr__pfet_01v8_hvt instances:   1
+  Class: sky130_fd_pr__nfet_01v8 instances:   1
+Circuit contains 6 nets.
+Contents of circuit 2:  Circuit: 'sky130_fd_sc_hd__inv_1'
+Circuit sky130_fd_sc_hd__inv_1 contains 2 device instances.
+  Class: sky130_fd_pr__pfet_01v8_hvt instances:   1
+  Class: sky130_fd_pr__nfet_01v8 instances:   1
+Circuit contains 6 nets.
+
+Circuit 1 contains 2 devices, Circuit 2 contains 2 devices.
+Circuit 1 contains 6 nets,    Circuit 2 contains 6 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "verification/lvs/smoke_lvs.out" disabled
+LVS Done.
+============================================================
+CMD: timeout 30 ls -la verification/lvs/smoke_lvs.out && cat verification/lvs/smoke_lvs.out
+TIME: Sat Nov 28 20:53:17 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 3722 Nov 28 20:53 verification/lvs/smoke_lvs.out
+
+Circuit 1 cell sky130_fd_pr__nfet_01v8 and Circuit 2 cell sky130_fd_pr__nfet_01v8 are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__nfet_01v8 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__nfet_01v8         |Circuit 2: sky130_fd_pr__nfet_01v8         
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__nfet_01v8 and sky130_fd_pr__nfet_01v8 are equivalent.
+
+Circuit 1 cell sky130_fd_pr__pfet_01v8_hvt and Circuit 2 cell sky130_fd_pr__pfet_01v8_hvt are black boxes.
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8_hvt is a placeholder, treated as a black box.
+Warning: Equate pins:  cell sky130_fd_pr__pfet_01v8_hvt is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_pr__pfet_01v8_hvt     |Circuit 2: sky130_fd_pr__pfet_01v8_hvt     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_pr__pfet_01v8_hvt and sky130_fd_pr__pfet_01v8_hvt are equivalent.
+
+Subcircuit summary:
+Circuit 1: sky130_fd_sc_hd__inv_1          |Circuit 2: sky130_fd_sc_hd__inv_1          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (1)                |sky130_fd_pr__nfet_01v8 (1)                
+sky130_fd_pr__pfet_01v8_hvt (1)            |sky130_fd_pr__pfet_01v8_hvt (1)            
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: sky130_fd_sc_hd__inv_1          |Circuit 2: sky130_fd_sc_hd__inv_1          
+-------------------------------------------|-------------------------------------------
+VGND                                       |VGND                                       
+VNB                                        |VNB                                        
+VPWR                                       |VPWR                                       
+VPB                                        |VPB                                        
+A                                          |A                                          
+Y                                          |Y                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes sky130_fd_sc_hd__inv_1 and sky130_fd_sc_hd__inv_1 are equivalent.
+
+Final result: Circuits match uniquely.
+.
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'mkdir -p /tmp/magic_smoke && cd /tmp/magic_smoke && xvfb-run -a magic -d NULL -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" << "EOF"
+help drc
+load /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1
+box values 0 0 1000 1000
+drc check
+drc catchup
+drc count
+puts "COUNT_TOTAL=[drc count total]"
+puts "FIND_0=[drc find 0]"
+quit -noprompt
+EOF'
+TIME: Sat Nov 28 20:53:31 +07 2026
+EXIT_CODE: 124 (cancelled after task-265 hung in container ee5ba678e15e; stopped container)
+--- NOTE ---
+Hung at 'Loading DRC CIF style.' when running help drc + box values + drc find 0.
+============================================================
+CMD: timeout -k 3 25 ./scripts/run_eda.sh 'mkdir -p /tmp/magic_smoke && cd /tmp/magic_smoke && xvfb-run -a magic -d NULL -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" << "EOF"
+load /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1
+drc help
+quit -noprompt
+EOF'
+TIME: Sat Nov 28 21:22:48 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Use openwrapper to create a new GUI-based layout window
+Use closewrapper to remove a new GUI-based layout window
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.575-2-g7b70722
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.000,  0.000), ( 0.010,  0.010)  0.000     
+lambda:     1.00 x 1.00    (  0.00,  0.00 ), (  1.00,  1.00 )  1.00      
+internal:      2 x 2       (     0,  0    ), (     2,  2    )  4         
+Cell sky130_fd_sc_hd__inv_1 read from path /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag
+DRC commands have the form ":drc [list|listall] option", where option is one of:
+    catchup                run checker and wait for it to complete
+    check                  recheck area under box in all cells
+    count [total]          count error tiles in each cell under box
+    euclidean on|off	enable/disable Euclidean geometry checking
+    find [nth]     	locate next (or nth) error in the layout
+    help                   print this help information
+    ignore	[<text>|none]   do not report on rules with this text
+    off                    turn off background checker
+    on                     reenable background checker
+    status			report if the drc checker is on or off
+    style			set the DRC style
+    printrules [file]      print out design rules in file or on tty
+    rulestats              print out stats about design rule database
+    statistics             print out statistics gathered by checker
+    why                    print out reasons for errors under box
+============================================================
+CMD: timeout -k 3 30 ./scripts/run_eda.sh 'mkdir -p /tmp/magic_smoke && cd /tmp/magic_smoke && xvfb-run -a magic -d NULL -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1.mag << "EOF"
+drc status
+box values -500 -500 5000 5000
+drc check
+drc catchup
+drc count total
+puts "TCL_COUNT_TOTAL=[drc listall count total]"
+drc statistics
+extract all
+ext2spice lvs
+ext2spice -o /foss/designs/verification/lvs/smoke_magic_ext.spice
+quit -noprompt
+EOF'
+TIME: Sat Nov 28 21:23:03 +07 2026
+EXIT_CODE: 137
+--- STDOUT/STDERR ---
+Use openwrapper to create a new GUI-based layout window
+Use closewrapper to remove a new GUI-based layout window
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Handling file entry /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1.mag extension .mag
+Cell sky130_fd_sc_hd__inv_1 read from path /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag
+Using technology "sky130A", version 1.0.575-2-g7b70722
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.000,  0.000), ( 0.010,  0.010)  0.000     
+lambda:     1.00 x 1.00    (  0.00,  0.00 ), (  1.00,  1.00 )  1.00      
+internal:      2 x 2       (     0,  0    ), (     2,  2    )  4         
+Loading DRC CIF style.
+============================================================
+CMD: timeout -k 3 30 ./scripts/run_eda.sh 'head -n 25 "$PDKPATH/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1.mag"'
+TIME: Sat Nov 28 21:23:59 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+magic
+tech sky130A
+magscale 1 2
+timestamp 1772378662
+<< nwell >>
+rect -38 261 314 582
+<< pwell >>
+rect 42 21 228 203
+rect 42 17 63 21
+rect 29 -17 63 17
+<< scnmos >>
+rect 120 47 150 177
+<< scpmoshvt >>
+rect 120 297 150 497
+<< ndiff >>
+rect 68 165 120 177
+rect 68 131 76 165
+rect 110 131 120 165
+rect 68 97 120 131
+rect 68 63 76 97
+rect 110 63 120 97
+rect 68 47 120 63
+rect 150 165 202 177
+rect 150 131 160 165
+rect 194 131 202 165
+============================================================
+CMD: timeout -k 3 30 ./scripts/run_eda.sh 'mkdir -p /tmp/magic_smoke && cd /tmp/magic_smoke && xvfb-run -a magic -d NULL -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" << "EOF"
+load /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1
+drc status
+drc check
+drc catchup
+drc count total
+puts "TCL_COUNT_TOTAL=[drc listall count total]"
+drc statistics
+quit -noprompt
+EOF'
+TIME: Sat Nov 28 21:24:00 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Use openwrapper to create a new GUI-based layout window
+Use closewrapper to remove a new GUI-based layout window
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.575-2-g7b70722
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.000,  0.000), ( 0.010,  0.010)  0.000     
+lambda:     1.00 x 1.00    (  0.00,  0.00 ), (  1.00,  1.00 )  1.00      
+internal:      2 x 2       (     0,  0    ), (     2,  2    )  4         
+Cell sky130_fd_sc_hd__inv_1 read from path /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag
+TCL_COUNT_TOTAL=
+Design-rule checker statistics (recent/total):
+    Squares processed: 0/0
+    Tiles processed: 0/0
+    Edges pieces processed: 0/0
+    Constraint areas checked: 0/0
+    Multi-tile constraints: 0/0
+    Interaction areas processed: 0/0
+    Tiles processed for interactions: 0/0
+    Tiles processed for arrays: 0/0
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'grep -rnE "drc (check|catchup|count|list)" /foss/examples /foss/tools/sak /foss/pdks/sky130A/libs.tech/magic 2>/dev/null | head -n 40'
+TIME: Sat Nov 28 21:24:16 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/foss/tools/sak/sak-drc.sh:214:		echo 'drc check'
+/foss/tools/sak/sak-drc.sh:215:		echo 'set drcresult [drc listall why]'
+/foss/pdks/sky130A/libs.tech/magic/sky130A-BindKeys:69:macro y "drc check; drc why"
+/foss/pdks/sky130A/libs.tech/magic/run_standard_drc.py:153:        print('drc catchup', file=ofile)
+/foss/pdks/sky130A/libs.tech/magic/run_standard_drc.py:154:        print('set allerrors [drc listall why]', file=ofile)
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'sed -n "190,245p" /foss/tools/sak/sak-drc.sh && echo "=== run_standard_drc.py ===" && sed -n "120,175p" /foss/pdks/sky130A/libs.tech/magic/run_standard_drc.py'
+TIME: Sat Nov 28 21:24:22 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+			echo "load $CELL_LAY"
+		} > "$EXT_SCRIPT"
+	elif echo "$CELL_LAY" | grep -q -i "\.gds"; then
+		[ $DEBUG -eq 1 ] && echo "[INFO] Magic runs DRC on .gds file."
+		{
+			echo "crashbackups stop"
+			[ -n "$FLATGLOB" ] && echo "gds flatglob $FLATGLOB"
+			echo "gds read $CELL_LAY"
+			echo "load $CELL_NAME"
+		} > "$EXT_SCRIPT"
+	else
+		echo "[ERROR] Unknown file format for Magic DRC!"
+		exit $ERR_UNKNOWN_FILE
+	fi
+	{
+		echo "set drc_rpt_path $RESDIR/$CELL_NAME.magic.drc.rpt"
+		# shellcheck disable=SC2016
+		echo 'set fout [open $drc_rpt_path w]'
+		echo 'set oscale [cif scale out]'
+		echo "set cell_name $CELL_NAME"
+
+		echo 'select top cell'
+		echo 'drc euclidean on'
+		echo 'drc style drc(full)'
+		echo 'drc check'
+		echo 'set drcresult [drc listall why]'
+
+		echo 'set count 0'
+		# shellcheck disable=SC2016
+		echo 'puts $fout "$cell_name"'
+		# shellcheck disable=SC2016
+		echo 'puts $fout "----------------------------------------"'
+		# shellcheck disable=SC2016
+		echo 'foreach {errtype coordlist} $drcresult {'
+		# shellcheck disable=SC2016
+		echo '  puts $fout $errtype'
+		# shellcheck disable=SC2016
+		echo '  puts $fout "----------------------------------------"'
+		# shellcheck disable=SC2016
+		echo '  foreach coord $coordlist {'
+		# shellcheck disable=SC2016
+		echo '    set bllx [expr {$oscale * [lindex $coord 0]}]'
+		# shellcheck disable=SC2016
+		echo '    set blly [expr {$oscale * [lindex $coord 1]}]'
+		# shellcheck disable=SC2016
+		echo '    set burx [expr {$oscale * [lindex $coord 2]}]'
+		# shellcheck disable=SC2016
+		echo '    set bury [expr {$oscale * [lindex $coord 3]}]'
+		# shellcheck disable=SC2016
+		echo '    set coords [format " %.3fum %.3fum %.3fum %.3fum" $bllx $blly $burx $bury]'
+		# shellcheck disable=SC2016
+		echo '    puts $fout "$coords"'
+		# shellcheck disable=SC2016
+		echo '    set count [expr {$count + 1} ]'
+		echo '  }'
+		# shellcheck disable=SC2016
+=== run_standard_drc.py ===
+    # If magpath is writeable, then continue.  If not, then if the
+    # current working directory is writeable, use it.
+    if not os.access(magpath, os.W_OK):
+        if os.access(os.getcwd(), os.W_OK):
+            scriptpath = os.getcwd()
+            # The output .txt file won't be writeable, either.
+            output_file = os.path.join(scriptpath, os.path.split(output_file)[1])
+        else:
+            print('Error:  Neither the path of the layout or the current directory is writeable.')
+            return
+    else:
+        scriptpath = magpath
+
+    print('Evaluating full DRC results for layout ' + layout_name)
+    magic_script = scriptpath + "/run_magic_drc_%s.tcl" % os.path.basename(layout_name)
+    with open(magic_script, 'w') as ofile:
+        print('# run_magic_drc.tcl ---', file=ofile)
+        print('#    batch script for running DRC', file=ofile)
+        print('', file=ofile)
+        print('crashbackups stop', file=ofile)
+        print('drc euclidean on', file=ofile)
+        print('drc style drc(full)', file=ofile)
+        print('drc on', file=ofile)
+        print('snap internal', file=ofile)
+        if is_gds:
+            print('gds flatglob *__example_*', file=ofile)
+            print('gds flatten true', file=ofile)
+            print('gds read ' + gdspath + '/' + layout_name, file=ofile)
+            print('load ' + layout_name, file=ofile)
+        else:
+            print('load ' + layout_name + ' -dereference', file=ofile)
+        print('select top cell', file=ofile)
+        print('expand', file=ofile)
+        print('drc catchup', file=ofile)
+        print('set allerrors [drc listall why]', file=ofile)
+        print('set oscale [cif scale out]', file=ofile)
+        print('set ofile [open ' + output_file + ' w]', file=ofile)
+        print('puts $ofile "DRC errors for cell ' + layout_name + '"', file=ofile)
+        print('puts $ofile "--------------------------------------------"', file=ofile)
+        print('foreach {whytext rectlist} $allerrors {', file=ofile)
+        print('   puts $ofile ""', file=ofile)
+        print('   puts $ofile $whytext', file=ofile)
+        print('   foreach rect $rectlist {', file=ofile)
+        print('       set llx [format "%.3f" [expr $oscale * [lindex $rect 0]]]',
+				file=ofile)
+        print('       set lly [format "%.3f" [expr $oscale * [lindex $rect 1]]]',
+				file=ofile)
+        print('       set urx [format "%.3f" [expr $oscale * [lindex $rect 2]]]',
+				file=ofile)
+        print('       set ury [format "%.3f" [expr $oscale * [lindex $rect 3]]]',
+				file=ofile)
+        print('       puts $ofile "$llx $lly $urx $ury"', file=ofile)
+        print('   }', file=ofile)
+        print('}', file=ofile)
+        print('close $ofile', file=ofile)
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'sed -n "165,195p;245,275p" /foss/tools/sak/sak-drc.sh'
+TIME: Sat Nov 28 21:24:34 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+if [ $RUN_KLAYOUT -eq 1 ]; then
+	if [ ! -x "$(command -v klayout)" ]; then
+    	echo "[ERROR] KLayout executable could not be found!"
+    	exit $ERR_CMD_NOT_FOUND
+	fi
+fi
+
+echo "[INFO] Results are put into <$RESDIR>."
+CELL_NAME=$(basename "$CELL_LAY" | cut -d. -f1)
+
+# launch Magic DRC
+# ----------------
+
+if [ $RUN_MAGIC -eq 1 ]; then
+	echo "[INFO] Launching Magic DRC..."
+
+	# remove old result files
+	rm -f "$RESDIR/$CELL_NAME.magic.drc.rpt"
+
+	# generate DRC script for Magic
+	if echo "$CELL_LAY" | grep -q -i "\.mag"; then
+		[ $DEBUG -eq 1 ] && echo "[INFO] Magic runs DRC on .mag file."
+		{
+			echo "crashbackups stop"
+			echo "load $CELL_LAY"
+		} > "$EXT_SCRIPT"
+	elif echo "$CELL_LAY" | grep -q -i "\.gds"; then
+		[ $DEBUG -eq 1 ] && echo "[INFO] Magic runs DRC on .gds file."
+		{
+			echo "crashbackups stop"
+		# shellcheck disable=SC2016
+		echo '  puts $fout "----------------------------------------"'
+		echo '}'
+		# shellcheck disable=SC2016
+		echo 'puts $fout "\[INFO\] COUNT: $count"'
+		# shellcheck disable=SC2016
+		echo 'puts $fout "\[INFO\] Should be divided by 3 or 4"'
+		# shellcheck disable=SC2016
+		echo 'puts $fout ""'
+		# shellcheck disable=SC2016
+		echo 'close $fout'
+		# shellcheck disable=SC2016
+		#echo 'puts stdout "$count DRC errors found! (should be divided by 3 or 4)"'
+		echo 'quit -noprompt'
+	} >> "$EXT_SCRIPT"
+
+	# run it 
+	magic -dnull -noconsole \
+		-rcfile "$PDKPATH/libs.tech/magic/$PDK.magicrc" \
+		"$EXT_SCRIPT" \
+		> /dev/null 2> /dev/null &
+fi
+
+# launch KLayout DRC
+# ------------------
+
+if [ $RUN_KLAYOUT -eq 1 ]; then
+	echo "[INFO] Launching KLayout DRC..."
+
+	# remove old result files
+	rm -f "$RESDIR/$CELL_NAME".klayout.*.xml
+============================================================
+CMD: timeout -k 3 60 ./scripts/run_eda.sh 'mkdir -p /tmp/magic_smoke && cd /tmp/magic_smoke && xvfb-run -a magic -d NULL -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" << "EOF"
+crashbackups stop
+load /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1
+drc euclidean on
+drc style drc(full)
+drc on
+box -1um -1um 3um 4um
+box
+drc check
+drc catchup
+drc statistics
+set drcresult [drc listall why]
+set drc_err_count 0
+foreach {errtype coordlist} $drcresult {
+    puts "DRC_ERR: $errtype ([llength $coordlist] tiles)"
+    incr drc_err_count [llength $coordlist]
+}
+puts "DRC_COUNT: $drc_err_count"
+drc count
+extract all
+ext2spice lvs
+ext2spice -o /foss/designs/verification/lvs/smoke_magic_ext.spice
+quit -noprompt
+EOF'
+TIME: Sat Nov 28 21:24:48 +07 2026
+EXIT_CODE: 137
+--- STDOUT/STDERR ---
+Use openwrapper to create a new GUI-based layout window
+Use closewrapper to remove a new GUI-based layout window
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.575-2-g7b70722
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.000,  0.000), ( 0.010,  0.010)  0.000     
+lambda:     1.00 x 1.00    (  0.00,  0.00 ), (  1.00,  1.00 )  1.00      
+internal:      2 x 2       (     0,  0    ), (     2,  2    )  4         
+Cell sky130_fd_sc_hd__inv_1 read from path /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag
+DRC style is now "drc(full)"
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   4.000 x 5.000   (-1.000, -1.000), ( 3.000,  4.000)  20.000    
+lambda:   400.00 x 500.00  (-100.00, -100.00), ( 300.00,  400.00)  200000.00 
+internal:    800 x 1000    (  -200, -200  ), (   600,  800  )  800000    
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   4.000 x 5.000   (-1.000, -1.000), ( 3.000,  4.000)  20.000    
+lambda:   400.00 x 500.00  (-100.00, -100.00), ( 300.00,  400.00)  200000.00 
+internal:    800 x 1000    (  -200, -200  ), (   600,  800  )  800000    
+Loading DRC CIF style.
+============================================================
+CMD: timeout -k 3 60 ./scripts/run_eda.sh 'netgen -batch lvs "verification/lvs/smoke_magic_ext.spice sky130_fd_sc_hd__inv_1" "$PDKPATH/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice sky130_fd_sc_hd__inv_1" "$PDKPATH/libs.tech/netgen/sky130A_setup.tcl" verification/lvs/smoke_lvs.out'
+TIME: Sat Nov 28 21:25:49 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Netgen 1.5.318 compiled on Thu Apr 16 09:02:45 PM CEST 2026
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Reading netlist file verification/lvs/smoke_magic_ext.spice for verification/lvs/smoke_magic_ext.spice sky130_fd_sc_hd__inv_1
+Call to undefined subcircuit sky130_fd_pr__nfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__pfet_01v8_hvt
+Creating placeholder cell definition.
+Reading netlist file /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice for /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice sky130_fd_sc_hd__inv_1
+Call to undefined subcircuit sky130_fd_pr__pfet_01v8_hvt
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__nfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__res_generic_po
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__special_nfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__diode_pw2nd_05v5
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__special_pfet_01v8_hvt
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_sc_hd__nand2_2
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_sc_hd__nor2_2
+Creating placeholder cell definition.
+
+Reading setup file /foss/pdks/sky130A/libs.tech/netgen/sky130A_setup.tcl
+
+Model sky130_fd_pr__res_generic_po pin 1 == 2
+No property value found for device sky130_fd_pr__res_generic_po
+No property mult found for device sky130_fd_pr__res_generic_po
+Model sky130_fd_pr__nfet_01v8 pin 1 == 3
+No property mult found for device sky130_fd_pr__nfet_01v8
+No property sa found for device sky130_fd_pr__nfet_01v8
+No property sb found for device sky130_fd_pr__nfet_01v8
+No property sd found for device sky130_fd_pr__nfet_01v8
+No property nf found for device sky130_fd_pr__nfet_01v8
+No property nrd found for device sky130_fd_pr__nfet_01v8
+No property nrs found for device sky130_fd_pr__nfet_01v8
+No property area found for device sky130_fd_pr__nfet_01v8
+No property perim found for device sky130_fd_pr__nfet_01v8
+No property topography found for device sky130_fd_pr__nfet_01v8
+Model sky130_fd_pr__nfet_01v8 pin 1 == 3
+No property as found for device sky130_fd_pr__nfet_01v8
+No property ad found for device sky130_fd_pr__nfet_01v8
+No property ps found for device sky130_fd_pr__nfet_01v8
+No property pd found for device sky130_fd_pr__nfet_01v8
+No property mult found for device sky130_fd_pr__nfet_01v8
+No property sa found for device sky130_fd_pr__nfet_01v8
+No property sb found for device sky130_fd_pr__nfet_01v8
+No property sd found for device sky130_fd_pr__nfet_01v8
+No property nf found for device sky130_fd_pr__nfet_01v8
+No property nrd found for device sky130_fd_pr__nfet_01v8
+No property nrs found for device sky130_fd_pr__nfet_01v8
+No property area found for device sky130_fd_pr__nfet_01v8
+No property perim found for device sky130_fd_pr__nfet_01v8
+No property topography found for device sky130_fd_pr__nfet_01v8
+Model sky130_fd_pr__pfet_01v8_hvt pin 1 == 3
+No property mult found for device sky130_fd_pr__pfet_01v8_hvt
+No property sa found for device sky130_fd_pr__pfet_01v8_hvt
+No property sb found for device sky130_fd_pr__pfet_01v8_hvt
+No property sd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nf found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrs found for device sky130_fd_pr__pfet_01v8_hvt
+No property area found for device sky130_fd_pr__pfet_01v8_hvt
+No property perim found for device sky130_fd_pr__pfet_01v8_hvt
+No property topography found for device sky130_fd_pr__pfet_01v8_hvt
+Model sky130_fd_pr__pfet_01v8_hvt pin 1 == 3
+No property as found for device sky130_fd_pr__pfet_01v8_hvt
+No property ad found for device sky130_fd_pr__pfet_01v8_hvt
+No property ps found for device sky130_fd_pr__pfet_01v8_hvt
+No property pd found for device sky130_fd_pr__pfet_01v8_hvt
+No property mult found for device sky130_fd_pr__pfet_01v8_hvt
+No property sa found for device sky130_fd_pr__pfet_01v8_hvt
+No property sb found for device sky130_fd_pr__pfet_01v8_hvt
+No property sd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nf found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrs found for device sky130_fd_pr__pfet_01v8_hvt
+No property area found for device sky130_fd_pr__pfet_01v8_hvt
+No property perim found for device sky130_fd_pr__pfet_01v8_hvt
+No property topography found for device sky130_fd_pr__pfet_01v8_hvt
+Model sky130_fd_pr__special_nfet_01v8 pin 1 == 3
+No property as found for device sky130_fd_pr__special_nfet_01v8
+No property ad found for device sky130_fd_pr__special_nfet_01v8
+No property ps found for device sky130_fd_pr__special_nfet_01v8
+No property pd found for device sky130_fd_pr__special_nfet_01v8
+No property mult found for device sky130_fd_pr__special_nfet_01v8
+No property sa found for device sky130_fd_pr__special_nfet_01v8
+No property sb found for device sky130_fd_pr__special_nfet_01v8
+No property sd found for device sky130_fd_pr__special_nfet_01v8
+No property nf found for device sky130_fd_pr__special_nfet_01v8
+No property nrd found for device sky130_fd_pr__special_nfet_01v8
+No property nrs found for device sky130_fd_pr__special_nfet_01v8
+No property area found for device sky130_fd_pr__special_nfet_01v8
+No property perim found for device sky130_fd_pr__special_nfet_01v8
+No property topography found for device sky130_fd_pr__special_nfet_01v8
+Model sky130_fd_pr__special_pfet_01v8_hvt pin 1 == 3
+No property as found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property ad found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property ps found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property pd found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property mult found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property sa found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property sb found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property sd found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property nf found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property nrd found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property nrs found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property area found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property perim found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property topography found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property value found for device sky130_fd_pr__diode_pw2nd_05v5
+No property mult found for device sky130_fd_pr__diode_pw2nd_05v5
+Comparison output logged to file verification/lvs/smoke_lvs.out
+Logging to file "verification/lvs/smoke_lvs.out" enabled
+Circuit sky130_fd_pr__nfet_01v8 contains no devices.
+Circuit sky130_fd_pr__pfet_01v8_hvt contains no devices.
+
+Contents of circuit 1:  Circuit: 'sky130_fd_sc_hd__inv_1'
+Circuit sky130_fd_sc_hd__inv_1 contains 2 device instances.
+  Class: sky130_fd_pr__pfet_01v8_hvt instances:   1
+  Class: sky130_fd_pr__nfet_01v8 instances:   1
+Circuit contains 6 nets.
+Contents of circuit 2:  Circuit: 'sky130_fd_sc_hd__inv_1'
+Circuit sky130_fd_sc_hd__inv_1 contains 2 device instances.
+  Class: sky130_fd_pr__pfet_01v8_hvt instances:   1
+  Class: sky130_fd_pr__nfet_01v8 instances:   1
+Circuit contains 6 nets.
+
+Circuit 1 contains 2 devices, Circuit 2 contains 2 devices.
+Circuit 1 contains 6 nets,    Circuit 2 contains 6 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "verification/lvs/smoke_lvs.out" disabled
+LVS Done.
+============================================================
+CMD: timeout -k 2 25 ./scripts/run_eda.sh 'mkdir -p /tmp/magic_smoke && cat << "EOF" > /tmp/magic_smoke/run_drc.tcl
+crashbackups stop
+load /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1 -dereference
+drc euclidean on
+drc style drc(full)
+drc on
+box -1um -1um 3um 4um
+drc check
+drc catchup
+set allerrors [drc listall why]
+set cnt 0
+foreach {errtype coordlist} $allerrors {
+    incr cnt [llength $coordlist]
+}
+puts "MAGIC_DRC_COUNT=$cnt"
+puts "MAGIC_DRC_STATS=[drc statistics]"
+drc count
+extract all
+ext2spice lvs
+ext2spice -o /foss/designs/verification/lvs/smoke_magic_ext.spice
+quit -noprompt
+EOF
+cd /tmp/magic_smoke && xvfb-run -a magic -d NULL -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" /tmp/magic_smoke/run_drc.tcl'
+TIME: Sat Nov 28 21:26:23 +07 2026
+EXIT_CODE: 137
+--- STDOUT/STDERR ---
+Use openwrapper to create a new GUI-based layout window
+Use closewrapper to remove a new GUI-based layout window
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Handling file entry /tmp/magic_smoke/run_drc.tcl extension .tcl
+Cell sky130_fd_sc_hd__inv_1 read from path /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag
+DRC style is now "drc(full)"
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   4.000 x 5.000   (-1.000, -1.000), ( 3.000,  4.000)  20.000    
+lambda:   400.00 x 500.00  (-100.00, -100.00), ( 300.00,  400.00)  200000.00 
+internal:    800 x 1000    (  -200, -200  ), (   600,  800  )  800000    
+Loading DRC CIF style.
+============================================================
+CMD: timeout -k 2 25 ./scripts/run_eda.sh 'mkdir -p /tmp/magic_smoke && cat << "EOF" > /tmp/magic_smoke/test_drc.tcl
+crashbackups stop
+load /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1
+puts "STEP1_LOADED"; flush stdout
+box -1um -1um 3um 4um
+puts "STEP2_BOX"; flush stdout
+drc euclidean on
+drc style drc(fast)
+drc check
+puts "STEP3_CHECK_DONE"; flush stdout
+drc catchup
+puts "STEP4_CATCHUP_DONE"; flush stdout
+set res [drc listall why]
+puts "STEP5_WHY=[llength $res]"; flush stdout
+quit -noprompt
+EOF
+cd /tmp/magic_smoke && xvfb-run -a magic -d NULL -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" /tmp/magic_smoke/test_drc.tcl'
+TIME: Sat Nov 28 21:27:11 +07 2026
+EXIT_CODE: 137
+--- STDOUT/STDERR ---
+Use openwrapper to create a new GUI-based layout window
+Use closewrapper to remove a new GUI-based layout window
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Handling file entry /tmp/magic_smoke/test_drc.tcl extension .tcl
+Cell sky130_fd_sc_hd__inv_1 read from path /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag
+STEP1_LOADED
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   4.000 x 5.000   (-1.000, -1.000), ( 3.000,  4.000)  20.000    
+lambda:   400.00 x 500.00  (-100.00, -100.00), ( 300.00,  400.00)  200000.00 
+internal:    800 x 1000    (  -200, -200  ), (   600,  800  )  800000    
+STEP2_BOX
+DRC style is now "drc(fast)"
+STEP3_CHECK_DONE
+Loading DRC CIF style.
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'sed -n "175,230p" /foss/pdks/sky130A/libs.tech/magic/run_standard_drc.py'
+TIME: Sat Nov 28 21:28:00 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+    # Run the DRC Tcl script
+
+    print('Running: magic -dnull -noconsole -rcfile ' + rcfile + ' ' + magic_script)
+    print('Running in directory: ' + magpath)
+    mproc = subprocess.run(['magic', '-dnull', '-noconsole', '-rcfile',
+		rcfile, magic_script],
+		env = myenv, cwd = magpath,
+		stdin = subprocess.DEVNULL, stdout = subprocess.PIPE,
+		stderr = subprocess.PIPE, universal_newlines = True)
+    if mproc.stdout:
+        for line in mproc.stdout.splitlines():
+            print(line)
+    if mproc.stderr:
+        print('Error message output from magic:')
+        for line in mproc.stderr.splitlines():
+            print(line)
+    if mproc.returncode != 0:
+        print('ERROR:  Magic exited with status ' + str(mproc.returncode))
+
+    print('Done!')
+
+# If called as main, run all DRC tests
+
+if __name__ == '__main__':
+
+    # Divide up command line into options and arguments
+    options = []
+    arguments = []
+    for item in sys.argv[1:]:
+        if item.find('-', 0) == 0:
+            options.append(item)
+        else:
+            arguments.append(item)
+
+    # Need one argument:  path to layout
+    # If two arguments, then 2nd argument is the output file.
+
+    if len(arguments) > 0 and len(arguments) < 3:
+        layout_root = arguments[0]
+
+    if len(arguments) == 1:
+        out_filename = ""
+    elif len(arguments) > 2:
+        out_filename = arguments[1]
+
+    if len(arguments) > 0 and len(arguments) < 3:
+        run_full_drc(layout_root, out_filename)
+    else:
+        print("Usage:  run_standard_drc.py <layout_name> [<output_file>] [options]")
+        print("Options:")
+        print("   (none)")
+    
+============================================================
+CMD: timeout -k 2 25 ./scripts/run_eda.sh 'mkdir -p /tmp/magic_smoke && cat << "EOF" > /tmp/magic_smoke/test_dnull.tcl
+crashbackups stop
+load /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1 -dereference
+box -1um -1um 3um 4um
+drc euclidean on
+drc style drc(full)
+drc on
+drc check
+drc catchup
+drc statistics
+set allerrors [drc listall why]
+set cnt 0
+foreach {errtype coordlist} $allerrors {
+    puts "DRC_ERR: $errtype ([llength $coordlist])"
+    incr cnt [llength $coordlist]
+}
+puts "DRC_COUNT=$cnt"
+drc count total
+extract all
+ext2spice lvs
+ext2spice -o /foss/designs/verification/lvs/smoke_magic_ext.spice
+quit -noprompt
+EOF
+cd /tmp/magic_smoke && magic -dnull -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" /tmp/magic_smoke/test_dnull.tcl < /dev/null'
+TIME: Sat Nov 28 21:28:15 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "/tmp/magic_smoke/test_dnull.tcl" from command line.
+Cell sky130_fd_sc_hd__inv_1 read from path /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   4.000 x 5.000   (-1.000, -1.000), ( 3.000,  4.000)  20.000    
+lambda:   400.00 x 500.00  (-100.00, -100.00), ( 300.00,  400.00)  200000.00 
+internal:    800 x 1000    (  -200, -200  ), (   600,  800  )  800000    
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+Design-rule checker statistics (recent/total):
+    Squares processed: 4/4
+    Tiles processed: 888/888
+    Edges pieces processed: 1372/1372
+    Constraint areas checked: 7008/7008
+    Multi-tile constraints: 3452/3452
+    Interaction areas processed: 0/0
+    Tiles processed for interactions: 888/888
+    Tiles processed for arrays: 0/0
+DRC_ERR: All nwells must contain metal-connected N+ taps (nwell.4) (1)
+DRC_ERR: P-diff distance to N-tap must be < 15.0um (LU.3) (2)
+DRC_ERR: N-diff distance to P-tap must be < 15.0um (LU.2) (2)
+DRC_COUNT=5
+Total DRC errors found: 3
+Extracting sky130_fd_sc_hd__inv_1 into sky130_fd_sc_hd__inv_1.ext:
+exttospice finished.
+============================================================
+CMD: timeout 30 ls -la verification/lvs/smoke_magic_ext.spice && cat verification/lvs/smoke_magic_ext.spice
+TIME: Sat Nov 28 21:28:28 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 313 Nov 28 21:28 verification/lvs/smoke_magic_ext.spice
+* NGSPICE file created from sky130_fd_sc_hd__inv_1.ext - technology: sky130A
+
+.subckt sky130_fd_sc_hd__inv_1 A VGND VNB VPB VPWR Y
+X0 Y A VGND VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.169 ps=1.82 w=0.65 l=0.15
+X1 Y A VPWR VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.26 ps=2.52 w=1 l=0.15
+.ends
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh 'netgen -batch lvs "verification/lvs/smoke_magic_ext.spice sky130_fd_sc_hd__inv_1" "$PDKPATH/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice sky130_fd_sc_hd__inv_1" "$PDKPATH/libs.tech/netgen/sky130A_setup.tcl" verification/lvs/smoke_lvs.out'
+TIME: Sat Nov 28 21:28:28 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Netgen 1.5.318 compiled on Thu Apr 16 09:02:45 PM CEST 2026
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Reading netlist file verification/lvs/smoke_magic_ext.spice for verification/lvs/smoke_magic_ext.spice sky130_fd_sc_hd__inv_1
+Call to undefined subcircuit sky130_fd_pr__nfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__pfet_01v8_hvt
+Creating placeholder cell definition.
+Reading netlist file /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice for /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice sky130_fd_sc_hd__inv_1
+Call to undefined subcircuit sky130_fd_pr__pfet_01v8_hvt
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__nfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__res_generic_po
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__special_nfet_01v8
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__diode_pw2nd_05v5
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_pr__special_pfet_01v8_hvt
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_sc_hd__nand2_2
+Creating placeholder cell definition.
+Call to undefined subcircuit sky130_fd_sc_hd__nor2_2
+Creating placeholder cell definition.
+
+Reading setup file /foss/pdks/sky130A/libs.tech/netgen/sky130A_setup.tcl
+
+Model sky130_fd_pr__res_generic_po pin 1 == 2
+No property value found for device sky130_fd_pr__res_generic_po
+No property mult found for device sky130_fd_pr__res_generic_po
+Model sky130_fd_pr__nfet_01v8 pin 1 == 3
+No property mult found for device sky130_fd_pr__nfet_01v8
+No property sa found for device sky130_fd_pr__nfet_01v8
+No property sb found for device sky130_fd_pr__nfet_01v8
+No property sd found for device sky130_fd_pr__nfet_01v8
+No property nf found for device sky130_fd_pr__nfet_01v8
+No property nrd found for device sky130_fd_pr__nfet_01v8
+No property nrs found for device sky130_fd_pr__nfet_01v8
+No property area found for device sky130_fd_pr__nfet_01v8
+No property perim found for device sky130_fd_pr__nfet_01v8
+No property topography found for device sky130_fd_pr__nfet_01v8
+Model sky130_fd_pr__nfet_01v8 pin 1 == 3
+No property as found for device sky130_fd_pr__nfet_01v8
+No property ad found for device sky130_fd_pr__nfet_01v8
+No property ps found for device sky130_fd_pr__nfet_01v8
+No property pd found for device sky130_fd_pr__nfet_01v8
+No property mult found for device sky130_fd_pr__nfet_01v8
+No property sa found for device sky130_fd_pr__nfet_01v8
+No property sb found for device sky130_fd_pr__nfet_01v8
+No property sd found for device sky130_fd_pr__nfet_01v8
+No property nf found for device sky130_fd_pr__nfet_01v8
+No property nrd found for device sky130_fd_pr__nfet_01v8
+No property nrs found for device sky130_fd_pr__nfet_01v8
+No property area found for device sky130_fd_pr__nfet_01v8
+No property perim found for device sky130_fd_pr__nfet_01v8
+No property topography found for device sky130_fd_pr__nfet_01v8
+Model sky130_fd_pr__pfet_01v8_hvt pin 1 == 3
+No property mult found for device sky130_fd_pr__pfet_01v8_hvt
+No property sa found for device sky130_fd_pr__pfet_01v8_hvt
+No property sb found for device sky130_fd_pr__pfet_01v8_hvt
+No property sd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nf found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrs found for device sky130_fd_pr__pfet_01v8_hvt
+No property area found for device sky130_fd_pr__pfet_01v8_hvt
+No property perim found for device sky130_fd_pr__pfet_01v8_hvt
+No property topography found for device sky130_fd_pr__pfet_01v8_hvt
+Model sky130_fd_pr__pfet_01v8_hvt pin 1 == 3
+No property as found for device sky130_fd_pr__pfet_01v8_hvt
+No property ad found for device sky130_fd_pr__pfet_01v8_hvt
+No property ps found for device sky130_fd_pr__pfet_01v8_hvt
+No property pd found for device sky130_fd_pr__pfet_01v8_hvt
+No property mult found for device sky130_fd_pr__pfet_01v8_hvt
+No property sa found for device sky130_fd_pr__pfet_01v8_hvt
+No property sb found for device sky130_fd_pr__pfet_01v8_hvt
+No property sd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nf found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrd found for device sky130_fd_pr__pfet_01v8_hvt
+No property nrs found for device sky130_fd_pr__pfet_01v8_hvt
+No property area found for device sky130_fd_pr__pfet_01v8_hvt
+No property perim found for device sky130_fd_pr__pfet_01v8_hvt
+No property topography found for device sky130_fd_pr__pfet_01v8_hvt
+Model sky130_fd_pr__special_nfet_01v8 pin 1 == 3
+No property as found for device sky130_fd_pr__special_nfet_01v8
+No property ad found for device sky130_fd_pr__special_nfet_01v8
+No property ps found for device sky130_fd_pr__special_nfet_01v8
+No property pd found for device sky130_fd_pr__special_nfet_01v8
+No property mult found for device sky130_fd_pr__special_nfet_01v8
+No property sa found for device sky130_fd_pr__special_nfet_01v8
+No property sb found for device sky130_fd_pr__special_nfet_01v8
+No property sd found for device sky130_fd_pr__special_nfet_01v8
+No property nf found for device sky130_fd_pr__special_nfet_01v8
+No property nrd found for device sky130_fd_pr__special_nfet_01v8
+No property nrs found for device sky130_fd_pr__special_nfet_01v8
+No property area found for device sky130_fd_pr__special_nfet_01v8
+No property perim found for device sky130_fd_pr__special_nfet_01v8
+No property topography found for device sky130_fd_pr__special_nfet_01v8
+Model sky130_fd_pr__special_pfet_01v8_hvt pin 1 == 3
+No property as found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property ad found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property ps found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property pd found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property mult found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property sa found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property sb found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property sd found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property nf found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property nrd found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property nrs found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property area found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property perim found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property topography found for device sky130_fd_pr__special_pfet_01v8_hvt
+No property value found for device sky130_fd_pr__diode_pw2nd_05v5
+No property mult found for device sky130_fd_pr__diode_pw2nd_05v5
+Comparison output logged to file verification/lvs/smoke_lvs.out
+Logging to file "verification/lvs/smoke_lvs.out" enabled
+Circuit sky130_fd_pr__nfet_01v8 contains no devices.
+Circuit sky130_fd_pr__pfet_01v8_hvt contains no devices.
+
+Contents of circuit 1:  Circuit: 'sky130_fd_sc_hd__inv_1'
+Circuit sky130_fd_sc_hd__inv_1 contains 2 device instances.
+  Class: sky130_fd_pr__pfet_01v8_hvt instances:   1
+  Class: sky130_fd_pr__nfet_01v8 instances:   1
+Circuit contains 6 nets.
+Contents of circuit 2:  Circuit: 'sky130_fd_sc_hd__inv_1'
+Circuit sky130_fd_sc_hd__inv_1 contains 2 device instances.
+  Class: sky130_fd_pr__pfet_01v8_hvt instances:   1
+  Class: sky130_fd_pr__nfet_01v8 instances:   1
+Circuit contains 6 nets.
+
+Circuit 1 contains 2 devices, Circuit 2 contains 2 devices.
+Circuit 1 contains 6 nets,    Circuit 2 contains 6 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "verification/lvs/smoke_lvs.out" disabled
+LVS Done.
+============================================================
+CMD: timeout 30 grep -nE "(Final result|Circuits match|Number of devices|Number of nets)" verification/lvs/smoke_lvs.out
+TIME: Sat Nov 28 21:28:29 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+37:Number of devices: 2                       |Number of devices: 2                       
+38:Number of nets: 6                          |Number of nets: 6                          
+55:Final result: Circuits match uniquely.
+============================================================
+CMD: timeout 30 find . -name "*.ext" -not -path "*/.git*"
+TIME: Sat Nov 28 21:28:29 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 git add CHANGELOG.md INBOX.md STATE.md TASKS.md logs/T00_env_check.log logs/T01_ngspice.log logs/T01_smoke.log reports/RR_T00.md reports/RR_T01.md reports/env_check.md schematic/cell/smoke_inv.sch scripts/run_eda.sh sim/tb/smoke_inv_tb.spice sim/tb/smoke_xschem.spice verification/lvs/smoke_lvs.out verification/lvs/smoke_magic_ext.spice
+TIME: Sat Nov 28 21:29:55 +07 2026

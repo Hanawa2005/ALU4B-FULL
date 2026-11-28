@@ -1,9 +1,9 @@
 # RUN REPORT – RR_T00
 
 - Task ID: T00
-- Trạng thái: Cần quyết định (đã đạt mọi kiểm tra Docker/PDK/WSLg/9 thư mục/`git init`; **DỪNG trước `git commit`** do thiếu `git config user.name` và `user.email`; `TASKS.md` đã chuyển `T00 → [R]` và thêm `T02`)
-- Giờ bắt đầu – kết thúc (từ `date`): `Sat Nov 28 20:20:00 +07 2026` – `Sat Nov 28 20:22:36 +07 2026` (đợt 1 kiểm tra host WSL: `20:09:47` – `20:11:40`)
-- Commit git: Chưa thực hiện (**DỪNG trước `git commit`** vì `git config user.name` và `git config user.email` trả về `EXIT_CODE: 1`)
+- Trạng thái: Hoàn thành (READY_FOR_REVIEW)
+- Giờ bắt đầu – kết thúc (từ `date`): `Sat Nov 28 20:20:00 +07 2026` – `Sat Nov 28 20:30:53 +07 2026` (đợt 1 kiểm tra host WSL: `20:09:47` – `20:11:40`)
+- Commit git: `acf80720ee03fe97a2f5d89543530d97758c9e1b` (`"T00: kiểm tra môi trường"`, `27 files changed, 1776 insertions(+)`)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nguyên văn Task Card `T00 (Bản Docker iic-osic-tools)` vào `INBOX.md` (`Sat Nov 28 20:20:00 +07 2026`), cập nhật `TASKS.md` (`[~]`) và `STATE.md`.
@@ -36,7 +36,16 @@
    - `timeout 30 git init`
    - `timeout 30 git config user.name`
    - `timeout 30 git config user.email`
-7. Cập nhật `STATE.md`, `reports/env_check.md`, `reports/RR_T00.md`, `TASKS.md` (`T00 → [R]` + thêm `T02`) và `CHANGELOG.md`.
+7. Đặt danh tính Git mức repo (không `--global`), xác nhận, stage và commit (`logs/T00_env_check.log` L843–972):
+   - `timeout 30 git config user.name "Hanyui Hanawa"`
+   - `timeout 30 git config user.email "182212565+Hanawa2005@users.noreply.github.com"`
+   - `timeout 30 git config user.name`
+   - `timeout 30 git config user.email`
+   - `timeout 30 git add AGENTS.md CHANGELOG.md DECISIONS.md INBOX.md STATE.md TASKS.md docs logs reports scripts schematic sim layout verification _quarantine`
+   - `timeout 30 git status --short`
+   - `timeout 30 git commit -m "T00: kiểm tra môi trường"`
+   - `timeout 30 git log -n 1 --stat`
+8. Cập nhật `STATE.md`, `reports/env_check.md`, `reports/RR_T00.md`, `TASKS.md` (`T00 → [R]` + thêm `T02`) và `CHANGELOG.md`.
 
 ## 2. File tạo / sửa / xoá (đường dẫn đầy đủ)
 | Hành động | File |
@@ -104,8 +113,52 @@ srwxrwxrwx 1 hanyuihanawa hanyuihanawa    0 Nov 28 19:41 X0
 -rw-r--r-- 1 hanyuihanawa hanyuihanawa 0 Nov 28 20:22 _quarantine/.gitkeep
 -rw-r--r-- 1 hanyuihanawa hanyuihanawa 0 Nov 28 20:22 schematic/cell/.gitkeep
 Initialized empty Git repository in /home/hanyuihanawa/VLSI/alu4/.git/
-CMD: timeout 30 git config user.name -> EXIT_CODE: 1
-CMD: timeout 30 git config user.email -> EXIT_CODE: 1
+
+--- logs/T00_env_check.log (L843–972: git config, commit & git log -n 1 --stat) ---
+CMD: timeout 30 git config user.name "Hanyui Hanawa" -> EXIT_CODE: 0
+CMD: timeout 30 git config user.email "182212565+Hanawa2005@users.noreply.github.com" -> EXIT_CODE: 0
+CMD: timeout 30 git config user.name -> EXIT_CODE: 0 -> Hanyui Hanawa
+CMD: timeout 30 git config user.email -> EXIT_CODE: 0 -> 182212565+Hanawa2005@users.noreply.github.com
+CMD: timeout 30 git commit -m "T00: kiểm tra môi trường" -> EXIT_CODE: 0
+[master (root-commit) acf8072] T00: kiểm tra môi trường
+ 27 files changed, 1776 insertions(+)
+
+CMD: timeout 30 git log -n 1 --stat
+EXIT_CODE: 0
+commit acf80720ee03fe97a2f5d89543530d97758c9e1b
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 20:30:53 2026 +0700
+
+    T00: kiểm tra môi trường
+
+ AGENTS.md                               |  77 +++
+ CHANGELOG.md                            |  14 +
+ DECISIONS.md                            |  53 ++
+ INBOX.md                                | 221 ++++++++
+ STATE.md                                |  36 ++
+ TASKS.md                                |  94 ++++
+ _quarantine/.gitkeep                    |   0
+ docs/00_HUONG_DAN_QUY_TRINH.md          |  31 ++
+ docs/02_ANTIGRAVITY_BOOTSTRAP_PROMPT.md |  26 +
+ layout/cell/.gitkeep                    |   0
+ layout/slice/.gitkeep                   |   0
+ layout/top/.gitkeep                     |   0
+ logs/T00_env_check.log                  | 869 ++++++++++++++++++++++++++++++++
+ reports/RR_T00.md                       | 163 ++++++
+ reports/RUN_REPORT_TEMPLATE.md          |  33 ++
+ reports/env_check.md                    |  84 +++
+ schematic/cell/.gitkeep                 |   0
+ schematic/slice/.gitkeep                |   0
+ schematic/top/.gitkeep                  |   0
+ scripts/run_eda.sh                      |  75 +++
+ sim/corners/.gitkeep                    |   0
+ sim/post_layout/.gitkeep                |   0
+ sim/pre_layout/.gitkeep                 |   0
+ sim/tb/.gitkeep                         |   0
+ verification/drc/.gitkeep               |   0
+ verification/lvs/.gitkeep               |   0
+ verification/pex/.gitkeep               |   0
+ 27 files changed, 1776 insertions(+)
 ```
 
 ## 4. Số liệu đo được (mỗi dòng PHẢI có file nguồn + lệnh sinh ra)
@@ -123,20 +176,21 @@ CMD: timeout 30 git config user.email -> EXIT_CODE: 1
 | `sky130A_setup.tcl` (trong container) | `19891` bytes | `logs/T00_env_check.log` (L657–664) | `timeout 30 ./scripts/run_eda.sh 'ls -la ...'` |
 | `sky130.lib.spice` (trong container) | `16541` bytes (`18:.lib tt`, `44:.lib ff`, `57:.lib ss`) | `logs/T00_env_check.log` (L657–720) | `timeout 30 ./scripts/run_eda.sh 'grep -nE ...'` |
 | Tiền đề WSLg (`DISPLAY` / `WAYLAND_DISPLAY`) | `:0` / `wayland-0` (`/tmp/.X11-unix/X0` + `/mnt/wslg` tồn tại) | `logs/T00_env_check.log` (L722–756) | `timeout 30 env \| grep ...` & `ls -la /tmp/.X11-unix /mnt/wslg` |
-| `git config user.name` / `user.email` | Chưa đặt (`EXIT_CODE: 1`) | `logs/T00_env_check.log` (L831–839) | `timeout 30 git config user.name` & `user.email` |
+| `git config user.name` / `user.email` (repo) | `Hanyui Hanawa` / `182212565+Hanawa2005@users.noreply.github.com` | `logs/T00_env_check.log` (L854–864) | `timeout 30 git config user.name` & `user.email` |
+| Commit Git T00 | `acf80720ee03fe97a2f5d89543530d97758c9e1b` (`27 files, 1776 insertions`) | `logs/T00_env_check.log` (L903–972) | `timeout 30 git commit -m "T00: kiểm tra môi trường"` & `git log -n 1 --stat` |
 
 ## 5. Đối chiếu tiêu chí PASS của Task Card
 | Tiêu chí | Có bằng chứng? (file) | Ghi chú |
 |---|---|---|
 | Không `docker pull/rm/rmi/update`, không cài đặt, không sửa PDK, không `sudo`, không dùng `~/.ciel` | Có (`logs/T00_env_check.log`, `scripts/run_eda.sh`) | Chỉ chạy kiểm tra đọc và tạo thư mục/wrapper trong dự án |
-| Mọi lệnh chạy qua `timeout 30` + log nguyên văn | Có (`logs/T00_env_check.log` L327–839) | Đầy đủ lệnh, `EXIT_CODE`, stdout/stderr |
+| Mọi lệnh chạy qua `timeout 30` + log nguyên văn | Có (`logs/T00_env_check.log` L327–972) | Đầy đủ lệnh, `EXIT_CODE`, stdout/stderr |
 | Image khóa bằng Digest/ID trong `scripts/run_eda.sh` và `STATE.md` | Có (`scripts/run_eda.sh`, `STATE.md`) | `sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85` |
 | Mount `/foss/designs` đọc/ghi đúng, `PDK=sky130A`, `PDK_ROOT=/foss/pdks` | Có (`logs/T00_env_check.log` L554–571, L762–813) | Tạo `.gitkeep` từ trong container giữ đúng UID `1000` trên host |
 | 4 công cụ có đường dẫn & phiên bản; xác nhận `magic` không GUI | Có (`logs/T00_env_check.log` L573–655) | `magic -d NULL -noconsole` thuần báo `no $DISPLAY`; qua `xvfb-run -a` chạy thành công và nạp `sky130A` |
 | 4 file `sky130A` > 0 byte + 3 corner `tt`, `ss`, `ff` | Có (`logs/T00_env_check.log` L657–720) | Đủ cả 4 file và 3 corner |
 | Hiện trạng tiền đề WSLg ghi trong `reports/env_check.md` | Có (`reports/env_check.md` §4, log L722–756) | `DISPLAY=:0`, `/tmp/.X11-unix/X0`, `/mnt/wslg` sẵn sàng cho `T02` |
 | Cây thư mục 9 thư mục (`AGENTS.md` mục 6) + `.gitkeep` | Có (`logs/T00_env_check.log` L762–813) | 9 thư mục + 14 `.gitkeep` |
-| Git init & commit hoặc dừng hỏi `user.name`/`user.email`; `STATE.md`, `TASKS.md` (`[R]` + `T02`), `CHANGELOG.md` | Có (`logs/T00_env_check.log` L815–839, `TASKS.md`, `STATE.md`, `CHANGELOG.md`) | Đã `git init`; **dừng trước `git commit`** do thiếu `user.name`/`user.email` |
+| Git init & commit `"T00: kiểm tra môi trường"`; `STATE.md`, `TASKS.md` (`[R]` + `T02`), `CHANGELOG.md`, `reports/env_check.md`, `reports/RR_T00.md` khớp log | Có (`logs/T00_env_check.log` L815–972, `TASKS.md`, `STATE.md`, `CHANGELOG.md`) | Đã commit `acf8072` đủ 9 thư mục và 27 file |
 
 ## 6. Lỗi / cảnh báo (nguyên văn)
 - `netgen -batch` (`logs/T00_env_check.log` L596–597):
@@ -155,9 +209,4 @@ CMD: timeout 30 git config user.email -> EXIT_CODE: 1
 ## 7. Điều chưa chắc / cần hỏi
 (Không tự phán quyết PASS. Phán quyết do Gemini.)
 
-- **Cần người dùng cung cấp danh tính Git mức repo (không dùng `--global`):**
-  `git config user.name` và `git config user.email` đều trả về `EXIT_CODE: 1` (chưa cấu hình). Theo đúng quy trình của Task Card `T00`, tôi đã **DỪNG trước bước `git commit`** và không tự đặt giá trị bịa.
-  Vui lòng cung cấp `user.name` và `user.email` để tôi chạy:
-  - `timeout 30 git config user.name "<Tên>"`
-  - `timeout 30 git config user.email "<Email>"`
-  - Stage các file/thư mục hợp lệ và chạy `timeout 30 git commit -m "T00: kiểm tra môi trường"`, ghi `git log -n 1 --stat`.
+- Mọi hạng mục của `T00` (bao gồm commit `acf8072` `"T00: kiểm tra môi trường"`) đã hoàn tất và ghi log đầy đủ. Chưa chạy `T02`, đang chờ phán quyết PASS của Gemini cho `T00`.

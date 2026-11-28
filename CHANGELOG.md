@@ -12,3 +12,9 @@ Sat Nov 28 20:11:40 +07 2026 | T00 | Kiểm tra môi trường: 4 công cụ THI
 Sat Nov 28 20:17:16 +07 2026 | T00 | Ghi nhận quyết định Hướng 1 (Docker hpretl/iic-osic-tools); giữ T00 ở [!] chờ Task Card T00 bản mới; không cài đặt/sudo/docker pull|rm|update; chưa tạo 9 thư mục và chưa git init | INBOX.md, STATE.md, TASKS.md, CHANGELOG.md | Đang chờ Task Card T00 bản mới
 
 Sat Nov 28 20:22:36 +07 2026 | T00 | Khóa image hpretl/iic-osic-tools@sha256:2a37a0e0...; tạo scripts/run_eda.sh; xác minh 4 công cụ, magic qua xvfb-run, sky130A (4 file + tt/ff/ss), WSLg, 9 thư mục + 14 .gitkeep, git init; dừng trước commit do thiếu user.name/user.email | scripts/run_eda.sh, logs/T00_env_check.log, reports/env_check.md, reports/RR_T00.md, STATE.md, TASKS.md | Cần quyết định / READY_FOR_REVIEW phần kiểm tra (T00 → [R], thêm T02)
+
+Sat Nov 28 20:30:53 +07 2026 | T00 | Đặt git config user.name/user.email mức repo; stage 27 file & commit acf8072 ("T00: kiểm tra môi trường"); cập nhật RR_T00.md, STATE.md, TASKS.md (chưa làm T02) | reports/RR_T00.md, STATE.md, TASKS.md, CHANGELOG.md, logs/T00_env_check.log | READY_FOR_REVIEW (chờ phán quyết Gemini)
+
+Sat Nov 28 20:45:49 +07 2026 | T00 | Ghi nhận phán quyết VERDICT | T00 | PASS từ Gemini; gắn tag pass-T00 trên commit acf8072; đồng bộ reports/env_check.md §5; tiếp nhận Task Card T01 | INBOX.md, TASKS.md, STATE.md, CHANGELOG.md, reports/env_check.md | T00 PASS (pass-T00); bắt đầu T01
+
+Sat Nov 28 21:28:43 +07 2026 | T01 | Hoàn thành smoke test headless Xschem→Ngspice→Magic(-dnull)→Netgen với sky130A (vout_low=1.21631e-6 V, vout_high=1.8 V, tphl=79.3875 ps, tplh=92.2853 ps, DRC=3 tapless, LVS match uniquely) | schematic/cell/smoke_inv.sch, sim/tb/smoke_xschem.spice, sim/tb/smoke_inv_tb.spice, verification/lvs/smoke_magic_ext.spice, verification/lvs/smoke_lvs.out, logs/T01_smoke.log, logs/T01_ngspice.log, reports/RR_T01.md, scripts/run_eda.sh | READY_FOR_REVIEW (T01 → [R])

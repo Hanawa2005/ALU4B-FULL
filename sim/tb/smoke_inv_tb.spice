@@ -1,0 +1,36 @@
+* T01 Smoke Testbench: 1 CMOS Inverter (sky130A corner tt)
+* Ref params (DECISIONS.md): VDD=1.8 V, CL=10 fF, tr=tf=100 ps, L=0.15 um, Wn=0.42 um, Wp=0.84 um
+
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* Power supplies
+Vdd vdd 0 1.8
+Vss vss 0 0
+
+* Input pulse: 0 -> 1.8 V at 5 ns, 100 ps edges, 10 ns high, 20 ns period
+Vin in 0 PULSE(0 1.8 5n 100p 100p 10n 20n)
+
+* DUT: CMOS Inverter using exact Xschem SKY130 subcircuit call & um units
+XMp out in vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMn out in vss vss sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+
+* Output load capacitance
+Cload out 0 10f
+
+* Transient simulation
+.tran 10p 25n
+
+* Measurements: steady levels & 50% VDD (0.9 V) propagation delays
+.meas tran vout_low  FIND v(out) AT=14n
+.meas tran vout_high FIND v(out) AT=24n
+.meas tran tphl TRIG v(in) VAL=0.9 RISE=1 TARG v(out) VAL=0.9 FALL=1
+.meas tran tplh TRIG v(in) VAL=0.9 FALL=1 TARG v(out) VAL=0.9 RISE=1
+
+.control
+run
+quit
+.endc
+
+.end

@@ -219,3 +219,67 @@ Thực hiện: đặt hai giá trị này bằng git config (có timeout 30), ch
 Ghi git log -n 1 --stat vào reports/RR_T00.md, cập nhật STATE.md và CHANGELOG.md. 
 Báo "nhận N lệnh, đã ghi N". Chưa làm T02.
 ```
+
+
+### [Sat Nov 28 20:45:49 +07 2026] Nguồn: USER (Phán quyết PASS T00 + Task Card T01 từ Gemini) → PASS T00 (tag `pass-T00`), chuyển Task Card thành T01
+```
+PHÁN QUYẾT — T00
+VERDICT | T00 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T00_env_check.log (L331–350): docker --version (29.1.3), khóa cứng Digest/Image ID sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85 (IIC_OSIC_TOOLS_VERSION=2026.04, PDK_ROOT=/foss/pdks, DESIGNS=/foss/designs).
+[ĐO ĐƯỢC] scripts/run_eda.sh (L1–75) & logs/T00_env_check.log (L554–571): khóa IMAGE_REF bằng Digest, dùng --pull=never, --user "$(id -u):$(id -g)", mount /foss/designs giữ đúng UID/GID 1000, re-export PDK=sky130A, PDK_ROOT=/foss/pdks, PDKPATH=/foss/pdks/sky130A, STD_CELL_LIBRARY=sky130_fd_sc_hd, SPICE_USERINIT_DIR=/foss/pdks/sky130A/libs.tech/ngspice.
+[ĐO ĐƯỢC] logs/T00_env_check.log (L573–655): đủ 4 công cụ trong container với EXIT_CODE: 0: xschem (XSCHEM V3.4.8RC), netgen (Netgen 1.5.318), ngspice (ngspice-46), magic (Magic 8.3 revision 636, chạy không GUI thành công qua /usr/bin/xvfb-run -a magic -d NULL -noconsole và nạp công nghệ sky130A, version 1.0.575-2-g7b70722).
+[ĐO ĐƯỢC] logs/T00_env_check.log (L657–720): đủ 4 file cốt lõi sky130A trong container (xschemrc 32534 B, sky130A.magicrc 2494 B, sky130A_setup.tcl 19891 B, sky130.lib.spice 16541 B) và đủ 3 corner (18:.lib tt, 44:.lib ff, 57:.lib ss).
+[ĐO ĐƯỢC] logs/T00_env_check.log (L722–756): tiền đề WSLg sẵn sàng (DISPLAY=:0, WAYLAND_DISPLAY=wayland-0, /tmp/.X11-unix/X0, /mnt/wslg).
+[ĐO ĐƯỢC] logs/T00_env_check.log (L762–972): đủ 9 thư mục (AGENTS.md mục 6) + 14 .gitkeep, git init, cấu hình user.name/user.email mức repo và commit acf80720ee03fe97a2f5d89543530d97758c9e1b ("T00: kiểm tra môi trường", 27 file).
+Sai lệch:
+reports/env_check.md mục 5 vẫn còn ghi "Đã DỪNG trước bước git commit..." (chưa đồng bộ lại sau khi commit acf8072 hoàn tất ở logs/T00_env_check.log L903–972). Sai lệch tài liệu nhỏ, không ảnh hưởng điều kiện kỹ thuật nên không chặn PASS; có thể cập nhật kèm hoặc ghi chú ở T01.
+Điểm chưa xác minh:
+Chưa đọc trực tiếp nội dung STATE.md, TASKS.md, CHANGELOG.md (mới kiểm tra sự hiện diện và số dòng trong git log -n 1 --stat tại logs/T00_env_check.log L944–972).
+Khả năng mở cửa sổ GUI xschem và magic thực tế trên WSLg/noVNC chưa kiểm chứng (đã tách sang T02).
+Task tiếp theo: Chuyển sang Task Card T01 bên dưới.
+TASK CARD — T01
+Task ID: T01
+Bước: P0 — Smoke test thông luồng headless (Xschem → Ngspice → Magic → Netgen) với sky130A
+Mục tiêu: Chứng minh cả 4 công cụ trong container (scripts/run_eda.sh) chạy thông suốt đầu-cuối ở chế độ headless với PDK sky130A: Xschem xuất được SPICE netlist, Ngspice mô phỏng transient thành công 1 CMOS inverter dùng sky130_fd_pr__nfet_01v8 / sky130_fd_pr__pfet_01v8 theo thông số DECISIONS.md (VDD=1.8 V, CL=10 fF, tr=tf=100 ps, L=0.15 µm, Wn=0.42 µm, Wp=0.84 µm), Magic (qua xvfb-run -a) chạy được DRC + extract + ext2spice, và Netgen chạy LVS batch trả về Circuits match uniquely.
+Đầu vào: DECISIONS.md, scripts/run_eda.sh (đã khóa Digest ở T00), PDK /foss/pdks/sky130A trong container.
+Hành động yêu cầu:
+Ràng buộc: Mọi lệnh EDA chạy qua ./scripts/run_eda.sh kèm timeout 60 (hoặc timeout 30 với lệnh nhẹ); cấm sửa PDK, cấm sudo, cấm cài đặt; ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T01_smoke.log. Không để file smoke test lẫn tên với cell ALU thật của P1 (dùng tiền tố smoke_).
+Smoke test Xschem headless netlist:
+Kiểm tra một file .sch mẫu có sẵn của sky130A trong container (ví dụ trong $PDKPATH/libs.tech/xschem/ hoặc /foss/examples/, chỉ đọc) hoặc tạo schematic/cell/smoke_inv.sch tối thiểu đúng định dạng Xschem SKY130.
+Chạy xuất SPICE netlist không GUI qua scripts/run_eda.sh:xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" -o sim/tb -N smoke_xschem.spice <file.sch> — [TỪ TÀI LIỆU] Các cờ -n, -s, -q, -x, --rcfile, -o, -N xác minh tại [Run XSCHEM](http://repo.hu/projects/xschem/xschem_man/run_xschem.html).
+Ghi nhận nội dung file sim/tb/smoke_xschem.spice (đặc biệt xác nhận cú pháp gọi subcircuit sky130_fd_pr__nfet_01v8 / sky130_fd_pr__pfet_01v8 và đơn vị W/L thực tế mà PDK sky130A trong container dùng, không tự đoán).
+Smoke test Ngspice (corner tt, thông số DECISIONS.md):
+Tạo sim/tb/smoke_inv_tb.spice chứa 1 CMOS inverter dùng sky130_fd_pr__nfet_01v8 (W=0.42 µm, L=0.15 µm) và sky130_fd_pr__pfet_01v8 (W=0.84 µm, L=0.15 µm) theo đúng đơn vị đã xác minh ở bước 1; nguồn VDD = 1.8 V, tụ tải CL = 10 fF, xung vào PULSE(0 1.8 5n 100p 100p 10n 20n), nạp .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt, chạy .tran, dùng .meas tran đo:
+Điện áp đầu ra ổn định mức thấp (vout_low) và mức cao (vout_high) để chứng minh đảo logic đúng.
+tphl và tplh tại ngưỡng 50% VDD (0.9 V).
+Chạy: timeout 60 ./scripts/run_eda.sh 'ngspice -b -o logs/T01_ngspice.log sim/tb/smoke_inv_tb.spice' — [TỪ TÀI LIỆU] Chế độ batch -b -o xác minh tại [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) và [Ngspice User's Manual v46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf).
+Smoke test Magic headless (DRC + extract + ext2spice):
+[ĐO ĐƯỢC từ T00] Dùng xvfb-run -a magic -d NULL -noconsole (kèm -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc", xác minh tại [Magic-8.3 Command Reference](https://opencircuitdesign.com/magic/userguide.html)) đọc một cell chuẩn sẵn có (chỉ đọc, ví dụ sky130_fd_sc_hd__inv_1 từ $PDKPATH/libs.ref/sky130_fd_sc_hd/mag/), chạy drc check, drc count, extract all, ext2spice lvs, ext2spice -o verification/lvs/smoke_magic_ext.spice — [TỪ TÀI LIỆU] Các lệnh extract/ext2spice xác minh tại [Magic-8.3 How To](https://opencircuitdesign.com/magic/howto.html).
+Xóa hoặc không để file .ext trung gian rơi vãi ở thư mục gốc dự án (chạy trong thư mục làm việc tạm hoặc verification/lvs/).
+Smoke test Netgen batch LVS:
+Chạy self-LVS trên verification/lvs/smoke_magic_ext.spice (so sánh với chính nó hoặc với subckt tương ứng trong $PDKPATH/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice):netgen -batch lvs "{verification/lvs/smoke_magic_ext.spice <cell>} {verification/lvs/smoke_magic_ext.spice <cell>}" "$PDKPATH/libs.tech/netgen/sky130A_setup.tcl" verification/lvs/smoke_lvs.out — [TỪ TÀI LIỆU] Cú pháp lvs { file1 cell1} { file2 cell2} [setup_file [logfile]] xác minh tại [Netgen-1.5 Reference Page](https://opencircuitdesign.com/netgen/reference.html).
+Cập nhật tài liệu & Git:
+Viết reports/RR_T01.md (trích dẫn nguyên văn kết quả đo vout_low, vout_high, tphl, tplh, drc count, kết luận Netgen, kèm file nguồn + số dòng + lệnh).
+Cập nhật TASKS.md (T00 → [x], T01 → [R]), STATE.md, CHANGELOG.md.
+Commit với thông điệp "T01: smoke test luong Xschem-Ngspice-Magic-Netgen" và ghi git log -n 1 --stat vào log/report.
+Đầu ra bắt buộc (đường dẫn file):
+sim/tb/smoke_xschem.spice
+sim/tb/smoke_inv_tb.spice
+verification/lvs/smoke_magic_ext.spice
+verification/lvs/smoke_lvs.out
+logs/T01_smoke.log
+logs/T01_ngspice.log
+reports/RR_T01.md
+Tiêu chí PASS (đo được):
+Xschem xuất được sim/tb/smoke_xschem.spice (> 0 byte, không lỗi fatal) ở chế độ không GUI.
+Ngspice chạy sim/tb/smoke_inv_tb.spice với sky130.lib.spice corner tt trả về EXIT_CODE: 0, không lỗi model/convergence; logs/T01_ngspice.log có đủ giá trị đo số của vout_low (< 0.1 V), vout_high (> 1.7 V), tphl và tplh (giá trị dương, đo ở 0.9 V).
+Magic headless (qua xvfb-run -a) nạp sky130A, in drc count cụ thể và xuất được verification/lvs/smoke_magic_ext.spice (> 0 byte, có thiết bị sky130_fd_pr__nfet_01v8 và sky130_fd_pr__pfet_01v8).
+verification/lvs/smoke_lvs.out chứa dòng kết luận Final result: Circuits match uniquely.
+Mọi lệnh chạy qua ./scripts/run_eda.sh + timeout, không sửa PDK, không sudo; đã cập nhật TASKS.md, STATE.md, CHANGELOG.md, reports/RR_T01.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) & [Ngspice User's Manual v46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)
+[Magic-8.3 Command Reference](https://opencircuitdesign.com/magic/userguide.html) & [Magic-8.3 How To](https://opencircuitdesign.com/magic/howto.html)
+[Netgen-1.5 Reference Page](https://opencircuitdesign.com/netgen/reference.html)
+```

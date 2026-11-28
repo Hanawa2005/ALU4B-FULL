@@ -1,0 +1,23 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: * t01 smoke testbench: 1 cmos inverter (sky130a corner tt)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 2520
+
+  Measurements for Transient Analysis
+
+vout_low            =  1.21631e-06
+vout_high           =  1.80000e+00
+tphl                =  7.93875e-11 targ=  5.12939e-09 trig=  5.05000e-09
+tplh                =  9.22853e-11 targ=  1.52423e-08 trig=  1.51500e-08
+
+ngspice-46 done

@@ -5,7 +5,7 @@ Luật: chỉ MỘT task [~] tại một thời điểm. Task chỉ chuyển [x]
 Mỗi task xong phải có reports/RR_<ID>.md và commit git.
 
 ## P0 – Khởi tạo
-- [R] T00 Kiểm tra môi trường + git init *(Bản Docker `hpretl/iic-osic-tools`, nguồn: INBOX.md `[Sat Nov 28 20:20:00 +07 2026]`; đã đạt kiểm tra Docker/PDK/WSLg/9 thư mục/`git init`, **DỪNG trước `git commit` do thiếu `user.name` & `user.email`**, xem `reports/RR_T00.md`)*
+- [x] T00 Kiểm tra môi trường + git init *(PASS bởi Gemini `[Sat Nov 28 20:45:49 +07 2026]`, tag `pass-T00` trên commit `acf8072`, xem `reports/RR_T00.md`)*
   - Làm: khóa Docker image `hpretl/iic-osic-tools`, tạo `scripts/run_eda.sh`, kiểm tra 4 công cụ + `magic` không GUI + `sky130A` trong container, kiểm tra tiền đề WSLg, chuẩn hóa 9 thư mục + `.gitkeep`, `git init` & commit
   - Đầu ra: `scripts/run_eda.sh`, `logs/T00_env_check.log`, `reports/env_check.md`, `reports/RR_T00.md`, `.gitkeep`
   - Checklist thực thi (tách từ Task Card T00 bản Docker):
@@ -19,11 +19,18 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 5: Chuẩn hóa 9 thư mục (`AGENTS.md` mục 6) + 14 `.gitkeep` trong các thư mục rỗng; ghi `find . -maxdepth 2 -not -path '*/.git*' | sort` vào log
     - [x] Bước 6a: Điền `STATE.md`, viết `reports/env_check.md` và `reports/RR_T00.md`, cập nhật `TASKS.md` (`T00 → [R]`, thêm `T02`) và `CHANGELOG.md`
     - [x] Bước 6b-init: Chạy `timeout 30 git init` và kiểm tra `git config user.name` & `user.email` (thiếu cả 2 → `EXIT_CODE: 1`)
-    - [ ] Bước 6b-commit: Đặt `user.name` (`Hanyui Hanawa`) & `user.email` (`182212565+Hanawa2005@users.noreply.github.com`) mức repo (không `--global`), xác nhận lại, stage & commit `"T00: kiểm tra môi trường"`, ghi `git log -n 1 --stat` vào `reports/RR_T00.md` (chưa làm `T02`)
-  - PASS: khóa đúng Image ID/Digest; wrapper mount `/foss/designs` & `PDK=sky130A`; 4 công cụ + `magic` non-GUI + 4 file PDK + 3 corner hợp lệ trong container; tiền đề WSLg ghi nhận; 9 thư mục + `.gitkeep` + Git đúng quy trình
-- [ ] T01 Chốt spec (việc của NGƯỜI DÙNG + Gemini)
-  - Làm: điền DECISIONS.md mục B, C
-  - PASS: mục B có Y/N, mục C không còn trống phần bắt buộc
+    - [x] Bước 6b-commit: Đặt `user.name` (`Hanyui Hanawa`) & `user.email` (`182212565+Hanawa2005@users.noreply.github.com`) mức repo (không `--global`), xác nhận lại, stage & commit `"T00: kiểm tra môi trường"` (`acf8072`), ghi `git log -n 1 --stat` vào `reports/RR_T00.md` (chưa làm `T02`)
+  - PASS: đã được Gemini phán quyết PASS (`pass-T00`)
+- [R] T01 Smoke test thông luồng headless (Xschem → Ngspice → Magic → Netgen) với `sky130A` *(nguồn: INBOX.md `[Sat Nov 28 20:45:49 +07 2026]`; lưu ý mục B/C của `DECISIONS.md` đã được chốt ngày 2026-11-28)*
+  - Làm: đồng bộ sai lệch nhỏ ở `reports/env_check.md` §5; kiểm tra/tạo `schematic/cell/smoke_inv.sch` và chạy Xschem headless xuất `sim/tb/smoke_xschem.spice`; tạo `sim/tb/smoke_inv_tb.spice` và chạy Ngspice `tt` đo `vout_low`, `vout_high`, `tphl`, `tplh` → `logs/T01_ngspice.log`; chạy Magic headless (`-dnull -noconsole`) DRC + extract + `ext2spice` → `verification/lvs/smoke_magic_ext.spice`; chạy Netgen LVS batch → `verification/lvs/smoke_lvs.out`; viết `reports/RR_T01.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md` và commit
+  - Checklist thực thi (tách từ Task Card T01):
+    - [x] Đồng bộ `reports/env_check.md` §5 theo ghi chú sai lệch nhỏ từ phán quyết `T00`
+    - [x] Bước 1: Kiểm tra `.sch` mẫu và tạo `schematic/cell/smoke_inv.sch` tối thiểu; xuất `sim/tb/smoke_xschem.spice` bằng `xschem -n -s -q -x` qua `./scripts/run_eda.sh`; xác nhận cú pháp `sky130_fd_pr__nfet_01v8` / `pfet_01v8` và đơn vị W/L (`µm`)
+    - [x] Bước 2: Tạo `sim/tb/smoke_inv_tb.spice` (VDD=1.8V, CL=10fF, Wn=0.42µm, Wp=0.84µm, L=0.15µm, PULSE(0 1.8 5n 100p 100p 10n 20n), `.lib .../sky130.lib.spice tt`) và chạy `ngspice -b -o logs/T01_ngspice.log sim/tb/smoke_inv_tb.spice` đo `vout_low`, `vout_high`, `tphl`, `tplh` tại `0.9 V`
+    - [x] Bước 3: Chạy Magic headless (`magic -dnull -noconsole`) đọc cell chuẩn sẵn có (`sky130_fd_sc_hd__inv_1`), chạy `drc check`, `drc catchup`, `drc count total` (`3`), `extract all`, `ext2spice lvs`, `ext2spice` → `verification/lvs/smoke_magic_ext.spice` (không để file `.ext` ở gốc dự án)
+    - [x] Bước 4: Chạy Netgen LVS batch → `verification/lvs/smoke_lvs.out` (`Final result: Circuits match uniquely.`)
+    - [x] Bước 5: Viết `reports/RR_T01.md`, cập nhật `TASKS.md` (`T01 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T01: smoke test luong Xschem-Ngspice-Magic-Netgen"`
+  - PASS: `smoke_xschem.spice` > 0B; Ngspice exit 0, `vout_low < 0.1 V`, `vout_high > 1.7 V`, `tphl`/`tplh > 0` tại `0.9 V`; Magic `drc count` + `smoke_magic_ext.spice` có `nfet_01v8`/`pfet_01v8_hvt`; `smoke_lvs.out` có `Final result: Circuits match uniquely.`; mọi lệnh qua `./scripts/run_eda.sh` + `timeout`, commit sạch
 - [ ] T02 Kiểm chứng mở GUI xschem và magic từ container iic-osic-tools trên WSL2 qua WSLg hoặc dự phòng noVNC  dep: T00
 
 ## P1 – Schematic + symbol (mức transistor)
