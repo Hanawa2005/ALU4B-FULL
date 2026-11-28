@@ -283,3 +283,76 @@ Nguồn tài liệu tham chiếu:
 [Magic-8.3 Command Reference](https://opencircuitdesign.com/magic/userguide.html) & [Magic-8.3 How To](https://opencircuitdesign.com/magic/howto.html)
 [Netgen-1.5 Reference Page](https://opencircuitdesign.com/netgen/reference.html)
 ```
+
+
+### [Sat Nov 28 22:05:28 +07 2026] Nguồn: USER (Phán quyết PASS T01 + Task Card T02 từ Gemini) → PASS T01 (tag `pass-T01`), chuyển Task Card thành T02
+```
+PHÁN QUYẾT — T01
+VERDICT | T01 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T01_smoke.log (L273–294): xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" -o sim/tb -N smoke_xschem.spice schematic/cell/smoke_inv.sch trả về EXIT_CODE: 0, xuất sim/tb/smoke_xschem.spice (477 bytes) chứa đúng sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 và sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 (xác nhận đơn vị µm).
+[ĐO ĐƯỢC] logs/T01_ngspice.log (L1–23) & logs/T01_smoke.log (L578–604): sau khi bổ sung SPICE_SCRIPTS=/foss/pdks/sky130A/libs.tech/ngspice vào scripts/run_eda.sh, ngspice -b -o logs/T01_ngspice.log sim/tb/smoke_inv_tb.spice trả về EXIT_CODE: 0, dùng KLU Direct Linear Solver, No. of Data Rows : 2520, đo được: vout_low = 1.21631e-06 V (< 0.1 V), vout_high = 1.80000e+00 V (> 1.7 V), tphl = 7.93875e-11 s (79.3875 ps, trig=5.05000e-09, targ=5.12939e-09), tplh = 9.22853e-11 s (92.2853 ps, trig=1.51500e-08, targ=1.52423e-08).
+[ĐO ĐƯỢC] logs/T01_smoke.log (L1779–1859): magic -dnull -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" chạy thành công (EXIT_CODE: 0), quét đủ 888/888 tiles, báo Total DRC errors found: 3 (DRC_COUNT=5 tile vi phạm tapless nwell.4, LU.3, LU.2 trên cell chuẩn sky130_fd_sc_hd__inv_1), và xuất verification/lvs/smoke_magic_ext.spice (313 bytes, chứa sky130_fd_pr__nfet_01v8 và sky130_fd_pr__pfet_01v8_hvt).
+[ĐO ĐƯỢC] logs/T01_smoke.log (L1861–2011): netgen -batch lvs so sánh verification/lvs/smoke_magic_ext.spice với $PDKPATH/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice (sky130A_setup.tcl), trả về EXIT_CODE: 0, Number of devices: 2 | 2, Number of nets: 6 | 6, Final result: Circuits match uniquely. (khớp dòng 37, 38, 55 của verification/lvs/smoke_lvs.out), không còn file .ext dư (find . -name "*.ext" trống).
+[ĐO ĐƯỢC] logs/T01_smoke.log (L2047–2086): commit d6786e50462db3c51d02e3cdd5c099d87ae60bee ("T01: smoke test luong Xschem-Ngspice-Magic-Netgen", 16 files), đã đồng bộ reports/env_check.md §5.
+Sai lệch: Không có sai lệch chặn PASS.
+Ghi nhận cho 3 điểm hỏi ở RR_T01.md §7:
+Magic headless: Chốt chuẩn dùng magic -dnull -noconsole (không cần xvfb-run) cho mọi bước DRC/extract/LVS/PEX batch ở P3–P5 dựa trên bằng chứng logs/T01_smoke.log L1779–1859.
+PMOS HVT ở cell mẫu: Chấp nhận cho smoke test sky130_fd_sc_hd__inv_1; các cell ALU từ P1 trở đi bắt buộc dùng sky130_fd_pr__nfet_01v8 và sky130_fd_pr__pfet_01v8 theo DECISIONS.md.
+Thư viện Ngspice .red cho P2: [SUY LUẬN] Chưa tự đổi sang .red; giữ sky130.lib.spice (tăng timeout khi mô phỏng dài) trừ khi bạn xác nhận trong DECISIONS.md sau khi đối chiếu sai số giữa sky130.lib.spice và .red trên cùng 1 testbench.
+Điểm chưa xác minh:
+File nhị phân/attachment smoke_lvs.out không được trình phân tích đọc trực tiếp dưới dạng text riêng, nhưng toàn bộ nội dung smoke_lvs.out và kết quả grep dòng 37, 38, 55 đã được kiểm tra trực tiếp trong logs/T01_smoke.log.
+Khả năng mở cửa sổ GUI thực tế (xschem, magic) trên WSL2/WSLg chưa kiểm chứng (chuyển sang T02).
+Task tiếp theo: Chuyển sang Task Card T02 bên dưới.
+TASK CARD — T02
+Task ID: T02
+Bước: P0 — Kiểm chứng mở GUI (xschem và magic) từ container iic-osic-tools trên WSL2
+Mục tiêu: Xác minh người dùng có thể mở, nhìn rõ và thao tác được cửa sổ đồ họa của xschem (nạp sky130A xschemrc) và magic (nạp sky130A.magicrc) từ container hpretl/iic-osic-tools (khóa Digest qua scripts/run_eda.sh --gui) trên WSL2 qua WSLg, hoặc xác nhận phương án dự phòng chính thức noVNC nếu WSLg gặp lỗi hiển thị/kết nối.
+Đầu vào: scripts/run_eda.sh (đã khóa Digest và có nhánh --gui), schematic/cell/smoke_inv.sch, PDK /foss/pdks/sky130A trong container, môi trường WSLg đã xác nhận ở T00 (DISPLAY=:0, /tmp/.X11-unix/X0, /mnt/wslg).
+Hành động yêu cầu:
+Ràng buộc: Không docker pull/rm/rmi/update, không cài đặt trên host, không sudo, không sửa PDK. Mọi lệnh chạy kiểm tra ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T02_gui_check.log.
+Kiểm chứng GUI xschem qua WSLg (scripts/run_eda.sh --gui):
+Chạy: timeout 60 ./scripts/run_eda.sh --gui 'xschem --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" schematic/cell/smoke_inv.sch' — [TỪ TÀI LIỆU] Cờ --rcfile xác minh tại [Run XSCHEM](http://repo.hu/projects/xschem/xschem_man/run_xschem.html); cơ chế X11/WSLg (DISPLAY=:0, /tmp/.X11-unix) xác minh tại [iic-jku/IIC-OSIC-TOOLS – README mục 4.3](https://github.com/iic-jku/IIC-OSIC-TOOLS).
+Người dùng xác nhận trực quan trên màn hình Windows: cửa sổ Xschem mở được, hiển thị đúng 2 transistor + 4 chân của smoke_inv.sch, thao tác zoom/pan bình thường, rồi đóng cửa sổ sạch (không báo X server connection failed hay Authorization required).
+Kiểm chứng GUI magic qua WSLg (scripts/run_eda.sh --gui):
+Chạy: timeout 60 ./scripts/run_eda.sh --gui 'magic -d XR -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1.mag' — [TỪ TÀI LIỆU] Tùy chọn -d XR (Cairo graphics, khuyến nghị tránh lỗi OpenGL) xác minh tại [Magic-8.3 How To](https://opencircuitdesign.com/magic/howto.html) và -rcfile tại [Magic-8.3 Command Reference](https://opencircuitdesign.com/magic/userguide.html).
+Nếu -d XR gặp lỗi hiển thị/font, ghi nguyên văn log và thử -d OGL (OpenGL) hoặc chế độ mặc định.
+Người dùng xác nhận trực quan: cửa sổ Magic mở được, thấy rõ các lớp layout sky130A của sky130_fd_sc_hd__inv_1, thao tác zoom/box bình thường, rồi thoát sạch (quit -noprompt, không sửa file PDK).
+Phương án dự phòng noVNC (chỉ chạy nếu bước 1 hoặc 2 lỗi trên WSLg):
+[TỪ TÀI LIỆU] Theo [iic-jku/IIC-OSIC-TOOLS – README mục 4.2](https://github.com/iic-jku/IIC-OSIC-TOOLS) và ui_startup.sh (logs/T00_env_check.log L360–470), khởi chạy chế độ --vnc --wait ánh xạ cổng 127.0.0.1:8080:80 (dùng đúng IMAGE_REF đã khóa, --pull=never), bổ sung nhánh --vnc vào scripts/run_eda.sh, và xác minh mở được xschem + magic trong trình duyệt tại http://localhost:8080/?password=abc123.
+Cập nhật tài liệu & Git:
+Ghi lệnh khởi chạy GUI chuẩn (đã xác nhận hoạt động) vào STATE.md.
+Viết reports/RR_T02.md (gồm log chạy + xác nhận trực quan của người dùng cho từng công cụ).
+Cập nhật TASKS.md (T01 → [x], T02 → [R]), CHANGELOG.md, gắn tag pass-T01 (nếu theo quy ước T00), và commit "T02: kiem chung GUI xschem va magic tren WSL2".
+Đầu ra bắt buộc (đường dẫn file):
+logs/T02_gui_check.log
+reports/RR_T02.md
+STATE.md, TASKS.md, CHANGELOG.md (và scripts/run_eda.sh nếu có hiệu chỉnh nhánh --gui/--vnc)
+Tiêu chí PASS (đo được):
+Cả xschem và magic mở được cửa sổ GUI hoạt động bình thường trên máy người dùng (qua WSLg hoặc noVNC) với PDK sky130A, có xác nhận trực quan của người dùng trong reports/RR_T02.md.
+logs/T02_gui_check.log ghi đầy đủ lệnh, exit code (0 khi đóng cửa sổ bình thường), stdout/stderr và không có lỗi kết nối X11/Wayland fatal.
+Lệnh mở GUI chuẩn đã được ghi cố định vào STATE.md, TASKS.md (T01 → [x], T02 → [R]), CHANGELOG.md, và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[iic-jku/IIC-OSIC-TOOLS – README (mục 4.2, 4.3)](https://github.com/iic-jku/IIC-OSIC-TOOLS)
+[Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
+[Magic-8.3 Command Reference](https://opencircuitdesign.com/magic/userguide.html) & [Magic-8.3 How To](https://opencircuitdesign.com/magic/howto.html)
+```
+
+
+### [Sat Nov 28 22:14:03 +07 2026] Nguồn: USER → bổ sung cho T02 (mở lại cửa sổ Magic `sky130A` để chụp màn hình)
+```
+Bạn hãy bật lại cửa sổ sky130A để tôi cap lại màn hình
+```
+
+
+### [Sat Nov 28 22:19:34 +07 2026] Nguồn: USER → bổ sung cho T02 (chạy lại phương án 2 Magic GUI với zoom `view`)
+```
+Dùng lại phương án 2 cho tôi vì màn đen nên tôi không thấy
+```
+
+
+### [Sat Nov 28 22:24:32 +07 2026] Nguồn: USER → xác nhận hoàn tất kiểm tra trực quan GUI `T02` (kèm 2 ảnh màn hình)
+```
+Tất cả điều ổn rồi
+```
+*(Đã lưu 2 ảnh màn hình xác nhận của người dùng vào `reports/t02_xschem_gui.png` và `reports/t02_magic_gui.jpg`.)*

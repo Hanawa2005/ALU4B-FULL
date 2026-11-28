@@ -2020,3 +2020,70 @@ EXIT_CODE: 0
 ============================================================
 CMD: timeout 30 git add CHANGELOG.md INBOX.md STATE.md TASKS.md logs/T00_env_check.log logs/T01_ngspice.log logs/T01_smoke.log reports/RR_T00.md reports/RR_T01.md reports/env_check.md schematic/cell/smoke_inv.sch scripts/run_eda.sh sim/tb/smoke_inv_tb.spice sim/tb/smoke_xschem.spice verification/lvs/smoke_lvs.out verification/lvs/smoke_magic_ext.spice
 TIME: Sat Nov 28 21:29:55 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 git status --short
+TIME: Sat Nov 28 21:29:55 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+M  CHANGELOG.md
+M  INBOX.md
+M  STATE.md
+M  TASKS.md
+M  logs/T00_env_check.log
+A  logs/T01_ngspice.log
+AM logs/T01_smoke.log
+M  reports/RR_T00.md
+A  reports/RR_T01.md
+M  reports/env_check.md
+A  schematic/cell/smoke_inv.sch
+M  scripts/run_eda.sh
+A  sim/tb/smoke_inv_tb.spice
+A  sim/tb/smoke_xschem.spice
+A  verification/lvs/smoke_lvs.out
+A  verification/lvs/smoke_magic_ext.spice
+============================================================
+CMD: timeout 30 git commit -m "T01: smoke test luong Xschem-Ngspice-Magic-Netgen"
+TIME: Sat Nov 28 21:29:55 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+[master d6786e5] T01: smoke test luong Xschem-Ngspice-Magic-Netgen
+ 16 files changed, 2607 insertions(+), 42 deletions(-)
+ create mode 100644 logs/T01_ngspice.log
+ create mode 100644 logs/T01_smoke.log
+ create mode 100644 reports/RR_T01.md
+ create mode 100644 schematic/cell/smoke_inv.sch
+ create mode 100644 sim/tb/smoke_inv_tb.spice
+ create mode 100644 sim/tb/smoke_xschem.spice
+ create mode 100644 verification/lvs/smoke_lvs.out
+ create mode 100644 verification/lvs/smoke_magic_ext.spice
+============================================================
+CMD: timeout 30 git log -n 1 --stat
+TIME: Sat Nov 28 21:29:55 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+commit d6786e50462db3c51d02e3cdd5c099d87ae60bee
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 21:29:55 2026 +0700
+
+    T01: smoke test luong Xschem-Ngspice-Magic-Netgen
+
+ CHANGELOG.md                           |    8 +-
+ INBOX.md                               |   64 +
+ STATE.md                               |   33 +-
+ TASKS.md                               |   19 +-
+ logs/T00_env_check.log                 |  108 ++
+ logs/T01_ngspice.log                   |   23 +
+ logs/T01_smoke.log                     | 2022 ++++++++++++++++++++++++++++++++
+ reports/RR_T00.md                      |   79 +-
+ reports/RR_T01.md                      |  135 +++
+ reports/env_check.md                   |    5 +-
+ schematic/cell/smoke_inv.sch           |   40 +
+ scripts/run_eda.sh                     |    2 +
+ sim/tb/smoke_inv_tb.spice              |   36 +
+ sim/tb/smoke_xschem.spice              |   12 +
+ verification/lvs/smoke_lvs.out         |   56 +
+ verification/lvs/smoke_magic_ext.spice |    7 +
+ 16 files changed, 2607 insertions(+), 42 deletions(-)

@@ -41,12 +41,8 @@ if [ "$GUI_MODE" -eq 1 ]; then
     if [ -n "${DISPLAY:-}" ]; then
         DOCKER_ARGS+=(-e "DISPLAY=$DISPLAY")
     fi
-    if [ -n "${WAYLAND_DISPLAY:-}" ]; then
-        DOCKER_ARGS+=(-e "WAYLAND_DISPLAY=$WAYLAND_DISPLAY")
-    fi
-    if [ -n "${XDG_RUNTIME_DIR:-}" ]; then
-        DOCKER_ARGS+=(-e "XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR")
-    fi
+    # Do not forward host XDG_RUNTIME_DIR (/run/user/1000) unless mounted;
+    # /headless/.bashrc creates writable /tmp/runtime-default when unset.
     if [ -d /tmp/.X11-unix ]; then
         DOCKER_ARGS+=(-v /tmp/.X11-unix:/tmp/.X11-unix)
     fi

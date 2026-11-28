@@ -2,8 +2,8 @@
 
 - Task ID: T01
 - Trạng thái: Hoàn thành (READY_FOR_REVIEW)
-- Giờ bắt đầu – kết thúc (từ `date`): `Sat Nov 28 20:45:49 +07 2026` – `Sat Nov 28 21:28:43 +07 2026`
-- Commit git: (đang cập nhật ngay sau khi chạy `git commit -m "T01: smoke test luong Xschem-Ngspice-Magic-Netgen"`)
+- Giờ bắt đầu – kết thúc (từ `date`): `Sat Nov 28 20:45:49 +07 2026` – `Sat Nov 28 21:29:55 +07 2026`
+- Commit git: `d6786e50462db3c51d02e3cdd5c099d87ae60bee` (`"T01: smoke test luong Xschem-Ngspice-Magic-Netgen"`, `16 files changed, 2607 insertions(+), 42 deletions(-)`)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T00 | PASS`, gắn `git tag pass-T00 acf80720ee03fe97a2f5d89543530d97758c9e1b`, đồng bộ `reports/env_check.md` §5, ghi nguyên văn Task Card `T01` vào `INBOX.md` và cập nhật `TASKS.md`, `STATE.md`, `CHANGELOG.md`.
@@ -90,6 +90,33 @@ Number of devices: 2                       |Number of devices: 2
 Number of nets: 6                          |Number of nets: 6                          
 Final result: Circuits match uniquely.
 find . -name "*.ext" -> (trống, EXIT_CODE: 0)
+
+--- logs/T01_smoke.log (L2047–2086: git commit & git log -n 1 --stat) ---
+[master d6786e5] T01: smoke test luong Xschem-Ngspice-Magic-Netgen
+ 16 files changed, 2607 insertions(+), 42 deletions(-)
+commit d6786e50462db3c51d02e3cdd5c099d87ae60bee
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 21:29:55 2026 +0700
+
+    T01: smoke test luong Xschem-Ngspice-Magic-Netgen
+
+ CHANGELOG.md                           |    8 +-
+ INBOX.md                               |   64 +
+ STATE.md                               |   33 +-
+ TASKS.md                               |   19 +-
+ logs/T00_env_check.log                 |  108 ++
+ logs/T01_ngspice.log                   |   23 +
+ logs/T01_smoke.log                     | 2022 ++++++++++++++++++++++++++++++++
+ reports/RR_T00.md                      |   79 +-
+ reports/RR_T01.md                      |  135 +++
+ reports/env_check.md                   |    5 +-
+ schematic/cell/smoke_inv.sch           |   40 +
+ scripts/run_eda.sh                     |    2 +
+ sim/tb/smoke_inv_tb.spice              |   36 +
+ sim/tb/smoke_xschem.spice              |   12 +
+ verification/lvs/smoke_lvs.out         |   56 +
+ verification/lvs/smoke_magic_ext.spice |    7 +
+ 16 files changed, 2607 insertions(+), 42 deletions(-)
 ```
 
 ## 4. Số liệu đo được (mỗi dòng PHẢI có file nguồn + lệnh sinh ra)

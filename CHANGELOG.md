@@ -18,3 +18,9 @@ Sat Nov 28 20:30:53 +07 2026 | T00 | Đặt git config user.name/user.email mứ
 Sat Nov 28 20:45:49 +07 2026 | T00 | Ghi nhận phán quyết VERDICT | T00 | PASS từ Gemini; gắn tag pass-T00 trên commit acf8072; đồng bộ reports/env_check.md §5; tiếp nhận Task Card T01 | INBOX.md, TASKS.md, STATE.md, CHANGELOG.md, reports/env_check.md | T00 PASS (pass-T00); bắt đầu T01
 
 Sat Nov 28 21:28:43 +07 2026 | T01 | Hoàn thành smoke test headless Xschem→Ngspice→Magic(-dnull)→Netgen với sky130A (vout_low=1.21631e-6 V, vout_high=1.8 V, tphl=79.3875 ps, tplh=92.2853 ps, DRC=3 tapless, LVS match uniquely) | schematic/cell/smoke_inv.sch, sim/tb/smoke_xschem.spice, sim/tb/smoke_inv_tb.spice, verification/lvs/smoke_magic_ext.spice, verification/lvs/smoke_lvs.out, logs/T01_smoke.log, logs/T01_ngspice.log, reports/RR_T01.md, scripts/run_eda.sh | READY_FOR_REVIEW (T01 → [R])
+
+Sat Nov 28 21:29:55 +07 2026 | T01 | Commit d6786e5 ("T01: smoke test luong Xschem-Ngspice-Magic-Netgen", 16 files) và ghi git log -n 1 --stat vào reports/RR_T01.md | reports/RR_T01.md, STATE.md, CHANGELOG.md, logs/T01_smoke.log | READY_FOR_REVIEW (chờ phán quyết Gemini)
+
+Sat Nov 28 22:05:28 +07 2026 | T01 | Ghi nhận VERDICT | T01 | PASS từ Gemini; gắn tag pass-T01 trên commit d6786e5; chốt magic -dnull -noconsole cho batch; tiếp nhận Task Card T02 | INBOX.md, TASKS.md, STATE.md, CHANGELOG.md | T01 PASS (pass-T01); bắt đầu T02
+
+Sat Nov 28 22:24:32 +07 2026 | T02 | Kiểm chứng GUI xschem và magic (-d XR) qua WSLg thành công; sửa scripts/run_eda.sh (--gui bỏ XDG_RUNTIME_DIR host); lưu ảnh xác nhận t02_xschem_gui.png & t02_magic_gui.jpg; cập nhật STATE.md, TASKS.md, RR_T02.md | scripts/run_eda.sh, logs/T02_gui_check.log, reports/RR_T02.md, reports/t02_xschem_gui.png, reports/t02_magic_gui.jpg, STATE.md, TASKS.md | READY_FOR_REVIEW (T02 → [R])

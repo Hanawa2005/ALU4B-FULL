@@ -21,7 +21,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 6b-init: Chạy `timeout 30 git init` và kiểm tra `git config user.name` & `user.email` (thiếu cả 2 → `EXIT_CODE: 1`)
     - [x] Bước 6b-commit: Đặt `user.name` (`Hanyui Hanawa`) & `user.email` (`182212565+Hanawa2005@users.noreply.github.com`) mức repo (không `--global`), xác nhận lại, stage & commit `"T00: kiểm tra môi trường"` (`acf8072`), ghi `git log -n 1 --stat` vào `reports/RR_T00.md` (chưa làm `T02`)
   - PASS: đã được Gemini phán quyết PASS (`pass-T00`)
-- [R] T01 Smoke test thông luồng headless (Xschem → Ngspice → Magic → Netgen) với `sky130A` *(nguồn: INBOX.md `[Sat Nov 28 20:45:49 +07 2026]`; lưu ý mục B/C của `DECISIONS.md` đã được chốt ngày 2026-11-28)*
+- [x] T01 Smoke test thông luồng headless (Xschem → Ngspice → Magic → Netgen) với `sky130A` *(PASS bởi Gemini `[Sat Nov 28 22:05:28 +07 2026]`, tag `pass-T01` trên commit `d6786e5`, xem `reports/RR_T01.md`; mục B/C của `DECISIONS.md` đã chốt 2026-11-28)*
   - Làm: đồng bộ sai lệch nhỏ ở `reports/env_check.md` §5; kiểm tra/tạo `schematic/cell/smoke_inv.sch` và chạy Xschem headless xuất `sim/tb/smoke_xschem.spice`; tạo `sim/tb/smoke_inv_tb.spice` và chạy Ngspice `tt` đo `vout_low`, `vout_high`, `tphl`, `tplh` → `logs/T01_ngspice.log`; chạy Magic headless (`-dnull -noconsole`) DRC + extract + `ext2spice` → `verification/lvs/smoke_magic_ext.spice`; chạy Netgen LVS batch → `verification/lvs/smoke_lvs.out`; viết `reports/RR_T01.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md` và commit
   - Checklist thực thi (tách từ Task Card T01):
     - [x] Đồng bộ `reports/env_check.md` §5 theo ghi chú sai lệch nhỏ từ phán quyết `T00`
@@ -30,8 +30,14 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Chạy Magic headless (`magic -dnull -noconsole`) đọc cell chuẩn sẵn có (`sky130_fd_sc_hd__inv_1`), chạy `drc check`, `drc catchup`, `drc count total` (`3`), `extract all`, `ext2spice lvs`, `ext2spice` → `verification/lvs/smoke_magic_ext.spice` (không để file `.ext` ở gốc dự án)
     - [x] Bước 4: Chạy Netgen LVS batch → `verification/lvs/smoke_lvs.out` (`Final result: Circuits match uniquely.`)
     - [x] Bước 5: Viết `reports/RR_T01.md`, cập nhật `TASKS.md` (`T01 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T01: smoke test luong Xschem-Ngspice-Magic-Netgen"`
-  - PASS: `smoke_xschem.spice` > 0B; Ngspice exit 0, `vout_low < 0.1 V`, `vout_high > 1.7 V`, `tphl`/`tplh > 0` tại `0.9 V`; Magic `drc count` + `smoke_magic_ext.spice` có `nfet_01v8`/`pfet_01v8_hvt`; `smoke_lvs.out` có `Final result: Circuits match uniquely.`; mọi lệnh qua `./scripts/run_eda.sh` + `timeout`, commit sạch
-- [ ] T02 Kiểm chứng mở GUI xschem và magic từ container iic-osic-tools trên WSL2 qua WSLg hoặc dự phòng noVNC  dep: T00
+  - PASS: đã được Gemini phán quyết PASS (`pass-T01`); chốt chuẩn `magic -dnull -noconsole` cho batch P3–P5, ALU P1+ dùng `nfet_01v8`/`pfet_01v8`, giữ `sky130.lib.spice`
+- [R] T02 Kiểm chứng mở GUI `xschem` và `magic` từ container `iic-osic-tools` trên WSL2 qua WSLg hoặc dự phòng noVNC *(nguồn: INBOX.md `[Sat Nov 28 22:05:28 +07 2026]`, dep: T00, T01)*
+  - Checklist thực thi (tách từ Task Card T02):
+    - [x] Bước 1: Sửa nhánh `--gui` của `scripts/run_eda.sh` (bỏ truyền `XDG_RUNTIME_DIR` host để tránh lỗi quyền `/run/user/1000/`), chạy `xschem --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" schematic/cell/smoke_inv.sch` qua `./scripts/run_eda.sh --gui` → người dùng xác nhận trực quan kèm ảnh `reports/t02_xschem_gui.png` (`EXIT_CODE: 124` do cửa sổ mở > 60s trước khi đóng)
+    - [x] Bước 2: Chạy `magic -d XR -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1.mag` qua `./scripts/run_eda.sh --gui` (`EXIT_CODE: 0` ở L33–36) và mở lại kèm `view` (`L39–52`) → người dùng xác nhận trực quan kèm ảnh `reports/t02_magic_gui.jpg` và xác nhận `"Tất cả điều ổn rồi"`
+    - [x] Bước 3 (không cần dùng): WSLg hoạt động bình thường, bỏ qua phương án dự phòng noVNC
+    - [x] Bước 4: Ghi lệnh mở GUI chuẩn vào `STATE.md`, viết `reports/RR_T02.md`, cập nhật `TASKS.md` (`T02 → [R]`), `CHANGELOG.md`, commit `"T02: kiem chung GUI xschem va magic tren WSL2"`
+  - PASS: `xschem` & `magic` mở được cửa sổ GUI với `sky130A` qua WSLg, có ảnh & xác nhận trực quan của người dùng, cập nhật docs & commit sạch
 
 ## P1 – Schematic + symbol (mức transistor)
 - [ ] T10 Smoke test luồng: inverter + sim transient chạy được (xschem → ngspice)

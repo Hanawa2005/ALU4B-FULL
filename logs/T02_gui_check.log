@@ -1,0 +1,56 @@
+# T02 GUI Check Log - Started Sat Nov 28 22:06:17 +07 2026
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh --gui 'xschem --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" schematic/cell/smoke_inv.sch'
+TIME: Sat Nov 28 22:06:17 +07 2026
+EXIT_CODE: 1
+--- STDOUT/STDERR ---
+mkdir: cannot create directory ‘/run/user/1000/’: Permission denied
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'grep -rnE "XDG_RUNTIME_DIR|WAYLAND|DISPLAY" /dockerstartup /headless/.bashrc 2>/dev/null'
+TIME: Sat Nov 28 22:06:28 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/dockerstartup/scripts/ui_startup.sh:17:This script autodetects if \"\$DISPLAY\" is set. If it is set, it uses the given X-Server to display the output, or starts VNC otherwise.
+/dockerstartup/scripts/ui_startup.sh:20:-X, --x11       Force to use local X11 forwarding, requires a working combination of \$DISPLAY, either port forwards or mounted XAUTHORITY and .X11_unix socket.
+/dockerstartup/scripts/ui_startup.sh:86:    if [ -z "${DISPLAY+x}" ]; then
+/dockerstartup/scripts/ui_startup.sh:87:        # DISPLAY is not set, so set it and run the startup script.
+/dockerstartup/scripts/ui_startup.sh:89:        export DISPLAY=:1
+/dockerstartup/scripts/ui_startup.sh:125:    vncserver "$DISPLAY" -depth "$VNC_COL_DEPTH" -geometry "$VNC_RESOLUTION" -localhost no -fg -xstartup startxfce4 2>&1 | tag "[VNC]" &
+/dockerstartup/scripts/ui_startup.sh:133:    [ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo -e "[INFO] VNCSERVER started on DISPLAY= $DISPLAY \n\t=> connect via VNC viewer with $VNC_IP:$VNC_PORT."
+/headless/.bashrc:104:# First, check if XDG_RUNTIME_DIR is set, if not, set to default.
+/headless/.bashrc:105:if [ -z "${XDG_RUNTIME_DIR+x}" ]; then
+/headless/.bashrc:106:    export XDG_RUNTIME_DIR=/tmp/runtime-default
+/headless/.bashrc:109:if [ ! -d "$XDG_RUNTIME_DIR" ]; then
+/headless/.bashrc:110:    mkdir -p "$XDG_RUNTIME_DIR"
+/headless/.bashrc:111:    chmod 700 "$XDG_RUNTIME_DIR"
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh --gui 'xschem --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" schematic/cell/smoke_inv.sch'
+TIME: Sat Nov 28 22:06:45 +07 2026
+EXIT_CODE: 124
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh --gui 'magic -d XR -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1.mag'
+TIME: Sat Nov 28 22:11:05 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 60 ./scripts/run_eda.sh --gui 'magic -d XR -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1.mag'
+TIME: Sat Nov 28 22:14:13 +07 2026
+EXIT_CODE: 124
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 120 ./scripts/run_eda.sh --gui 'cat << "EOF" > /tmp/open_inv.tcl
+load /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/mag/sky130_fd_sc_hd__inv_1.mag
+view
+EOF
+magic -d XR -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" /tmp/open_inv.tcl'
+TIME: Sat Nov 28 22:19:45 +07 2026
+EXIT_CODE: 124
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 git add CHANGELOG.md INBOX.md STATE.md TASKS.md logs/T01_smoke.log logs/T02_gui_check.log reports/RR_T01.md reports/RR_T02.md reports/t02_magic_gui.jpg reports/t02_xschem_gui.png scripts/run_eda.sh
+TIME: Sat Nov 28 22:25:48 +07 2026
