@@ -1,0 +1,94 @@
+# TASKS.md – HÀNG ĐỢI CÔNG VIỆC
+
+Trạng thái: [ ] chưa làm | [~] đang làm | [R] READY_FOR_REVIEW (chờ Gemini) | [x] PASS (đã dán phán quyết) | [!] bị chặn/FAIL
+Luật: chỉ MỘT task [~] tại một thời điểm. Task chỉ chuyển [x] khi người dùng dán phán quyết PASS của Gemini.
+Mỗi task xong phải có reports/RR_<ID>.md và commit git.
+
+## P0 – Khởi tạo
+- [R] T00 Kiểm tra môi trường + git init *(Bản Docker `hpretl/iic-osic-tools`, nguồn: INBOX.md `[Sat Nov 28 20:20:00 +07 2026]`; đã đạt kiểm tra Docker/PDK/WSLg/9 thư mục/`git init`, **DỪNG trước `git commit` do thiếu `user.name` & `user.email`**, xem `reports/RR_T00.md`)*
+  - Làm: khóa Docker image `hpretl/iic-osic-tools`, tạo `scripts/run_eda.sh`, kiểm tra 4 công cụ + `magic` không GUI + `sky130A` trong container, kiểm tra tiền đề WSLg, chuẩn hóa 9 thư mục + `.gitkeep`, `git init` & commit
+  - Đầu ra: `scripts/run_eda.sh`, `logs/T00_env_check.log`, `reports/env_check.md`, `reports/RR_T00.md`, `.gitkeep`
+  - Checklist thực thi (tách từ Task Card T00 bản Docker):
+    - [x] (Đợt 1 trên host WSL) Đã kiểm tra host WSL và ghi nhận 4 công cụ thiếu trên PATH host trong `logs/T00_env_check.log`
+    - [x] Bước 1: Khóa Docker image cục bộ (`docker --version`, `docker images --digests --no-trunc hpretl/iic-osic-tools`, `docker image inspect` Entrypoint/Cmd/Env) → `sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85`
+    - [x] Bước 2: Tạo wrapper `scripts/run_eda.sh` (khóa Image ID/Digest, mount `/foss/designs`, `PDK=sky130A`, UID/GID đồng bộ, `chmod +x`)
+    - [x] Bước 3a: Kiểm tra môi trường PDK/mount trong container qua `scripts/run_eda.sh`
+    - [x] Bước 3b: Kiểm tra đường dẫn & phiên bản 4 công cụ trong container (`xschem`, `netgen`, `ngspice`, `magic` không GUI với `xvfb-run -a`)
+    - [x] Bước 3c: Kiểm tra 4 file cốt lõi của `sky130A` trong `$PDK_ROOT/sky130A` và 3 corner `tt`/`ss`/`ff` (bỏ qua hoàn toàn `~/.ciel` trên host)
+    - [x] Bước 4: Kiểm tra tiền đề GUI WSL2 (`DISPLAY`, `WAYLAND_DISPLAY`, `WSL_DISTRO_NAME`, `XDG_RUNTIME_DIR`, `/tmp/.X11-unix`, `/mnt/wslg`)
+    - [x] Bước 5: Chuẩn hóa 9 thư mục (`AGENTS.md` mục 6) + 14 `.gitkeep` trong các thư mục rỗng; ghi `find . -maxdepth 2 -not -path '*/.git*' | sort` vào log
+    - [x] Bước 6a: Điền `STATE.md`, viết `reports/env_check.md` và `reports/RR_T00.md`, cập nhật `TASKS.md` (`T00 → [R]`, thêm `T02`) và `CHANGELOG.md`
+    - [x] Bước 6b-init: Chạy `timeout 30 git init` và kiểm tra `git config user.name` & `user.email` (thiếu cả 2 → `EXIT_CODE: 1`)
+    - [ ] Bước 6b-commit: Đặt `user.name` (`Hanyui Hanawa`) & `user.email` (`182212565+Hanawa2005@users.noreply.github.com`) mức repo (không `--global`), xác nhận lại, stage & commit `"T00: kiểm tra môi trường"`, ghi `git log -n 1 --stat` vào `reports/RR_T00.md` (chưa làm `T02`)
+  - PASS: khóa đúng Image ID/Digest; wrapper mount `/foss/designs` & `PDK=sky130A`; 4 công cụ + `magic` non-GUI + 4 file PDK + 3 corner hợp lệ trong container; tiền đề WSLg ghi nhận; 9 thư mục + `.gitkeep` + Git đúng quy trình
+- [ ] T01 Chốt spec (việc của NGƯỜI DÙNG + Gemini)
+  - Làm: điền DECISIONS.md mục B, C
+  - PASS: mục B có Y/N, mục C không còn trống phần bắt buộc
+- [ ] T02 Kiểm chứng mở GUI xschem và magic từ container iic-osic-tools trên WSL2 qua WSLg hoặc dự phòng noVNC  dep: T00
+
+## P1 – Schematic + symbol (mức transistor)
+- [ ] T10 Smoke test luồng: inverter + sim transient chạy được (xschem → ngspice)
+  - Đầu ra: schematic/cell/cell_inv.sch, .sym, sim/tb/tb_inv.spice, log, waveform
+  - PASS: mô phỏng chạy exit 0; Vout đảo đúng Vin; không lỗi model
+- [ ] T11 cell_inv (hoàn thiện + symbol)         dep: T10
+- [ ] T12 cell_nand2 + test chức năng bảng chân trị   dep: T11
+- [ ] T13 cell_nor2  + test chức năng             dep: T11
+- [ ] T14 cell_xor2  + test chức năng             dep: T12
+- [ ] T15 cell_mux2 (hoặc kiểu đã chốt) + test    dep: T11
+- [ ] T16 cell_fa (full adder) + test 8 tổ hợp    dep: T14
+  - Với mỗi cell PASS khi: schematic hoàn toàn bằng transistor; symbol đủ chân (kể cả VDD/GND); bảng chân trị mô phỏng khớp 100%; log đính kèm
+- [ ] T17 slice_alu1b: 1-bit slice (adder-path + logic-unit + MUX 8:1) + symbol  dep: T12–T16
+  - Cổng vào thêm: A(i-1), A(i+1) cho SHL/SHR; Cin/Cout; S[2:0]
+  - PASS: mô phỏng 1-bit đúng cả 8 phép (với giá trị lân cận cho SHL/SHR)
+- [ ] T18 top_alu4 schematic (4 slice nối carry) + symbol  dep: T17
+  - PASS: netlist xuất được; đếm thiết bị khớp số liệu từ netlist (ghi file nguồn)
+
+## P2 – Testbench + mô phỏng pre-layout
+- [ ] T20 tb_alu4_arith: ADD, SUB (thường + biên: 0000, 1111, tràn, carry/borrow)  dep: T18
+- [ ] T21 tb_alu4_logic: AND, OR, XOR, NOT (NOT bỏ qua B)  dep: T18
+- [ ] T22 tb_alu4_shift: SHL, SHR (bit tràn ra, bit mới = 0)  dep: T18
+- [ ] T23 Hồi quy đủ 8 phép: bảng expected (tính từ script, độc lập mạch) vs actual  dep: T20–T22
+  - PASS: 100% vector khớp; script so sánh + log đính kèm
+- [ ] T24 Đo delay pre-layout: tpLH, tpHL, tpd, tr, tf (50% VDD, có CL); critical path carry bit0→bit3  dep: T23, DECISIONS mục C
+  - PASS: số đo lấy từ .meas/log; nêu rõ vector và cặp trig/targ
+- [ ] T25 [ADV] Power trung bình + PDP (pre-layout)  dep: T24
+
+## P3 – Layout (Magic, sky130A)
+- [ ] T30 Quy ước layout cell: chiều cao chuẩn, rail VDD trên/GND dưới thẳng hàng, vị trí tap, quy tắc đặt chân; ghi docs/layout_rules.md kèm nguồn tài liệu
+- [ ] T31 layout cell_inv + DRC 0 + LVS match   dep: T11, T30
+- [ ] T32 layout cell_nand2 + DRC + LVS         dep: T12, T31
+- [ ] T33 layout cell_nor2  + DRC + LVS         dep: T13, T31
+- [ ] T34 layout cell_xor2  + DRC + LVS         dep: T14, T32
+- [ ] T35 layout cell_mux2  + DRC + LVS         dep: T15, T31
+- [ ] T36 layout cell_fa    + DRC + LVS         dep: T16, T34
+- [ ] T37 layout slice_alu1b + DRC + LVS        dep: T17, T31–T36
+  - Mỗi layout PASS khi: DRC 0 lỗi; LVS match; báo cáo nằm trong verification/drc|lvs; netlist layout & schematic lưu cạnh nhau
+
+## P4 – Xác minh top
+- [ ] T38 layout top_alu4 (ghép 4 slice, đi dây carry/điều khiển)  dep: T37
+- [ ] T40 DRC top: 0 lỗi  dep: T38
+- [ ] T41 LVS top: match (tên chân, số thiết bị khớp schematic T18)  dep: T38
+
+## P5 – [ADV] Post-layout
+- [ ] T50 PEX trích xuất ký sinh từ layout top (ghi rõ lệnh, tham số, nguồn tài liệu)  dep: T41
+- [ ] T51 Chạy lại testbench T23 và đo delay T24 trên netlist post-layout  dep: T50
+- [ ] T52 Corner tt/ss/ff cho delay (pre và/hoặc post)  dep: T24
+- [ ] T53 Bảng so sánh pre vs post, tt vs ss vs ff; nhận xét có dẫn bằng chứng  dep: T51, T52
+
+## P6 – Báo cáo
+- [ ] T60 Gói dữ liệu báo cáo: bảng số liệu, ảnh waveform, ảnh layout, ảnh DRC/LVS, liệt kê file nguồn  dep: T41 (+T53 nếu làm ADV)
+- [ ] T61 Bản nháp báo cáo theo 7 yêu cầu của đề (mỗi yêu cầu một mục, kèm bằng chứng)  dep: T60
+
+## Task phát sinh
+(Antigravity thêm tại đây, có ID T9xx, ghi nguồn chỉ thị từ INBOX.md)
+- [x] T901 Dọn dẹp ban đầu và sắp xếp tài liệu (nguồn: INBOX.md `[Sat Nov 28 19:51:11 +07 2026]`, xác nhận `[Sat Nov 28 19:54:35 +07 2026]`) — T901 hoàn thành theo xác nhận của người dùng
+  - [x] Bước 1a: Liệt kê tất cả file có tên kết thúc bằng `:Zone.Identifier` trong dự án (tìm thấy 9 file)
+  - [x] Bước 1b: CHỜ người dùng xác nhận rồi mới xoá đúng 9 file `:Zone.Identifier` đã liệt kê (không xoá gì khác)
+  - [x] Bước 1c: Chạy lại `find` để chứng minh còn 0 file `:Zone.Identifier` (`COUNT=0`)
+  - [x] Bước 2a: Tạo `reports/` và `docs/` nếu chưa có
+  - [x] Bước 2b: Chuyển `RUN_REPORT_TEMPLATE.md` vào `reports/`
+  - [x] Bước 2c: Chuyển `00_HUONG_DAN_QUY_TRINH.md` và `02_ANTIGRAVITY_BOOTSTRAP_PROMPT.md` vào `docs/`
+  - [x] Bước 2d: Chạy `ls -R` (sâu 2 cấp) cho thấy đường dẫn mới của 3 file đã chuyển
+  - [x] Bước 3: Kiểm tra mọi tham chiếu đường dẫn trong các file `.md` vẫn đúng sau khi chuyển (đã sửa `docs/02_ANTIGRAVITY_BOOTSTRAP_PROMPT.md` trong `docs/00_HUONG_DAN_QUY_TRINH.md`)
+  - [x] Bước 4: Cập nhật `INBOX.md`, `TASKS.md`, `STATE.md`, `CHANGELOG.md` (chưa `git commit`); ghi "T901 hoàn thành theo xác nhận của người dùng"
+  - Ràng buộc: Chưa làm `T00` cho đến khi người dùng gửi Task Card.

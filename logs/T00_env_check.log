@@ -1,0 +1,869 @@
+# T00 Environment Check Log - Started Sat Nov 28 20:10:24 +07 2026
+============================================================
+CMD: timeout 30 which xschem ngspice magic netgen
+TIME: Sat Nov 28 20:10:24 +07 2026
+EXIT_CODE: 1
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 xschem --version
+TIME: Sat Nov 28 20:10:24 +07 2026
+EXIT_CODE: 127
+--- STDOUT/STDERR ---
+timeout: failed to run command ‘xschem’: No such file or directory
+============================================================
+CMD: timeout 30 netgen -batch
+TIME: Sat Nov 28 20:10:24 +07 2026
+EXIT_CODE: 127
+--- STDOUT/STDERR ---
+timeout: failed to run command ‘netgen’: No such file or directory
+============================================================
+CMD: echo "version; quit" | timeout 30 magic -d NULL -noconsole
+TIME: Sat Nov 28 20:10:25 +07 2026
+EXIT_CODE: 127
+--- STDOUT/STDERR ---
+timeout: failed to run command ‘magic’: No such file or directory
+============================================================
+CMD: timeout 30 ngspice --version
+TIME: Sat Nov 28 20:10:25 +07 2026
+EXIT_CODE: 127
+--- STDOUT/STDERR ---
+timeout: failed to run command ‘ngspice’: No such file or directory
+============================================================
+CMD: timeout 30 ngspice -v
+TIME: Sat Nov 28 20:10:25 +07 2026
+EXIT_CODE: 127
+--- STDOUT/STDERR ---
+timeout: failed to run command ‘ngspice’: No such file or directory
+============================================================
+CMD: timeout 30 env | grep -E '^(PDK|PDK_ROOT)='
+TIME: Sat Nov 28 20:10:25 +07 2026
+EXIT_CODE: 1
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 ls -la ~/.volare 2>/dev/null
+TIME: Sat Nov 28 20:10:25 +07 2026
+EXIT_CODE: 2
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 find "$HOME" -maxdepth 7 -name "sky130A" -type d 2>/dev/null
+TIME: Sat Nov 28 20:10:25 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/home/hanyuihanawa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A
+============================================================
+CMD: timeout 30 find /usr /opt -maxdepth 5 -name "sky130A" -type d 2>/dev/null
+TIME: Sat Nov 28 20:10:25 +07 2026
+EXIT_CODE: 1
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 ls -la /home/hanyuihanawa/.ciel/ciel/sky130
+TIME: Sat Nov 28 20:10:42 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+total 16
+drwxr-xr-x 3 hanyuihanawa hanyuihanawa 4096 Mar 18  2026 .
+drwxr-xr-x 3 hanyuihanawa hanyuihanawa 4096 Mar 18  2026 ..
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa   40 Mar 18  2026 current
+drwxr-xr-x 3 hanyuihanawa hanyuihanawa 4096 Mar 18  2026 versions
+============================================================
+CMD: timeout 30 ls -la /home/hanyuihanawa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/xschem/xschemrc /home/hanyuihanawa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/magic/sky130A.magicrc /home/hanyuihanawa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/netgen/sky130A_setup.tcl /home/hanyuihanawa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/ngspice/sky130.lib.spice
+TIME: Sat Nov 28 20:10:42 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa  3713 Mar 18  2026 /home/hanyuihanawa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/magic/sky130A.magicrc
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 19891 Mar 18  2026 /home/hanyuihanawa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/netgen/sky130A_setup.tcl
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa  6349 Mar 18  2026 /home/hanyuihanawa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/ngspice/sky130.lib.spice
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 21397 Mar 18  2026 /home/hanyuihanawa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/xschem/xschemrc
+============================================================
+CMD: timeout 30 grep -nE '^\s*\.lib\b' /home/hanyuihanawa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/ngspice/sky130.lib.spice
+TIME: Sat Nov 28 20:10:42 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+18:.lib tt
+31:.lib sf
+44:.lib ff
+57:.lib ss
+70:.lib fs
+83:.lib ll
+96:.lib hh
+109:.lib hl
+122:.lib lh
+135:.lib tt_mm
+148:.lib sf_mm
+161:.lib ff_mm
+174:.lib ss_mm
+187:.lib fs_mm
+200:.lib ll_mm
+213:.lib hh_mm
+226:.lib hl_mm
+239:.lib lh_mm
+253:.lib mc
+============================================================
+CMD: timeout 30 echo "$PATH"
+TIME: Sat Nov 28 20:10:42 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/home/hanyuihanawa/.gemini/antigravity/bin:/home/hanyuihanawa/.antigravity-ide-server/bin/2.8.0-8dc5315afe097a21a6cb38dda76edc0835dfabfa/bin/remote-cli:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Windows/system32:/mnt/c/Windows:/mnt/c/Windows/System32/Wbem:/mnt/c/Windows/System32/WindowsPowerShell/v1.0/:/mnt/c/Windows/System32/OpenSSH/:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA NvDLISR:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/dotnet/:/mnt/c/iverilog/bin:/mnt/c/gtkwave-3.3.100-bin-win64/gtkwave64/bin:/mnt/c/Program Files/Docker/Docker/resources/bin:/mnt/c/Program Files (x86)/cloudflared/:/mnt/c/Program Files/Cloudflare/Cloudflare WARP/:/mnt/c/Program Files/nodejs/:/mnt/c/jdk-25_windows-x64_bin:/mnt/c/Users/luanc/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/altera/13.0sp1/modelsim_ase/win32aloem:/mnt/c/Users/luanc/AppData/Local/Python/bin:/mnt/c/iverilog/bin:/mnt/c/iverilog/gtkwave/bin:/mnt/c/Users/luanc/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/luanc/AppData/Local/Programs/Antigravity IDE/bin:/mnt/c/Users/luanc/AppData/Local/make/bin:/mnt/c/Users/luanc/AppData/Roaming/npm:/snap/bin
+============================================================
+CMD: timeout 30 ls -la "$HOME"
+TIME: Sat Nov 28 20:10:42 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+total 176
+drwxr-x--- 16 hanyuihanawa hanyuihanawa  4096 Nov 27 07:50 .
+drwxr-xr-x  3 root         root          4096 Mar 18  2026 ..
+drwxr-xr-x  5 hanyuihanawa hanyuihanawa  4096 Nov 28 19:44 .antigravity-ide-server
+lrwxrwxrwx  1 hanyuihanawa hanyuihanawa    23 Mar 18  2026 .aws -> /mnt/c/Users/luanc/.aws
+lrwxrwxrwx  1 hanyuihanawa hanyuihanawa    25 Mar 18  2026 .azure -> /mnt/c/Users/luanc/.azure
+-rw-------  1 hanyuihanawa hanyuihanawa 87929 Nov 24 18:28 .bash_history
+-rw-r--r--  1 hanyuihanawa hanyuihanawa   220 Mar 18  2026 .bash_logout
+-rw-r--r--  1 hanyuihanawa hanyuihanawa  3771 Mar 18  2026 .bashrc
+drwx------  7 hanyuihanawa hanyuihanawa  4096 Oct  3 08:49 .cache
+drwxr-xr-x  3 hanyuihanawa hanyuihanawa  4096 Mar 18  2026 .ciel
+drwx------  5 hanyuihanawa hanyuihanawa  4096 May  8  2026 .claude
+-rw-------  1 hanyuihanawa hanyuihanawa   258 May  8  2026 .claude.json
+drwxr-xr-x  5 hanyuihanawa hanyuihanawa  4096 Nov 22 20:50 .config
+drwx------  3 hanyuihanawa hanyuihanawa  4096 May  6  2026 .copilot
+drwxr-xr-x  5 hanyuihanawa hanyuihanawa  4096 Mar 18  2026 .docker
+drwxr-xr-x  3 hanyuihanawa hanyuihanawa  4096 Mar 18  2026 .dotnet
+drwxr-xr-x  7 hanyuihanawa hanyuihanawa  4096 Nov 22 20:50 .gemini
+drwxr-xr-x  9 hanyuihanawa hanyuihanawa  4096 Nov 24 17:21 .klayout
+-rw-rw-r--  1 hanyuihanawa hanyuihanawa     0 Nov 28 17:26 .motd_shown
+-rw-r--r--  1 hanyuihanawa hanyuihanawa   807 Mar 18  2026 .profile
+-rw-r--r--  1 hanyuihanawa hanyuihanawa     0 Mar 18  2026 .sudo_as_admin_successful
+drwxr-xr-x  5 hanyuihanawa hanyuihanawa  4096 Mar 18  2026 .vscode-server
+-rw-r--r--  1 hanyuihanawa hanyuihanawa   183 May 13  2026 .wget-hsts
+drwxr-xr-x  9 hanyuihanawa hanyuihanawa  4096 Nov 22 21:26 AES-128-iterative--main
+drwxr-xr-x  6 hanyuihanawa hanyuihanawa  4096 Jun  6 11:17 OpenLane
+drwxr-xr-x 12 hanyuihanawa hanyuihanawa  4096 Nov 28 19:44 VLSI
+============================================================
+CMD: timeout 30 find "$HOME" /usr /opt -maxdepth 6 \( -name xschem -o -name ngspice -o -name magic -o -name netgen \) 2>/dev/null
+TIME: Sat Nov 28 20:10:42 +07 2026
+EXIT_CODE: 1
+--- STDOUT/STDERR ---
+/usr/share/misc/magic
+/usr/share/mime/magic
+/usr/share/file/magic
+============================================================
+CMD: timeout 30 ls -la / /opt /nix 2>/dev/null
+TIME: Sat Nov 28 20:10:45 +07 2026
+EXIT_CODE: 2
+--- STDOUT/STDERR ---
+/:
+total 2828
+drwxr-xr-x  28 root root    4096 Nov 28 19:41 .
+drwxr-xr-x  28 root root    4096 Nov 28 19:41 ..
+drwxr-xr-x   3 root root    4096 Mar 18  2026 Docker
+lrwxrwxrwx   1 root root       7 Apr 22  2024 bin -> usr/bin
+drwxr-xr-x   2 root root    4096 Feb 26  2024 bin.usr-is-merged
+drwxr-xr-x   2 root root    4096 Apr 22  2024 boot
+drwxr-xr-x  15 root root    3860 Nov 28 19:41 dev
+drwxr-xr-x  96 root root    4096 Nov 28 19:44 etc
+drwxr-xr-x   3 root root    4096 Mar 18  2026 home
+-rwxr-xr-x   1 root root 2781568 Dec 12  2025 init
+lrwxrwxrwx   1 root root       7 Apr 22  2024 lib -> usr/lib
+drwxr-xr-x   2 root root    4096 Apr  8  2024 lib.usr-is-merged
+lrwxrwxrwx   1 root root       9 Apr 22  2024 lib64 -> usr/lib64
+drwx------   2 root root   16384 Mar 18  2026 lost+found
+drwxr-xr-x   2 root root    4096 Feb 10  2026 media
+drwxr-xr-x   5 root root    4096 Mar 18  2026 mnt
+drwxr-xr-x   3 root root    4096 May  7  2026 opt
+dr-xr-xr-x 255 root root       0 Nov 28 19:41 proc
+drwx------   5 root root    4096 Mar 18  2026 root
+drwxr-xr-x  22 root root     660 Nov 28 19:42 run
+lrwxrwxrwx   1 root root       8 Apr 22  2024 sbin -> usr/sbin
+drwxr-xr-x   2 root root    4096 Mar 31  2024 sbin.usr-is-merged
+drwxr-xr-x   2 root root    4096 Mar 18  2026 snap
+drwxr-xr-x   2 root root    4096 Feb 10  2026 srv
+dr-xr-xr-x  13 root root       0 Nov 28 17:26 sys
+drwxrwxrwt   7 root root    4096 Nov 28 19:52 tmp
+drwxr-xr-x  12 root root    4096 Feb 10  2026 usr
+drwxr-xr-x  13 root root    4096 Mar 18  2026 var
+drwx------   2 root root    4096 May  7  2026 wslBMnKKf
+drwx------   2 root root    4096 May  7  2026 wslLFMeEf
+drwx------   2 root root    4096 May  7  2026 wslLdKmIf
+drwx------   2 root root    4096 May  7  2026 wslgJhDPM
+drwx------   2 root root    4096 May  7  2026 wslilPOLf
+
+/opt:
+total 12
+drwxr-xr-x  3 root root 4096 May  7  2026 .
+drwxr-xr-x 28 root root 4096 Nov 28 19:41 ..
+drwx--x--x  4 root root 4096 May  7  2026 containerd
+============================================================
+CMD: timeout 30 ls -la /home/hanyuihanawa/VLSI /usr/local/bin
+TIME: Sat Nov 28 20:10:52 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/home/hanyuihanawa/VLSI:
+total 1544
+drwxr-xr-x 12 hanyuihanawa hanyuihanawa    4096 Nov 28 19:44 .
+drwxr-x--- 16 hanyuihanawa hanyuihanawa    4096 Nov 27 07:50 ..
+-rw-r--r--  1 hanyuihanawa hanyuihanawa   70461 Nov 27 12:01 BC_LAB.docx
+-rw-r--r--  1 hanyuihanawa hanyuihanawa      25 Nov 27 18:28 BC_LAB.docx:Zone.Identifier
+-rw-r--r--  1 hanyuihanawa hanyuihanawa 1448318 Nov 24 18:28 BC_TK1.docx
+-rw-r--r--  1 hanyuihanawa hanyuihanawa      25 Nov 27 19:59 BC_TK1.docx:Zone.Identifier
+drwxr-xr-x  4 hanyuihanawa hanyuihanawa    4096 Nov 27 12:01 VLSI_Report
+drwxr-xr-x  5 hanyuihanawa hanyuihanawa    4096 Nov 28 20:10 alu4
+drwxr-xr-x  2 hanyuihanawa hanyuihanawa    4096 Nov 27 08:25 lab1
+drwxr-xr-x  4 hanyuihanawa hanyuihanawa    4096 Nov 27 08:25 lab2
+drwxr-xr-x  2 hanyuihanawa hanyuihanawa    4096 Nov 27 08:25 lab3
+drwxr-xr-x  2 hanyuihanawa hanyuihanawa    4096 Nov 27 08:25 lab4
+drwxr-xr-x  2 hanyuihanawa hanyuihanawa    4096 Nov 27 08:25 lab5
+drwxr-xr-x  6 hanyuihanawa hanyuihanawa    4096 Nov 27 08:09 lab6
+drwxr-xr-x  6 hanyuihanawa hanyuihanawa    4096 Nov 27 08:31 lab7
+drwxr-xr-x  2 hanyuihanawa hanyuihanawa    4096 Nov 27 09:09 xschem_work
+
+/usr/local/bin:
+total 8
+drwxr-xr-x  2 root root 4096 Mar 18  2026 .
+drwxr-xr-x 10 root root 4096 Feb 10  2026 ..
+lrwxrwxrwx  1 root root   54 Mar 18  2026 cagent -> /mnt/wsl/docker-desktop/cli-tools/usr/local/bin/cagent
+lrwxrwxrwx  1 root root   55 Mar 18  2026 kubectl -> /mnt/wsl/docker-desktop/cli-tools/usr/local/bin/kubectl
+============================================================
+CMD: timeout 30 grep -nE "(PATH|alias|xschem|ngspice|magic|netgen|PDK|volare|ciel|osic|openlane)" ~/.bashrc ~/.profile 2>/dev/null
+TIME: Sat Nov 28 20:10:52 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/home/hanyuihanawa/.bashrc:75:# enable color support of ls and also add handy aliases
+/home/hanyuihanawa/.bashrc:78:    alias ls='ls --color=auto'
+/home/hanyuihanawa/.bashrc:79:    #alias dir='dir --color=auto'
+/home/hanyuihanawa/.bashrc:80:    #alias vdir='vdir --color=auto'
+/home/hanyuihanawa/.bashrc:82:    alias grep='grep --color=auto'
+/home/hanyuihanawa/.bashrc:83:    alias fgrep='fgrep --color=auto'
+/home/hanyuihanawa/.bashrc:84:    alias egrep='egrep --color=auto'
+/home/hanyuihanawa/.bashrc:90:# some more ls aliases
+/home/hanyuihanawa/.bashrc:91:alias ll='ls -alF'
+/home/hanyuihanawa/.bashrc:92:alias la='ls -A'
+/home/hanyuihanawa/.bashrc:93:alias l='ls -CF'
+/home/hanyuihanawa/.bashrc:95:# Add an "alert" alias for long running commands.  Use like so:
+/home/hanyuihanawa/.bashrc:97:alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
+/home/hanyuihanawa/.bashrc:101:# ~/.bash_aliases, instead of adding them here directly.
+/home/hanyuihanawa/.bashrc:104:if [ -f ~/.bash_aliases ]; then
+/home/hanyuihanawa/.bashrc:105:    . ~/.bash_aliases
+/home/hanyuihanawa/.profile:19:# set PATH so it includes user's private bin if it exists
+/home/hanyuihanawa/.profile:21:    PATH="$HOME/bin:$PATH"
+/home/hanyuihanawa/.profile:24:# set PATH so it includes user's private bin if it exists
+/home/hanyuihanawa/.profile:26:    PATH="$HOME/.local/bin:$PATH"
+============================================================
+CMD: timeout 30 which docker && timeout 30 docker ps -a && timeout 30 docker images
+TIME: Sat Nov 28 20:10:52 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/usr/bin/docker
+CONTAINER ID   IMAGE                           COMMAND                  CREATED        STATUS                      PORTS                        NAMES
+6ec02b7a17f0   hpretl/iic-osic-tools:latest    "/dockerstartup/scri…"   6 months ago   Exited (0) 6 months ago                                  iic-osic-tools_xvnc_uid_1000
+1d7a3bd482a1   hpretl/iic-osic-tools:2025.12   "/dockerstartup/scri…"   6 months ago   Exited (255) 6 months ago   80/tcp, 5901/tcp, 8888/tcp   croc-design_pulp-docker_1
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                           ID             DISK USAGE   CONTENT SIZE   EXTRA
+hpretl/iic-osic-tools:2025.12   92961478ad3c         21GB         4.52GB   U    
+hpretl/iic-osic-tools:latest    2a37a0e0ed9e       25.2GB         5.51GB   U    
+============================================================
+CMD: timeout 30 cat /home/hanyuihanawa/.ciel/ciel/sky130/current
+TIME: Sat Nov 28 20:11:17 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+0fe599b2afb6708d281543108caf8310912f54af
+============================================================
+CMD: timeout 30 docker run --rm --pull=never --entrypoint /bin/bash hpretl/iic-osic-tools:latest -lc "which xschem ngspice magic netgen; env | grep -E \"^(PDK|PDK_ROOT)=\"; xschem --version; netgen -batch; echo \"version; quit\" | magic -d NULL -noconsole; ngspice --version"
+TIME: Sat Nov 28 20:11:17 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+[INFO] Final PATH variable: /foss/tools/bin:/foss/tools/sak:/usr/local/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/foss/tools/kactus2:/foss/tools/klayout:/foss/tools/osic-multitool
+[INFO] Final PYTHONPATH variable: /usr/lib/python312.zip:/usr/lib/python3.12:/usr/lib/python3.12/lib-dynload:/usr/local/lib/python3.12/dist-packages:/usr/lib/python3/dist-packages:/foss/tools/ngspyce/local/lib/python3.12/dist-packages:/foss/tools/openems/local/lib/python3.12/dist-packages:/foss/tools/pyopus/local/lib/python3.12/dist-packages:/foss/tools/yosys/share/yosys/python3:/foss/tools/klayout/pymod:/foss/tools/vacask/lib/vacask/python
+/foss/tools/bin/xschem
+/foss/tools/bin/ngspice
+/foss/tools/bin/magic
+/foss/tools/bin/netgen
+PDK=ihp-sg13g2
+PDK_ROOT=/foss/pdks
+XSCHEM V3.4.8RC
+Copyright (C) 1998-2024 Stefan Schippers
+
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Netgen 1.5.318 compiled on Thu Apr 16 09:02:45 PM CEST 2026
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+application-specific initialization failed: no display name and no $DISPLAY environment variable
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+============================================================
+CMD: timeout 30 docker run --rm --pull=never --entrypoint /bin/bash hpretl/iic-osic-tools:latest -lc "ls -la /foss/pdks /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice 2>&1"
+TIME: Sat Nov 28 20:11:39 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+[INFO] Final PATH variable: /foss/tools/bin:/foss/tools/sak:/usr/local/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/foss/tools/kactus2:/foss/tools/klayout:/foss/tools/osic-multitool
+[INFO] Final PYTHONPATH variable: /usr/lib/python312.zip:/usr/lib/python3.12:/usr/lib/python3.12/lib-dynload:/usr/local/lib/python3.12/dist-packages:/usr/lib/python3/dist-packages:/foss/tools/ngspyce/local/lib/python3.12/dist-packages:/foss/tools/openems/local/lib/python3.12/dist-packages:/foss/tools/pyopus/local/lib/python3.12/dist-packages:/foss/tools/yosys/share/yosys/python3:/foss/tools/klayout/pymod:/foss/tools/vacask/lib/vacask/python
+-rw-r--r-- 1 root root 16541 Apr 16  2026 /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice
+
+/foss/pdks:
+total 28
+drwxr-xr-x 1 root root 4096 Apr 16  2026 .
+drwxr-xr-x 1 root root 4096 Apr  7  2026 ..
+drwxr-xr-x 1 root root 4096 Apr 16  2026 ciel
+lrwxrwxrwx 1 root root   73 Apr 16  2026 gf180mcuD -> ciel/gf180mcu/versions/7b70722e33c03fcb5dabcf4d479fb0822d9251c9/gf180mcuD
+drwxr-xr-x 1 root root 4096 Apr 16  2026 ihp-sg13cmos5l
+drwxr-xr-x 1 root root 4096 Apr 16  2026 ihp-sg13g2
+lrwxrwxrwx 1 root root   69 Apr 16  2026 sky130A -> ciel/sky130/versions/7b70722e33c03fcb5dabcf4d479fb0822d9251c9/sky130A
+============================================================
+T00 STOP CONDITION TRIGGERED AT: Sat Nov 28 20:11:40 +07 2026
+STATUS: THIẾU
+LY DO: Tren host WSL, 4 cong cu (xschem, ngspice, magic, netgen) khong tim thay tren PATH (which EXIT_CODE=1; cac lenh --version/-batch/-d NULL EXIT_CODE=127).
+DA TIM THAY: PDK sky130A va du 4 file cot loi + corner tt/ss/ff tai /home/hanyuihanawa/.ciel/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A; phat hien Docker image hpretl/iic-osic-tools:latest chua xschem/ngspice/magic/netgen.
+HANH DONG: Dung lai theo Dieu kien dung khi thieu, cho quyet dinh cua nguoi dung.
+
+############################################################
+# T00 (Bản Docker iic-osic-tools) - Started Sat Nov 28 20:20:41 +07 2026
+############################################################
+============================================================
+CMD: timeout 30 docker --version
+TIME: Sat Nov 28 20:20:41 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+============================================================
+CMD: timeout 30 docker images --digests --no-trunc hpretl/iic-osic-tools
+TIME: Sat Nov 28 20:20:41 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+REPOSITORY              TAG       DIGEST                                                                    IMAGE ID                                                                  CREATED         SIZE
+hpretl/iic-osic-tools   latest    sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85   sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85   7 months ago    25.2GB
+hpretl/iic-osic-tools   2025.12   sha256:92961478ad3c4f508efb42d9ccdba12ab262eb42a14926d2bd49862230ba8521   sha256:92961478ad3c4f508efb42d9ccdba12ab262eb42a14926d2bd49862230ba8521   11 months ago   21GB
+============================================================
+CMD: timeout 30 docker image inspect --format 'Entrypoint={{json .Config.Entrypoint}} Cmd={{json .Config.Cmd}} Env={{json .Config.Env}}' sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85
+TIME: Sat Nov 28 20:20:42 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Entrypoint=["/dockerstartup/scripts/ui_startup.sh"] Cmd=["--wait"] Env=["PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","DEBIAN_FRONTEND=noninteractive","TZ=Europe/Vienna","LC_ALL=en_US.UTF-8","LANG=en_US.UTF-8","TOOLS=/foss/tools","PDK_ROOT=/foss/pdks","DESIGNS=/foss/designs","EXAMPLES=/foss/examples","VNC_PORT=5901","NO_VNC_PORT=80","JUPYTER_PORT=8888","HOME=/headless","TERM=xterm","STARTUPDIR=/dockerstartup","NO_VNC_HOME=/usr/share/novnc","VNC_COL_DEPTH=24","VNC_RESOLUTION=1680x1050","VNC_PW=abc123","VNC_VIEW_ONLY=false","OMPI_MCA_btl_vader_single_copy_mechanism=none","IIC_OSIC_TOOLS_VERSION=2026.04"]
+============================================================
+CMD: timeout 30 docker run --rm --pull=never --entrypoint /bin/bash hpretl/iic-osic-tools@sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85 -c 'ls -la /dockerstartup/scripts && head -n 120 /dockerstartup/scripts/ui_startup.sh'
+TIME: Sat Nov 28 20:20:51 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+total 24
+drwxr-xr-x 1 root root 4096 Apr  7  2026 .
+drwxr-xr-x 1 root root 4096 Apr 16  2026 ..
+-rwxr-xr-x 1 root root 1362 Apr  7  2026 generate_container_user.sh
+-rwxr-xr-x 1 root root  711 Apr  7  2026 set_user_permission.sh
+-rwxr-xr-x 1 root root 5251 Apr  7  2026 ui_startup.sh
+#!/bin/bash
+# SPDX-FileCopyrightText: 2022-2026 Harald Pretl and Georg Zachl
+# Johannes Kepler University, Department for Integrated Circuits
+# SPDX-License-Identifier: Apache-2.0
+# every exit != 0 fails the script
+set -e
+
+# print out help
+help (){
+echo "
+USAGE:
+docker run -d -p 80:80 --user \$(id -u):\$(id -g) hpretl/iic-osic-tools:latest --wait
+
+TAGS (See https://hub.docker.com/r/hpretl/iic-osic-tools/tags):
+latest year.month
+
+This script autodetects if \"\$DISPLAY\" is set. If it is set, it uses the given X-Server to display the output, or starts VNC otherwise.
+
+OPTIONS:
+-X, --x11       Force to use local X11 forwarding, requires a working combination of \$DISPLAY, either port forwards or mounted XAUTHORITY and .X11_unix socket.
+-V, --vnc       Force use of VNC server, with noVNC and websockify.
+-w, --wait      Runs the selected UI and waits for them to exit (or until SIGINT or SIGTERM is received). The script will only return then.
+-s, --skip      Skips the UI startup and just executes the assigned command. WARNING: this must be the first parameter to the script or it is ignored!
+                example: docker run hpretl/iic-osic-tools --skip bash
+-h, --help      print out this help
+
+For source, information see: https://github.com/iic-jku/iic-osic-tools
+"
+}
+
+# shellcheck disable=SC1091
+source "$STARTUPDIR/scripts/generate_container_user.sh"
+# shellcheck disable=SC1091
+source "$HOME/.bashrc"
+
+# if the first parameter is `skip`:
+if [[ $1 =~ -s|--skip ]]; then
+    [ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo -e "[INFO] SKIPPING UI STARTUP"
+    # shellcheck disable=SC2145
+    [ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo "[INFO] Executing command: '${@:2}'"
+    exec "${@:2}"
+fi
+
+while :
+do
+    case "$1" in
+        -X | --x11 )
+            start_x=true
+            shift 1
+            ;;
+        -V | --vnc )
+            start_vnc=true
+            shift 1
+            ;;
+        -w | --wait )
+            par_wait=true
+            shift 1
+            ;;
+        -h | --help )
+            help
+            exit 0
+            ;;
+        -- | "")
+            break
+            ;;
+        *)
+            echo "[ERROR] Unexpected option \"$1\""
+            help
+            exit 1
+            ;;
+    esac
+done
+
+# correct forwarding of shutdown signal
+cleanup () {
+    [ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo -e "[INFO] Cleanup called, exiting..."
+    kill -s SIGTERM $!
+    exit 0
+}
+
+# Marks log lines of outputs so they can be identified
+# https://unix.stackexchange.com/questions/67392/multiple-background-processes-in-a-script
+tag() { stdbuf -oL sed "s%^%$1 %"; }
+
+if [ "$start_x" != true ] && [ "$start_vnc" != true ]; then
+    if [ -z "${DISPLAY+x}" ]; then
+        # DISPLAY is not set, so set it and run the startup script.
+        start_vnc=true
+        export DISPLAY=:1
+        [ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo -e "[INFO] Auto-selected VNC."
+    else
+        start_x=true
+        [ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo -e "[INFO] Auto-selected local X11."
+    fi
+fi
+
+if [ "$start_vnc" = true ]; then
+    # resolve_vnc_connection
+    VNC_IP=$(hostname -i)
+
+    # change the vnc password
+    [ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo -e "[INFO] Change VNC password..."
+    # first entry is control, second is the view (if only one is valid for both)
+    mkdir -p "$HOME/.vnc"
+    PASSWD_PATH="$HOME/.vnc/passwd"
+    echo "$VNC_PW" | vncpasswd -f > "$PASSWD_PATH"
+    chmod 600 "$PASSWD_PATH"
+
+    # start vncserver and noVNC webclient
+    [ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo -e "[INFO] Start noVNC..."
+
+    "$NO_VNC_HOME"/utils/novnc_proxy --vnc localhost:"$VNC_PORT" --listen "$NO_VNC_PORT" 2>&1 | tag "[NOVNC]" &
+
+    [ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo -e "[INFO] Starting vncserver and window manager with param: VNC_COL_DEPTH=$VNC_COL_DEPTH, VNC_RESOLUTION=$VNC_RESOLUTION."
+
+    # workaround, lock files are not removed if the container is re-run otherwise which makes vncserver unaccessible
+    rm -rf /tmp/.X1-lock
+    rm -rf /tmp/.X11-unix/X1
+
+    if [ "$(arch)" == "aarch64" ]; then
+============================================================
+CMD: timeout 30 docker run --rm --pull=never --entrypoint /bin/bash hpretl/iic-osic-tools@sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85 -c 'cat /dockerstartup/scripts/generate_container_user.sh && echo "=== .bashrc ===" && grep -nE "(PDK|PATH|STD_CELL|SPICE|KLAYOUT|QUIET)" /headless/.bashrc'
+TIME: Sat Nov 28 20:21:01 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+#!/bin/bash
+# SPDX-FileCopyrightText: 2022-2026 Harald Pretl and Georg Zachl
+# Johannes Kepler University, Department for Integrated Circuits
+# SPDX-License-Identifier: Apache-2.0
+# Set current user in nss_wrapper
+
+USER_ID=$(id -u)
+GROUP_ID=$(id -g)
+[ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo "[INFO] USER_ID: $USER_ID, GROUP_ID: $GROUP_ID"
+
+if [[ "$USER_ID" != "0" ]]; then
+    NSS_WRAPPER_PASSWD=/tmp/passwd
+    NSS_WRAPPER_GROUP=/tmp/group
+
+    cat /etc/passwd > "$NSS_WRAPPER_PASSWD"
+    cat /etc/group  > "$NSS_WRAPPER_GROUP"
+
+    echo "designer:x:${USER_ID}:${GROUP_ID}:Default Application User:${HOME}:/bin/bash" >> "$NSS_WRAPPER_PASSWD"
+    echo "designers:x:${GROUP_ID}:${USER_ID}" >> "$NSS_WRAPPER_GROUP"
+
+    export NSS_WRAPPER_PASSWD
+    export NSS_WRAPPER_GROUP
+
+    if [ -r /usr/lib/libnss_wrapper.so ]; then
+        LD_PRELOAD=/usr/lib/libnss_wrapper.so
+    elif [ -r /usr/lib64/libnss_wrapper.so ]; then
+        LD_PRELOAD=/usr/lib64/libnss_wrapper.so
+    elif [ -r /usr/lib/x86_64-linux-gnu/libnss_wrapper.so ]; then
+        LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libnss_wrapper.so
+    elif [ -r /usr/lib/aarch64-linux-gnu/libnss_wrapper.so ]; then
+        LD_PRELOAD=/usr/lib/aarch64-linux-gnu/libnss_wrapper.so
+    else
+        echo "[ERROR] No libnss_wrapper.so installed!"
+        exit 1
+    fi
+    export LD_PRELOAD
+    export USER=designer
+fi
+=== .bashrc ===
+10:            export PATH=$PATH:${d%/}
+19:            export PATH=$PATH:${d%/}
+28:            export PYTHONPATH=$PYTHONPATH:${d}
+56:    export PATH=$TOOLS/bin:$SAK:/usr/local/sbin:$PATH
+58:    # OpenROAD in Ubuntu 22.04 does not find the PIP modules, so use PYTHONPATH
+59:    PYTHONPATH=$(python -c "import sys; print(':'.join(x for x in sys.path if x))") && export PYTHONPATH
+63:    export PYTHONPATH=$PYTHONPATH:$TOOLS/yosys/share/yosys/python3
+64:    KLAYOUT_PYTHON=("$TOOLS"/klayout/pymod)
+65:    export PYTHONPATH=$PYTHONPATH:${KLAYOUT_PYTHON[*]}
+66:    export PYTHONPATH=$PYTHONPATH:$TOOLS/vacask/lib/vacask/python
+68:    [ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo "[INFO] Final PATH variable: $PATH"
+69:    [ -z "${IIC_OSIC_TOOLS_QUIET}" ] && echo "[INFO] Final PYTHONPATH variable: $PYTHONPATH"
+83:LD_LIBRARY_PATH="${TOOLS}/klayout:${TOOLS}/ngspice/lib:${TOOLS}/iverilog/lib:${TOOLS}/openems/lib:${TOOLS}/kactus2:${TOOLS}/gtkwave/lib/$(uname -m)-linux-gnu:${TOOLS}/kepler-formal/lib" && export LD_LIBRARY_PATH
+86:export KLAYOUT_HOME="/headless/.klayout"
+90:export CPATH="${TOOLS}/ghdl/include:${TOOLS}/ghdl/include/ghdl:${CPATH}"
+91:export LIBRARY_PATH="${TOOLS}/ghdl/lib:${LIBRARY_PATH}"
+93:# Setting default PDK
+94:export PDK=ihp-sg13g2
+95:export PDKPATH=$PDK_ROOT/$PDK
+96:export STD_CELL_LIBRARY=sg13g2_stdcell
+97:export SPICE_USERINIT_DIR=$PDK_ROOT/$PDK/libs.tech/ngspice
+98:export KLAYOUT_PATH="/headless/.klayout:$PDKPATH/libs.tech/klayout:$PDKPATH/libs.tech/klayout/tech"
+123:export PATH=$HOME/.local/bin:$PATH
+125:export PYTHONPATH=$HOME/.local/lib/python${PYTHON_VERSION}/site-packages:$PYTHONPATH
+139:alias xyce='xyce -plugin $PDK_ROOT/ihp-sg13g2/libs.tech/xyce/plugins/Xyce_Plugin_PSP103_VA.so'
+140:alias Xyce='Xyce -plugin $PDK_ROOT/ihp-sg13g2/libs.tech/xyce/plugins/Xyce_Plugin_PSP103_VA.so'
+151:alias pp='cd $PDK_ROOT'
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'pwd && id && env | grep -E "^(PDK|PDK_ROOT|PDKPATH|STD_CELL_LIBRARY|SPICE_USERINIT_DIR|IIC_OSIC_TOOLS_VERSION)="'
+TIME: Sat Nov 28 20:21:45 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/foss/designs
+uid=1000(designer) gid=1000(designers) groups=1000(designers)
+PDK=sky130A
+STD_CELL_LIBRARY=sky130_fd_sc_hd
+PDKPATH=/foss/pdks/sky130A
+PDK_ROOT=/foss/pdks
+IIC_OSIC_TOOLS_VERSION=2026.04
+SPICE_USERINIT_DIR=/foss/pdks/sky130A/libs.tech/ngspice
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'ls -la /foss/designs/scripts/run_eda.sh'
+TIME: Sat Nov 28 20:21:45 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+-rwxr-xr-x 1 designer designers 2360 Nov 28 14:21 /foss/designs/scripts/run_eda.sh
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'which xschem ngspice magic netgen'
+TIME: Sat Nov 28 20:21:46 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/foss/tools/bin/xschem
+/foss/tools/bin/ngspice
+/foss/tools/bin/magic
+/foss/tools/bin/netgen
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'xschem --version'
+TIME: Sat Nov 28 20:21:47 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+XSCHEM V3.4.8RC
+Copyright (C) 1998-2024 Stefan Schippers
+
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'netgen -batch'
+TIME: Sat Nov 28 20:21:47 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Netgen 1.5.318 compiled on Thu Apr 16 09:02:45 PM CEST 2026
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'ngspice --version'
+TIME: Sat Nov 28 20:21:48 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'echo "version; quit" | magic -d NULL -noconsole'
+TIME: Sat Nov 28 20:21:49 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+application-specific initialization failed: no display name and no $DISPLAY environment variable
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'DISPLAY= bash -c "echo \"version; quit\" | magic -d NULL -noconsole"'
+TIME: Sat Nov 28 20:21:49 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+application-specific initialization failed: couldn't connect to display ""
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'which xvfb-run && echo "version; quit" | xvfb-run -a magic -d NULL -noconsole'
+TIME: Sat Nov 28 20:21:50 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/usr/bin/xvfb-run
+Use openwrapper to create a new GUI-based layout window
+Use closewrapper to remove a new GUI-based layout window
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.575-2-g7b70722
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.010 x 0.010   ( 0.000,  0.000), ( 0.010,  0.010)  0.000     
+lambda:     1.00 x 1.00    (  0.00,  0.00 ), (  1.00,  1.00 )  1.00      
+internal:      2 x 2       (     0,  0    ), (     2,  2    )  4         
+Version 8.3 revision 636.  Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'ls -la "$PDK_ROOT/sky130A/libs.tech/xschem/xschemrc" "$PDK_ROOT/sky130A/libs.tech/magic/sky130A.magicrc" "$PDK_ROOT/sky130A/libs.tech/netgen/sky130A_setup.tcl" "$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice"'
+TIME: Sat Nov 28 20:21:51 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+-rw-r--r-- 1 root root  2494 Apr 16  2026 /foss/pdks/sky130A/libs.tech/magic/sky130A.magicrc
+-rw-r--r-- 1 root root 19891 Apr 16  2026 /foss/pdks/sky130A/libs.tech/netgen/sky130A_setup.tcl
+-rw-r--r-- 1 root root 16541 Apr 16  2026 /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice
+-rw-r--r-- 1 root root 32534 Apr 16  2026 /foss/pdks/sky130A/libs.tech/xschem/xschemrc
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'grep -nE "^[[:space:]]*\.lib\b" "$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice"'
+TIME: Sat Nov 28 20:21:52 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+18:.lib tt
+31:.lib sf
+44:.lib ff
+57:.lib ss
+70:.lib fs
+83:.lib ll
+96:.lib hh
+109:.lib hl
+122:.lib lh
+135:.lib sf_ll
+148:.lib sf_hh
+161:.lib sf_hl
+174:.lib sf_lh
+187:.lib ff_ll
+200:.lib ff_hh
+213:.lib ff_hl
+226:.lib ff_lh
+239:.lib ss_ll
+252:.lib ss_hh
+265:.lib ss_hl
+278:.lib ss_lh
+291:.lib fs_ll
+304:.lib fs_hh
+317:.lib fs_hl
+330:.lib fs_lh
+343:.lib tt_mm
+356:.lib sf_mm
+369:.lib ff_mm
+382:.lib ss_mm
+395:.lib fs_mm
+408:.lib ll_mm
+421:.lib hh_mm
+434:.lib hl_mm
+447:.lib lh_mm
+460:.lib sf_ll_mm
+473:.lib sf_hh_mm
+486:.lib sf_hl_mm
+499:.lib sf_lh_mm
+512:.lib ff_ll_mm
+525:.lib ff_hh_mm
+538:.lib ff_hl_mm
+551:.lib ff_lh_mm
+564:.lib ss_ll_mm
+577:.lib ss_hh_mm
+590:.lib ss_hl_mm
+603:.lib ss_lh_mm
+616:.lib fs_ll_mm
+629:.lib fs_hh_mm
+642:.lib fs_hl_mm
+655:.lib fs_lh_mm
+669:.lib mc
+============================================================
+CMD: timeout 30 env | grep -E '^(DISPLAY|WAYLAND_DISPLAY|WSL_DISTRO_NAME|XDG_RUNTIME_DIR)='
+TIME: Sat Nov 28 20:21:52 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+WSL_DISTRO_NAME=Ubuntu
+WAYLAND_DISPLAY=wayland-0
+DISPLAY=:0
+XDG_RUNTIME_DIR=/run/user/1000/
+============================================================
+CMD: timeout 30 ls -la /tmp/.X11-unix /mnt/wslg 2>&1
+TIME: Sat Nov 28 20:21:52 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+/mnt/wslg:
+total 52
+drwxrwxrwt  7 root         root           300 Nov 28 19:41 .
+drwxr-xr-x  5 root         root          4096 Mar 18  2026 ..
+drwxrwxrwx  2 root         root            60 Nov 28 19:41 .X11-unix
+srwxrwxrwx  1 hanyuihanawa hanyuihanawa     0 Nov 28 19:41 PulseAudioRDPSink
+srwxrwxrwx  1 hanyuihanawa hanyuihanawa     0 Nov 28 19:41 PulseAudioRDPSource
+srwxrwxrwx  1 hanyuihanawa hanyuihanawa     0 Nov 28 19:41 PulseServer
+drwxr-xr-x 28 root         root          4096 Nov 28 19:41 distro
+drwxr-xr-x 65 root         root          4096 Oct  7  2025 doc
+-rw-------  1 hanyuihanawa hanyuihanawa  1371 Nov 28 19:42 pulseaudio.log
+drwxr-xr-x  3 root         root            60 Nov 28 19:41 run
+drwxrwxrwx  3 hanyuihanawa hanyuihanawa   100 Nov 28 19:41 runtime-dir
+-r--r--r--  1 root         root           893 Nov 28 19:41 stderr.log
+-rw-r--r--  1 root         root           326 Oct  7  2025 versions.txt
+-rw-rw-rw-  1 hanyuihanawa hanyuihanawa 23712 Nov 28 20:19 weston.log
+-rw-rw-rw-  1 hanyuihanawa hanyuihanawa  1680 Nov 28 19:41 wlog.log
+
+/tmp/.X11-unix:
+total 4
+drwxrwxrwx 2 root         root           60 Nov 28 19:41 .
+drwxrwxrwt 8 root         root         4096 Nov 28 20:21 ..
+srwxrwxrwx 1 hanyuihanawa hanyuihanawa    0 Nov 28 19:41 X0
+============================================================
+CMD: timeout 30 ./scripts/run_eda.sh 'mkdir -p schematic/cell schematic/slice schematic/top sim/tb sim/pre_layout sim/post_layout sim/corners layout/cell layout/slice layout/top verification/drc verification/lvs verification/pex scripts logs reports docs _quarantine && touch schematic/cell/.gitkeep schematic/slice/.gitkeep schematic/top/.gitkeep sim/tb/.gitkeep sim/pre_layout/.gitkeep sim/post_layout/.gitkeep sim/corners/.gitkeep layout/cell/.gitkeep layout/slice/.gitkeep layout/top/.gitkeep verification/drc/.gitkeep verification/lvs/.gitkeep verification/pex/.gitkeep _quarantine/.gitkeep'
+TIME: Sat Nov 28 20:22:10 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 find . -maxdepth 2 -not -path "*/.git*" | sort
+TIME: Sat Nov 28 20:22:11 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+.
+./AGENTS.md
+./CHANGELOG.md
+./DECISIONS.md
+./INBOX.md
+./STATE.md
+./TASKS.md
+./_quarantine
+./docs
+./docs/00_HUONG_DAN_QUY_TRINH.md
+./docs/02_ANTIGRAVITY_BOOTSTRAP_PROMPT.md
+./layout
+./layout/cell
+./layout/slice
+./layout/top
+./logs
+./logs/T00_env_check.log
+./reports
+./reports/RR_T00.md
+./reports/RUN_REPORT_TEMPLATE.md
+./reports/env_check.md
+./schematic
+./schematic/cell
+./schematic/slice
+./schematic/top
+./scripts
+./scripts/run_eda.sh
+./sim
+./sim/corners
+./sim/post_layout
+./sim/pre_layout
+./sim/tb
+./verification
+./verification/drc
+./verification/lvs
+./verification/pex
+============================================================
+CMD: timeout 30 ls -la _quarantine/.gitkeep schematic/cell/.gitkeep
+TIME: Sat Nov 28 20:22:11 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 0 Nov 28 20:22 _quarantine/.gitkeep
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 0 Nov 28 20:22 schematic/cell/.gitkeep
+============================================================
+CMD: timeout 30 git init
+TIME: Sat Nov 28 20:22:11 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/hanyuihanawa/VLSI/alu4/.git/
+============================================================
+CMD: timeout 30 git config user.name
+TIME: Sat Nov 28 20:22:11 +07 2026
+EXIT_CODE: 1
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 git config user.email
+TIME: Sat Nov 28 20:22:11 +07 2026
+EXIT_CODE: 1
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 git config user.name "Hanyui Hanawa"
+TIME: Sat Nov 28 20:30:53 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 git config user.email "182212565+Hanawa2005@users.noreply.github.com"
+TIME: Sat Nov 28 20:30:53 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 git config user.name
+TIME: Sat Nov 28 20:30:53 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+Hanyui Hanawa
+============================================================
+CMD: timeout 30 git config user.email
+TIME: Sat Nov 28 20:30:53 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+182212565+Hanawa2005@users.noreply.github.com
+============================================================
+CMD: timeout 30 git add AGENTS.md CHANGELOG.md DECISIONS.md INBOX.md STATE.md TASKS.md docs logs reports scripts schematic sim layout verification _quarantine
+TIME: Sat Nov 28 20:30:53 +07 2026
