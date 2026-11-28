@@ -560,3 +560,60 @@ Nguồn tài liệu tham chiếu:
 [XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
 ```
+
+
+### [Sat Nov 28 23:31:41 +07 2026] Nguồn: USER (phán quyết T12 PASS + Task Card T13 từ Gemini)
+```
+PHÁN QUYẾT — T12
+VERDICT | T12 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T12_cell_nand2.log (L1–28): xuất thành công cả 2 netlist từ schematic/cell/cell_nand2.sch (EXIT_CODE: 0): sim/pre_layout/cell_nand2.spice (786 B, top_is_subckt=1, đủ ad/as/pd/ps/nrd/nrs) và verification/lvs/cell_nand2_sch.spice (374 B, lvs_netlist=1); khớp cấu trúc 4 MOSFET CMOS tĩnh (2× pfet_01v8 W=0.84, L=0.15 song song + 2× nfet_01v8 W=0.42, L=0.15 nối tiếp qua net1), đủ 5 chân A B Y VDD GND.
+[ĐO ĐƯỢC] logs/T12_ngspice.log (L1–26) & logs/T12_cell_nand2.log (L29–81): ngspice -b -o logs/T12_ngspice.log sim/tb/tb_nand2.spice trả EXIT_CODE: 0, Using KLU as Direct Linear Solver, No. of Data Rows : 10032; bảng chân trị khớp 100%: y_00 = 1.80000e+00 V, y_01 = 1.80000e+00 V, y_10 = 1.80000e+00 V, y_11 = 4.86521e-06 V (< 0.1 V), y_10_back = 1.80000e+00 V; đo được tphl = 120.660 ps (trig=6.00500e-08, targ=6.01707e-08) và tplh = 100.963 ps (trig=8.00500e-08, targ=8.01510e-08) tại 0.9 V, CL=10 fF.
+[ĐO ĐƯỢC] logs/T12_cell_nand2.log (L75–82+): sim/pre_layout/tb_nand2_wave.dat (652145 B, 10033 dòng), gắn pass-T11, commit 4abbdbfbf014008318699c3448ebb8af170b525b ("T12: schematic symbol cell_nand2 va mo phong bang chan tri", 15 files).
+Sai lệch: Không có.
+Điểm chưa xác minh: Chưa đọc trực tiếp nội dung schematic/cell/cell_nand2.sym, STATE.md, TASKS.md, CHANGELOG.md (xác nhận qua git log -n 1 --stat và tường thuật trong reports/RR_T12.md; symbol sẽ được kiểm chứng trực tiếp khi instantiate phân cấp ở T14/T17).
+Task tiếp theo: Chuyển sang Task Card T13 bên dưới.
+TASK CARD — T13
+Task ID: T13
+Bước: P1 — Schematic + symbol mức transistor: cell_nor2 & kiểm chứng bảng chân trị (dep: T11)
+Mục tiêu: Thiết kế schematic mức transistor 4-MOSFET cho cổng NOR 2 ngõ vào schematic/cell/cell_nor2.sch và symbol đủ 5 chân (A, B, Y, VDD, GND) schematic/cell/cell_nor2.sym, xuất đủ 2 netlist chuẩn (pre-layout top_is_subckt=1 và LVS lvs_netlist=1), kiểm chứng bảng chân trị 4 tổ hợp trên Ngspice (sim/tb/tb_nor2.spice) khớp 100% và đo tphl/tplh tại 50% VDD (0.9 V) có CL = 10 fF.
+Đầu vào: DECISIONS.md (mục A, B, C), TASKS.md, scripts/run_eda.sh, chuẩn xuất netlist đã chốt ở T11.
+Hành động yêu cầu:
+Ràng buộc: Mọi lệnh EDA chạy qua ./scripts/run_eda.sh kèm timeout (timeout 30–60 cho Xschem/Git; timeout 120 cho Ngspice). Không sửa PDK, không sudo, giữ sky130.lib.spice tt. Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T13_cell_nor2.log.
+Tạo schematic/cell/cell_nor2.sch (100% mức transistor):
+Mạch CMOS tĩnh 4 transistor: 2 PMOS sky130_fd_pr/pfet_01v8.sym mắc nối tiếp kéo Y lên VDD qua 1 nút nội bộ (gate A, B; body nối VDD); 2 NMOS sky130_fd_pr/nfet_01v8.sym mắc song song kéo Y xuống GND (gate A, B; body nối GND).
+Kích thước ban đầu theo DECISIONS.md mục C: L=0.15, Wn=0.42, Wp=0.84, nf=1, mult=1.
+Đủ 5 chân: A (ipin), B (ipin), Y (opin), VDD (iopin), GND (iopin).
+Tạo symbol schematic/cell/cell_nor2.sym:
+type=subcircuit, format="@name @pinlist @symname", đủ 5 chân khớp tên chính xác: A, B, Y, VDD, GND ([XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)).
+Xuất 2 netlist chuẩn từ Xschem:
+Pre-layout (top_is_subckt=1): sim/pre_layout/cell_nor2.spice
+LVS (lvs_netlist=1): verification/lvs/cell_nor2_sch.spice
+Ghi nguyên văn cả 2 file vào logs/T13_cell_nor2.log.
+Tạo testbench sim/tb/tb_nor2.spice & chạy Ngspice (corner tt):
+.include "../pre_layout/cell_nor2.spice", .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt, VDD = 1.8 V, chân GND nối trực tiếp nút 0, tụ tải CL = 10 fF tại Y, tr = tf = 100 ps.
+Chuỗi vector giữ mỗi trạng thái 20 ns phủ đủ 4 tổ hợp và cả 2 cạnh chuyển để đo tphl, tplh, ví dụ: (A,B) = 00 → 01 → 00 → 10 → 11 (tổng 100 ns).
+.meas tran đo điện áp ổn định ở cuối mỗi khoảng giữ (y_00, y_01, y_00_back, y_10, y_11) và đo tphl (tại 00→01), tplh (tại 01→00) ở ngưỡng 0.9 V (50% VDD), nêu rõ cặp trig/targ.
+Xuất sim/pre_layout/tb_nor2_wave.dat bằng wrdata.
+Chạy: timeout 120 ./scripts/run_eda.sh 'ngspice -b -o logs/T13_ngspice.log sim/tb/tb_nor2.spice'.
+Cập nhật tài liệu & Git:
+Gắn git tag pass-T12 4abbdbfbf014008318699c3448ebb8af170b525b.
+Viết reports/RR_T13.md (bảng chân trị expected vs actual, nguyên văn 2 file netlist và logs/T13_ngspice.log, file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T12 → [x], T13 → [R]), STATE.md, CHANGELOG.md và commit "T13: schematic symbol cell_nor2 va mo phong bang chan tri".
+Đầu ra bắt buộc (đường dẫn file):
+schematic/cell/cell_nor2.sch, schematic/cell/cell_nor2.sym
+sim/pre_layout/cell_nor2.spice, verification/lvs/cell_nor2_sch.spice
+sim/tb/tb_nor2.spice, sim/pre_layout/tb_nor2_wave.dat
+logs/T13_cell_nor2.log, logs/T13_ngspice.log
+reports/RR_T13.md
+Tiêu chí PASS (đo được):
+schematic/cell/cell_nor2.sch chỉ dùng 4 transistor (2× pfet_01v8 W=0.84, L=0.15 nối tiếp + 2× nfet_01v8 W=0.42, L=0.15 song song); cell_nor2.sym đủ 5 chân khớp tên (A, B, Y, VDD, GND).
+sim/pre_layout/cell_nor2.spice (đủ ad/as/pd/ps/nrd/nrs) và verification/lvs/cell_nor2_sch.spice (lvs_netlist=1) đều xuất tự động EXIT_CODE: 0, có .subckt cell_nor2 và .ends hợp lệ.
+Ngspice chạy sim/tb/tb_nor2.spice trả EXIT_CODE: 0, không lỗi model/convergence.
+Bảng chân trị trong logs/T13_ngspice.log khớp 100%: y_00 > 1.7 V, y_01 < 0.1 V, y_00_back > 1.7 V, y_10 < 0.1 V, y_11 < 0.1 V; có đủ giá trị dương của tphl và tplh tại 0.9 V kèm cặp trig/targ.
+sim/pre_layout/tb_nor2_wave.dat > 0 B; đã gắn pass-T12, cập nhật TASKS.md (T12 → [x], T13 → [R]), STATE.md, CHANGELOG.md, reports/RR_T13.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
+[XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
+```

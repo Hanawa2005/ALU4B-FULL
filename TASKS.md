@@ -59,7 +59,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Cập nhật `sim/tb/tb_inv.spice` dùng `sim/pre_layout/cell_inv.spice` (đủ `ad/as/pd/ps/nrd/nrs`), bổ sung `.meas tran` cho 2 trạng thái (`vout_high_init`/`vout_high`, `vout_low`), `tphl`, `tplh` tại `0.9 V`, `tpd = param('(tphl+tplh)/2')`, `tr` (`0.18 V → 1.62 V`), `tf` (`1.62 V → 0.18 V`), và chạy `ngspice -b -o logs/T11_ngspice.log sim/tb/tb_inv.spice`
     - [x] Bước 4: Ghi chuẩn lệnh xuất netlist (pre-layout vs LVS) vào `STATE.md`, viết `reports/RR_T11.md`, cập nhật `TASKS.md` (`T10 → [x]`, `T11 → [R]`), `CHANGELOG.md`, gắn tag `pass-T10`, và commit `"T11: hoan thien cell_inv symbol va chuan hoa netlist pre-layout/LVS"`
   - PASS: đã được Gemini phán quyết PASS (`pass-T11`)
-- [R] T12 cell_nand2 + test chức năng bảng chân trị   dep: T11 *(nguồn: INBOX.md `[Sat Nov 28 23:23:17 +07 2026]`)*
+- [x] T12 cell_nand2 + test chức năng bảng chân trị   dep: T11 *(PASS bởi Gemini `[Sat Nov 28 23:31:41 +07 2026]`, tag `pass-T12` trên commit `4abbdbf`, xem `reports/RR_T12.md`)*
   - Đầu ra: `schematic/cell/cell_nand2.sch`, `schematic/cell/cell_nand2.sym`, `sim/pre_layout/cell_nand2.spice`, `verification/lvs/cell_nand2_sch.spice`, `sim/tb/tb_nand2.spice`, `sim/pre_layout/tb_nand2_wave.dat`, `logs/T12_cell_nand2.log`, `logs/T12_ngspice.log`, `reports/RR_T12.md`
   - Checklist thực thi (tách từ Task Card T12):
     - [x] Bước 1: Tạo `schematic/cell/cell_nand2.sch` (2× `pfet_01v8` `W=0.84, L=0.15, nf=1, mult=1` song song kéo `Y` lên `VDD`, body→`VDD`; 2× `nfet_01v8` `W=0.42, L=0.15, nf=1, mult=1` nối tiếp qua nút nội bộ kéo `Y` xuống `GND`, body→`GND`; 5 chân `A`, `B`, `Y`, `VDD`, `GND`)
@@ -67,7 +67,15 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Xuất 2 netlist chuẩn từ Xschem: `sim/pre_layout/cell_nand2.spice` (`set top_is_subckt 1`) và `verification/lvs/cell_nand2_sch.spice` (`set lvs_netlist 1`), kiểm tra nguyên văn cả 2 file trong `logs/T12_cell_nand2.log`
     - [x] Bước 4: Tạo `sim/tb/tb_nand2.spice` (`VDD=1.8 V`, `GND=0`, `CL=10 fF`, `tr=tf=100 ps`, chuỗi `00 → 01 → 10 → 11 → 10` giữ `20 ns`/vector = `100 ns`, `.meas tran y_00/y_01/y_10/y_11/y_10_back` và `tphl`/`tplh` tại `0.9 V`, `wrdata sim/pre_layout/tb_nand2_wave.dat`) và chạy Ngspice `tt` → `logs/T12_ngspice.log`
     - [x] Bước 5: Gắn `pass-T11`, viết `reports/RR_T12.md`, cập nhật `TASKS.md` (`T11 → [x]`, `T12 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T12: schematic symbol cell_nand2 va mo phong bang chan tri"`
-- [ ] T13 cell_nor2  + test chức năng             dep: T11
+  - PASS: đã được Gemini phán quyết PASS (`pass-T12`)
+- [R] T13 cell_nor2  + test chức năng             dep: T11 *(nguồn: INBOX.md `[Sat Nov 28 23:31:41 +07 2026]`)*
+  - Đầu ra: `schematic/cell/cell_nor2.sch`, `schematic/cell/cell_nor2.sym`, `sim/pre_layout/cell_nor2.spice`, `verification/lvs/cell_nor2_sch.spice`, `sim/tb/tb_nor2.spice`, `sim/pre_layout/tb_nor2_wave.dat`, `logs/T13_cell_nor2.log`, `logs/T13_ngspice.log`, `reports/RR_T13.md`
+  - Checklist thực thi (tách từ Task Card T13):
+    - [x] Bước 1: Tạo `schematic/cell/cell_nor2.sch` (2× `pfet_01v8` `W=0.84, L=0.15, nf=1, mult=1` nối tiếp qua nút nội bộ kéo `Y` lên `VDD`, body→`VDD`; 2× `nfet_01v8` `W=0.42, L=0.15, nf=1, mult=1` song song kéo `Y` xuống `GND`, body→`GND`; 5 chân `A`, `B`, `Y`, `VDD`, `GND`)
+    - [x] Bước 2: Tạo `schematic/cell/cell_nor2.sym` (`type=subcircuit`, `format="@name @pinlist @symname"`, 5 chân `A`, `B`, `Y`, `VDD`, `GND`)
+    - [x] Bước 3: Xuất 2 netlist chuẩn từ Xschem: `sim/pre_layout/cell_nor2.spice` (`set top_is_subckt 1`) và `verification/lvs/cell_nor2_sch.spice` (`set lvs_netlist 1`), kiểm tra nguyên văn cả 2 file trong `logs/T13_cell_nor2.log`
+    - [x] Bước 4: Tạo `sim/tb/tb_nor2.spice` (`VDD=1.8 V`, `GND=0`, `CL=10 fF`, `tr=tf=100 ps`, chuỗi `00 → 01 → 00 → 10 → 11` giữ `20 ns`/vector = `100 ns`, `.meas tran y_00/y_01/y_00_back/y_10/y_11` và `tphl`/`tplh` tại `0.9 V`, `wrdata sim/pre_layout/tb_nor2_wave.dat`) và chạy Ngspice `tt` → `logs/T13_ngspice.log`
+    - [x] Bước 5: Gắn `pass-T12`, viết `reports/RR_T13.md`, cập nhật `TASKS.md` (`T12 → [x]`, `T13 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T13: schematic symbol cell_nor2 va mo phong bang chan tri"`
 - [ ] T14 cell_xor2  + test chức năng             dep: T12
 - [ ] T15 cell_mux2 (hoặc kiểu đã chốt) + test    dep: T11
 - [ ] T16 cell_fa (full adder) + test 8 tổ hợp    dep: T14

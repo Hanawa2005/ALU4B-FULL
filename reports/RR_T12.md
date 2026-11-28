@@ -2,8 +2,8 @@
 
 - Task ID: T12
 - Trạng thái: READY_FOR_REVIEW
-- Giờ bắt đầu – kết thúc (từ `date`): Sat Nov 28 23:23:17 +07 2026 – Sat Nov 28 23:26:27 +07 2026
-- Commit git: (sẽ điền ngay sau `git commit`)
+- Giờ bắt đầu – kết thúc (từ `date`): Sat Nov 28 23:23:17 +07 2026 – Sat Nov 28 23:27:25 +07 2026
+- Commit git: `4abbdbfbf014008318699c3448ebb8af170b525b` (`T12: schematic symbol cell_nand2 va mo phong bang chan tri`, 15 files)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T11 | PASS` + Task Card `T12` vào `INBOX.md`, gắn tag `pass-T11` trên commit `7dae3e180f1880a4a809a3b6ec1338c474dfe91e`.
@@ -134,3 +134,29 @@ ngspice-46 done
 ## 7. Điều chưa chắc / cần hỏi
 - (Không có điểm chặn. Có thể thấy `tphl` của `cell_nand2` là `120.660 ps` do 2 NMOS `W=0.42 µm` mắc nối tiếp, giữ nguyên `Wn=0.42 µm` theo `DECISIONS.md` mục C cho tới bước đánh giá/tinh chỉnh sau `T24`.)
 - (Không tự phán quyết PASS. Phán quyết do Gemini.)
+
+## 8. Git log xác nhận
+```text
+commit 4abbdbfbf014008318699c3448ebb8af170b525b
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 23:27:25 2026 +0700
+
+    T12: schematic symbol cell_nand2 va mo phong bang chan tri
+
+ CHANGELOG.md                          |     3 +
+ INBOX.md                              |    59 +
+ STATE.md                              |    21 +-
+ TASKS.md                              |    12 +-
+ logs/T11_cell_inv.log                 |    31 +
+ logs/T12_cell_nand2.log               |    82 +
+ logs/T12_ngspice.log                  |    26 +
+ reports/RR_T11.md                     |    31 +-
+ reports/RR_T12.md                     |   136 +
+ schematic/cell/cell_nand2.sch         |    66 +
+ schematic/cell/cell_nand2.sym         |    31 +
+ sim/pre_layout/cell_nand2.spice       |    12 +
+ sim/pre_layout/tb_nand2_wave.dat      | 10033 ++++++++++++++++++++++++++++++++
+ sim/tb/tb_nand2.spice                 |    42 +
+ verification/lvs/cell_nand2_sch.spice |     8 +
+ 15 files changed, 10579 insertions(+), 14 deletions(-)
+```

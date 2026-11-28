@@ -80,3 +80,36 @@ ngspice-46 done
  4.00000000e-13  0.00000000e+00  0.00000000e+00  1.80000000e+00 
 10033 sim/pre_layout/tb_nand2_wave.dat
 === GIT COMMIT T12 Sat Nov 28 23:27:25 +07 2026 ===
+[master 4abbdbf] T12: schematic symbol cell_nand2 va mo phong bang chan tri
+ 15 files changed, 10579 insertions(+), 14 deletions(-)
+ create mode 100644 logs/T12_cell_nand2.log
+ create mode 100644 logs/T12_ngspice.log
+ create mode 100644 reports/RR_T12.md
+ create mode 100644 schematic/cell/cell_nand2.sch
+ create mode 100644 schematic/cell/cell_nand2.sym
+ create mode 100644 sim/pre_layout/cell_nand2.spice
+ create mode 100644 sim/pre_layout/tb_nand2_wave.dat
+ create mode 100644 sim/tb/tb_nand2.spice
+ create mode 100644 verification/lvs/cell_nand2_sch.spice
+commit 4abbdbfbf014008318699c3448ebb8af170b525b
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 23:27:25 2026 +0700
+
+    T12: schematic symbol cell_nand2 va mo phong bang chan tri
+
+ CHANGELOG.md                          |     3 +
+ INBOX.md                              |    59 +
+ STATE.md                              |    21 +-
+ TASKS.md                              |    12 +-
+ logs/T11_cell_inv.log                 |    31 +
+ logs/T12_cell_nand2.log               |    82 +
+ logs/T12_ngspice.log                  |    26 +
+ reports/RR_T11.md                     |    31 +-
+ reports/RR_T12.md                     |   136 +
+ schematic/cell/cell_nand2.sch         |    66 +
+ schematic/cell/cell_nand2.sym         |    31 +
+ sim/pre_layout/cell_nand2.spice       |    12 +
+ sim/pre_layout/tb_nand2_wave.dat      | 10033 ++++++++++++++++++++++++++++++++
+ sim/tb/tb_nand2.spice                 |    42 +
+ verification/lvs/cell_nand2_sch.spice |     8 +
+ 15 files changed, 10579 insertions(+), 14 deletions(-)
