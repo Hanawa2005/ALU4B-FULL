@@ -1,18 +1,19 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T11 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
-- Bước vừa xong: Hoàn tất `T11`: chuẩn hóa 2 đường xuất netlist (`set top_is_subckt 1` → `sim/pre_layout/cell_inv.spice` đủ `ad/as/pd/ps/nrd/nrs`, `set lvs_netlist 1` → `verification/lvs/cell_inv_sch.spice`), kiểm chứng phân cấp `sim/tb/tb_inv_hier.sch` → `sim/pre_layout/tb_inv_hier_check.spice`, đo đủ `vout_low=1.21631e-06 V`, `vout_high=1.80000e+00 V`, `tphl=79.3875 ps`, `tplh=92.2868 ps`, `tpd=85.8372 ps`, `tr=145.768 ps`, `tf=99.6689 ps`, viết `reports/RR_T11.md`, cập nhật docs & chuẩn bị commit `T11`
-- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T11` (gắn tag `pass-T11`) và phát hành Task Card `T12` (`cell_nand2`)
-- File đang dở: (không — `T11` `READY_FOR_REVIEW`)
+- Task hiện tại: T12 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
+- Bước vừa xong: Hoàn tất `T12`: tạo `cell_nand2.sch` & `cell_nand2.sym`, xuất `sim/pre_layout/cell_nand2.spice` (`786` B) & `verification/lvs/cell_nand2_sch.spice` (`374` B), mô phỏng Ngspice `tt` (`y_00=y_01=y_10=y_10_back=1.80000e+00 V`, `y_11=4.86521e-06 V`, `tphl=120.660 ps`, `tplh=100.963 ps`, `tb_nand2_wave.dat` `652145` B), viết `reports/RR_T12.md`, cập nhật docs & chuẩn bị commit `T12`
+- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T12` (gắn tag `pass-T12`) và phát hành Task Card `T13` (`cell_nor2`)
+- File đang dở: (không — `T12` `READY_FOR_REVIEW`)
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Ghi `T10 PASS` (tag `pass-T10`) + Task Card `T11` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
-- [x] Grep `xschem.tcl` tìm biến `top_subckt`/`spice_top_subckt`/`lvs_netlist` và xuất 2 netlist (`sim/pre_layout/cell_inv.spice` đủ `ad/as/pd/ps/nrd/nrs`, `verification/lvs/cell_inv_sch.spice` `lvs_netlist=1`)
-- [x] Tạo `sim/tb/tb_inv_hier.sch` kiểm chứng `cell_inv.sym` phân cấp → `sim/pre_layout/tb_inv_hier_check.spice`
-- [x] Cập nhật `sim/tb/tb_inv.spice` & chạy Ngspice `tt` đo chân trị + `tphl`, `tplh`, `tpd`, `tr`, `tf` → `logs/T11_ngspice.log`
-- [x] Ghi chuẩn xuất netlist vào `STATE.md`, viết `reports/RR_T11.md`, cập nhật `TASKS.md` (`T11 → [R]`), `CHANGELOG.md`, commit `"T11: hoan thien cell_inv symbol va chuan hoa netlist pre-layout/LVS"`
+- [x] Ghi `T11 PASS` (tag `pass-T11`) + Task Card `T12` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
+- [x] Tạo `schematic/cell/cell_nand2.sch` (4 transistor: 2 PMOS song song `W=0.84/L=0.15`, 2 NMOS nối tiếp `W=0.42/L=0.15`, 5 chân `A, B, Y, VDD, GND`)
+- [x] Tạo `schematic/cell/cell_nand2.sym` (`type=subcircuit`, 5 chân `A, B, Y, VDD, GND`)
+- [x] Xuất 2 netlist chuẩn (`sim/pre_layout/cell_nand2.spice` `top_is_subckt=1`, `verification/lvs/cell_nand2_sch.spice` `lvs_netlist=1`)
+- [x] Tạo `sim/tb/tb_nand2.spice` (`00→01→10→11→10`, `20 ns`/vector, `CL=10 fF`) và chạy Ngspice `tt` → `logs/T12_ngspice.log`
+- [x] Viết `reports/RR_T12.md`, cập nhật `TASKS.md` (`T12 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T12: schematic symbol cell_nand2 va mo phong bang chan tri"`
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)
@@ -35,4 +36,4 @@
 - Lệnh chạy ngspice: `./scripts/run_eda.sh 'ngspice -b -o <log> <tb>'`
 
 ## Cập nhật lần cuối
-Sat Nov 28 23:17:06 +07 2026
+Sat Nov 28 23:27:05 +07 2026

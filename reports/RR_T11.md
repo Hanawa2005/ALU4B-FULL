@@ -2,8 +2,8 @@
 
 - Task ID: T11
 - Trạng thái: READY_FOR_REVIEW
-- Giờ bắt đầu – kết thúc (từ `date`): Sat Nov 28 23:12:56 +07 2026 – Sat Nov 28 23:16:28 +07 2026
-- Commit git: (sẽ điền ngay sau `git commit`)
+- Giờ bắt đầu – kết thúc (từ `date`): Sat Nov 28 23:12:56 +07 2026 – Sat Nov 28 23:17:21 +07 2026
+- Commit git: `7dae3e180f1880a4a809a3b6ec1338c474dfe91e` (`T11: hoan thien cell_inv symbol va chuan hoa netlist pre-layout/LVS`, 16 files)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T10 | PASS` + Task Card `T11` vào `INBOX.md`, gắn tag `pass-T10` trên commit `f0af0213c4cf95d68029341c251353fdb20151c6`.
@@ -152,3 +152,30 @@ ngspice-46 done
 ## 7. Điều chưa chắc / cần hỏi
 - (Không có điểm chặn. Chuẩn xuất 2 đường netlist đã chốt trong `STATE.md`: `--tcl "set top_is_subckt 1"` cho `sim/pre_layout/<cell>.spice` và `--tcl "set lvs_netlist 1"` cho `verification/lvs/<cell>_sch.spice`; sẵn sàng áp dụng đồng nhất cho `T12–T18`.)
 - (Không tự phán quyết PASS. Phán quyết do Gemini.)
+
+## 8. Git log xác nhận
+```text
+commit 7dae3e180f1880a4a809a3b6ec1338c474dfe91e
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 23:17:21 +07 2026 +0700
+
+    T11: hoan thien cell_inv symbol va chuan hoa netlist pre-layout/LVS
+
+ CHANGELOG.md                           |    3 +
+ INBOX.md                               |   62 +
+ STATE.md                               |   24 +-
+ TASKS.md                               |   15 +-
+ logs/T10_inv.log                       |   35 +
+ logs/T11_cell_inv.log                  |  314 ++
+ logs/T11_ngspice.log                   |   27 +
+ reports/RR_T10.md                      |   31 +-
+ reports/RR_T11.md                      |  154 +
+ scripts/run_eda.sh                     |    2 +
+ sim/pre_layout/cell_inv.spice          |    6 +-
+ sim/pre_layout/tb_inv_hier_check.spice |   24 +
+ sim/pre_layout/tb_inv_wave.dat         | 5714 ++++++++++++++++----------------
+ sim/tb/tb_inv.spice                    |   13 +-
+ sim/tb/tb_inv_hier.sch                 |   15 +
+ verification/lvs/cell_inv_sch.spice    |    6 +
+ 16 files changed, 3563 insertions(+), 2882 deletions(-)
+```

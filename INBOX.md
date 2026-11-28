@@ -501,3 +501,62 @@ Nguồn tài liệu tham chiếu:
 [XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
 ```
+
+
+### [Sat Nov 28 23:23:17 +07 2026] Nguồn: USER (phán quyết T11 PASS + Task Card T12 từ Gemini)
+```
+PHÁN QUYẾT — T11
+VERDICT | T11 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T11_cell_inv.log (L1–159): xác minh biến Tcl top_is_subckt tại /foss/tools/xschem/share/xschem/xschem.tcl:10798,11332 và XSCHEM_USER_LIBRARY_PATH tại $PDKPATH/libs.tech/xschem/xschemrc L802–804.
+[ĐO ĐƯỢC] logs/T11_cell_inv.log (L160–179): xuất thành công đủ 2 đường netlist (EXIT_CODE: 0): verification/lvs/cell_inv_sch.spice (lvs_netlist=1, 238 B) và sim/pre_layout/cell_inv.spice (top_is_subckt=1, đủ ad/as/pd/ps/nrd/nrs).
+[ĐO ĐƯỢC] logs/T11_cell_inv.log (L240–267): sau khi thêm XSCHEM_USER_LIBRARY_PATH=/foss/designs/schematic:/foss/designs vào scripts/run_eda.sh, xuất sim/pre_layout/tb_inv_hier_check.spice (729 B, EXIT_CODE: 0) chứng minh cell/cell_inv.sym mở rộng đúng 4 chân (X1 A Y VDD GND cell_inv) sang cell_inv.sch kèm đầy đủ ad/as/pd/ps/nrd/nrs.
+[ĐO ĐƯỢC] logs/T11_ngspice.log (L1–27): ngspice -b -o logs/T11_ngspice.log sim/tb/tb_inv.spice trả EXIT_CODE: 0, Using KLU as Direct Linear Solver, No. of Data Rows : 5026, đo đủ: vout_high_init = 1.80000e+00 V, vout_low = 1.21631e-06 V (< 0.1 V), vout_high = 1.80000e+00 V (> 1.7 V), tphl = 79.3875 ps, tplh = 92.2868 ps, tpd = 85.8372 ps, tr = 145.768 ps (0.18 V → 1.62 V), tf = 99.6689 ps (1.62 V → 0.18 V).
+[ĐO ĐƯỢC] logs/T11_cell_inv.log (L314+) & reports/RR_T11.md §8: gắn tag pass-T10, commit 7dae3e180f1880a4a809a3b6ec1338c474dfe91e ("T11: hoan thien cell_inv symbol va chuan hoa netlist pre-layout/LVS", 16 files).
+Sai lệch: Không có.
+Điểm chưa xác minh: Chưa đọc trực tiếp nội dung text của STATE.md, TASKS.md, CHANGELOG.md (xác nhận qua git log -n 1 --stat và tường thuật trong reports/RR_T11.md).
+Task tiếp theo: Chuyển sang Task Card T12 bên dưới.
+TASK CARD — T12
+Task ID: T12
+Bước: P1 — Schematic + symbol mức transistor: cell_nand2 & kiểm chứng bảng chân trị (dep: T11)
+Mục tiêu: Thiết kế schematic mức transistor 4-MOSFET cho cổng NAND 2 ngõ vào schematic/cell/cell_nand2.sch và symbol đủ 5 chân (A, B, Y, VDD, GND) schematic/cell/cell_nand2.sym, xuất đủ 2 netlist chuẩn (pre-layout top_is_subckt=1 và LVS lvs_netlist=1), kiểm chứng bảng chân trị 4 tổ hợp trên Ngspice (sim/tb/tb_nand2.spice) khớp 100% và đo tphl/tplh tại 50% VDD (0.9 V) có CL = 10 fF.
+Đầu vào: DECISIONS.md (mục A, B, C), TASKS.md, scripts/run_eda.sh, chuẩn xuất netlist và XSCHEM_USER_LIBRARY_PATH đã chốt ở T11.
+Hành động yêu cầu:
+Ràng buộc: Mọi lệnh EDA chạy qua ./scripts/run_eda.sh kèm timeout (timeout 30–60 cho Xschem/Git; timeout 120 cho Ngspice). Không sửa PDK, không sudo, giữ sky130.lib.spice tt. Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T12_cell_nand2.log.
+Tạo schematic/cell/cell_nand2.sch (100% mức transistor):
+Mạch CMOS tĩnh 4 transistor: 2 PMOS sky130_fd_pr/pfet_01v8.sym mắc song song kéo Y lên VDD (gate A, B; body nối VDD); 2 NMOS sky130_fd_pr/nfet_01v8.sym mắc nối tiếp kéo Y xuống GND qua 1 nút nội bộ (gate A, B; body nối GND).
+Kích thước ban đầu theo đúng DECISIONS.md mục C: L=0.15, Wn=0.42, Wp=0.84, nf=1, mult=1 (chưa tự ý tăng Wn khi chưa có bước tinh chỉnh sau T24 hoặc xác nhận của người dùng).
+Đủ 5 chân: A (ipin), B (ipin), Y (opin), VDD (iopin), GND (iopin).
+Tạo symbol schematic/cell/cell_nand2.sym:
+type=subcircuit, format="@name @pinlist @symname", đủ 5 chân khớp tên chính xác: A, B, Y, VDD, GND ([XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)).
+Xuất 2 netlist chuẩn từ Xschem (áp dụng chuẩn đã chốt ở T11):
+Pre-layout: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set top_is_subckt 1" -o sim/pre_layout -N cell_nand2.spice schematic/cell/cell_nand2.sch'
+LVS: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set lvs_netlist 1" -o verification/lvs -N cell_nand2_sch.spice schematic/cell/cell_nand2.sch'
+Ghi nguyên văn nội dung cả 2 file vào logs/T12_cell_nand2.log để kiểm tra đủ 4 transistor, thứ tự chân và không có lỗi/comment **.
+Tạo testbench sim/tb/tb_nand2.spice & chạy Ngspice (corner tt):
+.include "../pre_layout/cell_nand2.spice", .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt, VDD = 1.8 V, chân GND nối trực tiếp nút 0, tụ tải CL = 10 fF tại Y, tr = tf = 100 ps.
+Tạo chuỗi vector (mỗi vector giữ 20 ns theo DECISIONS.md) phủ đủ 4 tổ hợp bảng chân trị và ít nhất 1 chuyển cạnh xuống (1→0) + 1 chuyển cạnh lên (0→1), ví dụ: (A,B) = 00 → 01 → 10 → 11 → 10 (tổng thời gian mô phỏng 100 ns).
+Dùng .meas tran đo điện áp đầu ra ở cuối mỗi khoảng giữ 20 ns (y_00, y_01, y_10, y_11, y_10_back) và đo tphl (tại chuyển 10→11), tplh (tại chuyển 11→10) ở ngưỡng 0.9 V (50% VDD), nêu rõ cặp trig/targ.
+Xuất dữ liệu waveform sim/pre_layout/tb_nand2_wave.dat bằng wrdata.
+Chạy: timeout 120 ./scripts/run_eda.sh 'ngspice -b -o logs/T12_ngspice.log sim/tb/tb_nand2.spice'.
+Cập nhật tài liệu & Git:
+Gắn git tag pass-T11 7dae3e180f1880a4a809a3b6ec1338c474dfe91e.
+Viết reports/RR_T12.md (gồm bảng chân trị expected vs actual đo được, nguyên văn 2 file netlist và logs/T12_ngspice.log, file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T11 → [x], T12 → [R]), STATE.md, CHANGELOG.md và commit "T12: schematic symbol cell_nand2 va mo phong bang chan tri".
+Đầu ra bắt buộc (đường dẫn file):
+schematic/cell/cell_nand2.sch, schematic/cell/cell_nand2.sym
+sim/pre_layout/cell_nand2.spice, verification/lvs/cell_nand2_sch.spice
+sim/tb/tb_nand2.spice, sim/pre_layout/tb_nand2_wave.dat
+logs/T12_cell_nand2.log, logs/T12_ngspice.log
+reports/RR_T12.md
+Tiêu chí PASS (đo được):
+schematic/cell/cell_nand2.sch chỉ dùng 4 transistor (2× pfet_01v8 W=0.84, L=0.15 song song + 2× nfet_01v8 W=0.42, L=0.15 nối tiếp); cell_nand2.sym đủ 5 chân khớp tên (A, B, Y, VDD, GND).
+sim/pre_layout/cell_nand2.spice (đủ ad/as/pd/ps/nrd/nrs) và verification/lvs/cell_nand2_sch.spice (lvs_netlist=1) đều xuất tự động từ Xschem với EXIT_CODE: 0, có .subckt cell_nand2 và .ends hợp lệ.
+Ngspice chạy sim/tb/tb_nand2.spice trả EXIT_CODE: 0, không lỗi model/convergence.
+Bảng chân trị đo trong logs/T12_ngspice.log khớp 100%: y_00 > 1.7 V, y_01 > 1.7 V, y_10 > 1.7 V, y_11 < 0.1 V, y_10_back > 1.7 V; có đủ giá trị dương đo được của tphl và tplh tại 0.9 V (kèm cặp trig/targ).
+File sim/pre_layout/tb_nand2_wave.dat > 0 byte; đã gắn pass-T11, cập nhật TASKS.md (T11 → [x], T12 → [R]), STATE.md, CHANGELOG.md, reports/RR_T12.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
+[XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
+```

@@ -312,3 +312,34 @@ tf                  =  9.96689e-11 targ=  5.18402e-09 trig=  5.08435e-09
 
 ngspice-46 done
 === GIT COMMIT T11 Sat Nov 28 23:17:21 +07 2026 ===
+[master 7dae3e1] T11: hoan thien cell_inv symbol va chuan hoa netlist pre-layout/LVS
+ 16 files changed, 3563 insertions(+), 2882 deletions(-)
+ create mode 100644 logs/T11_cell_inv.log
+ create mode 100644 logs/T11_ngspice.log
+ create mode 100644 reports/RR_T11.md
+ create mode 100644 sim/pre_layout/tb_inv_hier_check.spice
+ create mode 100644 sim/tb/tb_inv_hier.sch
+ create mode 100644 verification/lvs/cell_inv_sch.spice
+commit 7dae3e180f1880a4a809a3b6ec1338c474dfe91e
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 23:17:21 2026 +0700
+
+    T11: hoan thien cell_inv symbol va chuan hoa netlist pre-layout/LVS
+
+ CHANGELOG.md                           |    3 +
+ INBOX.md                               |   62 +
+ STATE.md                               |   24 +-
+ TASKS.md                               |   15 +-
+ logs/T10_inv.log                       |   35 +
+ logs/T11_cell_inv.log                  |  314 ++
+ logs/T11_ngspice.log                   |   27 +
+ reports/RR_T10.md                      |   31 +-
+ reports/RR_T11.md                      |  154 +
+ scripts/run_eda.sh                     |    2 +
+ sim/pre_layout/cell_inv.spice          |    6 +-
+ sim/pre_layout/tb_inv_hier_check.spice |   24 +
+ sim/pre_layout/tb_inv_wave.dat         | 5714 ++++++++++++++++----------------
+ sim/tb/tb_inv.spice                    |   13 +-
+ sim/tb/tb_inv_hier.sch                 |   15 +
+ verification/lvs/cell_inv_sch.spice    |    6 +
+ 16 files changed, 3563 insertions(+), 2882 deletions(-)
