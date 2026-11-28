@@ -1,21 +1,23 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T02 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
-- Bước vừa xong: Hoàn tất kiểm chứng GUI `xschem` và `magic -d XR` qua WSLg (`./scripts/run_eda.sh --gui`), lưu ảnh xác nhận của người dùng (`reports/t02_xschem_gui.png`, `reports/t02_magic_gui.jpg`), viết `reports/RR_T02.md`, cập nhật `STATE.md`, `TASKS.md` (`T02 → [R]`), `CHANGELOG.md` và chuẩn bị commit `"T02: kiem chung GUI xschem va magic tren WSL2"`
-- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T02` (gắn tag `pass-T02`), rồi chuyển sang giai đoạn P1 (`T10` trở đi)
-- File đang dở: (không — `T02` `READY_FOR_REVIEW`)
+- Task hiện tại: T10 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
+- Bước vừa xong: Hoàn tất `schematic/cell/cell_inv.sch`, `schematic/cell/cell_inv.sym`, xuất `sim/pre_layout/cell_inv.spice`, chạy Ngspice (`vout_low=1.21543e-06 V`, `vout_high=1.80000e+00 V`, `tphl=77.3389 ps`, `tplh=89.8878 ps`), vẽ `reports/t10_inv_waveform.png`, viết `reports/RR_T10.md`, cập nhật `TASKS.md` (`T10 → [R]`) & `CHANGELOG.md` và chuẩn bị commit `T10`
+- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T10` (gắn tag `pass-T10`) và phát hành Task Card `T11`
+- File đang dở: (không — `T10` `READY_FOR_REVIEW`)
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Ghi phán quyết `T01 PASS` (tag `pass-T01`) + Task Card `T02` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
-- [x] Mở GUI `xschem` qua WSLg (`./scripts/run_eda.sh --gui`), người dùng xác nhận trực quan kèm ảnh `reports/t02_xschem_gui.png`
-- [x] Mở GUI `magic -d XR` qua WSLg (`./scripts/run_eda.sh --gui`), `EXIT_CODE: 0` (L33–36) và mở lại kèm `view` để người dùng xác nhận trực quan qua `reports/t02_magic_gui.jpg`
-- [x] (Bỏ qua) Dự phòng noVNC không cần dùng vì WSLg hoạt động bình thường
-- [x] Ghi lệnh mở GUI chuẩn vào `STATE.md`, viết `reports/RR_T02.md`, cập nhật `TASKS.md` (`T02 → [R]`), `CHANGELOG.md`, commit `"T02: kiem chung GUI xschem va magic tren WSL2"`
+- [x] Ghi Task Card `T10` vào `INBOX.md` (`[Sat Nov 28 22:46:24 +07 2026]`) và tách checklist `TASKS.md`
+- [x] Tạo `schematic/cell/cell_inv.sch` (transistor `pfet_01v8` W=0.84/L=0.15, `nfet_01v8` W=0.42/L=0.15, 4 chân `A`, `Y`, `VDD`, `GND`)
+- [x] Tạo `schematic/cell/cell_inv.sym` (`type=subcircuit`, 4 chân `A`, `Y`, `VDD`, `GND`)
+- [x] Xuất `sim/pre_layout/cell_inv.spice` từ Xschem và kiểm tra `.subckt cell_inv` / `.ends` không bị comment `**`
+- [x] Tạo `sim/tb/tb_inv.spice` và chạy Ngspice (`tt`, `CL=10 fF`, `.meas`, `wrdata sim/pre_layout/tb_inv_wave.dat`)
+- [x] Vẽ `reports/t10_inv_waveform.png` bằng Python (`matplotlib`) trong container
+- [x] Viết `reports/RR_T10.md`, cập nhật `TASKS.md` (`T10 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T10: schematic symbol cell_inv va mo phong transient"`
 
 ## Vấn đề đang chờ quyết định
-- (không — chờ phán quyết `T02` của Gemini; quy chuẩn từ `T01`: batch dùng `magic -dnull -noconsole`, ALU P1+ dùng `nfet_01v8`/`pfet_01v8`, giữ `sky130.lib.spice`)
+- (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)
 
 ## Công cụ & đường dẫn môi trường (điền ở T00, bổ sung T01–T02)
 - Docker Image đã khóa (`scripts/run_eda.sh`): `hpretl/iic-osic-tools@sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85` (`Image ID` = `sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85`, `IIC_OSIC_TOOLS_VERSION=2026.04`; bỏ qua hoàn toàn `~/.ciel` trên host)
@@ -33,4 +35,4 @@
 - Lệnh chạy ngspice: `./scripts/run_eda.sh 'ngspice -b -o <log> <tb>'`
 
 ## Cập nhật lần cuối
-Sat Nov 28 22:24:32 +07 2026
+Sat Nov 28 22:51:26 +07 2026

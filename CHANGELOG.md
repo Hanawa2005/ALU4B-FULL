@@ -24,3 +24,9 @@ Sat Nov 28 21:29:55 +07 2026 | T01 | Commit d6786e5 ("T01: smoke test luong Xsch
 Sat Nov 28 22:05:28 +07 2026 | T01 | Ghi nhận VERDICT | T01 | PASS từ Gemini; gắn tag pass-T01 trên commit d6786e5; chốt magic -dnull -noconsole cho batch; tiếp nhận Task Card T02 | INBOX.md, TASKS.md, STATE.md, CHANGELOG.md | T01 PASS (pass-T01); bắt đầu T02
 
 Sat Nov 28 22:24:32 +07 2026 | T02 | Kiểm chứng GUI xschem và magic (-d XR) qua WSLg thành công; sửa scripts/run_eda.sh (--gui bỏ XDG_RUNTIME_DIR host); lưu ảnh xác nhận t02_xschem_gui.png & t02_magic_gui.jpg; cập nhật STATE.md, TASKS.md, RR_T02.md | scripts/run_eda.sh, logs/T02_gui_check.log, reports/RR_T02.md, reports/t02_xschem_gui.png, reports/t02_magic_gui.jpg, STATE.md, TASKS.md | READY_FOR_REVIEW (T02 → [R])
+
+Sat Nov 28 22:25:48 +07 2026 | T02 | Commit 74c6549 ("T02: kiem chung GUI xschem va magic tren WSL2", 11 files) và ghi git log -n 1 --stat vào reports/RR_T02.md | reports/RR_T02.md, STATE.md, CHANGELOG.md, logs/T02_gui_check.log | READY_FOR_REVIEW (chờ phán quyết Gemini)
+
+Sat Nov 28 22:36:48 +07 2026 | T02 | Ghi nhận VERDICT | T02 | PASS từ Gemini; gắn tag pass-T02 trên commit 74c6549d6db667b29adb0b0a51ecf98f029ffbe0; cập nhật TASKS.md (T02 → [x]), STATE.md, CHANGELOG.md; hoàn tất giai đoạn P0 | INBOX.md, TASKS.md, STATE.md, CHANGELOG.md | T02 PASS (pass-T02); chờ Task Card T10
+
+Sat Nov 28 22:50:44 +07 2026 | T10 | Hoàn thành schematic/symbol cell_inv (pfet_01v8 W=0.84/L=0.15, nfet_01v8 W=0.42/L=0.15), xuất subckt từ Xschem, chạy Ngspice tt (CL=10 fF: vout_low=1.21543e-6 V, vout_high=1.80000e+00 V, tphl=77.3389 ps, tplh=89.8878 ps) và vẽ waveform PNG | schematic/cell/cell_inv.sch, schematic/cell/cell_inv.sym, sim/pre_layout/cell_inv.spice, sim/tb/tb_inv.spice, sim/pre_layout/tb_inv_wave.dat, scripts/plot_t10_inv.py, reports/t10_inv_waveform.png, logs/T10_inv.log, logs/T10_ngspice.log, reports/RR_T10.md | READY_FOR_REVIEW (T10 → [R])

@@ -356,3 +356,86 @@ Dùng lại phương án 2 cho tôi vì màn đen nên tôi không thấy
 Tất cả điều ổn rồi
 ```
 *(Đã lưu 2 ảnh màn hình xác nhận của người dùng vào `reports/t02_xschem_gui.png` và `reports/t02_magic_gui.jpg`.)*
+
+
+### [Sat Nov 28 22:36:48 +07 2026] Nguồn: USER (dán phán quyết T02 từ Gemini)
+```
+PHÁN QUYẾT — T02
+VERDICT | T02 | PASS
+
+Bằng chứng đã kiểm:
+
+[ĐO ĐƯỢC] logs/T02_gui_check.log (L3–25): phát hiện và khắc phục lỗi mkdir: cannot create directory '/run/user/1000/': Permission denied bằng cách bỏ truyền XDG_RUNTIME_DIR/WAYLAND_DISPLAY vào container trong scripts/run_eda.sh (để /headless/.bashrc L104–111 tự tạo /tmp/runtime-default).
+
+[ĐO ĐƯỢC] logs/T02_gui_check.log (L27–30): xschem --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" schematic/cell/smoke_inv.sch mở thành công qua WSLg không có lỗi X11/Wayland trên stdout/stderr (EXIT_CODE: 124 do người dùng giữ cửa sổ quá timeout 60 để xem và chụp reports/t02_xschem_gui.png, kích thước 122942 bytes theo git log --stat).
+
+[ĐO ĐƯỢC] logs/T02_gui_check.log (L33–52): magic -d XR -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" trên sky130_fd_sc_hd__inv_1.mag thoát sạch ở lượt 1 với EXIT_CODE: 0 (L35), lượt 2 kèm view hiển thị đầy đủ layout màu và tkcon 2.3 không lỗi X11 (reports/t02_magic_gui.jpg, 58960 bytes theo git log --stat).
+
+[ĐO ĐƯỢC] reports/RR_T02.md §1 & §4: ghi nhận xác nhận trực quan của người dùng ("Tất cả điều ổn rồi"), không cần bật noVNC.
+
+[ĐO ĐƯỢC] logs/T02_gui_check.log (L76–106): commit 74c6549d6db667b29adb0b0a51ecf98f029ffbe0 ("T02: kiem chung GUI xschem va magic tren WSL2", 11 files) đã cập nhật STATE.md, TASKS.md, CHANGELOG.md, scripts/run_eda.sh và lưu 2 ảnh minh chứng.
+
+Sai lệch:
+
+Không có sai lệch chặn PASS. Lưu ý minh bạch: lượt mở xschem (L29) và lượt 2 magic (L41) trả EXIT_CODE: 124 do hết ngưỡng timeout 60/120 trong lúc người dùng thao tác chụp ảnh, không phải lỗi ứng dụng hay X11.
+
+Điểm chưa xác minh:
+
+Không đọc trực tiếp nội dung 2 file ảnh nhị phân (reports/t02_xschem_gui.png, reports/t02_magic_gui.jpg) và nội dung text của STATE.md/TASKS.md (chỉ xác nhận kích thước/commit qua git log -n 1 --stat và tường thuật trong reports/RR_T02.md).
+
+Task tiếp theo: Giai đoạn P0 (T00–T02) đã hoàn tất. Để phát hành Task Card T10 (P1) khớp chính xác mã task, tên cell và quy ước đường dẫn (không tự bịa), bạn hãy dán nội dung TASKS.md (ít nhất từ P1: T10–T18, hoặc toàn bộ file) vào đây.
+```
+
+
+### [Sat Nov 28 22:46:24 +07 2026] Nguồn: USER (Task Card T10 từ Gemini)
+```
+TASK CARD — T10
+Task ID: T10
+Bước: P1 — Schematic + symbol mức transistor: cell_inv & mô phỏng transient (xschem → ngspice)
+Mục tiêu: Xây dựng schematic mức transistor schematic/cell/cell_inv.sch và symbol đủ chân (gồm cả VDD, GND) schematic/cell/cell_inv.sym theo đúng thông số đã chốt trong DECISIONS.md, xuất netlist SPICE .subckt cell_inv từ Xschem, mô phỏng transient bằng Ngspice qua sim/tb/tb_inv.spice, xác minh Vout đảo đúng Vin, đo delay tại 50% VDD (0.9 V) có CL = 10 fF và xuất dữ liệu + ảnh waveform.
+Đầu vào: DECISIONS.md (mục A, B, C), TASKS.md, scripts/run_eda.sh (đã khóa Digest + SPICE_SCRIPTS ở T01), kết quả T01 (xác nhận đơn vị W/L theo µm và cú pháp sky130_fd_pr__nfet_01v8 / pfet_01v8).
+Hành động yêu cầu:
+Ràng buộc: Mọi lệnh EDA chạy qua ./scripts/run_eda.sh kèm timeout (timeout 30–60 cho Xschem/Python/Git; timeout 120 cho Ngspice vì T01 đo được thời gian nạp sky130.lib.spice tt ~53s). Cấm sửa PDK, cấm sudo, cấm dùng .red khi chưa được chốt trong DECISIONS.md. Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T10_inv.log.
+Tạo schematic/cell/cell_inv.sch (mức transistor 100%):
+Dùng đúng 2 transistor 1.8 V theo DECISIONS.md:
+PMOS: sky130_fd_pr/pfet_01v8.sym (W=0.84, L=0.15, nf=1, mult=1, body nối VDD).
+NMOS: sky130_fd_pr/nfet_01v8.sym (W=0.42, L=0.15, nf=1, mult=1, body nối GND).
+Quy ước tên chân thống nhất cho toàn bộ P1–P4 (khớp TASKS.md mục P1 & P3): A (ipin), Y (opin), VDD (iopin/ipin), GND (iopin/ipin).
+Tạo symbol schematic/cell/cell_inv.sym:
+Khai báo đủ 4 chân khớp chính xác tên với cell_inv.sch: A, Y, VDD, GND, với thuộc tính type=subcircuit — [TỪ TÀI LIỆU] Quy tắc thuộc tính symbol (type=subcircuit, format, pin) tham chiếu [XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html) và [XSCHEM Developer Info](http://repo.hu/projects/xschem/xschem_man/developer_info.html).
+Xuất netlist SPICE từ Xschem (sim/pre_layout/cell_inv.spice):
+Chạy Xschem headless:timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set lvs_netlist 1" -o sim/pre_layout -N cell_inv.spice schematic/cell/cell_inv.sch' — [TỪ TÀI LIỆU] Cờ -n, -s, -q, -x, --rcfile, --tcl, -o, -N xác minh tại [Run XSCHEM](http://repo.hu/projects/xschem/xschem_man/run_xschem.html); riêng tên biến Tcl lvs_netlist là [CHƯA XÁC MINH] — yêu cầu Antigravity kiểm tra nguyên văn file sim/pre_layout/cell_inv.spice trong log để xác nhận dòng .subckt cell_inv ... và .ends không bị comment ** (nếu bị comment, tra biến Tcl tương ứng trong $PDKPATH/libs.tech/xschem/xschemrc và ghi rõ vào log).
+Tạo testbench sim/tb/tb_inv.spice & chạy Ngspice (corner tt):
+.include "../pre_layout/cell_inv.spice" (dùng trực tiếp subcircuit xuất từ Xschem, không chép tay transistor).
+Nạp .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt.
+Nguồn VDD = 1.8 V, tụ tải CL = 10 fF tại ngõ ra Y, xung vào A dạng PULSE(0 1.8 5n 100p 100p 20n 40n) (giữ mỗi mức 20 ns, tr = tf = 100 ps theo DECISIONS.md), chạy .tran 10p 50n.
+Đo bằng .meas tran: vout_high_init (lúc A=0, ví dụ t=4 ns), vout_low (cuối khoảng giữ A=1, ví dụ t=24 ns), vout_high (cuối khoảng giữ A=0, ví dụ t=44 ns), tphl và tplh tại ngưỡng 50% VDD (0.9 V), ghi rõ cặp trig/targ.
+Xuất dữ liệu waveform (wrdata sim/pre_layout/tb_inv_wave.dat v(A) v(Y) trong khối .control hoặc -r sim/pre_layout/tb_inv.raw) — [TỪ TÀI LIỆU] Lệnh wrdata và batch -b -o xác minh tại [Ngspice NEWS / Manual](https://ngspice.sourceforge.io/news.html) và [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html).
+Chạy: timeout 120 ./scripts/run_eda.sh 'ngspice -b -o logs/T10_ngspice.log sim/tb/tb_inv.spice'.
+Vẽ waveform PNG (reports/t10_inv_waveform.png):
+Dùng Python (matplotlib) trong container vẽ biểu đồ V(A) và V(Y) theo thời gian từ dữ liệu mô phỏng (ghi rõ trục, đơn vị ns/V, đường ngưỡng 0.9 V), lưu tại reports/t10_inv_waveform.png.
+Cập nhật tài liệu & Git:
+Viết reports/RR_T10.md (trích dẫn nguyên văn cell_inv.spice, kết quả .meas, file nguồn + số dòng + lệnh).
+Cập nhật TASKS.md (T10 → [R]), STATE.md, CHANGELOG.md và commit "T10: schematic symbol cell_inv va mo phong transient".
+Đầu ra bắt buộc (đường dẫn file):
+schematic/cell/cell_inv.sch
+schematic/cell/cell_inv.sym
+sim/pre_layout/cell_inv.spice
+sim/tb/tb_inv.spice
+sim/pre_layout/tb_inv_wave.dat (hoặc sim/pre_layout/tb_inv.raw)
+reports/t10_inv_waveform.png
+logs/T10_inv.log
+logs/T10_ngspice.log
+reports/RR_T10.md
+Tiêu chí PASS (đo được):
+schematic/cell/cell_inv.sch chỉ dùng transistor (sky130_fd_pr__pfet_01v8 W=0.84, L=0.15 và sky130_fd_pr__nfet_01v8 W=0.42, L=0.15), không dùng standard cell; schematic/cell/cell_inv.sym có đủ 4 chân khớp tên (A, Y, VDD, GND).
+sim/pre_layout/cell_inv.spice xuất tự động từ Xschem (> 0 byte), có .subckt cell_inv và .ends hợp lệ (không bị comment), chứa đúng 2 thiết bị pfet_01v8 và nfet_01v8 với kích thước khớp DECISIONS.md.
+Ngspice chạy sim/tb/tb_inv.spice (.include cell_inv.spice, sky130.lib.spice tt, VDD=1.8 V, CL=10 fF) trả về EXIT_CODE: 0, không lỗi model/convergence.
+logs/T10_ngspice.log chứng minh Vout đảo đúng Vin: vout_low < 0.1 V, vout_high > 1.7 V, và có giá trị dương đo được của tphl, tplh tại 0.9 V (kèm cặp trig/targ).
+File dữ liệu waveform và ảnh reports/t10_inv_waveform.png tồn tại (> 0 byte); đã cập nhật TASKS.md (T10 → [R]), STATE.md, CHANGELOG.md, reports/RR_T10.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
+[XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
+[XSCHEM Developer Info](http://repo.hu/projects/xschem/xschem_man/developer_info.html)
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) & [Ngspice NEWS](https://ngspice.sourceforge.io/news.html)
+```

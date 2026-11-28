@@ -54,3 +54,56 @@ EXIT_CODE: 124
 ============================================================
 CMD: timeout 30 git add CHANGELOG.md INBOX.md STATE.md TASKS.md logs/T01_smoke.log logs/T02_gui_check.log reports/RR_T01.md reports/RR_T02.md reports/t02_magic_gui.jpg reports/t02_xschem_gui.png scripts/run_eda.sh
 TIME: Sat Nov 28 22:25:48 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+
+============================================================
+CMD: timeout 30 git status --short
+TIME: Sat Nov 28 22:25:48 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+M  CHANGELOG.md
+M  INBOX.md
+M  STATE.md
+M  TASKS.md
+M  logs/T01_smoke.log
+AM logs/T02_gui_check.log
+M  reports/RR_T01.md
+A  reports/RR_T02.md
+A  reports/t02_magic_gui.jpg
+A  reports/t02_xschem_gui.png
+M  scripts/run_eda.sh
+============================================================
+CMD: timeout 30 git commit -m "T02: kiem chung GUI xschem va magic tren WSL2"
+TIME: Sat Nov 28 22:25:48 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+[master 74c6549] T02: kiem chung GUI xschem va magic tren WSL2
+ 11 files changed, 342 insertions(+), 30 deletions(-)
+ create mode 100644 logs/T02_gui_check.log
+ create mode 100644 reports/RR_T02.md
+ create mode 100644 reports/t02_magic_gui.jpg
+ create mode 100644 reports/t02_xschem_gui.png
+============================================================
+CMD: timeout 30 git log -n 1 --stat
+TIME: Sat Nov 28 22:25:48 +07 2026
+EXIT_CODE: 0
+--- STDOUT/STDERR ---
+commit 74c6549d6db667b29adb0b0a51ecf98f029ffbe0
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 22:25:48 2026 +0700
+
+    T02: kiem chung GUI xschem va magic tren WSL2
+
+ CHANGELOG.md               |   8 ++++-
+ INBOX.md                   |  75 +++++++++++++++++++++++++++++++++++++++++-
+ STATE.md                   |  35 ++++++++++----------
+ TASKS.md                   |  12 +++++--
+ logs/T01_smoke.log         |  67 +++++++++++++++++++++++++++++++++++++
+ logs/T02_gui_check.log     |  56 +++++++++++++++++++++++++++++++
+ reports/RR_T01.md          |  31 ++++++++++++++++--
+ reports/RR_T02.md          |  80 +++++++++++++++++++++++++++++++++++++++++++++
+ reports/t02_magic_gui.jpg  | Bin 0 -> 58960 bytes
+ reports/t02_xschem_gui.png | Bin 0 -> 122942 bytes
+ scripts/run_eda.sh         |   8 ++---
+ 11 files changed, 342 insertions(+), 30 deletions(-)

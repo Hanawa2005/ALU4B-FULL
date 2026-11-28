@@ -2,8 +2,8 @@
 
 - Task ID: T02
 - Trạng thái: Hoàn thành (READY_FOR_REVIEW)
-- Giờ bắt đầu – kết thúc (từ `date`): `Sat Nov 28 22:05:28 +07 2026` – `Sat Nov 28 22:24:32 +07 2026`
-- Commit git: (đang cập nhật ngay sau khi chạy `git commit -m "T02: kiem chung GUI xschem va magic tren WSL2"`)
+- Giờ bắt đầu – kết thúc (từ `date`): `Sat Nov 28 22:05:28 +07 2026` – `Sat Nov 28 22:25:48 +07 2026`
+- Commit git: `74c6549d6db667b29adb0b0a51ecf98f029ffbe0` (`"T02: kiem chung GUI xschem va magic tren WSL2"`, `11 files changed, 342 insertions(+), 30 deletions(-)`)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T01 | PASS`, gắn `git tag pass-T01 d6786e50462db3c51d02e3cdd5c099d87ae60bee`, ghi nguyên văn Task Card `T02` vào `INBOX.md`, cập nhật `TASKS.md` (`T01 → [x]`, `T02 → [~]`), `STATE.md` và `CHANGELOG.md`.
@@ -52,6 +52,28 @@ magic -d XR -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" /tmp/open_inv.tcl
 TIME: Sat Nov 28 22:19:45 +07 2026
 EXIT_CODE: 124
 --- STDOUT/STDERR ---
+
+--- logs/T02_gui_check.log (L76–106: git commit & git log -n 1 --stat) ---
+[master 74c6549] T02: kiem chung GUI xschem va magic tren WSL2
+ 11 files changed, 342 insertions(+), 30 deletions(-)
+commit 74c6549d6db667b29adb0b0a51ecf98f029ffbe0
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 22:25:48 2026 +0700
+
+    T02: kiem chung GUI xschem va magic tren WSL2
+
+ CHANGELOG.md               |   8 ++++-
+ INBOX.md                   |  75 +++++++++++++++++++++++++++++++++++++++++-
+ STATE.md                   |  35 ++++++++++----------
+ TASKS.md                   |  12 +++++--
+ logs/T01_smoke.log         |  67 +++++++++++++++++++++++++++++++++++++
+ logs/T02_gui_check.log     |  56 +++++++++++++++++++++++++++++++
+ reports/RR_T01.md          |  31 ++++++++++++++++--
+ reports/RR_T02.md          |  80 +++++++++++++++++++++++++++++++++++++++++++++
+ reports/t02_magic_gui.jpg  | Bin 0 -> 58960 bytes
+ reports/t02_xschem_gui.png | Bin 0 -> 122942 bytes
+ scripts/run_eda.sh         |   8 ++---
+ 11 files changed, 342 insertions(+), 30 deletions(-)
 ```
 
 ## 4. Số liệu đo được (mỗi dòng PHẢI có file nguồn + lệnh sinh ra)
