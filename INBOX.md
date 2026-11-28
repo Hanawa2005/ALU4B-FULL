@@ -617,3 +617,63 @@ Nguồn tài liệu tham chiếu:
 [XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
 ```
+
+
+### [Sat Nov 28 23:38:40 +07 2026] Nguồn: USER (phán quyết T13 PASS + Task Card T14 từ Gemini)
+```
+PHÁN QUYẾT — T13
+VERDICT | T13 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T13_cell_nor2.log (L1–28): xuất thành công cả 2 netlist từ schematic/cell/cell_nor2.sch (EXIT_CODE: 0): sim/pre_layout/cell_nor2.spice (784 B, top_is_subckt=1, đủ ad/as/pd/ps/nrd/nrs) và verification/lvs/cell_nor2_sch.spice (372 B, lvs_netlist=1); khớp cấu trúc 4 MOSFET CMOS tĩnh (2× pfet_01v8 W=0.84, L=0.15 nối tiếp qua net1 + 2× nfet_01v8 W=0.42, L=0.15 song song), đủ 5 chân A B Y VDD GND.
+[ĐO ĐƯỢC] logs/T13_ngspice.log (L1–26) & logs/T13_cell_nor2.log (L29–81): ngspice -b -o logs/T13_ngspice.log sim/tb/tb_nor2.spice trả EXIT_CODE: 0, Using KLU as Direct Linear Solver, No. of Data Rows : 10032; bảng chân trị khớp 100%: y_00 = 1.80000e+00 V, y_01 = 1.21624e-06 V, y_00_back = 1.80000e+00 V, y_10 = 4.93226e-06 V, y_11 = 1.94174e-09 V; đo được tphl = 81.6695 ps (trig=2.00500e-08, targ=2.01317e-08) và tplh = 163.179 ps (trig=4.00500e-08, targ=4.02132e-08) tại 0.9 V, CL=10 fF.
+[ĐO ĐƯỢC] logs/T13_cell_nor2.log (L75–82+): sim/pre_layout/tb_nor2_wave.dat (652145 B, 10033 dòng), gắn pass-T12, commit 180874509529b50709abea3b26e635d4d36a14b1 ("T13: schematic symbol cell_nor2 va mo phong bang chan tri", 15 files).
+Sai lệch: Không có.
+Điểm chưa xác minh: Chưa đọc trực tiếp nội dung schematic/cell/cell_nor2.sym, STATE.md, TASKS.md, CHANGELOG.md (xác nhận qua git log -n 1 --stat và tường thuật trong reports/RR_T13.md; cell_nor2.sym sẽ được xác minh phân cấp khi dùng ở T17).
+Task tiếp theo: Chuyển sang Task Card T14 bên dưới.
+TASK CARD — T14
+Task ID: T14
+Bước: P1 — Schematic + symbol mức transistor: cell_xor2 & kiểm chứng bảng chân trị (dep: T12)
+Mục tiêu: Thiết kế schematic phân cấp mức transistor cho cổng XOR 2 ngõ vào schematic/cell/cell_xor2.sch ghép từ 4 instance cell/cell_nand2.sym (tổng 16 MOSFET CMOS tĩnh, không sụt ngưỡng, khớp phụ thuộc dep: T12 và T34 dep: T32 trong TASKS.md) cùng symbol đủ 5 chân (A, B, Y, VDD, GND) schematic/cell/cell_xor2.sym, xuất đủ 2 netlist chuẩn (pre-layout top_is_subckt=1 và LVS lvs_netlist=1), kiểm chứng bảng chân trị 4 tổ hợp trên Ngspice (sim/tb/tb_xor2.spice) khớp 100% và đo tplh/tphl tại 50% VDD (0.9 V) có CL = 10 fF.
+Đầu vào: schematic/cell/cell_nand2.sch, schematic/cell/cell_nand2.sym (từ T12), DECISIONS.md, TASKS.md, scripts/run_eda.sh.
+Hành động yêu cầu:
+Ràng buộc: Mọi lệnh EDA chạy qua ./scripts/run_eda.sh kèm timeout (timeout 30–60 cho Xschem/Git; timeout 120 cho Ngspice). Không sửa PDK, không sudo, giữ sky130.lib.spice tt. Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T14_cell_xor2.log.
+Tạo schematic/cell/cell_xor2.sch (cấu trúc 4-NAND2 phân cấp, 100% MOSFET):
+Đặt 4 instance cell/cell_nand2.sym (kết nối đủ VDD, GND tới từng instance):
+X1: n1 = NAND(A, B)
+X2: n2 = NAND(A, n1)
+X3: n3 = NAND(B, n1)
+X4: Y = NAND(n2, n3)
+Đủ 5 chân ngoài: A (ipin), B (ipin), Y (opin), VDD (iopin), GND (iopin).
+Tạo symbol schematic/cell/cell_xor2.sym:
+type=subcircuit, format="@name @pinlist @symname", đủ 5 chân khớp tên chính xác: A, B, Y, VDD, GND ([XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)).
+Xuất 2 netlist chuẩn từ Xschem:
+Pre-layout (top_is_subckt=1): sim/pre_layout/cell_xor2.spice (kiểm tra Xschem tự mở rộng * expanding symbol: cell/cell_nand2.sym và chứa .subckt cell_xor2 + .subckt cell_nand2 đầy đủ ad/as/pd/ps/nrd/nrs).
+LVS (lvs_netlist=1): verification/lvs/cell_xor2_sch.spice.
+Ghi nguyên văn cả 2 file vào logs/T14_cell_xor2.log.
+Tạo testbench sim/tb/tb_xor2.spice & chạy Ngspice (corner tt):
+.include "../pre_layout/cell_xor2.spice", .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt, VDD = 1.8 V, chân GND nối trực tiếp nút 0, tụ tải CL = 10 fF tại Y, tr = tf = 100 ps.
+Chuỗi vector giữ mỗi trạng thái 20 ns phủ đủ 4 tổ hợp và cả 2 cạnh chuyển 0→1, 1→0, ví dụ: (A,B) = 00 → 01 → 11 → 10 → 00 (tổng 100 ns).
+.meas tran đo điện áp ổn định ở cuối mỗi khoảng giữ (y_00, y_01, y_11, y_10, y_00_back) và đo tplh (tại 00→01), tphl (tại 01→11) ở ngưỡng 0.9 V (50% VDD), nêu rõ cặp trig/targ.
+Xuất sim/pre_layout/tb_xor2_wave.dat bằng wrdata.
+Chạy: timeout 120 ./scripts/run_eda.sh 'ngspice -b -o logs/T14_ngspice.log sim/tb/tb_xor2.spice'.
+Cập nhật tài liệu & Git:
+Gắn git tag pass-T13 180874509529b50709abea3b26e635d4d36a14b1.
+Viết reports/RR_T14.md (bảng chân trị expected vs actual, nguyên văn 2 file netlist và logs/T14_ngspice.log, tổng số transistor = 16 kiểm từ netlist, file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T13 → [x], T14 → [R]), STATE.md, CHANGELOG.md và commit "T14: schematic symbol cell_xor2 va mo phong bang chan tri".
+Đầu ra bắt buộc (đường dẫn file):
+schematic/cell/cell_xor2.sch, schematic/cell/cell_xor2.sym
+sim/pre_layout/cell_xor2.spice, verification/lvs/cell_xor2_sch.spice
+sim/tb/tb_xor2.spice, sim/pre_layout/tb_xor2_wave.dat
+logs/T14_cell_xor2.log, logs/T14_ngspice.log
+reports/RR_T14.md
+Tiêu chí PASS (đo được):
+schematic/cell/cell_xor2.sch ghép đúng 4 instance cell/cell_nand2.sym (không dùng standard cell; tổng 16 MOSFET mức transistor); cell_xor2.sym đủ 5 chân khớp tên (A, B, Y, VDD, GND).
+sim/pre_layout/cell_xor2.spice (mở rộng đúng cell_nand2 kèm ad/as/pd/ps/nrd/nrs) và verification/lvs/cell_xor2_sch.spice (lvs_netlist=1) đều xuất tự động EXIT_CODE: 0, không báo IS MISSING.
+Ngspice chạy sim/tb/tb_xor2.spice trả EXIT_CODE: 0, không lỗi model/convergence.
+Bảng chân trị trong logs/T14_ngspice.log khớp 100%: y_00 < 0.1 V, y_01 > 1.7 V, y_11 < 0.1 V, y_10 > 1.7 V, y_00_back < 0.1 V; có đủ giá trị dương của tplh và tphl tại 0.9 V kèm cặp trig/targ.
+sim/pre_layout/tb_xor2_wave.dat > 0 B; đã gắn pass-T13, cập nhật TASKS.md (T13 → [x], T14 → [R]), STATE.md, CHANGELOG.md, reports/RR_T14.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
+[XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
+```

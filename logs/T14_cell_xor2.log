@@ -1,0 +1,157 @@
+=== T14 START Sat Nov 28 23:39:54 +07 2026 ===
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set top_is_subckt 1" -o sim/pre_layout -N cell_xor2.spice schematic/cell/cell_xor2.sch'
+EXIT_CODE: 0
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 1163 Nov 28 23:39 sim/pre_layout/cell_xor2.spice
+** sch_path: /foss/designs/schematic/cell/cell_xor2.sch
+.subckt cell_xor2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+X1 A B net3 VDD GND cell_nand2
+X2 A net3 net4 VDD net2 cell_nand2
+X3 net3 B net5 net1 GND cell_nand2
+X4 net4 net5 Y VDD GND cell_nand2
+.ends
+
+* expanding   symbol:  cell/cell_nand2.sym # of pins=5
+** sym_path: /foss/designs/schematic/cell/cell_nand2.sym
+** sch_path: /foss/designs/schematic/cell/cell_nand2.sch
+.subckt cell_nand2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+XMp1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMp2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMn1 Y A net1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+XMn2 net1 B GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+.ends
+
+=== EXPORT LVS NETLIST (lvs_netlist=1) Sat Nov 28 23:39:55 +07 2026 ===
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set lvs_netlist 1" -o verification/lvs -N cell_xor2_sch.spice schematic/cell/cell_xor2.sch'
+EXIT_CODE: 0
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 751 Nov 28 23:39 verification/lvs/cell_xor2_sch.spice
+** sch_path: /foss/designs/schematic/cell/cell_xor2.sch
+.subckt cell_xor2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+X1 A B net3 VDD GND cell_nand2
+X2 A net3 net4 VDD net2 cell_nand2
+X3 net3 B net5 net1 GND cell_nand2
+X4 net4 net5 Y VDD GND cell_nand2
+.ends
+
+* expanding   symbol:  cell/cell_nand2.sym # of pins=5
+** sym_path: /foss/designs/schematic/cell/cell_nand2.sym
+** sch_path: /foss/designs/schematic/cell/cell_nand2.sch
+.subckt cell_nand2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+XMp1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMp2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMn1 Y A net1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMn2 net1 B GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+.ends
+
+=== RE-EXPORT PRE-LAYOUT & LVS (PHYSICAL VDD/GND RAILS) Sat Nov 28 23:40:21 +07 2026 ===
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set top_is_subckt 1" -o sim/pre_layout -N cell_xor2.spice schematic/cell/cell_xor2.sch'
+EXIT_CODE: 0
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 1161 Nov 28 23:40 sim/pre_layout/cell_xor2.spice
+** sch_path: /foss/designs/schematic/cell/cell_xor2.sch
+.subckt cell_xor2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+X1 A B net1 VDD GND cell_nand2
+X2 A net1 net2 VDD GND cell_nand2
+X3 net1 B net3 VDD GND cell_nand2
+X4 net2 net3 Y VDD GND cell_nand2
+.ends
+
+* expanding   symbol:  cell/cell_nand2.sym # of pins=5
+** sym_path: /foss/designs/schematic/cell/cell_nand2.sym
+** sch_path: /foss/designs/schematic/cell/cell_nand2.sch
+.subckt cell_nand2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+XMp1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMp2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMn1 Y A net1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+XMn2 net1 B GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+.ends
+
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set lvs_netlist 1" -o verification/lvs -N cell_xor2_sch.spice schematic/cell/cell_xor2.sch'
+EXIT_CODE: 0
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 749 Nov 28 23:40 verification/lvs/cell_xor2_sch.spice
+** sch_path: /foss/designs/schematic/cell/cell_xor2.sch
+.subckt cell_xor2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+X1 A B net1 VDD GND cell_nand2
+X2 A net1 net2 VDD GND cell_nand2
+X3 net1 B net3 VDD GND cell_nand2
+X4 net2 net3 Y VDD GND cell_nand2
+.ends
+
+* expanding   symbol:  cell/cell_nand2.sym # of pins=5
+** sym_path: /foss/designs/schematic/cell/cell_nand2.sym
+** sch_path: /foss/designs/schematic/cell/cell_nand2.sch
+.subckt cell_nand2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+XMp1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMp2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMn1 Y A net1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMn2 net1 B GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+.ends
+
+=== NGSPICE T14 CELL_XOR2 Sat Nov 28 23:40:55 +07 2026 ===
+CMD: timeout 120 ./scripts/run_eda.sh 'ngspice -b -o logs/T14_ngspice.log sim/tb/tb_xor2.spice'
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: logs/T14_ngspice.log
+
+EXIT_CODE: 0
+--- cat logs/T14_ngspice.log ---
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: * t14 testbench: cell_xor2 truth table & propagation delay (sky130a corner tt)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 10032
+
+  Measurements for Transient Analysis
+
+y_00                =  4.86521e-06
+y_01                =  1.80000e+00
+y_11                =  5.14466e-06
+y_10                =  1.80000e+00
+y_00_back           =  4.86533e-06
+tplh                =  1.46243e-10 targ=  2.01962e-08 trig=  2.00500e-08
+tphl                =  2.18083e-10 targ=  4.02681e-08 trig=  4.00500e-08
+
+ngspice-46 done
+--- ls & head sim/pre_layout/tb_xor2_wave.dat ---
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 652145 Nov 28 23:41 sim/pre_layout/tb_xor2_wave.dat
+ time            v(A)            v(B)            v(Y)           
+ 0.00000000e+00  0.00000000e+00  0.00000000e+00  4.86520647e-06 
+ 1.00000000e-13  0.00000000e+00  0.00000000e+00  4.86520647e-06 
+ 2.00000000e-13  0.00000000e+00  0.00000000e+00  4.86520647e-06 
+ 4.00000000e-13  0.00000000e+00  0.00000000e+00  4.86520648e-06 
+10033 sim/pre_layout/tb_xor2_wave.dat
+=== GIT COMMIT T14 Sat Nov 28 23:42:56 +07 2026 ===

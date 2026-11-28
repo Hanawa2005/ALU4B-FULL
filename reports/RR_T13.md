@@ -2,8 +2,8 @@
 
 - Task ID: T13
 - Trạng thái: READY_FOR_REVIEW
-- Giờ bắt đầu – kết thúc (từ `date`): Sat Nov 28 23:31:41 +07 2026 – Sat Nov 28 23:34:14 +07 2026
-- Commit git: (sẽ điền ngay sau `git commit`)
+- Giờ bắt đầu – kết thúc (từ `date`): Sat Nov 28 23:31:41 +07 2026 – Sat Nov 28 23:35:05 +07 2026
+- Commit git: `180874509529b50709abea3b26e635d4d36a14b1` (`T13: schematic symbol cell_nor2 va mo phong bang chan tri`, 15 files)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T12 | PASS` + Task Card `T13` vào `INBOX.md`, gắn tag `pass-T12` trên commit `4abbdbfbf014008318699c3448ebb8af170b525b`.
@@ -134,3 +134,29 @@ ngspice-46 done
 ## 7. Điều chưa chắc / cần hỏi
 - (Không có điểm chặn. `tplh` của `cell_nor2` là `163.179 ps` do 2 PMOS `W=0.84 µm` mắc nối tiếp, giữ nguyên `Wp=0.84 µm` theo `DECISIONS.md` mục C cho tới bước đánh giá sau `T24`.)
 - (Không tự phán quyết PASS. Phán quyết do Gemini.)
+
+## 8. Git log xác nhận
+```text
+commit 180874509529b50709abea3b26e635d4d36a14b1
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 23:35:05 2026 +0700
+
+    T13: schematic symbol cell_nor2 va mo phong bang chan tri
+
+ CHANGELOG.md                         |     3 +
+ INBOX.md                             |    57 +
+ STATE.md                             |    22 +-
+ TASKS.md                             |    12 +-
+ logs/T12_cell_nand2.log              |    33 +
+ logs/T13_cell_nor2.log               |    82 +
+ logs/T13_ngspice.log                 |    26 +
+ reports/RR_T12.md                    |    30 +-
+ reports/RR_T13.md                    |   136 +
+ schematic/cell/cell_nor2.sch         |    67 +
+ schematic/cell/cell_nor2.sym         |    32 +
+ sim/pre_layout/cell_nor2.spice       |    12 +
+ sim/pre_layout/tb_nor2_wave.dat      | 10033 +++++++++++++++++++++++++++++++++
+ sim/tb/tb_nor2.spice                 |    42 +
+ verification/lvs/cell_nor2_sch.spice |     8 +
+ 15 files changed, 10580 insertions(+), 15 deletions(-)
+```

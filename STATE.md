@@ -1,19 +1,19 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T13 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
-- Bước vừa xong: Hoàn tất `T13`: tạo `cell_nor2.sch` & `cell_nor2.sym`, xuất `sim/pre_layout/cell_nor2.spice` (`784` B) & `verification/lvs/cell_nor2_sch.spice` (`372` B), mô phỏng Ngspice `tt` (`y_00=y_00_back=1.80000e+00 V`, `y_01=1.21624e-06 V`, `y_10=4.93226e-06 V`, `y_11=1.94174e-09 V`, `tphl=81.6695 ps`, `tplh=163.179 ps`, `tb_nor2_wave.dat` `652145` B), viết `reports/RR_T13.md`, cập nhật docs & chuẩn bị commit `T13`
-- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T13` (gắn tag `pass-T13`) và phát hành Task Card `T14` (`cell_xor2`)
-- File đang dở: (không — `T13` `READY_FOR_REVIEW`)
+- Task hiện tại: T14 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
+- Bước vừa xong: Hoàn tất `T14`: tạo `cell_xor2.sch` (4× `cell/cell_nand2.sym` = 16 MOSFET) & `cell_xor2.sym`, xuất `sim/pre_layout/cell_xor2.spice` (`1161` B) & `verification/lvs/cell_xor2_sch.spice` (`749` B), mô phỏng Ngspice `tt` (`y_00=4.86521e-06 V`, `y_01=1.80000e+00 V`, `y_11=5.14466e-06 V`, `y_10=1.80000e+00 V`, `y_00_back=4.86533e-06 V`, `tplh=146.243 ps`, `tphl=218.083 ps`, `tb_xor2_wave.dat` `652145` B), viết `reports/RR_T14.md`, cập nhật docs & chuẩn bị commit `T14`
+- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T14` (gắn tag `pass-T14`) và phát hành Task Card `T15` (`cell_mux2`)
+- File đang dở: (không — `T14` `READY_FOR_REVIEW`)
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Ghi `T12 PASS` (tag `pass-T12`) + Task Card `T13` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
-- [x] Tạo `schematic/cell/cell_nor2.sch` (4 transistor: 2 PMOS nối tiếp `W=0.84/L=0.15`, 2 NMOS song song `W=0.42/L=0.15`, 5 chân `A, B, Y, VDD, GND`)
-- [x] Tạo `schematic/cell/cell_nor2.sym` (`type=subcircuit`, 5 chân `A, B, Y, VDD, GND`)
-- [x] Xuất 2 netlist chuẩn (`sim/pre_layout/cell_nor2.spice` `top_is_subckt=1`, `verification/lvs/cell_nor2_sch.spice` `lvs_netlist=1`)
-- [x] Tạo `sim/tb/tb_nor2.spice` (`00→01→00→10→11`, `20 ns`/vector, `CL=10 fF`) và chạy Ngspice `tt` → `logs/T13_ngspice.log`
-- [x] Viết `reports/RR_T13.md`, cập nhật `TASKS.md` (`T13 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T13: schematic symbol cell_nor2 va mo phong bang chan tri"`
+- [x] Ghi `T13 PASS` (tag `pass-T13`) + Task Card `T14` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
+- [x] Tạo `schematic/cell/cell_xor2.sch` (4× `cell/cell_nand2.sym`: `n1=NAND(A,B)`, `n2=NAND(A,n1)`, `n3=NAND(B,n1)`, `Y=NAND(n2,n3)`, 5 chân `A, B, Y, VDD, GND`)
+- [x] Tạo `schematic/cell/cell_xor2.sym` (`type=subcircuit`, 5 chân `A, B, Y, VDD, GND`)
+- [x] Xuất 2 netlist chuẩn (`sim/pre_layout/cell_xor2.spice` `top_is_subckt=1`, `verification/lvs/cell_xor2_sch.spice` `lvs_netlist=1`)
+- [x] Tạo `sim/tb/tb_xor2.spice` (`00→01→11→10→00`, `20 ns`/vector, `CL=10 fF`) và chạy Ngspice `tt` → `logs/T14_ngspice.log`
+- [x] Viết `reports/RR_T14.md`, cập nhật `TASKS.md` (`T14 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T14: schematic symbol cell_xor2 va mo phong bang chan tri"`
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)
@@ -36,4 +36,4 @@
 - Lệnh chạy ngspice: `./scripts/run_eda.sh 'ngspice -b -o <log> <tb>'`
 
 ## Cập nhật lần cuối
-Sat Nov 28 23:34:45 +07 2026
+Sat Nov 28 23:42:34 +07 2026
