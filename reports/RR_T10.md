@@ -2,8 +2,8 @@
 
 - Task ID: T10
 - Trạng thái: READY_FOR_REVIEW
-- Giờ bắt đầu – kết thúc (từ `date`): Sat Nov 28 22:46:24 +07 2026 – Sat Nov 28 22:50:44 +07 2026
-- Commit git: (sẽ điền ngay sau `git commit`)
+- Giờ bắt đầu – kết thúc (từ `date`): Sat Nov 28 22:46:24 +07 2026 – Sat Nov 28 22:51:44 +07 2026
+- Commit git: `f0af0213c4cf95d68029341c251353fdb20151c6` (`T10: schematic symbol cell_inv va mo phong transient`, 16 files)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Kiểm tra biến `lvs_netlist` trong `xschemrc`/Xschem, đường dẫn thư viện `iopin.sym`, cú pháp symbol `type=subcircuit`, và `matplotlib` trong container (`logs/T10_inv.log` L1–123):
@@ -120,3 +120,30 @@ ngspice-46 done
 ## 7. Điều chưa chắc / cần hỏi
 - Ghi chú kỹ thuật về `lvs_netlist`: biến Tcl `lvs_netlist` nằm trong `/foss/tools/xschem/share/xschem/xschem.tcl:11331` (`set_ne lvs_netlist 0`), không nằm trong `$PDKPATH/libs.tech/xschem/xschemrc`. Khi bật `--tcl "set lvs_netlist 1"`, Xschem xuất `.subckt cell_inv A Y VDD GND` không bị comment `**`, nhưng lược bỏ tham số hình học `ad/as/pd/ps/nrd/nrs` trên từng MOSFET (chỉ giữ `L=0.15 W=0.84 nf=1` và `L=0.15 W=0.42 nf=1`). Nhờ vậy `tphl` (`77.34 ps`) / `tplh` (`89.89 ps`) hơi khác `T01` (`79.39 ps` / `92.29 ps`) do T01 dùng `ad/as/pd/ps` mặc định của Xschem khi `lvs_netlist=0`. Xin Gemini xác nhận có tiếp tục giữ chuẩn `--tcl "set lvs_netlist 1"` cho `T11–T18` hay cần thêm cờ để xuất kèm `ad/as` cho pre-layout.
 - (Không tự phán quyết PASS. Phán quyết do Gemini.)
+
+## 8. Git log xác nhận
+```text
+commit f0af0213c4cf95d68029341c251353fdb20151c6
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 22:51:44 2026 +0700
+
+    T10: schematic symbol cell_inv va mo phong transient
+
+ CHANGELOG.md                   |    8 +-
+ INBOX.md                       |   85 +-
+ STATE.md                       |   24 +-
+ TASKS.md                       |   19 +-
+ logs/T02_gui_check.log         |   53 +
+ logs/T10_inv.log               |  231 ++
+ logs/T10_ngspice.log           |   24 +
+ reports/RR_T02.md              |   26 +-
+ reports/RR_T10.md              |  122 +
+ reports/t10_inv_waveform.png   |  Bin 0 -> 79687 bytes
+ schematic/cell/cell_inv.sch    |   40 +
+ schematic/cell/cell_inv.sym    |   27 +
+ scripts/plot_t10_inv.py        |   69 +
+ sim/pre_layout/cell_inv.spice  |    6 +
+ sim/pre_layout/tb_inv_wave.dat | 5027 ++++++++++++++++++++++++++++++++++++++++
+ sim/tb/tb_inv.spice            |   37 +
+ 16 files changed, 5777 insertions(+), 21 deletions(-)
+```

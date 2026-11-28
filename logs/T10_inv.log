@@ -229,3 +229,38 @@ Saved reports/t10_inv_waveform.png (5026 samples)
 EXIT_CODE: 0
 -rw-r--r-- 1 hanyuihanawa hanyuihanawa 79687 Nov 28 22:50 reports/t10_inv_waveform.png
 === GIT COMMIT Sat Nov 28 22:51:44 +07 2026 ===
+[master f0af021] T10: schematic symbol cell_inv va mo phong transient
+ 16 files changed, 5777 insertions(+), 21 deletions(-)
+ create mode 100644 logs/T10_inv.log
+ create mode 100644 logs/T10_ngspice.log
+ create mode 100644 reports/RR_T10.md
+ create mode 100644 reports/t10_inv_waveform.png
+ create mode 100644 schematic/cell/cell_inv.sch
+ create mode 100644 schematic/cell/cell_inv.sym
+ create mode 100644 scripts/plot_t10_inv.py
+ create mode 100644 sim/pre_layout/cell_inv.spice
+ create mode 100644 sim/pre_layout/tb_inv_wave.dat
+ create mode 100644 sim/tb/tb_inv.spice
+commit f0af0213c4cf95d68029341c251353fdb20151c6
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 22:51:44 2026 +0700
+
+    T10: schematic symbol cell_inv va mo phong transient
+
+ CHANGELOG.md                   |    8 +-
+ INBOX.md                       |   85 +-
+ STATE.md                       |   24 +-
+ TASKS.md                       |   19 +-
+ logs/T02_gui_check.log         |   53 +
+ logs/T10_inv.log               |  231 ++
+ logs/T10_ngspice.log           |   24 +
+ reports/RR_T02.md              |   26 +-
+ reports/RR_T10.md              |  122 +
+ reports/t10_inv_waveform.png   |  Bin 0 -> 79687 bytes
+ schematic/cell/cell_inv.sch    |   40 +
+ schematic/cell/cell_inv.sym    |   27 +
+ scripts/plot_t10_inv.py        |   69 +
+ sim/pre_layout/cell_inv.spice  |    6 +
+ sim/pre_layout/tb_inv_wave.dat | 5027 ++++++++++++++++++++++++++++++++++++++++
+ sim/tb/tb_inv.spice            |   37 +
+ 16 files changed, 5777 insertions(+), 21 deletions(-)

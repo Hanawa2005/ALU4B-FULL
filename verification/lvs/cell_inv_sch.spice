@@ -1,0 +1,6 @@
+** sch_path: /foss/designs/schematic/cell/cell_inv.sch
+.subckt cell_inv A Y VDD GND
+*.PININFO VDD:B A:I Y:O GND:B
+XMp Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMn Y A GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+.ends

@@ -439,3 +439,65 @@ Nguồn tài liệu tham chiếu:
 [XSCHEM Developer Info](http://repo.hu/projects/xschem/xschem_man/developer_info.html)
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) & [Ngspice NEWS](https://ngspice.sourceforge.io/news.html)
 ```
+
+
+### [Sat Nov 28 23:12:56 +07 2026] Nguồn: USER (phán quyết T10 PASS + Task Card T11 từ Gemini)
+```
+PHÁN QUYẾT — T10
+VERDICT | T10 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T10_inv.log (L124–135): xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set lvs_netlist 1" -o sim/pre_layout -N cell_inv.spice schematic/cell/cell_inv.sch trả về EXIT_CODE: 0, xuất sim/pre_layout/cell_inv.spice (238 B) chứa .subckt cell_inv A Y VDD GND, XMp Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1, XMn Y A GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1, .ends.
+[ĐO ĐƯỢC] logs/T10_ngspice.log (L1–24) & logs/T10_inv.log (L175–225): sau khi bỏ Vgnd bị chập nút 0, ngspice -b -o logs/T10_ngspice.log sim/tb/tb_inv.spice trả về EXIT_CODE: 0, Using KLU as Direct Linear Solver, No. of Data Rows : 5026, đo được:
+vout_high_init = 1.80000e+00 V, vout_low = 1.21543e-06 V (< 0.1 V), vout_high = 1.80000e+00 V (> 1.7 V)
+tphl = 7.73389e-11 s (77.3389 ps, trig=5.05000e-09, targ=5.12734e-09)
+tplh = 8.98878e-11 s (89.8878 ps, trig=2.51500e-08, targ=2.52399e-08)
+[ĐO ĐƯỢC] logs/T10_inv.log (L220–231): sim/pre_layout/tb_inv_wave.dat (246323 B, 5027 dòng), reports/t10_inv_waveform.png (79687 B), và commit f0af0213c4cf95d68029341c251353fdb20151c6 ("T10: schematic symbol cell_inv va mo phong transient", 16 files).
+Sai lệch: Không có sai lệch chặn PASS.
+Trả lời câu hỏi RR_T10.md §7 về lvs_netlist: [TỪ TÀI LIỆU] Theo [XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html), bật lvs_netlist=1 khiến Xschem dùng lvs_format (bỏ ad/as/pd/ps/nrd/nrs, đúng mục đích so sánh LVS với Netgen), còn format mặc định giữ đủ ad/as/pd/ps/nrd/nrs cho mô phỏng SPICE pre-layout. [SUY LUẬN] Từ T11 trở đi, tách rõ 2 đường xuất:
+LVS netlist (verification/lvs/<cell>_sch.spice): dùng --tcl "set lvs_netlist 1".
+Pre-layout sim netlist (sim/pre_layout/<cell>.spice): dùng format đầy đủ (có ad/as/pd/ps/nrd/nrs), kiểm tra trong T11 biến Tcl tương ứng của Xschem (hoặc xuất qua schematic cha gọi symbol) để có .subckt không comment mà vẫn giữ đủ ad/as/pd/ps/nrd/nrs.
+Điểm chưa xác minh:
+Chưa kiểm chứng trực tiếp file ảnh reports/t10_inv_waveform.png và nội dung text của schematic/cell/cell_inv.sym (sẽ xác minh bằng bài test instantiate phân cấp cell_inv.sym trong T11).
+Task tiếp theo: Chuyển sang Task Card T11 bên dưới.
+TASK CARD — T11
+Task ID: T11
+Bước: P1 — Hoàn thiện cell_inv + kiểm chứng symbol phân cấp (dep: T10)
+Mục tiêu: Chốt chuẩn xuất 2 loại netlist từ Xschem (pre-layout đầy đủ ad/as/pd/ps/nrd/nrs vs LVS lvs_netlist=1), kiểm chứng schematic/cell/cell_inv.sym gọi được làm component con trong một schematic phân cấp, đo đầy đủ thông số cell_inv (vout_low, vout_high, tphl, tplh, tpd, tr 10%→90%, tf 90%→10%) với ad/as/pd/ps/nrd/nrs đầy đủ tại CL=10 fF, VDD=1.8 V, corner tt, và chốt verification/lvs/cell_inv_sch.spice sẵn sàng cho T31.
+Đầu vào: schematic/cell/cell_inv.sch, schematic/cell/cell_inv.sym, sim/tb/tb_inv.spice (từ T10), DECISIONS.md, scripts/run_eda.sh.
+Hành động yêu cầu:
+Ràng buộc: Chạy mọi lệnh EDA qua ./scripts/run_eda.sh kèm timeout (timeout 30–60 cho Xschem/Git; timeout 120 cho Ngspice). Không sửa PDK, không sudo, giữ sky130.lib.spice tt. Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T11_cell_inv.log.
+Xác định chuẩn xuất netlist pre-layout (giữ ad/as/pd/ps/nrd/nrs + có .subckt không bị comment):
+Kiểm tra trong /foss/tools/xschem/share/xschem/xschem.tcl các biến liên quan lvs_netlist / top_subckt / spice_top_subckt (chỉ đọc, grep).
+Xuất LVS netlist: verification/lvs/cell_inv_sch.spice bằng --tcl "set lvs_netlist 1".
+Xuất Pre-layout netlist: sim/pre_layout/cell_inv.spice bằng cờ Xschem giữ format đầy đủ (ad/as/pd/ps/nrd/nrs) và có .subckt cell_inv A Y VDD GND ... .ends hợp lệ (nếu Xschem không có biến tách riêng với lvs_netlist, kiểm chứng qua schematic cha ở bước 2 rồi ghi rõ cơ chế vào log).
+Kiểm chứng symbol phân cấp (schematic/cell/cell_inv.sym):
+Tạo schematic kiểm tra phân cấp tối thiểu sim/tb/tb_inv_hier.sch chỉ đặt 1 instance cell_inv.sym nối 4 chân A, Y, VDD, GND.
+Chạy Xschem headless xuất netlist từ sim/tb/tb_inv_hier.sch ra sim/pre_layout/tb_inv_hier_check.spice (không bật lvs_netlist=1) để chứng minh cell_inv.sym liên kết đúng với cell_inv.sch, thứ tự 4 chân khớp 100%, và tự sinh khối .subckt cell_inv ... có đủ ad/as/pd/ps/nrd/nrs!
+Mô phỏng hoàn thiện cell_inv trên Ngspice (corner tt, VDD=1.8 V, CL=10 fF):
+Cập nhật sim/tb/tb_inv.spice dùng sim/pre_layout/cell_inv.spice (bản đầy đủ ad/as/pd/ps/nrd/nrs), bổ sung .meas tran cho:
+Bảng chân trị đủ 2 trạng thái (A=0 → Y=1, A=1 → Y=0)
+tphl, tplh tại 0.9 V (50% VDD), kèm tpd = param('(tphl+tplh)/2')
+tr (10%→90% VDD: 0.18 V → 1.62 V) và tf (90%→10% VDD: 1.62 V → 0.18 V)
+Chạy: timeout 120 ./scripts/run_eda.sh 'ngspice -b -o logs/T11_ngspice.log sim/tb/tb_inv.spice'.
+Cập nhật tài liệu & Git:
+Ghi nhận chuẩn lệnh xuất netlist (pre-layout vs LVS) vào STATE.md để tái sử dụng đồng nhất cho T12–T18.
+Viết reports/RR_T11.md (trích dẫn nguyên văn cell_inv.spice, cell_inv_sch.spice, logs/T11_ngspice.log, số liệu + file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T10 → [x], T11 → [R]), CHANGELOG.md, gắn tag pass-T10, và commit "T11: hoan thien cell_inv symbol va chuan hoa netlist pre-layout/LVS".
+Đầu ra bắt buộc (đường dẫn file):
+schematic/cell/cell_inv.sch, schematic/cell/cell_inv.sym (bản hoàn thiện)
+sim/tb/tb_inv_hier.sch, sim/pre_layout/tb_inv_hier_check.spice
+sim/pre_layout/cell_inv.spice (pre-layout đủ ad/as/pd/ps/nrd/nrs)
+verification/lvs/cell_inv_sch.spice (LVS netlist)
+sim/tb/tb_inv.spice
+logs/T11_cell_inv.log, logs/T11_ngspice.log
+reports/RR_T11.md
+Tiêu chí PASS (đo được):
+sim/pre_layout/tb_inv_hier_check.spice xuất từ sim/tb/tb_inv_hier.sch (EXIT_CODE: 0) chứng minh cell_inv.sym kết nối đúng 4 chân (A, Y, VDD, GND) tới cell_inv.sch và sinh khối .subckt cell_inv có đủ ad/as/pd/ps/nrd/nrs.
+Có đủ 2 netlist: sim/pre_layout/cell_inv.spice (có ad/as/pd/ps/nrd/nrs) và verification/lvs/cell_inv_sch.spice (lvs_netlist=1, sẵn sàng cho LVS).
+Ngspice chạy sim/tb/tb_inv.spice trả EXIT_CODE: 0, bảng chân trị khớp 100% (vout_low < 0.1 V, vout_high > 1.7 V), logs/T11_ngspice.log có đủ 5 số đo dương: tphl, tplh, tpd, tr, tf (kèm cặp trig/targ).
+Chuẩn xuất netlist đã ghi vào STATE.md; TASKS.md (T10 → [x], T11 → [R]), CHANGELOG.md, reports/RR_T11.md khớp 100% log và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
+[XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
+```

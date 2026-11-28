@@ -35,6 +35,7 @@ DOCKER_ARGS=(
     -e SPICE_USERINIT_DIR=/foss/pdks/sky130A/libs.tech/ngspice
     -e SPICE_SCRIPTS=/foss/pdks/sky130A/libs.tech/ngspice
     -e KLAYOUT_PATH=/foss/pdks/sky130A/libs.tech/klayout
+    -e XSCHEM_USER_LIBRARY_PATH=/foss/designs/schematic:/foss/designs
 )
 
 if [ "$GUI_MODE" -eq 1 ]; then
@@ -64,6 +65,7 @@ export STD_CELL_LIBRARY=sky130_fd_sc_hd
 export SPICE_USERINIT_DIR="$PDKPATH/libs.tech/ngspice"
 export SPICE_SCRIPTS="$PDKPATH/libs.tech/ngspice"
 export KLAYOUT_PATH="$PDKPATH/libs.tech/klayout"
+export XSCHEM_USER_LIBRARY_PATH="/foss/designs/schematic:/foss/designs"
 '
 
 if [ "$#" -eq 1 ]; then

@@ -1,20 +1,18 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T10 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
-- Bước vừa xong: Hoàn tất `schematic/cell/cell_inv.sch`, `schematic/cell/cell_inv.sym`, xuất `sim/pre_layout/cell_inv.spice`, chạy Ngspice (`vout_low=1.21543e-06 V`, `vout_high=1.80000e+00 V`, `tphl=77.3389 ps`, `tplh=89.8878 ps`), vẽ `reports/t10_inv_waveform.png`, viết `reports/RR_T10.md`, cập nhật `TASKS.md` (`T10 → [R]`) & `CHANGELOG.md` và chuẩn bị commit `T10`
-- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T10` (gắn tag `pass-T10`) và phát hành Task Card `T11`
-- File đang dở: (không — `T10` `READY_FOR_REVIEW`)
+- Task hiện tại: T11 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
+- Bước vừa xong: Hoàn tất `T11`: chuẩn hóa 2 đường xuất netlist (`set top_is_subckt 1` → `sim/pre_layout/cell_inv.spice` đủ `ad/as/pd/ps/nrd/nrs`, `set lvs_netlist 1` → `verification/lvs/cell_inv_sch.spice`), kiểm chứng phân cấp `sim/tb/tb_inv_hier.sch` → `sim/pre_layout/tb_inv_hier_check.spice`, đo đủ `vout_low=1.21631e-06 V`, `vout_high=1.80000e+00 V`, `tphl=79.3875 ps`, `tplh=92.2868 ps`, `tpd=85.8372 ps`, `tr=145.768 ps`, `tf=99.6689 ps`, viết `reports/RR_T11.md`, cập nhật docs & chuẩn bị commit `T11`
+- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T11` (gắn tag `pass-T11`) và phát hành Task Card `T12` (`cell_nand2`)
+- File đang dở: (không — `T11` `READY_FOR_REVIEW`)
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Ghi Task Card `T10` vào `INBOX.md` (`[Sat Nov 28 22:46:24 +07 2026]`) và tách checklist `TASKS.md`
-- [x] Tạo `schematic/cell/cell_inv.sch` (transistor `pfet_01v8` W=0.84/L=0.15, `nfet_01v8` W=0.42/L=0.15, 4 chân `A`, `Y`, `VDD`, `GND`)
-- [x] Tạo `schematic/cell/cell_inv.sym` (`type=subcircuit`, 4 chân `A`, `Y`, `VDD`, `GND`)
-- [x] Xuất `sim/pre_layout/cell_inv.spice` từ Xschem và kiểm tra `.subckt cell_inv` / `.ends` không bị comment `**`
-- [x] Tạo `sim/tb/tb_inv.spice` và chạy Ngspice (`tt`, `CL=10 fF`, `.meas`, `wrdata sim/pre_layout/tb_inv_wave.dat`)
-- [x] Vẽ `reports/t10_inv_waveform.png` bằng Python (`matplotlib`) trong container
-- [x] Viết `reports/RR_T10.md`, cập nhật `TASKS.md` (`T10 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T10: schematic symbol cell_inv va mo phong transient"`
+- [x] Ghi `T10 PASS` (tag `pass-T10`) + Task Card `T11` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
+- [x] Grep `xschem.tcl` tìm biến `top_subckt`/`spice_top_subckt`/`lvs_netlist` và xuất 2 netlist (`sim/pre_layout/cell_inv.spice` đủ `ad/as/pd/ps/nrd/nrs`, `verification/lvs/cell_inv_sch.spice` `lvs_netlist=1`)
+- [x] Tạo `sim/tb/tb_inv_hier.sch` kiểm chứng `cell_inv.sym` phân cấp → `sim/pre_layout/tb_inv_hier_check.spice`
+- [x] Cập nhật `sim/tb/tb_inv.spice` & chạy Ngspice `tt` đo chân trị + `tphl`, `tplh`, `tpd`, `tr`, `tf` → `logs/T11_ngspice.log`
+- [x] Ghi chuẩn xuất netlist vào `STATE.md`, viết `reports/RR_T11.md`, cập nhật `TASKS.md` (`T11 → [R]`), `CHANGELOG.md`, commit `"T11: hoan thien cell_inv symbol va chuan hoa netlist pre-layout/LVS"`
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)
@@ -30,9 +28,11 @@
 - 4 file `sky130A` trong container: `/foss/pdks/sky130A/libs.tech/xschem/xschemrc` (`32534` B), `.../magic/sky130A.magicrc` (`2494` B), `.../netgen/sky130A_setup.tcl` (`19891` B), `.../ngspice/sky130.lib.spice` (`16541` B, corner `tt`/`ff`/`ss`)
 - Tiền đề WSLg (host WSL2): `DISPLAY=:0`, `WAYLAND_DISPLAY=wayland-0`, `WSL_DISTRO_NAME=Ubuntu`, `XDG_RUNTIME_DIR=/run/user/1000/`, `/tmp/.X11-unix/X0` và `/mnt/wslg` tồn tại — **đã kiểm chứng GUI hoạt động trực tiếp qua WSLg ở T02**
 - Lệnh mở xschem (GUI): `./scripts/run_eda.sh --gui 'xschem --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" <file.sch>'`
+- Lệnh xuất netlist Pre-layout (`.subckt` đầy đủ `ad/as/pd/ps/nrd/nrs`): `./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set top_is_subckt 1" -o sim/pre_layout -N <cell>.spice schematic/.../<cell>.sch'`
+- Lệnh xuất netlist LVS (`lvs_netlist=1`, bỏ `ad/as/pd/ps/nrd/nrs`): `./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set lvs_netlist 1" -o verification/lvs -N <cell>_sch.spice schematic/.../<cell>.sch'`
 - Lệnh mở magic (GUI): `./scripts/run_eda.sh --gui 'magic -d XR -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" <file.mag>'` *(bấm phím `v` hoặc gõ `view` trong `tkcon` để zoom vừa cell)*
 - Lệnh mở magic (non-GUI / batch): `./scripts/run_eda.sh 'magic -dnull -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" <script.tcl> < /dev/null'`
 - Lệnh chạy ngspice: `./scripts/run_eda.sh 'ngspice -b -o <log> <tb>'`
 
 ## Cập nhật lần cuối
-Sat Nov 28 22:51:26 +07 2026
+Sat Nov 28 23:17:06 +07 2026

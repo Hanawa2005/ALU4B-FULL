@@ -1,4 +1,4 @@
-* T10 Testbench: cell_inv transient & propagation delay (sky130A corner tt)
+* T11 Testbench: cell_inv full characterization (sky130A corner tt, pre-layout with ad/as/pd/ps/nrd/nrs)
 * Ref params (DECISIONS.md): VDD=1.8 V, CL=10 fF, tr=tf=100 ps, hold=20 ns
 
 .include "../pre_layout/cell_inv.spice"
@@ -10,7 +10,7 @@ Vdd VDD 0 1.8
 * Input waveform: 0 -> 1.8 V at 5 ns, tr=tf=100 ps, 20 ns high, 40 ns period
 Vin A 0 PULSE(0 1.8 5n 100p 100p 20n 40n)
 
-* DUT: subcircuit exported from schematic/cell/cell_inv.sch
+* DUT: subcircuit exported from schematic/cell/cell_inv.sch with top_is_subckt=1
 X1 A Y VDD 0 cell_inv
 
 * Load capacitance
@@ -19,12 +19,15 @@ Cload Y 0 10f
 * Transient simulation
 .tran 10p 50n
 
-* Steady-state & 50% VDD (0.9 V) propagation delay measurements
+* Truth table steady-state checks & 50% VDD (0.9 V) delays + 10%/90% transition times
 .meas tran vout_high_init FIND v(Y) AT=4n
 .meas tran vout_low       FIND v(Y) AT=24n
 .meas tran vout_high      FIND v(Y) AT=44n
-.meas tran tphl TRIG v(A) VAL=0.9 RISE=1 TARG v(Y) VAL=0.9 FALL=1
-.meas tran tplh TRIG v(A) VAL=0.9 FALL=1 TARG v(Y) VAL=0.9 RISE=1
+.meas tran tphl TRIG v(A) VAL=0.9  RISE=1 TARG v(Y) VAL=0.9  FALL=1
+.meas tran tplh TRIG v(A) VAL=0.9  FALL=1 TARG v(Y) VAL=0.9  RISE=1
+.meas tran tpd  PARAM='(tphl+tplh)/2'
+.meas tran tr   TRIG v(Y) VAL=0.18 RISE=1 TARG v(Y) VAL=1.62 RISE=1
+.meas tran tf   TRIG v(Y) VAL=1.62 FALL=1 TARG v(Y) VAL=0.18 FALL=1
 
 .control
 run

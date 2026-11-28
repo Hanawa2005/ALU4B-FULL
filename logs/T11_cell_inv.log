@@ -1,0 +1,314 @@
+=== T11 START Sat Nov 28 23:13:42 +07 2026 ===
+CMD: timeout 30 ./scripts/run_eda.sh 'grep -n -E "lvs_netlist|top_subckt|spice_top_subckt" /foss/tools/xschem/share/xschem/xschem.tcl; echo "--- netlist_options.sym ---"; cat /foss/tools/xschem/share/xschem/xschem_library/devices/netlist_options.sym'
+9704: local_netlist_dir lvs_ignore lvs_netlist measure_text netlist_dir netlist_show netlist_type
+10794:  -selectcolor $selectcolor -variable lvs_netlist
+11331:set_ne lvs_netlist 0
+--- netlist_options.sym ---
+v {xschem version=3.4.4 file_version=1.2
+*
+* This file is part of XSCHEM,
+* a schematic capture and Spice/Vhdl/Verilog netlisting tool for circuit
+* simulation.
+* Copyright (C) 1998-2024 Stefan Frederik Schippers
+*
+* This program is free software; you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation; either version 2 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+}
+G {}
+K {type=netlist_options
+template="
+bus_replacement_char="[]"
+lvs_netlist=false
+spiceprefix=true
+hiersep=.
+"
+}
+V {}
+S {}
+E {}
+L 4 -0 -10 355 -10 {}
+T {NETLIST_OPTIONS} 5 -25 0 0 0.3 0.3 {}
+T {@prop_ptr} 45 5 0 0 0.3 0.3 {layer=8}
+EXIT_CODE: 0
+CMD: timeout 30 ./scripts/run_eda.sh 'sed -n "9690,9725p" /foss/tools/xschem/share/xschem/xschem.tcl; echo "---"; sed -n "1950,2005p" /foss/tools/xschem/share/doc/xschem/xschem_man/developer_info.html; echo "---"; grep -n -i "subckt" /foss/tools/xschem/share/xschem/xschem.tcl | head -n 25'
+ custom_label_prefix custom_token dark_colors dark_colorscheme dark_gui_colorscheme
+ dim_bg dim_value disable_unique_names do_all_inst draw_crosshair draw_grid draw_grid_axes
+ draw_window edit_prop_pos edit_prop_size edit_symbol_prop_new_sel editprop_sympath
+ en_hilight_conn_inst enable_dim_bg enable_stretch env(PDK) env(PDK_ROOT)
+ enter_text_default_geometry erc_open_net_is_error erc_shorted_output_is_error ev_precision
+ file_chooser(regex) file_chooser(action) file_chooser(dirs)
+ filetmp
+ fix_broken_tiled_fill flat_netlist fullscreen gaw_fd gaw_tcp_address graph_autoload graph_bus
+ graph_change_done graph_dialog_default_geometry graph_digital graph_legend graph_linewidth_mult
+ graph_logx graph_logy graph_private_cursor graph_rainbow graph_schname graph_sel_color
+ graph_sel_wave graph_selected graph_sort graph_unlocked graph_use_ctrl_key 
+ graph_vlegend hide_empty_graphs
+ hide_symbols incr_hilight incremental_select infix_interface infowindow_text intuitive_interface
+ keep_symbols launcher_default_program light_colors line_width live_cursor2_backannotate
+ local_netlist_dir lvs_ignore lvs_netlist measure_text netlist_dir netlist_show netlist_type
+ new_file_browser_depth new_file_browser_ext
+ no_ask_save no_ask_simulate no_change_attrs nolist_libs noprint_libs only_probes
+ orthogonal_wiring path pathlist persistent_command preserve_unchanged_attrs prev_symbol ps_colors
+ ps_paper_size rainbow_colors rotated_text search_case search_exact
+ search_found search_schematic search_select search_value select_touch
+ show_hidden_texts show_infowindow show_infowindow_after_netlist simconf_default_geometry
+ simconf_vpos simulate_bg snap_cursor snap_cursor_size spiceprefix split_files svg_colors
+ svg_font_name sym_txt symbol symbol_width tabstop tclcmd_txt tclstop
+ tctx::colors tctx::delay_flag tctx::hsize tctx::recentfile
+ tctx::selected_mode tctx::old_selected_mode tctx::old_selected_tok tctx::selected_tok
+ tctx::rcode tctx::vsize tctx::tctx::retval tctx::retval_orig
+ tclcmd_default_geometry text_line_default_geometry text_replace_selection text_tabs_setting
+ textwindow_fileid textwindow_filename textwindow_w toolbar_horiz toolbar_list toolbar_visible
+ top_is_subckt transparent_svg undo_type unselect_partial_sel_wires uppercase_subckt
+ use_cursor_for_selection use_lab_wire use_label_prefix use_tclreadline user_wants_copy_cell
+ verilog_2001 verilog_bitblast
+ viewdata_fileid viewdata_filename viewdata_w xschem_libs xschem_listen_port zoom_full_center
+}
+
+## list of global arrays to save/restore on context switching
+## will be saved as tctx::.drw_dircolor, tctx::.x1.drw_dircolor and so on
+---
+   hide_symbols 0
+   incr_hilight 1
+
+   # text saved into the ERC informational dialog box.
+   # netlist warnings and errors are shown here.
+   infowindow_text 
+
+   initial_geometry {900x600}
+   launcher_default_program {xdg-open}
+   light_colors {
+     "#ffffff" "#0044ee" "#aaaaaa" "#222222" "#229900" "#bb2200" "#00ccee" "#ff0000"
+     "#888800" "#00aaaa" "#880088" "#00ff00" "#0000cc" "#666600" "#557755" "#aa2222"
+     "#7ccc40" "#00ffcc" "#ce0097" "#d2d46b" "#ef6158" "#fdb200"}
+   light_colors_save
+   line_width 0
+   live_cursor2_backannotate 0
+
+   # if set use &lt;sch_dir&gt;/simulation for netlist and sims
+   local_netlist_dir 0
+
+   lvs_ignore 0
+   lvs_netlist 0
+   measure_text "y=\nx="
+   menu_debug_var 0
+   myload_files2 {}
+   myload_globfilter {*}
+   myload_index1 0
+   netlist_dir "$USER_CONF_DIR/simulations"
+   netlist_show 0
+   netlist_type spice
+   nocairo_font_xscale .85
+   nocairo_font_yscale .88
+   nocairo_vert_correct 0
+   no_change_attrs 0
+   nolist_libs {}
+   noprint_libs {}
+   only_probes 0  ; # 20110112
+   OS
+   persistent_command 0
+   preserve_unchanged_attrs 0
+   rainbow_colors 0
+   search_schematic 0
+   show_hidden_texts 0
+   show_infowindow 0 
+   show_infowindow_after_netlist 0
+   show_pin_net_names 0
+   spiceprefix 1
+   split_files 0
+   svg_font_name {Sans-Serif}
+   symbol_width 150
+   sym_txt 1
+   tabbed_interface 0
+   tcl_files {}
+   tclstop 0
+   terminal xterm
+   text_line_default_geometry 80x12
+---
+947:    # get 1st line with a matching .subckt. This is our subcircuit definition, get the pin order
+948:    if {[string tolower [lindex $line 0]] eq {.subckt}  &&
+970:  # return pinlist as found in the .subckt line or empty string if not found
+972:    puts "has_included_subcircuit: $symname: no matching .subckt found in spice_sym_def. Ignore"
+974:      alert_ "has_included_subcircuit: $symname: no matching .subckt found in spice_sym_def. Ignore"
+2257:proc traversal {{only_subckts 1} {all_hierarchy 1}} {
+2259:  set traversal(only_subckts) $only_subckts
+2285:  hier_traversal 0 $only_subckts $all_hierarchy
+2317:proc hier_traversal {{level 0} {only_subckts 0} {all_hierarchy 1}} {
+2346:    if {$only_subckts && ($type ne {subcircuit})} { continue }
+2396:        traversal $traversal(only_subckts) $traversal(all_hierarchy)
+2410:        set dp [hier_traversal $level $only_subckts 1]
+9718: top_is_subckt transparent_svg undo_type unselect_partial_sel_wires uppercase_subckt
+10793:  $topwin.menubar.simulation.lvs add checkbutton -label "LVS netlist + Top level is a .subckt" \
+10795:  $topwin.menubar.simulation.lvs add checkbutton -label "Upper case .SUBCKT and .ENDS" \
+10796:  -selectcolor $selectcolor -variable uppercase_subckt
+10797:  $topwin.menubar.simulation.lvs add checkbutton -label "Top level is a .subckt" \
+10798:  -selectcolor $selectcolor -variable top_is_subckt
+11332:set_ne top_is_subckt 0
+11333:set_ne uppercase_subckt 0
+EXIT_CODE: 0
+=== EXPORT LVS NETLIST Sat Nov 28 23:14:06 +07 2026 ===
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set lvs_netlist 1" -o verification/lvs -N cell_inv_sch.spice schematic/cell/cell_inv.sch'
+EXIT_CODE: 0
+** sch_path: /foss/designs/schematic/cell/cell_inv.sch
+.subckt cell_inv A Y VDD GND
+*.PININFO VDD:B A:I Y:O GND:B
+XMp Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMn Y A GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+.ends
+=== EXPORT PRE-LAYOUT NETLIST (top_is_subckt=1) Sat Nov 28 23:14:07 +07 2026 ===
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set top_is_subckt 1" -o sim/pre_layout -N cell_inv.spice schematic/cell/cell_inv.sch'
+EXIT_CODE: 0
+** sch_path: /foss/designs/schematic/cell/cell_inv.sch
+.subckt cell_inv A Y VDD GND
+*.PININFO VDD:B A:I Y:O GND:B
+XMp Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMn Y A GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+.ends
+=== CHECK XSCHEM_LIBRARY_PATH ===
+CMD: timeout 30 ./scripts/run_eda.sh 'grep -n "XSCHEM_LIBRARY_PATH" "$PDKPATH/libs.tech/xschem/xschemrc"'
+15:#### XSCHEM SYSTEM-WIDE DESIGN LIBRARY PATHS: XSCHEM_LIBRARY_PATH
+17:#### If unset xschem starts with XSCHEM_LIBRARY_PATH set to the default, typically:
+29:set XSCHEM_LIBRARY_PATH {}
+31:append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library/devices
+32:append XSCHEM_LIBRARY_PATH :${XSCHEM_SHAREDIR}/xschem_library
+34:append XSCHEM_LIBRARY_PATH :[file dirname [file normalize [info script]]]
+36:append XSCHEM_LIBRARY_PATH :$USER_CONF_DIR/xschem_library 
+56:#### XSCHEM_LIBRARY_PATH directories. Default: empty
+415:#### XSCHEM_LIBRARY_PATH paths. Default: empty
+435:#### XSCHEM_LIBRARY_PATH paths. Default: empty
+803:    append XSCHEM_LIBRARY_PATH :$env(XSCHEM_USER_LIBRARY_PATH)
+EXIT_CODE: 0
+=== HIERARCHICAL SYMBOL CHECK (tb_inv_hier.sch -> tb_inv_hier_check.spice) Sat Nov 28 23:14:33 +07 2026 ===
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" -o sim/pre_layout -N tb_inv_hier_check.spice sim/tb/tb_inv_hier.sch'
+EXIT_CODE: 10
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 174 Nov 28 23:14 sim/pre_layout/tb_inv_hier_check.spice
+** sch_path: /foss/designs/sim/tb/tb_inv_hier.sch
+**.subckt tb_inv_hier A Y VDD GND
+*.ipin A
+*.opin Y
+*.iopin VDD
+*.iopin GND
+*  X1 -  cell_inv  IS MISSING !!!!
+**.ends
+.end
+CMD: timeout 30 ./scripts/run_eda.sh 'sed -n "785,825p" "$PDKPATH/libs.tech/xschem/xschemrc"; echo "--- sample hier sch ---"; grep -m 5 "^C {" /foss/pdks/sky130A/libs.tech/xschem/mips_cpu/*.sch | head -n 10'
+    }
+
+  }
+}
+
+# execute menupdk after any new window creation.
+set user_startup_commands {
+  menupdk
+}
+
+# open_pdks specific:
+# Set variables after ${PDK_ROOT} is known
+# This overrides some of the variables set above.
+
+set XSCHEM_START_WINDOW ${PDK_ROOT}/${PDK}/libs.tech/xschem/sky130_tests/top.sch
+
+# allow a user-specific path add-on (https://github.com/iic-jku/iic-osic-tools/issues/7)
+if { [info exists ::env(XSCHEM_USER_LIBRARY_PATH) ] } {
+    append XSCHEM_LIBRARY_PATH :$env(XSCHEM_USER_LIBRARY_PATH)
+}
+--- sample hier sch ---
+/foss/pdks/sky130A/libs.tech/xschem/mips_cpu/aludec.sch:C {devices/ipin.sym} 140 -110 0 0 {name=p1 lab=instr[31:0]}
+/foss/pdks/sky130A/libs.tech/xschem/mips_cpu/aludec.sch:C {devices/opin.sym} 380 -110 0 0 {name=p4 lab=alucontrol[2:0] verilog_type=reg}
+/foss/pdks/sky130A/libs.tech/xschem/mips_cpu/aludec.sch:C {devices/title.sym} 160 -30 0 0 {name=l1 author="Stefan Schippers"}
+/foss/pdks/sky130A/libs.tech/xschem/mips_cpu/aludec.sch:C {devices/architecture.sym} 20 -540 0 0 { nothing here, use global schematic properties }
+/foss/pdks/sky130A/libs.tech/xschem/mips_cpu/aludec.sch:C {devices/noconn.sym} 380 -110 0 0 {name=l5}
+/foss/pdks/sky130A/libs.tech/xschem/mips_cpu/alu.sch:C {devices/ipin.sym} 140 -150 0 0 {name=p1 lab=a_in[31:0]}
+/foss/pdks/sky130A/libs.tech/xschem/mips_cpu/alu.sch:C {devices/opin.sym} 410 -140 0 0 {name=p4 lab=zero}
+/foss/pdks/sky130A/libs.tech/xschem/mips_cpu/alu.sch:C {devices/title.sym} 160 -30 0 0 {name=l1 author="Stefan Schippers"}
+/foss/pdks/sky130A/libs.tech/xschem/mips_cpu/alu.sch:C {devices/architecture.sym} 10 -620 0 0 { nothing here, use global schematic properties }
+/foss/pdks/sky130A/libs.tech/xschem/mips_cpu/alu.sch:C {devices/ipin.sym} 140 -120 0 0 {name=p2 lab=b_in[31:0]}
+EXIT_CODE: 0
+=== HIERARCHICAL SYMBOL CHECK RETRY (WITH XSCHEM_USER_LIBRARY_PATH) Sat Nov 28 23:15:09 +07 2026 ===
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" -o sim/pre_layout -N tb_inv_hier_check.spice sim/tb/tb_inv_hier.sch'
+EXIT_CODE: 0
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 729 Nov 28 23:15 sim/pre_layout/tb_inv_hier_check.spice
+** sch_path: /foss/designs/sim/tb/tb_inv_hier.sch
+**.subckt tb_inv_hier A Y VDD GND
+*.ipin A
+*.opin Y
+*.iopin VDD
+*.iopin GND
+X1 A Y VDD GND cell_inv
+**.ends
+
+* expanding   symbol:  cell/cell_inv.sym # of pins=4
+** sym_path: /foss/designs/schematic/cell/cell_inv.sym
+** sch_path: /foss/designs/schematic/cell/cell_inv.sch
+.subckt cell_inv A Y VDD GND
+*.iopin VDD
+*.ipin A
+*.opin Y
+*.iopin GND
+XMp Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMn Y A GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+.ends
+
+.end
+=== NGSPICE T11 FULL CELL_INV Sat Nov 28 23:15:34 +07 2026 ===
+CMD: timeout 120 ./scripts/run_eda.sh 'ngspice -b -o logs/T11_ngspice.log sim/tb/tb_inv.spice'
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: logs/T11_ngspice.log
+
+EXIT_CODE: 0
+--- cat logs/T11_ngspice.log ---
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: * t11 testbench: cell_inv full characterization (sky130a corner tt, pre-layout with ad/as/pd/ps/nrd/nrs)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 5026
+
+  Measurements for Transient Analysis
+
+vout_high_init      =  1.80000e+00
+vout_low            =  1.21631e-06
+vout_high           =  1.80000e+00
+tphl                =  7.93875e-11 targ=  5.12939e-09 trig=  5.05000e-09
+tplh                =  9.22868e-11 targ=  2.52423e-08 trig=  2.51500e-08
+tpd                 =  8.58372e-11
+tr                  =  1.45768e-10 targ=  2.53325e-08 trig=  2.51867e-08
+tf                  =  9.96689e-11 targ=  5.18402e-09 trig=  5.08435e-09
+
+ngspice-46 done
+=== GIT COMMIT T11 Sat Nov 28 23:17:21 +07 2026 ===

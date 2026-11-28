@@ -40,7 +40,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
   - PASS: đã được Gemini phán quyết PASS (`pass-T02`); giai đoạn P0 (`T00–T02`) hoàn tất
 
 ## P1 – Schematic + symbol (mức transistor)
-- [R] T10 Smoke test luồng: inverter + sim transient chạy được (xschem → ngspice) *(nguồn: INBOX.md `[Sat Nov 28 22:46:24 +07 2026]`)*
+- [x] T10 Smoke test luồng: inverter + sim transient chạy được (xschem → ngspice) *(PASS bởi Gemini `[Sat Nov 28 23:12:56 +07 2026]`, tag `pass-T10` trên commit `f0af021`, xem `reports/RR_T10.md`)*
   - Đầu ra: `schematic/cell/cell_inv.sch`, `schematic/cell/cell_inv.sym`, `sim/pre_layout/cell_inv.spice`, `sim/tb/tb_inv.spice`, `sim/pre_layout/tb_inv_wave.dat`, `reports/t10_inv_waveform.png`, `logs/T10_inv.log`, `logs/T10_ngspice.log`, `reports/RR_T10.md`
   - Checklist thực thi (tách từ Task Card T10):
     - [x] Bước 1: Tạo `schematic/cell/cell_inv.sch` (PMOS `sky130_fd_pr/pfet_01v8.sym` W=0.84 L=0.15 nf=1 mult=1 body→VDD; NMOS `sky130_fd_pr/nfet_01v8.sym` W=0.42 L=0.15 nf=1 mult=1 body→GND; chân `A`, `Y`, `VDD`, `GND`)
@@ -48,9 +48,16 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Xuất netlist `sim/pre_layout/cell_inv.spice` bằng `xschem -n -s -q -x` qua `./scripts/run_eda.sh`; kiểm tra `.subckt cell_inv ...` và `.ends` không bị comment `**` (kiểm tra biến `lvs_netlist` trong `xschemrc`)
     - [x] Bước 4: Tạo `sim/tb/tb_inv.spice` (`.include "../pre_layout/cell_inv.spice"`, `.lib .../sky130.lib.spice tt`, `VDD=1.8 V`, `CL=10 fF`, `PULSE(0 1.8 5n 100p 100p 20n 40n)`, `.tran 10p 50n`, `.meas tran`, `wrdata sim/pre_layout/tb_inv_wave.dat v(A) v(Y)`) và chạy `ngspice -b -o logs/T10_ngspice.log sim/tb/tb_inv.spice`
     - [x] Bước 5: Vẽ waveform PNG `reports/t10_inv_waveform.png` bằng Python (`matplotlib`) trong container (trục ns/V, đường ngưỡng 0.9 V)
-    - [x] Bước 6: Viết `reports/RR_T10.md`, cập nhật `TASKS.md` (`T10 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T10: schematic symbol cell_inv va mo phong transient"`
-  - PASS: mô phỏng chạy exit 0; Vout đảo đúng Vin (`vout_low < 0.1 V`, `vout_high > 1.7 V`); `tphl`/`tplh` dương tại 0.9 V; không lỗi model/convergence
-- [ ] T11 cell_inv (hoàn thiện + symbol)         dep: T10
+    - [x] Bước 6: Viết `reports/RR_T10.md`, cập nhật `TASKS.md` (`T10 → [x]`), `STATE.md`, `CHANGELOG.md`, commit `"T10: schematic symbol cell_inv va mo phong transient"`, gắn tag `pass-T10`
+  - PASS: đã được Gemini phán quyết PASS (`pass-T10`)
+- [R] T11 cell_inv (hoàn thiện + symbol)         dep: T10 *(nguồn: INBOX.md `[Sat Nov 28 23:12:56 +07 2026]`)*
+  - Đầu ra: `schematic/cell/cell_inv.sch`, `schematic/cell/cell_inv.sym`, `sim/tb/tb_inv_hier.sch`, `sim/pre_layout/tb_inv_hier_check.spice`, `sim/pre_layout/cell_inv.spice` (đủ `ad/as/pd/ps/nrd/nrs`), `verification/lvs/cell_inv_sch.spice` (`lvs_netlist=1`), `sim/tb/tb_inv.spice`, `logs/T11_cell_inv.log`, `logs/T11_ngspice.log`, `reports/RR_T11.md`
+  - Checklist thực thi (tách từ Task Card T11):
+    - [x] Bước 1a: Grep trong `/foss/tools/xschem/share/xschem/xschem.tcl` các biến liên quan `lvs_netlist` / `top_subckt` / `spice_top_subckt` để tìm cờ xuất `.subckt` không comment mà giữ đủ `ad/as/pd/ps/nrd/nrs`
+    - [x] Bước 1b: Xuất LVS netlist `verification/lvs/cell_inv_sch.spice` với `--tcl "set lvs_netlist 1"` và xuất Pre-layout netlist `sim/pre_layout/cell_inv.spice` đủ `ad/as/pd/ps/nrd/nrs` + `.subckt cell_inv A Y VDD GND ... .ends` hợp lệ
+    - [x] Bước 2: Tạo `sim/tb/tb_inv_hier.sch` gọi 1 instance `cell_inv.sym` (nối 4 chân `A`, `Y`, `VDD`, `GND`), xuất `sim/pre_layout/tb_inv_hier_check.spice` (không bật `lvs_netlist=1`) để kiểm chứng liên kết `cell_inv.sym` → `cell_inv.sch` và khối `.subckt cell_inv` đủ `ad/as/pd/ps/nrd/nrs`
+    - [x] Bước 3: Cập nhật `sim/tb/tb_inv.spice` dùng `sim/pre_layout/cell_inv.spice` (đủ `ad/as/pd/ps/nrd/nrs`), bổ sung `.meas tran` cho 2 trạng thái (`vout_high_init`/`vout_high`, `vout_low`), `tphl`, `tplh` tại `0.9 V`, `tpd = param('(tphl+tplh)/2')`, `tr` (`0.18 V → 1.62 V`), `tf` (`1.62 V → 0.18 V`), và chạy `ngspice -b -o logs/T11_ngspice.log sim/tb/tb_inv.spice`
+    - [x] Bước 4: Ghi chuẩn lệnh xuất netlist (pre-layout vs LVS) vào `STATE.md`, viết `reports/RR_T11.md`, cập nhật `TASKS.md` (`T10 → [x]`, `T11 → [R]`), `CHANGELOG.md`, gắn tag `pass-T10`, và commit `"T11: hoan thien cell_inv symbol va chuan hoa netlist pre-layout/LVS"`
 - [ ] T12 cell_nand2 + test chức năng bảng chân trị   dep: T11
 - [ ] T13 cell_nor2  + test chức năng             dep: T11
 - [ ] T14 cell_xor2  + test chức năng             dep: T12
