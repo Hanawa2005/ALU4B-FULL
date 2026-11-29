@@ -3,7 +3,7 @@
 - Task ID: T23
 - Trạng thái: READY_FOR_REVIEW
 - Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 13:46:17 +07 2026 – Sun Nov 29 13:52:17 +07 2026
-- Commit git: `PENDING_COMMIT` (`T23: hoi quy du 8 phep va mo hinh vang doc lap cho top_alu4`)
+- Commit git: `dcc5a5c7e445752038a26bf221ec1d3749297b15` (`T23: hoi quy du 8 phep va mo hinh vang doc lap cho top_alu4`)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T22 | PASS` + Task Card `T23` vào `INBOX.md`, gắn tag `pass-T22` trên commit `723daf013ce7407233e02c2f488a06aa12bfee3a`.
@@ -210,4 +210,26 @@ Không tự phán quyết PASS. Báo cáo trạng thái `READY_FOR_REVIEW` và c
 ## 8. Nhật ký Git & Bằng chứng xác minh
 - Tag `pass-T22` đã gắn trên commit `723daf013ce7407233e02c2f488a06aa12bfee3a`:
   `git tag -l "pass-*"` xác nhận có `pass-T22`.
-- Commit cho task T23: `PENDING_COMMIT`.
+- Commit cho task T23: `dcc5a5c7e445752038a26bf221ec1d3749297b15`.
+```text
+commit dcc5a5c7e445752038a26bf221ec1d3749297b15
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 13:54:22 2026 +0700
+
+    T23: hoi quy du 8 phep va mo hinh vang doc lap cho top_alu4
+
+ CHANGELOG.md                               |    1 +
+ INBOX.md                                   |   56 +
+ STATE.md                                   |   19 +-
+ TASKS.md                                   |   13 +-
+ logs/T23_ngspice.log                       |  139 +
+ logs/T23_regression.log                    |  112 +
+ reports/RR_T23.md                          |  213 +
+ reports/t23_regression_table.md            |   33 +
+ reports/t23_regression_waveform.png        |  Bin 0 -> 243748 bytes
+ scripts/plot_t23_regression.py             |  131 +
+ scripts/verify_t23_regression.py           |  240 +
+ sim/pre_layout/tb_alu4_regression_wave.dat | 9749 ++++++++++++++++++++++++++++
+ sim/tb/tb_alu4_regression.spice            |  184 +
+ 13 files changed, 10878 insertions(+), 12 deletions(-)
+```
