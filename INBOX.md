@@ -1173,3 +1173,61 @@ scripts/verify_t23_regression.py trả EXIT_CODE: 0, xác nhận khớp 100% (24
 reports/t23_regression_table.md, sim/pre_layout/tb_alu4_regression_wave.dat và reports/t23_regression_waveform.png đều tồn tại (> 0 B); đã gắn pass-T22, cập nhật TASKS.md (T22 → [x], T23 → [R]), STATE.md, CHANGELOG.md, reports/RR_T23.md và commit Git sạch.
 Nguồn tài liệu tham chiếu:
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) & [Ngspice User's Manual v46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)
+
+
+### [Sun Nov 29 14:22:27 +07 2026] Nguồn: USER (Phán quyết T23 + Task Card T24 từ Gemini) → đã chuyển thành T24
+```
+PHÁN QUYẾT — T23
+VERDICT | T23 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T23_regression.log (L1–18) & logs/T23_ngspice.log (L1–139): ngspice -b -o logs/T23_ngspice.log sim/tb/tb_alu4_regression.spice trả EXIT_CODE: 0, Using KLU as Direct Linear Solver, No. of Data Rows : 9749, đủ 120 phép đo .meas tran cho 24 vector phủ đủ cả 8 phép toán (ADD, SUB, AND, OR, XOR, NOT, SHL, SHR) trên sim/pre_layout/top_alu4.spice.
+[ĐO ĐƯỢC] logs/T23_regression.log (L19–107): python3 scripts/verify_t23_regression.py trả EXIT_CODE: 0, xác nhận khớp 100.00% (24/24 vector, 120/120 bit) với mô hình vàng độc lập (1.8000e+00 V cho logic 1, ≤ 3.5782e-06 V cho logic 0), đã xuất reports/t23_regression_table.md (5021 B).
+[ĐO ĐƯỢC] logs/T23_regression.log (L108–112+): python3 scripts/plot_t23_regression.py trả EXIT_CODE: 0, xuất reports/t23_regression_waveform.png (243748 B); sim/pre_layout/tb_alu4_regression_wave.dat (5001237 B, 9749 dòng), gắn pass-T22, commit dcc5a5c7e445752038a26bf221ec1d3749297b15 ("T23: hoi quy du 8 phep va mo hinh vang doc lap cho top_alu4", 13 files).
+Sai lệch: Không có.
+Điểm chưa xác minh: Chưa xem trực tiếp file ảnh reports/t23_regression_waveform.png và nội dung text reports/t23_regression_table.md (xác nhận tồn tại, kích thước và EXIT_CODE: 0 trong logs/T23_regression.log và git log --stat).
+Task tiếp theo: Chuyển sang Task Card T24 bên dưới.
+TASK CARD — T24
+Task ID: T24
+Bước: P2 — Đo delay pre-layout (tpLH, tpHL, tpd, tr, tf tại 50% VDD, có CL = 10 fF) & chứng minh đường tới hạn (critical path carry bit 0→3) bằng waveform (dep: T23, DECISIONS.md mục C)
+Mục tiêu: Xây dựng testbench đo timing chuyên biệt sim/tb/tb_alu4_delay.spice cho sim/pre_layout/top_alu4.spice trên vector đường tới hạn đã chốt trong DECISIONS.md mục C (ADD, giữ A = 1111, đổi B từ 0000 sang 0001 và ngược lại 0001 về 0000), đo đầy đủ tpHL, tpLH, tpd, tr (10%→90%), tf (90%→10%) cho cả Result3 và Cout kèm từng chặng lan truyền carry c1 → c2 → c3 tại ngưỡng 50% VDD (0.9 V) có CL = 10 fF, và xuất ảnh waveform phóng đại chứng minh thứ tự lan truyền carry bit 0→3.
+Đầu vào: sim/pre_layout/top_alu4.spice (từ T18), DECISIONS.md (mục C: VDD = 1.8 V, CL = 10 fF tại Result[3:0] và Cout, tr = tf = 100 ps, ngưỡng đo 0.9 V, critical path ADD, A=1111, B: 0000 → 0001), TASKS.md, scripts/run_eda.sh.
+Hành động yêu cầu:
+Ràng buộc: Chạy mọi lệnh EDA/Python qua ./scripts/run_eda.sh kèm timeout (timeout 300 cho Ngspice; timeout 60 cho Python/Git). Không sửa PDK, không sudo, giữ sky130.lib.spice tt. Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T24_delay.log.
+Tạo testbench sim/tb/tb_alu4_delay.spice (tách gọn .include để tái sử dụng cho T51/T52):
+.include "../pre_layout/top_alu4.spice", .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt, Vdd VDD 0 1.8, GND nối 0, tụ tải CL = 10 fF tại đủ 5 ngõ ra Result0..3, Cout.
+Giữ cố định S2=0, S1=0, S0=0 (ADD), A3=A2=A1=A0=1.8 V (A=1111), B3=B2=B1=0 V.
+Kích duy nhất B0 dạng PULSE(0 1.8 20n 100p 100p 20n 60n) (giữ 0000 từ 0..20 ns, chuyển lên 0001 tại 20 ns giữ đến 40 ns, chuyển về 0000 tại 40 ns giữ đến 60 ns), chạy .tran 10p 60n (bước 10 ps để đo timing chính xác).
+Dùng .meas tran đo đầy đủ (ghi rõ cặp trig/targ trong testbench và báo cáo):
+Xác nhận logic trước/sau chuyển: r0..r3, cout tại 19 ns (kỳ vọng R=1111, C=0), 39 ns (kỳ vọng R=0000, C=1), 59 ns (kỳ vọng R=1111, C=0).
+Delay tại 50% VDD (0.9 V):
+tphl_r3: TRIG v(B0) VAL=0.9 RISE=1 → TARG v(Result3) VAL=0.9 FALL=1
+tplh_r3: TRIG v(B0) VAL=0.9 FALL=1 → TARG v(Result3) VAL=0.9 RISE=1
+tpd_r3 = PARAM='(tphl_r3+tplh_r3)/2'
+tplh_cout: TRIG v(B0) VAL=0.9 RISE=1 → TARG v(Cout) VAL=0.9 RISE=1
+tphl_cout: TRIG v(B0) VAL=0.9 FALL=1 → TARG v(Cout) VAL=0.9 FALL=1
+tpd_cout = PARAM='(tplh_cout+tphl_cout)/2'
+Thời gian tăng/giảm (10%↔90% VDD: 0.18 V ↔ 1.62 V): tf_r3, tr_r3, tr_cout, tf_cout.
+Chứng minh chuỗi carry bit 0→3 (tại cạnh lên B0: 0→1 ở 20 ns): đo thời điểm/delay từ v(B0) (0.9 V RISE=1) tới v(Xalu.c1), v(Xalu.c2), v(Xalu.c3) (0.9 V RISE=1), kiểm chứng thứ tự tăng nghiêm ngặt t(B0) < t(c1) < t(c2) < t(c3) < t(Cout) và < t(Result3)!
+Xuất waveform sim/pre_layout/tb_alu4_delay_wave.dat bằng wrdata (gồm v(B0), v(Xalu.c1), v(Xalu.c2), v(Xalu.c3), v(Result0..3), v(Cout)).
+Chạy Ngspice & vẽ ảnh waveform chứng minh critical path:
+timeout 300 ./scripts/run_eda.sh 'ngspice -b -o logs/T24_ngspice.log sim/tb/tb_alu4_delay.spice'
+Viết scripts/plot_t24_delay.py vẽ 2 đồ thị phóng đại (19.8..22.5 ns cho cạnh lên B0: 0→1 và 39.8..42.5 ns cho cạnh xuống B0: 1→0), hiển thị rõ bậc thang B0 → c1 → c2 → c3 → Result3 / Cout, đường ngưỡng 0.9 V và chú thích giá trị đo từ logs/T24_ngspice.log, lưu tại reports/t24_critical_path_waveform.png.
+Cập nhật tài liệu & Git:
+Gắn git tag pass-T23 dcc5a5c7e445752038a26bf221ec1d3749297b15.
+Viết reports/RR_T24.md (trích nguyên văn toàn bộ logs/T24_ngspice.log, bảng tổng hợp tpLH, tpHL, tpd, tr, tf và chuỗi mốc thời gian B0 → c1 → c2 → c3 → Result3/Cout kèm cặp trig/targ, file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T23 → [x], T24 → [R]), STATE.md, CHANGELOG.md và commit "T24: do delay pre-layout va chung minh critical path carry 0->3".
+Đầu ra bắt buộc (đường dẫn file):
+sim/tb/tb_alu4_delay.spice
+sim/pre_layout/tb_alu4_delay_wave.dat
+scripts/plot_t24_delay.py
+reports/t24_critical_path_waveform.png
+logs/T24_delay.log, logs/T24_ngspice.log
+reports/RR_T24.md
+Tiêu chí PASS (đo được):
+sim/tb/tb_alu4_delay.spice chạy trên sim/pre_layout/top_alu4.spice, sky130.lib.spice tt, VDD = 1.8 V, CL = 10 fF trên đủ 5 ngõ ra, tr = tf = 100 ps, đúng vector critical path (ADD, A=1111, B: 0000→0001→0000).
+Ngspice trả EXIT_CODE: 0, dùng KLU, không lỗi model/convergence; xác nhận đúng logic trước/sau chuyển (1111, C=0 → 0000, C=1 → 1111, C=0).
+logs/T24_ngspice.log có đủ số đo dương cho tphl_r3, tplh_r3, tpd_r3, tplh_cout, tphl_cout, tpd_cout, tr_r3, tf_r3, tr_cout, tf_cout (tất cả kèm trig/targ) và chứng minh thứ tự lan truyền carry tăng nghiêm ngặt t(B0) < t(c1) < t(c2) < t(c3) < t(Cout) và < t(Result3).
+sim/pre_layout/tb_alu4_delay_wave.dat và reports/t24_critical_path_waveform.png tồn tại (> 0 B); đã gắn pass-T23, cập nhật TASKS.md (T23 → [x], T24 → [R]), STATE.md, CHANGELOG.md, reports/RR_T24.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) & [Ngspice User's Manual v46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)
+```

@@ -1,18 +1,22 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T23 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
-- Bước vừa xong: Hoàn tất `T23`: tạo testbench hồi quy `tb_alu4_regression.spice` (24 vector = 480 ns, đủ 8 phép), mô phỏng Ngspice `tt` KLU ra `tb_alu4_regression_wave.dat` (`5001237` B), chạy `verify_t23_regression.py` xác minh 24/24 vector (120/120 bit) khớp 100% mô hình vàng độc lập, xuất `reports/t23_regression_table.md`, vẽ ảnh dạng sóng `reports/t23_regression_waveform.png` và viết `reports/RR_T23.md`
-- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T23` (gắn tag `pass-T23`) và phát hành Task Card `T24` (Đo delay pre-layout & critical path carry bit0→bit3)
-- File đang dở: (không — `T23` `READY_FOR_REVIEW`)
+- Task hiện tại: T24 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
+- Bước vừa xong: Hoàn tất `T24`: tạo testbench đo delay chuyên biệt `sim/tb/tb_alu4_delay.spice` (ADD, A=1111, B: 0000→0001→0000), mô phỏng Ngspice `tt` KLU ra `sim/pre_layout/tb_alu4_delay_wave.dat` (`1739780` B), đo đủ 10 thông số timing (tpd_r3=822.59 ps, tpd_cout=668.05 ps, tf_r3=101.39 ps, tr_r3=144.91 ps), chứng minh thứ tự lan truyền carry tăng nghiêm ngặt t(B0) < t(c1) < t(c2) < t(c3) < t(Cout) < t(Result3), vẽ ảnh waveform 2 khung phóng đại `reports/t24_critical_path_waveform.png` (`511816` B) và viết `reports/RR_T24.md`
+- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T24` (gắn tag `pass-T24`) và phát hành Task Card `T25` ([ADV] Power trung bình + PDP) hoặc chuyển sang P3 layout
+- File đang dở: (không — `T24` `READY_FOR_REVIEW`)
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Tạo testbench hồi quy `sim/tb/tb_alu4_regression.spice` gọi `sim/pre_layout/top_alu4.spice`, nạp `sky130.lib.spice tt`, đặt tụ tải `CL = 10 fF` tại đủ 5 ngõ ra `Result0..3, Cout`, cấp nguồn `VDD = 1.8 V`, ngõ vào PWL `tr = tf = 100 ps`, giữ 20 ns/vector gồm 24 vector (3 vector/phép × 8 phép = 480 ns), đo 120 điện áp `.meas tran` tại cuối mỗi khoảng giữ (`AT=19n..479n`) và xuất waveform `tb_alu4_regression_wave.dat`
-- [x] Bước 2: Chạy Ngspice batch qua `./scripts/run_eda.sh` (`timeout 600`) → `logs/T23_ngspice.log`
-- [x] Bước 3: Viết script `scripts/verify_t23_regression.py` (hỗ trợ `--log`) tính độc lập theo mô hình vàng 4-bit cả 8 opcode, đối chiếu 100% vector (24/24 vector, 120/120 bit, < 0.1 V → 0, > 1.7 V → 1), xuất bảng tổng hợp `reports/t23_regression_table.md`, chạy qua `run_eda.sh` (`timeout 60`) → `logs/T23_regression.log`
-- [x] Bước 4: Viết script `scripts/plot_t23_regression.py` vẽ đồ thị waveform từ `sim/pre_layout/tb_alu4_regression_wave.dat` (trục thời gian 0..480 ns, phân vùng 8 phép toán) xuất ra ảnh `reports/t23_regression_waveform.png`
-- [x] Bước 5: Gắn `pass-T22` (đã gắn tag), viết `reports/RR_T23.md`, cập nhật `TASKS.md` (`T22 → [x]`, `T23 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T23: hoi quy du 8 phep va mo hinh vang doc lap cho top_alu4"`
+- [x] Bước 1: Gắn tag `pass-T23 dcc5a5c7e445752038a26bf221ec1d3749297b15`, cập nhật `TASKS.md` (`T23 → [x]`, `T24 → [~]`), `STATE.md`
+- [x] Bước 2: Tạo testbench đo delay chuyên biệt `sim/tb/tb_alu4_delay.spice` cho `sim/pre_layout/top_alu4.spice` (VDD=1.8V, CL=10fF trên 5 ngõ ra, S=000, A=1111, B: 0000→0001→0000 qua PULSE trên B0, .tran 10p 60n, đầy đủ .meas tran đo logic, tpHL, tpLH, tpd, tr, tf cho Result3 và Cout, đo lan truyền carry B0→c1→c2→c3→Cout/Result3, xuất waveform `tb_alu4_delay_wave.dat`)
+- [x] Bước 3: Chạy Ngspice batch qua `./scripts/run_eda.sh` (`timeout 300`) → `logs/T24_ngspice.log` và ghi log tổng thể vào `logs/T24_delay.log`
+- [x] Bước 4: Viết `scripts/plot_t24_delay.py` và chạy xuất ảnh waveform phóng đại `reports/t24_critical_path_waveform.png` (2 khung: 19.8..22.5 ns và 39.8..42.5 ns, chú thích các giá trị delay đo được, đường ngưỡng 0.9 V)
+- [x] Bước 5: Viết Run Report `reports/RR_T24.md` đầy đủ số liệu đo từ log thật, bảng delay, bảng kiểm chứng chuỗi carry tăng nghiêm ngặt t(B0) < t(c1) < t(c2) < t(c3) < t(Cout) và < t(Result3)
+- [x] Bước 6: Cập nhật `TASKS.md` (`T24 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T24: do delay pre-layout va chung minh critical path carry 0->3"`
+
+## Cập nhật lần cuối
+Sun Nov 29 14:31:00 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

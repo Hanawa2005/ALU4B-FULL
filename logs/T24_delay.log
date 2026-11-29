@@ -1,0 +1,27 @@
+=== T24: Ngspice Simulation tb_alu4_delay.spice ===
+TIMESTAMP: 2026-11-29 14:25:54 +07
+COMMAND: timeout 300 ./scripts/run_eda.sh 'ngspice -b -o logs/T24_ngspice.log sim/tb/tb_alu4_delay.spice'
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: logs/T24_ngspice.log
+
+EXIT_CODE: 0
+
+=== Plot Critical Path Waveform ===
+COMMAND: timeout 60 ./scripts/run_eda.sh 'python3 scripts/plot_t24_delay.py'
+Loading waveform from sim/pre_layout/tb_alu4_delay_wave.dat...
+Loaded 6020 points (t_min=0.00 ns, t_max=60.00 ns).
+Loaded 38 measurements from logs/T24_ngspice.log.
+Saved plot successfully to reports/t24_critical_path_waveform.png (511816 bytes).
+EXIT_CODE: 0

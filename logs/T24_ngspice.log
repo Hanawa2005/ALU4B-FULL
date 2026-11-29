@@ -1,0 +1,57 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: * t24: testbench do delay pre-layout va chung minh duong toi han (critical path carry bit 0->3)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 6020
+
+  Measurements for Transient Analysis
+
+r0_19n              =  1.80000e+00
+r1_19n              =  1.80000e+00
+r2_19n              =  1.80000e+00
+r3_19n              =  1.80000e+00
+cout_19n            =  1.21631e-06
+r0_39n              =  1.21631e-06
+r1_39n              =  1.21633e-06
+r2_39n              =  1.21631e-06
+r3_39n              =  1.21631e-06
+cout_39n            =  1.80000e+00
+r0_59n              =  1.80000e+00
+r1_59n              =  1.80000e+00
+r2_59n              =  1.80000e+00
+r3_59n              =  1.80000e+00
+cout_59n            =  1.21655e-06
+tphl_r3             =  8.13163e-10 targ=  2.08632e-08 trig=  2.00500e-08
+tplh_r3             =  8.32017e-10 targ=  4.09820e-08 trig=  4.01500e-08
+tpd_r3              =  8.22590e-10
+tplh_cout           =  6.65234e-10 targ=  2.07152e-08 trig=  2.00500e-08
+tphl_cout           =  6.70872e-10 targ=  4.08209e-08 trig=  4.01500e-08
+tpd_cout            =  6.68053e-10
+tf_r3               =  1.01385e-10 targ=  2.09189e-08 trig=  2.08175e-08
+tr_r3               =  1.44905e-10 targ=  4.10726e-08 trig=  4.09277e-08
+tr_cout             =  1.46433e-10 targ=  2.08059e-08 trig=  2.06594e-08
+tf_cout             =  1.00162e-10 targ=  4.08761e-08 trig=  4.07759e-08
+t_b0                =   2.00500e-08
+t_c1                =   2.02601e-08
+t_c2                =   2.03758e-08
+t_c3                =   2.04922e-08
+t_cout              =   2.07152e-08
+t_r3                =   2.08632e-08
+tdelay_b0_c1        =  2.10123e-10 targ=  2.02601e-08 trig=  2.00500e-08
+tdelay_b0_c2        =  3.25765e-10 targ=  2.03758e-08 trig=  2.00500e-08
+tdelay_b0_c3        =  4.42212e-10 targ=  2.04922e-08 trig=  2.00500e-08
+tdelay_c1_c2        =  1.15641e-10
+tdelay_c2_c3        =  1.16447e-10
+tdelay_c3_cout      =  2.23022e-10
+tdelay_c3_r3        =  3.70951e-10
+
+ngspice-46 done
