@@ -3,7 +3,7 @@
 - Task ID: T34
 - Trạng thái: Hoàn thành (READY_FOR_REVIEW)
 - Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 18:33:03 +07 2026 – Sun Nov 29 18:46:00 +07 2026
-- Commit git: (sẽ cập nhật ngay sau khi commit git sạch)
+- Commit git: `1077f676451a660a9f5d1eeb2260ff2e4b370e5b` ("T34: layout cell_xor2 dat DRC 0 loi va Netgen LVS match uniquely", 15 files)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận chỉ thị và phán quyết `VERDICT | T33 | PASS` cùng Task Card T34 vào [INBOX.md](file:///home/hanyuihanawa/VLSI/alu4/INBOX.md).
