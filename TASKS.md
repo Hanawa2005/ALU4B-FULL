@@ -114,7 +114,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Tạo `sim/tb/tb_slice_alu1b.spice` (tạo `S0B/S1B/S2B` bằng `3× cell_inv`, `CL=10 fF` tại `Result` & `Cout`, ≥ 12 vector giữ `20 ns`/vector phủ đủ 8 phép `ADD, SUB, AND, OR, XOR, NOT, SHL, SHR`, `.meas tran`, `wrdata sim/pre_layout/tb_slice_alu1b_wave.dat`) và chạy Ngspice `tt` (`timeout 180`) → `logs/T17_ngspice.log`
     - [x] Bước 5: Gắn `pass-T16`, viết `reports/RR_T17.md` (expected vs actual đủ 8 phép, bảng đếm 118 MOSFET), cập nhật `TASKS.md` (`T16 → [x]`, `T17 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T17: schematic symbol slice_alu1b va mo phong du 8 phep"`
   - PASS: đã được Gemini phán quyết PASS (`pass-T17`)
-- [R] T18 top_alu4 schematic (4 slice nối carry) + symbol  dep: T17 *(nguồn: INBOX.md `[Sun Nov 29 13:01:09 +07 2026]`)*
+- [x] T18 top_alu4 schematic (4 slice nối carry) + symbol  dep: T17 *(nguồn: INBOX.md `[Sun Nov 29 13:01:09 +07 2026]`)*
   - Đầu ra: `schematic/top/top_alu4.sch`, `schematic/top/top_alu4.sym`, `sim/pre_layout/top_alu4.spice`, `verification/lvs/top_alu4_sch.spice`, `scripts/count_devices.py`, `logs/T18_top_alu4.log`, `reports/RR_T18.md`
   - Checklist thực thi (tách từ Task Card T18):
     - [x] Bước 1: Tạo `schematic/top/top_alu4.sch` (phân cấp 100%, 4× `slice_alu1b` + 3× `cell_inv` cho S0B/S1B/S2B + gating Cout bằng 1× `cell_nor2` + 1× `cell_nand2` + 1× `cell_inv`, 18 chân: A0..A3, B0..B3, S0..S2, Result0..Result3, Cout, VDD, GND)
@@ -122,10 +122,16 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Xuất 2 netlist chuẩn từ Xschem: `sim/pre_layout/top_alu4.spice` (`set top_is_subckt 1`) và `verification/lvs/top_alu4_sch.spice` (`set lvs_netlist 1`), kiểm tra không có `IS MISSING` hay nút nguồn nổi
     - [x] Bước 4: Viết script `scripts/count_devices.py`, chạy qua `run_eda.sh` kiểm đếm phân cấp đệ quy 2 netlist, xác nhận 488 MOSFET (244 pfet + 244 nfet) khớp 100%
     - [x] Bước 5: Gắn `pass-T17`, viết `reports/RR_T18.md`, cập nhật `TASKS.md` (`T17 → [x]`, `T18 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T18: schematic symbol top_alu4 va kiem dem thiet bi tu netlist"`
-  - PASS: netlist xuất được; đếm thiết bị khớp số liệu từ netlist (ghi file nguồn)
-
-## P2 – Testbench + mô phỏng pre-layout
-- [ ] T20 tb_alu4_arith: ADD, SUB (thường + biên: 0000, 1111, tràn, carry/borrow)  dep: T18
+  - PASS: đã được Gemini phán quyết PASS (`pass-T18`)
+- [R] T20 tb_alu4_arith: ADD, SUB (thường + biên: 0000, 1111, tràn, carry/borrow)  dep: T18 *(nguồn: INBOX.md `[Sun Nov 29 13:11:27 +07 2026]`)*
+  - Đầu ra: `sim/tb/tb_alu4_arith.spice`, `sim/pre_layout/tb_alu4_arith_wave.dat`, `scripts/verify_t20_arith.py`, `logs/T20_arith.log`, `logs/T20_ngspice.log`, `reports/RR_T20.md`
+  - Checklist thực thi (tách từ Task Card T20):
+    - [x] Bước 1: Tạo testbench `sim/tb/tb_alu4_arith.spice` gọi `sim/pre_layout/top_alu4.spice`, nạp `sky130.lib.spice tt`, đặt tụ tải `CL = 10 fF` tại 5 ngõ ra `Result0..Result3, Cout`, cấp nguồn `VDD = 1.8 V`, ngõ vào PWL `tr = tf = 100 ps`, giữ 20 ns/vector (12 vector: 6 ADD + 6 SUB = 240 ns), đo 60 điện áp ngõ ra tại cuối khoảng giữ (AT=19n..239n) và xuất waveform `tb_alu4_arith_wave.dat`
+    - [x] Bước 2: Chạy Ngspice batch qua `./scripts/run_eda.sh` (`timeout 300`) → `logs/T20_ngspice.log`
+    - [x] Bước 3: Viết script `scripts/verify_t20_arith.py` tính độc lập 4-bit, kiểm tra khớp 100% (12/12 vector, 60/60 bit, < 0.1 V → 0, > 1.7 V → 1) từ `logs/T20_ngspice.log`
+    - [x] Bước 4: Gắn `pass-T18`, viết `reports/RR_T20.md`, cập nhật `TASKS.md` (`T18 → [x]`, `T20 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T20: testbench va mo phong pre-layout ADD SUB cho top_alu4"`
+  - PASS: 100% vector khớp; script so sánh + log đính kèm
+  - PASS: 100% vector khớp; script so sánh + log đính kèm
 - [ ] T21 tb_alu4_logic: AND, OR, XOR, NOT (NOT bỏ qua B)  dep: T18
 - [ ] T22 tb_alu4_shift: SHL, SHR (bit tràn ra, bit mới = 0)  dep: T18
 - [ ] T23 Hồi quy đủ 8 phép: bảng expected (tính từ script, độc lập mạch) vs actual  dep: T20–T22

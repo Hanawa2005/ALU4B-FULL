@@ -952,3 +952,63 @@ Script scripts/count_devices.py chạy EXIT_CODE: 0, chứng minh số MOSFET tr
 Nguồn tài liệu tham chiếu:
 [Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
 [XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
+
+[Sun Nov 29 13:11:27 +07 2026]
+PHÁN QUYẾT — T18
+VERDICT | T18 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T18_top_alu4.log (L1–5, L83–120): xuất thành công cả 2 netlist từ schematic/top/top_alu4.sch (EXIT_CODE: 0): sim/pre_layout/top_alu4.spice (5936 B, top_is_subckt=1) và verification/lvs/top_alu4_sch.spice (4494 B, lvs_netlist=1); mở rộng đủ cả 7 subcircuit con (cell_inv, slice_alu1b, cell_nor2, cell_nand2, cell_xor2, cell_fa, cell_mux2), KHONG CO 'IS MISSING'.
+[ĐO ĐƯỢC] logs/T18_top_alu4.log (L83–97): .subckt top_alu4 có đủ 18 chân (A0..A3 B0..B3 S0..S2 Result0..Result3 Cout VDD GND), 3 inverter dùng chung Xinv_s0..Xinv_s2, 4 slice Xslice0..Xslice3 nối đúng Cin_0 = S0, A_prev_0 = GND, A_next_3 = GND, ripple carry c1/c2/c3, và mạch gating Cout (Xnor_en, Xnand_cout, Xinv_cout).
+[ĐO ĐƯỢC] logs/T18_top_alu4.log (L6–80): python3 scripts/count_devices.py trả EXIT_CODE: 0, xác nhận số MOSFET trải phẳng khớp 100% giữa bản pre-layout và bản LVS: 244 sky130_fd_pr__pfet_01v8 + 244 sky130_fd_pr__nfet_01v8 = 488 MOSFET.
+[ĐO ĐƯỢC] logs/T18_top_alu4.log (L121+) & reports/RR_T18.md §8: gắn pass-T17, commit 1fed6788835f4babd61a80cff29117c0de9a04bc ("T18: schematic symbol top_alu4 va kiem dem thiet bi tu netlist", 13 files).
+Sai lệch: Không có.
+Điểm chưa xác minh: Chưa đọc trực tiếp nội dung schematic/top/top_alu4.sym, STATE.md, TASKS.md, CHANGELOG.md (xác nhận qua git log -n 1 --stat và reports/RR_T18.md).
+Task tiếp theo: Giai đoạn P1 (T10–T18) đã hoàn tất. Chuyển sang giai đoạn P2 với Task Card T20 bên dưới.
+TASK CARD — T20
+Task ID: T20
+Bước: P2 — Testbench & mô phỏng pre-layout: tb_alu4_arith (ADD, SUB: thường + biên 0000, 1111, tràn, carry/borrow) (dep: T18)
+Mục tiêu: Xây dựng testbench SPICE mức top sim/tb/tb_alu4_arith.spice kiểm chứng 2 phép số học ADD (000) và SUB (001) trên sim/pre_layout/top_alu4.spice với đầy đủ vector thường và vector biên (0000, 1111, tràn, carry lan bit 0→3, borrow A < B, A = B, A > B), kiểm tra tự động 100% bit ngõ ra (Result[3:0], Cout) bằng script độc lập.
+Đầu vào: sim/pre_layout/top_alu4.spice (từ T18), DECISIONS.md (mục A, B, C: VDD = 1.8 V, CL = 10 fF tại Result[3:0] và Cout, tr = tf = 100 ps, giữ 20 ns/vector, SUB: Cout = carry-out của A + ~B + 1, corner tt), TASKS.md, scripts/run_eda.sh.
+Hành động yêu cầu:
+Ràng buộc: Chạy mọi lệnh EDA/Python qua ./scripts/run_eda.sh kèm timeout (timeout 300 cho Ngspice vì top_alu4 có 488 MOSFET; timeout 60 cho Python/Git). Không sửa PDK, không sudo, giữ sky130.lib.spice tt. Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T20_arith.log.
+Tạo testbench sim/tb/tb_alu4_arith.spice:
+.include "../pre_layout/top_alu4.spice", .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt, Vdd VDD 0 1.8, nối chân GND của Xalu trực tiếp xuống nút 0.
+Đặt tụ tải CL = 10 fF tại đủ 5 ngõ ra: Result0, Result1, Result2, Result3, Cout.
+Dùng nguồn PWL với tr = tf = 100 ps, mỗi vector giữ 20 ns (tổng 12 vector = 240 ns), phủ đủ các trường hợp:
+ADD (S2S1S0 = 000):
+V00: 0000 + 0000 (biên toàn 0)
+V01: 0101 + 0011 (thường, carry nội bộ)
+V02: 1010 + 0101 (biên 1111 không tràn)
+V03: 1111 + 0001 (biên tràn, carry lan bit 0→3)
+V04: 1111 + 1111 (biên toàn 1 + tràn)
+V05: 1001 + 0111 (thường có tràn)
+SUB (S2S1S0 = 001, A + ~B + 1):
+V06: 0000 - 0000 (biên 0−0, Cout=1)
+V07: 0111 - 0010 (thường A > B, Cout=1)
+V08: 1010 - 1010 (biên A = B, Cout=1)
+V09: 1111 - 0001 (biên 1111 − 1, Cout=1)
+V10: 0000 - 0001 (biên 0 − 1, borrow toàn 4 bit, Cout=0)
+V11: 0011 - 1010 (thường A < B, borrow, Cout=0)
+Chạy .tran 50p 240n (hoặc 20p 240n), dùng .meas tran đo điện áp tại cuối mỗi khoảng giữ (AT=19n, 39n, ..., 239n) cho cả 5 ngõ ra Result0..Result3, Cout (tổng 12 × 5 = 60 phép đo).
+Xuất dữ liệu waveform sim/pre_layout/tb_alu4_arith_wave.dat bằng wrdata.
+Chạy Ngspice & kiểm tra tự động bằng script độc lập:
+timeout 300 ./scripts/run_eda.sh 'ngspice -b -o logs/T20_ngspice.log sim/tb/tb_alu4_arith.spice'
+Viết script scripts/verify_t20_arith.py tính độc lập kết quả kỳ vọng (Result[3:0], Cout) bằng toán học 4-bit, đọc trực tiếp logs/T20_ngspice.log, đối chiếu từng bit (< 0.1 V → 0, > 1.7 V → 1), in bảng expected vs actual đầy đủ và chỉ trả EXIT_CODE: 0 khi khớp 12/12 vector (60/60 bit).
+Chạy: timeout 60 ./scripts/run_eda.sh 'python3 scripts/verify_t20_arith.py' và ghi nguyên văn vào logs/T20_arith.log.
+Cập nhật tài liệu & Git:
+Gắn git tag pass-T18 1fed6788835f4babd61a80cff29117c0de9a04bc.
+Viết reports/RR_T20.md (bảng expected vs actual đủ 12 vector, trích nguyên văn đầu ra verify_t20_arith.py và phần .meas của logs/T20_ngspice.log, file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T18 → [x], T20 → [R]), STATE.md, CHANGELOG.md và commit "T20: testbench va mo phong pre-layout ADD SUB cho top_alu4".
+Đầu ra bắt buộc (đường dẫn file):
+sim/tb/tb_alu4_arith.spice
+sim/pre_layout/tb_alu4_arith_wave.dat
+scripts/verify_t20_arith.py
+logs/T20_arith.log, logs/T20_ngspice.log
+reports/RR_T20.md
+Tiêu chí PASS (đo được):
+sim/tb/tb_alu4_arith.spice gọi trực tiếp sim/pre_layout/top_alu4.spice, nạp sky130.lib.spice tt, có đủ CL = 10 fF trên cả Result0..3 và Cout, VDD = 1.8 V, tr = tf = 100 ps, giữ 20 ns/vector, phủ đủ 12 vector thường & biên cho ADD và SUB.
+Ngspice chạy trả EXIT_CODE: 0, dùng KLU, không lỗi model/convergence.
+scripts/verify_t20_arith.py trả EXIT_CODE: 0, xác nhận khớp 100% (12/12 vector, 60/60 bit) giữa kỳ vọng độc lập và điện áp thực đo trong logs/T20_ngspice.log (< 0.1 V cho 0, > 1.7 V cho 1).
+sim/pre_layout/tb_alu4_arith_wave.dat > 0 B; đã gắn pass-T18, cập nhật TASKS.md (T18 → [x], T20 → [R]), STATE.md, CHANGELOG.md, reports/RR_T20.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) & [Ngspice User's Manual v46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)

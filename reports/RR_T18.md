@@ -2,8 +2,8 @@
 
 - Task ID: T18
 - Trạng thái: READY_FOR_REVIEW
-- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 13:01:09 +07 2026 – Sun Nov 29 13:06:11 +07 2026
-- Commit git: (sẽ điền ngay sau `git commit`)
+- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 13:01:09 +07 2026 – Sun Nov 29 13:07:53 +07 2026
+- Commit git: `1fed6788835f4babd61a80cff29117c0de9a04bc` (`T18: schematic symbol top_alu4 va kiem dem thiet bi tu netlist`)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T17 | PASS` + Task Card `T18` vào `INBOX.md`, gắn tag `pass-T17` trên commit `d8525aecb78f117349e95e0ad728ca9c538a5f1f`.
@@ -169,3 +169,27 @@ EXIT_CODE: 0
 ## 7. Điều chưa chắc / cần hỏi
 - (Không có điểm chặn. Đã hoàn tất 100% giai đoạn P1 Schematic + Symbol. Sẵn sàng bước sang P2 Testbench mức top `T20–T25`.)
 - (Không tự phán quyết PASS. Phán quyết do Gemini.)
+
+## 8. Git log xác nhận
+```text
+commit 1fed6788835f4babd61a80cff29117c0de9a04bc
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 13:07:53 2026 +0700
+
+    T18: schematic symbol top_alu4 va kiem dem thiet bi tu netlist
+
+ CHANGELOG.md                        |   3 +
+ INBOX.md                            |  64 ++++++++++++
+ STATE.md                            |  22 ++--
+ TASKS.md                            |  12 ++-
+ logs/T17_slice_alu1b.log            |  22 ++++
+ logs/T18_top_alu4.log               | 140 +++++++++++++++++++++++++
+ reports/RR_T17.md                   |  30 +++++-
+ reports/RR_T18.md                   | 171 ++++++++++++++++++++++++++++++
+ schematic/top/top_alu4.sch          | 130 +++++++++++++++++++++++
+ schematic/top/top_alu4.sym          |  69 ++++++++++++
+ scripts/count_devices.py            | 202 ++++++++++++++++++++++++++++++++++++
+ sim/pre_layout/top_alu4.spice       | 123 ++++++++++++++++++++++
+ verification/lvs/top_alu4_sch.spice | 109 +++++++++++++++++++
+ 13 files changed, 1082 insertions(+), 15 deletions(-)
+```
