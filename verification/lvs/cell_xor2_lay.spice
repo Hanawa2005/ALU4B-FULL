@@ -1,0 +1,16 @@
+* NGSPICE file created from cell_xor2.ext - technology: sky130A
+
+.subckt cell_nand2 GND VDD B A Y
+X0 Y B VDD VDD sky130_fd_pr__pfet_01v8 ad=0.1386 pd=1.17 as=0.2772 ps=2.34 w=0.84 l=0.15
+X1 VDD A Y VDD sky130_fd_pr__pfet_01v8 ad=0.2856 pd=2.36 as=0.1386 ps=1.17 w=0.84 l=0.15
+X2 a_296_130# B GND GND sky130_fd_pr__nfet_01v8 ad=0.0693 pd=0.75 as=0.1386 ps=1.5 w=0.42 l=0.15
+X3 Y A a_296_130# GND sky130_fd_pr__nfet_01v8 ad=0.1428 pd=1.52 as=0.0693 ps=0.75 w=0.42 l=0.15
+.ends
+
+.subckt cell_xor2 B A Y GND VDD
+Xcell_nand2_0 GND VDD B A cell_nand2_2/A cell_nand2
+Xcell_nand2_1 GND VDD cell_nand2_2/A A cell_nand2_3/A cell_nand2
+Xcell_nand2_2 GND VDD B cell_nand2_2/A cell_nand2_3/B cell_nand2
+Xcell_nand2_3 GND VDD cell_nand2_3/B cell_nand2_3/A Y cell_nand2
+.ends
+

@@ -1,0 +1,10 @@
+==============================================================================
+BÁO CÁO DRC: cell_xor2
+File layout: layout/cell/cell_xor2.mag
+Thời gian kiểm tra: Sun Nov 29 12:43:32 PM CET 2026
+PDK: /foss/pdks/sky130A
+DRC Style: drc(full)
+==============================================================================
+TỔNG SỐ LỖI DRC: 0
+
+DRC RESULT: CLEAN (0 errors)

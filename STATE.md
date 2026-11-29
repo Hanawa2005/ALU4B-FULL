@@ -1,22 +1,23 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T33 (`[R]` READY_FOR_REVIEW — layout leaf cell `cell_nor2` trong Magic, DRC 0 + Netgen LVS match)
-- Bước vừa xong: Bước 6 (chạy DRC 0 lỗi, LVS Circuits match uniquely, xuất `reports/t33_cell_nor2_layout.png`, viết `reports/RR_T33.md`, sẵn sàng commit)
-- Bước kế tiếp: Chờ Gemini đánh giá và phán quyết PASS cho T33, nhận Task Card T34
+- Task hiện tại: T34 (`[R]` READY_FOR_REVIEW — layout phân cấp cell_xor2 trong Magic, DRC 0 + Netgen LVS match)
+- Bước vừa xong: Bước 6 (Viết reports/RR_T34.md, cập nhật TASKS.md, STATE.md, CHANGELOG.md, chuẩn bị commit Git sạch)
+- Bước kế tiếp: Chờ Gemini đánh giá và phán quyết PASS cho T34, nhận Task Card T35
 - File đang dở: không
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Gắn tag `pass-T32 0edc69a2c48d5224e0f06c6930091cdcc8b06c5b`, cập nhật `INBOX.md`, `TASKS.md` (`T32 → [x]`, `T33 → [~]`), `STATE.md`
-- [x] Bước 2: Đọc trước `verification/lvs/cell_nor2_sch.spice` để xác định MOSFET PMOS nào nối VDD và PMOS nào nối Y; thiết kế hình học & phân bổ Euler path cho `cell_nor2`: PMOS nối tiếp (VDD — Gate — nút nội không contact — Gate — Y), NMOS song song (GND — Gate — Y — Gate — GND), 2 gate thẳng hàng theo phương Y, ray GND/VDD, N-well, P-tap/N-tap, 5 port `A, B, Y, VDD, GND` trên `metal1`
-- [x] Bước 3: Tạo script Tcl tái lập `scripts/gen_cell_nor2.tcl` và sinh `layout/cell/cell_nor2.mag`
-- [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_nor2` kiểm tra DRC 0 lỗi (drc(full)) và Netgen LVS `Circuits match uniquely.` → `logs/T33_cell_nor2.log`
-- [x] Bước 5: Viết `scripts/plot_layout_cell_nor2.py` xuất ảnh trực quan layout `reports/t33_cell_nor2_layout.png` thể hiện rõ các lớp, 4 MOSFET, 5 pin và kích thước
-- [x] Bước 6: Viết `reports/RR_T33.md`, cập nhật `TASKS.md` (`T33 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (không commit file .ext tạm)
+- [x] Bước 1: Gắn tag `pass-T33 ce7a237d7874a201909d798b5d17e7853122e974`, cập nhật `INBOX.md`, `TASKS.md` (`T33 → [x]`, `T34 → [~]`), `STATE.md`
+- [x] Bước 2: Cập nhật hàm cleanup() trong `scripts/run_drc_lvs.sh` để dọn sạch toàn bộ file .ext tạm của cả cell cha lẫn subcell khi chạy cell phân cấp; đọc `verification/lvs/cell_xor2_sch.spice` để kiểm tra kết nối 4 cổng `cell_nand2` (n1 = NAND(A, B), n2 = NAND(A, n1), n3 = NAND(B, n1), Y = NAND(n2, n3))
+- [x] Bước 3: Xây dựng script Tcl `scripts/gen_cell_xor2.tcl` và sinh layout phân cấp `layout/cell/cell_xor2.mag` (4 instance `cell_nand2` tại X=0, 3, 6, 9 µm, abutment 12.000 × 3.600 µm, đi dây liên kết metal2 + via1, port VDD, GND, A, B, Y)
+- [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_xor2` kiểm tra DRC 0 lỗi (drc(full)), Netgen LVS `Circuits match uniquely.` (khớp 4× cell_nand2 / 16 MOSFET), dọn sạch file .ext tạm → `logs/T34_cell_xor2.log`
+- [x] Bước 5: Viết `scripts/plot_layout_cell_xor2.py` xuất ảnh trực quan layout `reports/t34_cell_xor2_layout.png` thể hiện rõ 4 khối cell_nand2, mạng dây metal2/via1 phân biệt màu và kích thước 12.000 × 3.600 µm
+- [x] Bước 6: Viết `reports/RR_T34.md`, cập nhật `TASKS.md` (`T34 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch
 
 ## Cập nhật lần cuối
-Sun Nov 29 18:20:00 +07 2026
+Sun Nov 29 18:46:00 +07 2026
+Sun Nov 29 18:34:00 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

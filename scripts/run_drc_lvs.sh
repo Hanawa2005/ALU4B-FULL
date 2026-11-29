@@ -170,8 +170,9 @@ MAG_DIR=$(dirname "$MAG_FILE")
 
 cleanup() {
     rm -rf "$TMP_DIR"
-    # Dọn dẹp file trích xuất tạm thời của Magic để tránh rác workspace
+    # Dọn dẹp file trích xuất tạm thời của Magic để tránh rác workspace (cả cell cha lẫn subcell)
     rm -f "${CELL}.ext" "${CELL}.spice" "${MAG_DIR}/${CELL}.ext" "${MAG_DIR}/${CELL}.spice"
+    rm -f ./*.ext layout/cell/*.ext layout/slice/*.ext layout/top/*.ext
 }
 trap cleanup EXIT
 

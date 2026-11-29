@@ -1559,3 +1559,61 @@ Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
 [SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) & [Device Details](https://skywater-pdk.readthedocs.io/en/main/rules/device-details.html).
 [Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html).
 ```
+
+## [Sun Nov 29 18:33:03 +07 2026] VERDICT | T33 | PASS & TASK CARD — T34
+```
+VERDICT | T33 | PASS
+Bằng chứng đã kiểm
+Thực thi sinh layout & xác minh [ĐO ĐƯỢC]: logs/T33_cell_nor2.log L306–334 (GEN_EXIT: 0, VERIFY_EXIT: 0, [DRC] PASS: 0 lỗi DRC!, [LVS] PASS: Circuits match uniquely!, OVERALL VERDICT: PASS, CLEAN: No temporary .ext files found).
+Kiểm tra DRC (drc(full)) [ĐO ĐƯỢC]: verification/drc/cell_nor2_drc.rpt L8–10 (TỔNG SỐ LỖI DRC: 0, DRC RESULT: CLEAN (0 errors)).
+Trích xuất SPICE & đối chiếu Netgen LVS [ĐO ĐƯỢC]:
+cell_nor2_lay.spice L3–7: .subckt cell_nor2 GND VDD A B Y, 2× sky130_fd_pr__pfet_01v8 w=0.84 l=0.15 (nối tiếp qua a_296_340#, bulk VDD), 2× sky130_fd_pr__nfet_01v8 w=0.42 l=0.15 (song song chung cực drain Y, bulk GND).
+cell_nor2_lvs.rpt L32–54: 4 devices vs 4 devices, 6 nets vs 6 nets, Netlists match uniquely., Cell pin lists are equivalent. (GND, VDD, Y, B, A), Final result: Circuits match uniquely., 0 property error.
+Chuẩn hình học & kiểm tra trực quan [ĐO ĐƯỢC]: t33_cell_nor2_layout.jpg (496027 bytes) xác nhận đúng H_cell = 3.600 µm × W_cell = 3.000 µm đồng bộ hoàn toàn với cell_nand2, ray VDD/GND và N-well chạy suốt, 2 gate thẳng hàng, khoảng hở biên trái/phải đạt chuẩn abutment.
+Quản trị Git [ĐO ĐƯỢC]: đã gắn tag pass-T32, commit T33 tại ce7a237d7874a201909d798b5d17e7853122e974 (RR_T33.md).
+Sai lệch
+Không có.
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Chuyển sang T34 — Thiết kế layout phân cấp cell_xor2 (4× cell_nand2 đặt abutment trên 1 hàng H_cell = 3.600 µm, nối liên kết bằng metal2 + via1), đạt DRC 0 lỗi và Netgen LVS Circuits match uniquely.
+TASK CARD — T34
+Task ID: T34
+Bước: P3 — Layout phân cấp cell_xor2 (4× cell_nand2 = 16 MOSFET) trong Magic (sky130A) + xác minh DRC & LVS.
+Mục tiêu: Tạo layout phân cấp cho cell_xor2 bằng cách đặt 4 instance layout/cell/cell_nand2.mag liền kề (abutment) trên 1 hàng chuẩn H_cell = 3.600 µm (W_cell = 12.000 µm), đi dây liên kết nội bộ bằng metal2 + via1, vượt qua DRC 0 lỗi (drc(full)) và Netgen LVS khớp 100% với schematic T14.
+Đầu vào:
+Quy chuẩn hình học & phân tầng kim loại: docs/layout_rules.md (H_cell = 3.600 µm, via1 0.260 µm, met2.1/met2.2 ≥ 0.140 µm, met2.6 ≥ 0.0676 µm²).
+Subcell đã PASS: layout/cell/cell_nand2.mag (3.000 × 3.600 µm).
+Netlist schematic LVS chuẩn từ T14: verification/lvs/cell_xor2_sch.spice (pins: A, B, Y, VDD, GND; 4× cell_nand2).
+Script xác minh: scripts/run_drc_lvs.sh.
+Tag Git cần gắn trước khi chạy T34: pass-T33 trên commit ce7a237d7874a201909d798b5d17e7853122e974.
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T33 | PASS + Task Card T34; gắn tag Git pass-T33 trên commit ce7a237d7874a201909d798b5d17e7853122e974.
+Cập nhật nhẹ hàm cleanup() trong scripts/run_drc_lvs.sh để dọn sạch toàn bộ file .ext tạm của cả cell cha lẫn subcell (rm -f ./*.ext layout/cell/*.ext layout/slice/*.ext layout/top/*.ext hoặc chạy extract trong $TMP_DIR) khi xác minh cell phân cấp.
+Đọc verification/lvs/cell_xor2_sch.spice để kiểm tra chính xác kết nối 4 cổng cell_nand2: n1 = NAND(A, B), n2 = NAND(A, n1), n3 = NAND(B, n1), Y = NAND(n2, n3).
+Xây dựng script Tcl tái lập scripts/gen_cell_xor2.tcl và chạy Magic batch sinh layout/cell/cell_xor2.mag:
+Đặt 4 instance cell_nand2 bằng getcell cell_nand2 tại X = 0.000, 3.000, 6.000, 9.000 µm (Y = 0.000 µm) → kích thước tổng 12.000 × 3.600 µm, ray VDD/GND và N-well tự nối liền bằng abutment.
+Đi dây liên kết nội bộ (A, B, n1, n2, n3) bằng via1 (từ các pad pin metal1 của 4 cell_nand2) lên metal2 trên các track ngang tách biệt trong khoảng Y ∈ [0.600, 3.000] µm (đảm bảo met2.1 ≥ 0.140 µm, met2.2 ≥ 0.140 µm, via.2 ≥ 0.060 µm, met2.6 ≥ 0.0676 µm²; ưu tiên giữ sạch các đường ray VDD/GND và giữ khoảng hở biên trái/phải cho metal2 để tiếp tục abutment ở T36/T37).
+Gắn nhãn và port make ở cấp cell_xor2 cho đủ 5 chân: VDD (trên metal1), GND (trên metal1), A, B, Y (trên metal2 hoặc metal1 thoáng, ghi rõ lớp và tọa độ để tái dùng ở T36/T37).
+Chạy ./scripts/run_drc_lvs.sh cell_xor2, lưu toàn bộ log vào logs/T34_cell_xor2.log, xác nhận:
+verification/drc/cell_xor2_drc.rpt → TỔNG SỐ LỖI DRC: 0 (drc(full)).
+verification/lvs/cell_xor2_lvs.rpt → Circuits match uniquely. (khớp 4× cell_nand2 / 16 MOSFET, 0 property error, đủ 5 pin tương đương A, B, Y, VDD, GND).
+Không còn sót bất kỳ file .ext nào (cell_xor2.ext, cell_nand2.ext).
+Xuất ảnh trực quan reports/t34_cell_xor2_layout.png thể hiện rõ 4 khối cell_nand2, hệ thống đi dây metal2/via1 phân biệt màu các net A, B, n1, n2, n3, Y và kích thước 12.000 × 3.600 µm.
+Viết reports/RR_T34.md, cập nhật TASKS.md (T33 → [x], T34 → [R]), STATE.md, CHANGELOG.md và commit Git sạch.
+Đầu ra bắt buộc:
+layout/cell/cell_xor2.mag và scripts/gen_cell_xor2.tcl
+verification/drc/cell_xor2_drc.rpt
+verification/lvs/cell_xor2_lay.spice và verification/lvs/cell_xor2_lvs.rpt
+reports/t34_cell_xor2_layout.png
+logs/T34_cell_xor2.log và reports/RR_T34.md
+Tiêu chí PASS:
+layout/cell/cell_xor2.mag là layout phân cấp chứa đúng 4 instance cell_nand2 đặt abutment trên chiều cao H_cell = 3.600 µm (12.000 × 3.600 µm), ray VDD/GND và N-well liền mạch.
+verification/drc/cell_xor2_drc.rpt báo 0 lỗi DRC ở chế độ drc(full).
+verification/lvs/cell_xor2_lvs.rpt báo Circuits match uniquely. (khớp 4× cell_nand2 / 16 MOSFET, 0 property error, đủ 5 pin tương đương A, B, Y, VDD, GND).
+reports/t34_cell_xor2_layout.png tồn tại (> 0 B), rõ ràng; không còn sót file .ext tạm.
+Đã gắn tag pass-T33, cập nhật TASKS.md (T33 → [x], T34 → [R]), STATE.md, CHANGELOG.md, reports/RR_T34.md và commit Git sạch.
+Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
+[SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) (via.1a, via.2, met2.1, met2.2, met2.6).
+[Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html). Không cần thông báo Dưới đây là nội dung chi tiết của Run Report để tránh lãng phí token, tôi có thể mở file đọc được.
+```
