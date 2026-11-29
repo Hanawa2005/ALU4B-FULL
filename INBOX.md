@@ -1061,3 +1061,59 @@ scripts/verify_t21_logic.py trả EXIT_CODE: 0, xác nhận khớp 100% (12/12 v
 sim/pre_layout/tb_alu4_logic_wave.dat > 0 B; đã gắn pass-T20, cập nhật TASKS.md (T20 → [x], T21 → [R]), STATE.md, CHANGELOG.md, reports/RR_T21.md và commit Git sạch.
 Nguồn tài liệu tham chiếu:
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) & [Ngspice User's Manual v46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)
+
+[Sun Nov 29 13:34:10 +07 2026]
+PHÁN QUYẾT — T21
+VERDICT | T21 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T21_logic.log (L1–17) & logs/T21_ngspice.log (L1–79): ngspice -b -o logs/T21_ngspice.log sim/tb/tb_alu4_logic.spice trả EXIT_CODE: 0, Using KLU as Direct Linear Solver, No. of Data Rows : 4874, đủ 60 phép đo .meas tran cho 12 vector (3 AND, 3 OR, 3 XOR, 3 NOT) trên sim/pre_layout/top_alu4.spice.
+[ĐO ĐƯỢC] logs/T21_logic.log (L18–72): python3 scripts/verify_t21_logic.py trả EXIT_CODE: 0, xác nhận khớp 100.00% (12/12 vector, 60/60 bit) (1.8000e+00 V cho logic 1, ≤ 2.7089e-06 V cho logic 0); xác minh riêng NOT độc lập B (V09 == V10: ~1010 → 0101 với cả B=0000 và B=1111) và Cout ≤ 1.4367e-06 V (< 0.1 V) trên cả 12/12 vector (kể cả khi A=1111, B=1111).
+[ĐO ĐƯỢC] logs/T21_logic.log (L73+) & reports/RR_T21.md §8: sim/pre_layout/tb_alu4_logic_wave.dat (2500362 B, 4874 dòng), gắn pass-T20, commit e26fff1c7906d0069ce35ec504804a5097323cb3 ("T21: testbench va mo phong pre-layout AND OR XOR NOT cho top_alu4", 12 files).
+Sai lệch: Không có.
+Điểm chưa xác minh: Chưa đọc trực tiếp nội dung text của sim/tb/tb_alu4_logic.spice và scripts/verify_t21_logic.py (kết quả chạy và giá trị .meas đã xác minh trực tiếp từ logs/T21_logic.log và logs/T21_ngspice.log).
+Task tiếp theo: Chuyển sang Task Card T22 bên dưới.
+TASK CARD — T22
+Task ID: T22
+Bước: P2 — Testbench & mô phỏng pre-layout: tb_alu4_shift (SHL, SHR: bit dịch ra, bit mới điền 0, và Cout = 0) (dep: T18)
+Mục tiêu: Xây dựng testbench SPICE mức top sim/tb/tb_alu4_shift.spice kiểm chứng 2 phép dịch SHL (110 = {A[2:0], 0}) và SHR (111 = {0, A[3:1]}) trên sim/pre_layout/top_alu4.spice với đầy đủ vector thường và vector biên (kiểm chứng bit bị dịch ra bị loại bỏ không tràn vào Cout, bit biên mới điền 0, không phụ thuộc B, và Cout = 0 kể cả khi A=1111, B=1111).
+Đầu vào: sim/pre_layout/top_alu4.spice (từ T18), DECISIONS.md (mục A, B, C: VDD = 1.8 V, CL = 10 fF trên Result[3:0] và Cout, tr = tf = 100 ps, giữ 20 ns/vector, Cout = 0, corner tt), TASKS.md, scripts/run_eda.sh.
+Hành động yêu cầu:
+Ràng buộc: Chạy mọi lệnh EDA/Python qua ./scripts/run_eda.sh kèm timeout (timeout 300 cho Ngspice; timeout 60 cho Python/Git). Không sửa PDK, không sudo, giữ sky130.lib.spice tt. Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T22_shift.log.
+Tạo testbench sim/tb/tb_alu4_shift.spice:
+.include "../pre_layout/top_alu4.spice", .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt, Vdd VDD 0 1.8, GND nối nút 0, tụ tải CL = 10 fF tại đủ 5 ngõ ra Result0..3, Cout.
+Nguồn PWL với tr = tf = 100 ps, giữ 20 ns/vector (10 vector = 200 ns):
+SHL (110):
+V00: A=0001, B=0000 (thường, R=0010, R0=0)
+V01: A=0101, B=1111 (thường xen kẽ, R=1010, R0=0)
+V02: A=1000, B=1111 (biên bit A3=1 bị dịch ra, R=0000, Cout=0)
+V03: A=1111, B=1111 (biên toàn 1: A3 bị dịch ra, R0=0, cout_raw=1 bị gate về 0)
+V04: A=0000, B=1010 (biên toàn 0, R=0000)
+SHR (111):
+V05: A=1000, B=0000 (thường, R=0100, R3=0)
+V06: A=1010, B=1111 (thường xen kẽ, R=0101, R3=0)
+V07: A=0001, B=1111 (biên bit A0=1 bị dịch ra, R=0000, Cout=0)
+V08: A=1111, B=1111 (biên toàn 1: A0 bị dịch ra, R3=0, cout_raw=1 bị gate về 0)
+V09: A=0000, B=0101 (biên toàn 0, R=0000)
+Chạy .tran 50p 200n, dùng .meas tran đo đủ 5 ngõ ra Result0..3, Cout tại cuối mỗi khoảng giữ (AT=19n, 39n, ..., 199n, tổng 50 phép đo).
+Xuất waveform sim/pre_layout/tb_alu4_shift_wave.dat bằng wrdata.
+Chạy Ngspice & kiểm tra tự động độc lập:
+timeout 300 ./scripts/run_eda.sh 'ngspice -b -o logs/T22_ngspice.log sim/tb/tb_alu4_shift.spice'
+Viết script scripts/verify_t22_shift.py tính độc lập SHL = (A << 1) & 0xF, SHR = (A >> 1) & 0xF, Cout = 0, đối chiếu trực tiếp với logs/T22_ngspice.log (< 0.1 V → 0, > 1.7 V → 1), kiểm chứng riêng bit mới điền 0 (R0=0 mọi SHL, R3=0 mọi SHR) và Cout=0 trên cả 10/10 vector; chỉ trả EXIT_CODE: 0 khi khớp 50/50 bit.
+Chạy: timeout 60 ./scripts/run_eda.sh 'python3 scripts/verify_t22_shift.py' và ghi nguyên văn vào logs/T22_shift.log.
+Cập nhật tài liệu & Git:
+Gắn git tag pass-T21 e26fff1c7906d0069ce35ec504804a5097323cb3.
+Viết reports/RR_T22.md (bảng expected vs actual đủ 10 vector, trích nguyên văn đầu ra verify_t22_shift.py và log .meas, file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T21 → [x], T22 → [R]), STATE.md, CHANGELOG.md và commit "T22: testbench va mo phong pre-layout SHL SHR cho top_alu4".
+Đầu ra bắt buộc (đường dẫn file):
+sim/tb/tb_alu4_shift.spice
+sim/pre_layout/tb_alu4_shift_wave.dat
+scripts/verify_t22_shift.py
+logs/T22_shift.log, logs/T22_ngspice.log
+reports/RR_T22.md
+Tiêu chí PASS (đo được):
+sim/tb/tb_alu4_shift.spice gọi trực tiếp sim/pre_layout/top_alu4.spice, sky130.lib.spice tt, đủ CL = 10 fF trên 5 ngõ ra, VDD = 1.8 V, tr = tf = 100 ps, giữ 20 ns/vector, phủ đủ 10 vector cho SHL và SHR.
+Ngspice chạy trả EXIT_CODE: 0, dùng KLU, không lỗi model/convergence.
+scripts/verify_t22_shift.py trả EXIT_CODE: 0, xác nhận khớp 100% (10/10 vector, 50/50 bit), chứng minh R0 < 0.1 V ở mọi SHL, R3 < 0.1 V ở mọi SHR, và Cout < 0.1 V trên toàn bộ 10/10 vector.
+sim/pre_layout/tb_alu4_shift_wave.dat > 0 B; đã gắn pass-T21, cập nhật TASKS.md (T21 → [x], T22 → [R]), STATE.md, CHANGELOG.md, reports/RR_T22.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) & [Ngspice User's Manual v46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)

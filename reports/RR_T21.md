@@ -2,8 +2,8 @@
 
 - Task ID: T21
 - Trạng thái: READY_FOR_REVIEW
-- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 13:23:42 +07 2026 – Sun Nov 29 13:27:59 +07 2026
-- Commit git: (sẽ điền ngay sau `git commit`)
+- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 13:23:42 +07 2026 – Sun Nov 29 13:29:47 +07 2026
+- Commit git: `e26fff1c7906d0069ce35ec504804a5097323cb3` (`T21: testbench va mo phong pre-layout AND OR XOR NOT cho top_alu4`)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T20 | PASS` + Task Card `T21` vào `INBOX.md`, gắn tag `pass-T20` trên commit `da9ace4dfa968c2d2ec1fb5e962a55f3f71c3ce0`.
@@ -151,3 +151,26 @@ EXIT_CODE: 0
 ## 7. Điều chưa chắc / cần hỏi
 - (Không có điểm chặn. Sẵn sàng tiếp tục Task `T22`: testbench kiểm chứng các phép dịch SHL và SHR trên `top_alu4`.)
 - (Không tự phán quyết PASS. Phán quyết do Gemini.)
+
+## 8. Git log xác nhận
+```text
+commit e26fff1c7906d0069ce35ec504804a5097323cb3
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 13:29:47 2026 +0700
+
+    T21: testbench va mo phong pre-layout AND OR XOR NOT cho top_alu4
+
+ CHANGELOG.md                          |    3 +
+ INBOX.md                              |   49 +
+ STATE.md                              |   20 +-
+ TASKS.md                              |   13 +-
+ logs/T20_arith.log                    |   19 +
+ logs/T21_logic.log                    |   72 +
+ logs/T21_ngspice.log                  |   79 +
+ reports/RR_T20.md                     |   27 +-
+ reports/RR_T21.md                     |  153 ++
+ scripts/verify_t21_logic.py           |  185 ++
+ sim/pre_layout/tb_alu4_logic_wave.dat | 4874 +++++++++++++++++++++++++++++++++
+ sim/tb/tb_alu4_logic.spice            |  112 +
+ 12 files changed, 5590 insertions(+), 16 deletions(-)
+```

@@ -131,14 +131,21 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Viết script `scripts/verify_t20_arith.py` tính độc lập 4-bit, kiểm tra khớp 100% (12/12 vector, 60/60 bit, < 0.1 V → 0, > 1.7 V → 1) từ `logs/T20_ngspice.log`
     - [x] Bước 4: Gắn `pass-T18`, viết `reports/RR_T20.md`, cập nhật `TASKS.md` (`T18 → [x]`, `T20 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T20: testbench va mo phong pre-layout ADD SUB cho top_alu4"`
   - PASS: đã được Gemini phán quyết PASS (`pass-T20`)
-- [R] T21 tb_alu4_logic: AND, OR, XOR, NOT (NOT bỏ qua B)  dep: T18 *(nguồn: INBOX.md `[Sun Nov 29 13:23:42 +07 2026]`)*
+- [x] T21 tb_alu4_logic: AND, OR, XOR, NOT (NOT bỏ qua B)  dep: T18 *(nguồn: INBOX.md `[Sun Nov 29 13:23:42 +07 2026]`)*
   - Đầu ra: `sim/tb/tb_alu4_logic.spice`, `sim/pre_layout/tb_alu4_logic_wave.dat`, `scripts/verify_t21_logic.py`, `logs/T21_logic.log`, `logs/T21_ngspice.log`, `reports/RR_T21.md`
   - Checklist thực thi (tách từ Task Card T21):
     - [x] Bước 1: Tạo testbench `sim/tb/tb_alu4_logic.spice` gọi `sim/pre_layout/top_alu4.spice`, nạp `sky130.lib.spice tt`, đặt tụ tải `CL = 10 fF` tại 5 ngõ ra `Result0..Result3, Cout`, cấp nguồn `VDD = 1.8 V`, ngõ vào PWL `tr = tf = 100 ps`, giữ 20 ns/vector (12 vector: 3 AND + 3 OR + 3 XOR + 3 NOT = 240 ns), đo 60 điện áp ngõ ra tại cuối khoảng giữ (AT=19n..239n) và xuất waveform `tb_alu4_logic_wave.dat`
     - [x] Bước 2: Chạy Ngspice batch qua `./scripts/run_eda.sh` (`timeout 300`) → `logs/T21_ngspice.log`
     - [x] Bước 3: Viết script `scripts/verify_t21_logic.py` tính độc lập 4-bit, kiểm tra khớp 100% (12/12 vector, 60/60 bit, < 0.1 V → 0, > 1.7 V → 1), kiểm chứng NOT độc lập B (V09 == V10) và Cout < 0.1 V trên toàn bộ 12 vector
     - [x] Bước 4: Gắn `pass-T20`, viết `reports/RR_T21.md`, cập nhật `TASKS.md` (`T20 → [x]`, `T21 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T21: testbench va mo phong pre-layout AND OR XOR NOT cho top_alu4"`
-- [ ] T22 tb_alu4_shift: SHL, SHR (bit tràn ra, bit mới = 0)  dep: T18
+  - PASS: đã được Gemini phán quyết PASS (`pass-T21`)
+- [R] T22 tb_alu4_shift: SHL, SHR (bit tràn ra, bit mới = 0)  dep: T18 *(nguồn: INBOX.md `[Sun Nov 29 13:34:10 +07 2026]`)*
+  - Đầu ra: `sim/tb/tb_alu4_shift.spice`, `sim/pre_layout/tb_alu4_shift_wave.dat`, `scripts/verify_t22_shift.py`, `logs/T22_shift.log`, `logs/T22_ngspice.log`, `reports/RR_T22.md`
+  - Checklist thực thi (tách từ Task Card T22):
+    - [x] Bước 1: Tạo testbench `sim/tb/tb_alu4_shift.spice` gọi `sim/pre_layout/top_alu4.spice`, nạp `sky130.lib.spice tt`, đặt tụ tải `CL = 10 fF` tại 5 ngõ ra `Result0..Result3, Cout`, cấp nguồn `VDD = 1.8 V`, ngõ vào PWL `tr = tf = 100 ps`, giữ 20 ns/vector (10 vector: 5 SHL + 5 SHR = 200 ns), đo 50 điện áp ngõ ra tại cuối khoảng giữ (AT=19n..199n) và xuất waveform `tb_alu4_shift_wave.dat`
+    - [x] Bước 2: Chạy Ngspice batch qua `./scripts/run_eda.sh` (`timeout 300`) → `logs/T22_ngspice.log`
+    - [x] Bước 3: Viết script `scripts/verify_t22_shift.py` tính độc lập 4-bit, kiểm tra khớp 100% (10/10 vector, 50/50 bit, < 0.1 V → 0, > 1.7 V → 1), kiểm chứng bit mới điền 0 (R0=0 mọi SHL, R3=0 mọi SHR) và Cout < 0.1 V trên toàn bộ 10 vector
+    - [x] Bước 4: Gắn `pass-T21`, viết `reports/RR_T22.md`, cập nhật `TASKS.md` (`T21 → [x]`, `T22 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T22: testbench va mo phong pre-layout SHL SHR cho top_alu4"`
 - [ ] T23 Hồi quy đủ 8 phép: bảng expected (tính từ script, độc lập mạch) vs actual  dep: T20–T22
   - PASS: 100% vector khớp; script so sánh + log đính kèm
 - [ ] T24 Đo delay pre-layout: tpLH, tpHL, tpd, tr, tf (50% VDD, có CL); critical path carry bit0→bit3  dep: T23, DECISIONS mục C

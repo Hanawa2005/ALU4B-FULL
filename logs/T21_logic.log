@@ -70,3 +70,22 @@ TONG KET:
 
 KET LUAN: TAT CA 12 VECTOR (60/60 BIT) KHOP 100% KY VONG TOAN HOC (EXIT_CODE: 0)
 EXIT_CODE: 0
+commit e26fff1c7906d0069ce35ec504804a5097323cb3
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 13:29:47 2026 +0700
+
+    T21: testbench va mo phong pre-layout AND OR XOR NOT cho top_alu4
+
+ CHANGELOG.md                          |    3 +
+ INBOX.md                              |   49 +
+ STATE.md                              |   20 +-
+ TASKS.md                              |   13 +-
+ logs/T20_arith.log                    |   19 +
+ logs/T21_logic.log                    |   72 +
+ logs/T21_ngspice.log                  |   79 +
+ reports/RR_T20.md                     |   27 +-
+ reports/RR_T21.md                     |  153 ++
+ scripts/verify_t21_logic.py           |  185 ++
+ sim/pre_layout/tb_alu4_logic_wave.dat | 4874 +++++++++++++++++++++++++++++++++
+ sim/tb/tb_alu4_logic.spice            |  112 +
+ 12 files changed, 5590 insertions(+), 16 deletions(-)

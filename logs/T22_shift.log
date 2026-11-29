@@ -1,0 +1,67 @@
+=== T22 SHIFT SIMULATION: Sun Nov 29 13:39:26 +07 2026 ===
+Command: timeout 300 ./scripts/run_eda.sh 'ngspice -b -o logs/T22_ngspice.log sim/tb/tb_alu4_shift.spice'
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: logs/T22_ngspice.log
+
+EXIT_CODE: 0
+=== VERIFY T22 SHIFT: Sun Nov 29 13:40:49 +07 2026 ===
+Command: timeout 60 ./scripts/run_eda.sh 'python3 scripts/verify_t22_shift.py'
+===============================================================================================
+KIEM TRA KET QUA MO PHONG PRE-LAYOUT: top_alu4 (SHL, SHR - 10 VECTORS)
+Log file: logs/T22_ngspice.log
+===============================================================================================
+Vec  | Mo ta                              | Ky vong (C R3..0)  | Thuc do (V)                    | KQ  
+-----------------------------------------------------------------------------------------------
+V00  | SHL 0001 (B=0000, thuong)          | C=0 R=0010         | C=0 R=0010 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2163e-06 V, R3= 1.2163e-06 V, R2= 1.2163e-06 V, R1= 1.8000e+00 V, R0= 1.2163e-06 V
+-----------------------------------------------------------------------------------------------
+V01  | SHL 0101 (B=1111, xen ke)          | C=0 R=1010         | C=0 R=1010 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2133e-06 V, R3= 1.8000e+00 V, R2= 1.2167e-06 V, R1= 1.8000e+00 V, R0= 1.2168e-06 V
+-----------------------------------------------------------------------------------------------
+V02  | SHL 1000 (B=1111, A3 rot)          | C=0 R=0000         | C=0 R=0000 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.3506e-06 V, R3= 8.9806e-07 V, R2= 1.2312e-06 V, R1= 8.9964e-07 V, R0= 1.2318e-06 V
+-----------------------------------------------------------------------------------------------
+V03  | SHL 1111 (B=1111, A3 rot, R0=0)    | C=0 R=1110         | C=0 R=1110 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2158e-06 V, R3= 1.8000e+00 V, R2= 1.8000e+00 V, R1= 1.8000e+00 V, R0= 1.2206e-06 V
+-----------------------------------------------------------------------------------------------
+V04  | SHL 0000 (B=1010, toan 0)          | C=0 R=0000         | C=0 R=0000 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2386e-06 V, R3= 6.0590e-07 V, R2= 6.0348e-07 V, R1= 6.0691e-07 V, R0= 1.2435e-06 V
+-----------------------------------------------------------------------------------------------
+V05  | SHR 1000 (B=0000, thuong)          | C=0 R=0100         | C=0 R=0100 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.4258e-06 V, R3= 1.2128e-06 V, R2= 1.8000e+00 V, R1= 1.2135e-06 V, R0= 1.2139e-06 V
+-----------------------------------------------------------------------------------------------
+V06  | SHR 1010 (B=1111, xen ke)          | C=0 R=0101         | C=0 R=0101 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2097e-06 V, R3= 1.2181e-06 V, R2= 1.8000e+00 V, R1= 1.2188e-06 V, R0= 1.8000e+00 V
+-----------------------------------------------------------------------------------------------
+V07  | SHR 0001 (B=1111, A0 rot)          | C=0 R=0000         | C=0 R=0000 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2185e-06 V, R3= 1.2222e-06 V, R2= 1.2325e-06 V, R1= 1.2222e-06 V, R0= 1.2292e-06 V
+-----------------------------------------------------------------------------------------------
+V08  | SHR 1111 (B=1111, A0 rot, R3=0)    | C=0 R=0111         | C=0 R=0111 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2423e-06 V, R3= 1.2199e-06 V, R2= 1.8000e+00 V, R1= 1.8000e+00 V, R0= 1.8000e+00 V
+-----------------------------------------------------------------------------------------------
+V09  | SHR 0000 (B=0101, toan 0)          | C=0 R=0000         | C=0 R=0000 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.3606e-06 V, R3= 1.2262e-06 V, R2= 1.2898e-06 V, R1= 1.2857e-06 V, R0= 1.2889e-06 V
+-----------------------------------------------------------------------------------------------
+
+TONG KET:
+- So vector kiem tra: 10
+- So bit kiem tra:    50 / 50 bit dat nguong logic (<0.1V hoac >1.7V) va dung ky vong
+- Ti le khop:         100.00%
+- Kiem chung R0 = 0 tren moi phep SHL (V00..V04): PASS (max R0 = 1.2435e-06 V < 0.1 V)
+- Kiem chung R3 = 0 tren moi phep SHR (V05..V09): PASS (max R3 = 1.2262e-06 V < 0.1 V)
+- Kiem chung Cout = 0 tren ca 10 vector: PASS (max Cout = 1.4258e-06 V < 0.1 V)
+
+KET LUAN: TAT CA 10 VECTOR (50/50 BIT) KHOP 100% KY VONG TOAN HOC (EXIT_CODE: 0)
+EXIT_CODE: 0
