@@ -1,0 +1,30 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: * t15 testbench: cell_mux2 (transmission gate) 8-combo truth table & delay (sky130a corner tt)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 16050
+
+  Measurements for Transient Analysis
+
+y_000               =  7.25664e-09
+y_001               =  1.21975e-06
+y_010               =  1.80000e+00
+y_011               =  1.80000e+00
+y_100               =  8.77408e-09
+y_101               =  1.80000e+00
+y_110               =  1.21975e-06
+y_111               =  1.80000e+00
+tplh                =  5.80190e-11 targ=  4.01080e-08 trig=  4.00500e-08
+tphl                =  5.76770e-11 targ=  1.20108e-07 trig=  1.20050e-07
+tphl_sel            =  7.83768e-11 targ=  8.01284e-08 trig=  8.00500e-08
+
+ngspice-46 done

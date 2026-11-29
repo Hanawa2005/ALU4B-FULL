@@ -1,0 +1,8 @@
+** sch_path: /foss/designs/schematic/cell/cell_mux2.sch
+.subckt cell_mux2 D0 D1 S SB Y VDD GND
+*.PININFO VDD:B D0:I D1:I S:I SB:I Y:O GND:B
+XMp0 Y S D0 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMn0 D0 SB Y GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMp1 D1 SB Y VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMn1 Y S D1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+.ends

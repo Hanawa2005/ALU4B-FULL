@@ -677,3 +677,65 @@ Nguồn tài liệu tham chiếu:
 [XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
 ```
+
+
+### [Sun Nov 29 12:26:36 +07 2026] Nguồn: USER (phán quyết T14 PASS + Task Card T15 từ Gemini)
+```
+PHÁN QUYẾT — T14
+VERDICT | T14 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T14_cell_xor2.log (L53–103): sau khi sửa nối dây vật lý rail VDD/GND, xuất thành công 2 netlist từ schematic/cell/cell_xor2.sch (EXIT_CODE: 0): sim/pre_layout/cell_xor2.spice (1161 B, top_is_subckt=1, đủ ad/as/pd/ps/nrd/nrs) và verification/lvs/cell_xor2_sch.spice (749 B, lvs_netlist=1); mở rộng đúng cell/cell_nand2.sym, cả 4 instance X1–X4 nối đúng VDD GND cell_nand2 (tổng 4 × 4 = 16 MOSFET), đủ 5 chân A B Y VDD GND.
+[ĐO ĐƯỢC] logs/T14_ngspice.log (L1–26) & logs/T14_cell_xor2.log (L104–156): ngspice -b -o logs/T14_ngspice.log sim/tb/tb_xor2.spice trả EXIT_CODE: 0, Using KLU as Direct Linear Solver, No. of Data Rows : 10032; bảng chân trị khớp 100%: y_00 = 4.86521e-06 V, y_01 = 1.80000e+00 V, y_11 = 5.14466e-06 V, y_10 = 1.80000e+00 V, y_00_back = 4.86533e-06 V; đo được tplh = 146.243 ps (trig=2.00500e-08, targ=2.01962e-08) và tphl = 218.083 ps (trig=4.00500e-08, targ=4.02681e-08) tại 0.9 V, CL=10 fF.
+[ĐO ĐƯỢC] logs/T14_cell_xor2.log (L150–157+): sim/pre_layout/tb_xor2_wave.dat (652145 B, 10033 dòng), gắn pass-T13, commit 02aa302ce7559d68e73b46b4806cd5190073b3bc ("T14: schematic symbol cell_xor2 va mo phong bang chan tri", 15 files).
+Sai lệch: Không có.
+Điểm chưa xác minh: Chưa đọc trực tiếp nội dung schematic/cell/cell_xor2.sym, STATE.md, TASKS.md, CHANGELOG.md (xác nhận qua git log -n 1 --stat và tường thuật trong reports/RR_T14.md; cell_xor2.sym sẽ được kiểm chứng phân cấp khi dùng ở T16/T17).
+Task tiếp theo: Chuyển sang Task Card T15 bên dưới.
+TASK CARD — T15
+Task ID: T15
+Bước: P1 — Schematic + symbol mức transistor: cell_mux2 (Transmission Gate) & kiểm chứng 8 tổ hợp (dep: T11)
+Mục tiêu: Thiết kế schematic mức transistor 4-MOSFET cho bộ dồn kênh 2:1 dùng Transmission Gate schematic/cell/cell_mux2.sch (nhận sẵn cả S và SB để dùng chung inverter tạo S đảo ở mức top đúng theo DECISIONS.md mục C) cùng symbol đủ 7 chân (D0, D1, S, SB, Y, VDD, GND) schematic/cell/cell_mux2.sym, xuất đủ 2 netlist chuẩn (pre-layout top_is_subckt=1 và LVS lvs_netlist=1), kiểm chứng đủ 8 tổ hợp bảng chân trị (S, D0, D1) trên Ngspice (sim/tb/tb_mux2.spice, tạo SB bằng cell_inv từ T11) và đo delay tại 0.9 V có CL = 10 fF.
+Đầu vào: DECISIONS.md (mục C: MUX2 bằng transmission gate, inverter tạo S đảo dùng chung ở mức top, L=0.15, Wn=0.42, Wp=0.84, VDD=1.8 V, CL=10 fF, tr=tf=100 ps), sim/pre_layout/cell_inv.spice (từ T11), TASKS.md, scripts/run_eda.sh.
+Hành động yêu cầu:
+Ràng buộc: Mọi lệnh EDA chạy qua ./scripts/run_eda.sh kèm timeout (timeout 30–60 cho Xschem/Git; timeout 120 cho Ngspice). Không sửa PDK, không sudo, giữ sky130.lib.spice tt. Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T15_cell_mux2.log.
+Tạo schematic/cell/cell_mux2.sch (100% mức transistor, 4 MOSFET):
+TG0 (chọn D0 khi S=0, SB=1):
+XMn0 (sky130_fd_pr/nfet_01v8.sym, W=0.42, L=0.15, nf=1, mult=1): D/S nối D0 và Y, gate = SB, body = GND.
+XMp0 (sky130_fd_pr/pfet_01v8.sym, W=0.84, L=0.15, nf=1, mult=1): D/S nối D0 và Y, gate = S, body = VDD.
+TG1 (chọn D1 khi S=1, SB=0):
+XMn1 (sky130_fd_pr/nfet_01v8.sym, W=0.42, L=0.15, nf=1, mult=1): D/S nối D1 và Y, gate = S, body = GND.
+XMp1 (sky130_fd_pr/pfet_01v8.sym, W=0.84, L=0.15, nf=1, mult=1): D/S nối D1 và Y, gate = SB, body = VDD.
+Đủ 7 chân: D0 (ipin), D1 (ipin), S (ipin), SB (ipin), Y (opin), VDD (iopin), GND (iopin). Nối dây vật lý toàn bộ chân nguồn/tín hiệu (tránh lỗi nút nổi như lượt 1 T14).
+Tạo symbol schematic/cell/cell_mux2.sym:
+type=subcircuit, format="@name @pinlist @symname", đủ 7 chân khớp chính xác tên: D0, D1, S, SB, Y, VDD, GND ([XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)).
+Xuất 2 netlist chuẩn từ Xschem:
+Pre-layout (top_is_subckt=1): sim/pre_layout/cell_mux2.spice
+LVS (lvs_netlist=1): verification/lvs/cell_mux2_sch.spice
+Ghi nguyên văn cả 2 file vào logs/T15_cell_mux2.log.
+Tạo testbench sim/tb/tb_mux2.spice & chạy Ngspice (corner tt):
+.include "../pre_layout/cell_inv.spice" và .include "../pre_layout/cell_mux2.spice", .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt, VDD = 1.8 V, chân GND nối nút 0, tụ tải CL = 10 fF tại Y, tr = tf = 100 ps.
+Tạo tín hiệu SB bằng 1 instance Xinv_s S SB VDD 0 cell_inv (kiểm chứng thực tế độ lệch pha S/SB từ inverter ngoài).
+Phủ đủ 8 tổ hợp bảng chân trị (S, D0, D1) (mỗi vector giữ 20 ns, tổng 160 ns–180 ns):000 → 001 → 010 → 011 → 100 → 101 → 110 → 111 (có thể thêm 1 bước chuyển S ở cuối hoặc chọn thứ tự có đủ chuyển 0→1 và 1→0 trên Y theo cả D và S).
+Dùng .meas tran đo điện áp ổn định ở cuối mỗi khoảng giữ cho đủ 8 tổ hợp (y_000 ... y_111, kiểm chứng full rail-to-rail < 0.1 V và > 1.7 V) và đo ít nhất 1 cặp tplh, tphl tại 0.9 V (50% VDD), nêu rõ cặp trig/targ.
+Xuất sim/pre_layout/tb_mux2_wave.dat bằng wrdata.
+Chạy: timeout 120 ./scripts/run_eda.sh 'ngspice -b -o logs/T15_ngspice.log sim/tb/tb_mux2.spice'.
+Cập nhật tài liệu & Git:
+Gắn git tag pass-T14 02aa302ce7559d68e73b46b4806cd5190073b3bc.
+Viết reports/RR_T15.md (bảng chân trị 8 tổ hợp expected vs actual, nguyên văn 2 netlist và logs/T15_ngspice.log, đếm thiết bị = 4 MOSFET, file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T14 → [x], T15 → [R]), STATE.md, CHANGELOG.md và commit "T15: schematic symbol cell_mux2 TG va mo phong 8 to hop".
+Đầu ra bắt buộc (đường dẫn file):
+schematic/cell/cell_mux2.sch, schematic/cell/cell_mux2.sym
+sim/pre_layout/cell_mux2.spice, verification/lvs/cell_mux2_sch.spice
+sim/tb/tb_mux2.spice, sim/pre_layout/tb_mux2_wave.dat
+logs/T15_cell_mux2.log, logs/T15_ngspice.log
+reports/RR_T15.md
+Tiêu chí PASS (đo được):
+schematic/cell/cell_mux2.sch chỉ dùng 4 transistor (2× pfet_01v8 W=0.84, L=0.15 + 2× nfet_01v8 W=0.42, L=0.15, 2 transmission gate); cell_mux2.sym đủ 7 chân khớp tên (D0, D1, S, SB, Y, VDD, GND).
+sim/pre_layout/cell_mux2.spice (đủ ad/as/pd/ps/nrd/nrs) và verification/lvs/cell_mux2_sch.spice (lvs_netlist=1) đều xuất tự động EXIT_CODE: 0, có .subckt cell_mux2 và .ends hợp lệ.
+Ngspice chạy sim/tb/tb_mux2.spice trả EXIT_CODE: 0, không lỗi model/convergence.
+Đủ 8 tổ hợp (S, D0, D1) trong logs/T15_ngspice.log khớp 100% (< 0.1 V khi logic 0, > 1.7 V khi logic 1, không sụt ngưỡng, không rò từ kênh không chọn); có đủ giá trị dương đo được của tplh và tphl tại 0.9 V kèm cặp trig/targ.
+sim/pre_layout/tb_mux2_wave.dat > 0 B; đã gắn pass-T14, cập nhật TASKS.md (T14 → [x], T15 → [R]), STATE.md, CHANGELOG.md, reports/RR_T15.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
+[XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
+```

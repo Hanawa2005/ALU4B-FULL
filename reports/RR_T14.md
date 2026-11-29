@@ -2,8 +2,8 @@
 
 - Task ID: T14
 - Trạng thái: READY_FOR_REVIEW
-- Giờ bắt đầu – kết thúc (từ `date`): Sat Nov 28 23:38:40 +07 2026 – Sat Nov 28 23:41:57 +07 2026
-- Commit git: (sẽ điền ngay sau `git commit`)
+- Giờ bắt đầu – kết thúc (từ `date`): Sat Nov 28 23:38:40 +07 2026 – Sat Nov 28 23:42:56 +07 2026
+- Commit git: `02aa302ce7559d68e73b46b4806cd5190073b3bc` (`T14: schematic symbol cell_xor2 va mo phong bang chan tri`, 15 files)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T13 | PASS` + Task Card `T14` vào `INBOX.md`, gắn tag `pass-T13` trên commit `180874509529b50709abea3b26e635d4d36a14b1`.
@@ -162,3 +162,29 @@ ngspice-46 done
 ## 7. Điều chưa chắc / cần hỏi
 - (Không có điểm chặn. Đồng thời đã kiểm chứng chéo thành công `cell/cell_nand2.sym` ở chế độ phân cấp trong `cell_xor2.sch` với `EXIT_CODE: 0`.)
 - (Không tự phán quyết PASS. Phán quyết do Gemini.)
+
+## 8. Git log xác nhận
+```text
+commit 02aa302ce7559d68e73b46b4806cd5190073b3bc
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sat Nov 28 23:42:56 2026 +0700
+
+    T14: schematic symbol cell_xor2 va mo phong bang chan tri
+
+ CHANGELOG.md                         |     3 +
+ INBOX.md                             |    60 +
+ STATE.md                             |    22 +-
+ TASKS.md                             |    12 +-
+ logs/T13_cell_nor2.log               |    33 +
+ logs/T14_cell_xor2.log               |   157 +
+ logs/T14_ngspice.log                 |    26 +
+ reports/RR_T13.md                    |    30 +-
+ reports/RR_T14.md                    |   164 +
+ schematic/cell/cell_xor2.sch         |    44 +
+ schematic/cell/cell_xor2.sym         |    32 +
+ sim/pre_layout/cell_xor2.spice       |    24 +
+ sim/pre_layout/tb_xor2_wave.dat      | 10033 +++++++++++++++++++++++++++++++++
+ sim/tb/tb_xor2.spice                 |    42 +
+ verification/lvs/cell_xor2_sch.spice |    20 +
+ 15 files changed, 10687 insertions(+), 15 deletions(-)
+```

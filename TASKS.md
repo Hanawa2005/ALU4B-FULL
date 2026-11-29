@@ -77,7 +77,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Tạo `sim/tb/tb_nor2.spice` (`VDD=1.8 V`, `GND=0`, `CL=10 fF`, `tr=tf=100 ps`, chuỗi `00 → 01 → 00 → 10 → 11` giữ `20 ns`/vector = `100 ns`, `.meas tran y_00/y_01/y_00_back/y_10/y_11` và `tphl`/`tplh` tại `0.9 V`, `wrdata sim/pre_layout/tb_nor2_wave.dat`) và chạy Ngspice `tt` → `logs/T13_ngspice.log`
     - [x] Bước 5: Gắn `pass-T12`, viết `reports/RR_T13.md`, cập nhật `TASKS.md` (`T12 → [x]`, `T13 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T13: schematic symbol cell_nor2 va mo phong bang chan tri"`
   - PASS: đã được Gemini phán quyết PASS (`pass-T13`)
-- [R] T14 cell_xor2  + test chức năng             dep: T12 *(nguồn: INBOX.md `[Sat Nov 28 23:38:40 +07 2026]`)*
+- [x] T14 cell_xor2  + test chức năng             dep: T12 *(PASS bởi Gemini `[Sun Nov 29 12:26:36 +07 2026]`, tag `pass-T14` trên commit `02aa302`, xem `reports/RR_T14.md`)*
   - Đầu ra: `schematic/cell/cell_xor2.sch`, `schematic/cell/cell_xor2.sym`, `sim/pre_layout/cell_xor2.spice`, `verification/lvs/cell_xor2_sch.spice`, `sim/tb/tb_xor2.spice`, `sim/pre_layout/tb_xor2_wave.dat`, `logs/T14_cell_xor2.log`, `logs/T14_ngspice.log`, `reports/RR_T14.md`
   - Checklist thực thi (tách từ Task Card T14):
     - [x] Bước 1: Tạo `schematic/cell/cell_xor2.sch` ghép 4 instance `cell/cell_nand2.sym` (X1: `n1=NAND(A,B)`, X2: `n2=NAND(A,n1)`, X3: `n3=NAND(B,n1)`, X4: `Y=NAND(n2,n3)`, nối đủ `VDD`, `GND`; 5 chân ngoài `A`, `B`, `Y`, `VDD`, `GND`)
@@ -85,7 +85,15 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Xuất 2 netlist chuẩn từ Xschem: `sim/pre_layout/cell_xor2.spice` (`set top_is_subckt 1`, kiểm tra mở rộng `cell/cell_nand2.sym` đủ `ad/as/pd/ps/nrd/nrs`) và `verification/lvs/cell_xor2_sch.spice` (`set lvs_netlist 1`), kiểm tra nguyên văn cả 2 file trong `logs/T14_cell_xor2.log`
     - [x] Bước 4: Tạo `sim/tb/tb_xor2.spice` (`VDD=1.8 V`, `GND=0`, `CL=10 fF`, `tr=tf=100 ps`, chuỗi `00 → 01 → 11 → 10 → 00` giữ `20 ns`/vector = `100 ns`, `.meas tran y_00/y_01/y_11/y_10/y_00_back` và `tplh`/`tphl` tại `0.9 V`, `wrdata sim/pre_layout/tb_xor2_wave.dat`) và chạy Ngspice `tt` → `logs/T14_ngspice.log`
     - [x] Bước 5: Gắn `pass-T13`, viết `reports/RR_T14.md` (kèm đếm tổng 16 transistor từ netlist), cập nhật `TASKS.md` (`T13 → [x]`, `T14 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T14: schematic symbol cell_xor2 va mo phong bang chan tri"`
-- [ ] T15 cell_mux2 (hoặc kiểu đã chốt) + test    dep: T11
+  - PASS: đã được Gemini phán quyết PASS (`pass-T14`)
+- [R] T15 cell_mux2 (hoặc kiểu đã chốt) + test    dep: T11 *(nguồn: INBOX.md `[Sun Nov 29 12:26:36 +07 2026]`)*
+  - Đầu ra: `schematic/cell/cell_mux2.sch`, `schematic/cell/cell_mux2.sym`, `sim/pre_layout/cell_mux2.spice`, `verification/lvs/cell_mux2_sch.spice`, `sim/tb/tb_mux2.spice`, `sim/pre_layout/tb_mux2_wave.dat`, `logs/T15_cell_mux2.log`, `logs/T15_ngspice.log`, `reports/RR_T15.md`
+  - Checklist thực thi (tách từ Task Card T15):
+    - [x] Bước 1: Tạo `schematic/cell/cell_mux2.sch` (4 MOSFET TG: `XMn0` gate=`SB` body=`GND`, `XMp0` gate=`S` body=`VDD` nối `D0–Y`; `XMn1` gate=`S` body=`GND`, `XMp1` gate=`SB` body=`VDD` nối `D1–Y`; `W=0.42`/`W=0.84`, `L=0.15`, `nf=1`, `mult=1`; 7 chân `D0, D1, S, SB, Y, VDD, GND`)
+    - [x] Bước 2: Tạo `schematic/cell/cell_mux2.sym` (`type=subcircuit`, `format="@name @pinlist @symname"`, 7 chân `D0, D1, S, SB, Y, VDD, GND`)
+    - [x] Bước 3: Xuất 2 netlist chuẩn từ Xschem: `sim/pre_layout/cell_mux2.spice` (`set top_is_subckt 1`) và `verification/lvs/cell_mux2_sch.spice` (`set lvs_netlist 1`), ghi nguyên văn cả 2 file vào `logs/T15_cell_mux2.log`
+    - [x] Bước 4: Tạo `sim/tb/tb_mux2.spice` (`.include cell_inv.spice` + `cell_mux2.spice`, `Xinv_s S SB VDD 0 cell_inv`, `VDD=1.8 V`, `CL=10 fF`, `tr=tf=100 ps`, phủ đủ 8 tổ hợp `(S,D0,D1) = 000→001→010→011→100→101→110→111` giữ `20 ns`/vector, `.meas tran y_000..y_111` và `tplh`/`tphl` tại `0.9 V`, `wrdata sim/pre_layout/tb_mux2_wave.dat`) và chạy Ngspice `tt` → `logs/T15_ngspice.log`
+    - [x] Bước 5: Gắn `pass-T14`, viết `reports/RR_T15.md` (8 tổ hợp expected vs actual, đếm 4 MOSFET), cập nhật `TASKS.md` (`T14 → [x]`, `T15 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T15: schematic symbol cell_mux2 TG va mo phong 8 to hop"`
 - [ ] T16 cell_fa (full adder) + test 8 tổ hợp    dep: T14
   - Với mỗi cell PASS khi: schematic hoàn toàn bằng transistor; symbol đủ chân (kể cả VDD/GND); bảng chân trị mô phỏng khớp 100%; log đính kèm
 - [ ] T17 slice_alu1b: 1-bit slice (adder-path + logic-unit + MUX 8:1) + symbol  dep: T12–T16
