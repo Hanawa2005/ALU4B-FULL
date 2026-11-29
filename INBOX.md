@@ -1617,3 +1617,62 @@ Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
 [SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) (via.1a, via.2, met2.1, met2.2, met2.6).
 [Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html). Không cần thông báo Dưới đây là nội dung chi tiết của Run Report để tránh lãng phí token, tôi có thể mở file đọc được.
 ```
+
+## [Sun Nov 29 19:19:22 +07 2026] VERDICT | T34 | PASS & TASK CARD — T35
+```
+VERDICT | T34 | PASS
+Bằng chứng đã kiểm
+Thực thi sinh layout & xác minh [ĐO ĐƯỢC]: logs/T34_cell_xor2.log L238–258, L338 (GEN_EXIT: 0, VERIFY_EXIT: 0, [DRC] PASS: 0 lỗi DRC!, [LVS] PASS: Circuits match uniquely!, OVERALL VERDICT: PASS, CLEAN: No temporary .ext files found.).
+Kiểm tra DRC (drc(full)) [ĐO ĐƯỢC]: verification/drc/cell_xor2_drc.rpt L8–10 (TỔNG SỐ LỖI DRC: 0, DRC RESULT: CLEAN (0 errors)).
+Trích xuất SPICE & đối chiếu Netgen LVS phân cấp [ĐO ĐƯỢC]:
+cell_xor2_lay.spice L10–15: .subckt cell_xor2 B A Y GND VDD chứa đúng 4 instance cell_nand2 (Xcell_nand2_0..3, tương đương 16 MOSFET) đấu nối đúng mạch XOR.
+cell_xor2_lvs.rpt L32–75: cả subcell cell_nand2 (4 devices, 6 nets) lẫn top cell_xor2 (4× cell_nand2, 8 nets) đều Netlists match uniquely., Cell pin lists are equivalent. (Y, A, B, VDD, GND), Final result: Circuits match uniquely., 0 property error.
+Chuẩn hình học & kiểm tra trực quan [ĐO ĐƯỢC]: t34_cell_xor2_layout.jpg (523575 bytes) xác nhận 4× cell_nand2 đặt abutment gọn trên 12.000 × 3.600 µm, ray VDD/GND và N-well liền mạch, 5 track metal2 chia 2 dải trên/dưới sạch không cần metal3, 3 port A, B, Y nằm thoáng sẵn sàng nối tầng trên.
+Quản trị Git [ĐO ĐƯỢC]: đã gắn tag pass-T33, cập nhật cleanup() trong scripts/run_drc_lvs.sh dọn sạch .ext đa cấp, commit T34 tại 1077f676451a660a9f5d1eeb2260ff2e4b370e5b (RR_T34.md).
+Sai lệch
+Không có.
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Chuyển sang T35 — Thiết kế layout leaf cell cell_mux2 (Transmission Gate MUX 2:1, 4 MOSFET, H_cell = 3.600 µm) trong Magic, đạt DRC 0 lỗi và Netgen LVS Circuits match uniquely.
+TASK CARD — T35
+Task ID: T35
+Bước: P3 — Layout leaf cell cell_mux2 (Transmission Gate MUX 2:1, 4 MOSFET) trong Magic (sky130A) + xác minh DRC & LVS.
+Mục tiêu: Tạo layout chuẩn pitch-matched cho cell_mux2 (4 MOSFET: 2 PMOS W=0.84 µm, L=0.15 µm và 2 NMOS W=0.42 µm, L=0.15 µm cấu thành 2 Transmission Gate) tuân thủ tuyệt đối docs/layout_rules.md (H_cell = 3.600 µm), vượt qua DRC 0 lỗi (drc(full)) và Netgen LVS khớp 100% với schematic T15.
+Đầu vào:
+Quy chuẩn hình học & DRC: docs/layout_rules.md (H_cell = 3.600 µm, bảng tọa độ Y §3.2).
+Netlist schematic LVS chuẩn từ T15: verification/lvs/cell_mux2_sch.spice (pins: D0, D1, S, SB, Y, VDD, GND).
+Các cell mẫu đã PASS: layout/cell/cell_nand2.mag, layout/cell/cell_nor2.mag và scripts/run_drc_lvs.sh.
+Tag Git cần gắn trước khi chạy T35: pass-T34 trên commit 1077f676451a660a9f5d1eeb2260ff2e4b370e5b.
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T34 | PASS + Task Card T35; gắn tag Git pass-T34 trên commit 1077f676451a660a9f5d1eeb2260ff2e4b370e5b.
+Đọc trước verification/lvs/cell_mux2_sch.spice để xác nhận chính xác cực tính gate của 2 Transmission Gate:
+TG0 (D0 ↔ Y, dẫn khi S=0, SB=1): PMOS gate = S, NMOS gate = SB.
+TG1 (D1 ↔ Y, dẫn khi S=1, SB=0): PMOS gate = SB, NMOS gate = S.
+Xây dựng script Tcl tái lập scripts/gen_cell_mux2.tcl và chạy Magic batch sinh layout/cell/cell_mux2.mag thỏa toàn bộ docs/layout_rules.md:
+Chiều cao đúng H_cell = 3.600 µm (Y ∈ [0.000, 3.600] µm), chiều rộng W_cell gọn là bội số 0.005 µm; ray GND (Y=[0.000, 0.480]), VDD (Y=[3.120, 3.600]) và N-well (Y=[1.450, 3.600]) phủ suốt X ∈ [0, W_cell].
+Chia sẻ diffusion tối ưu:
+pdiff (Y=[1.700, 2.540]): D0 — [Gate S] — Y — [Gate SB] — D1.
+ndiff (Y=[0.650, 1.070]): D0 — [Gate SB] — Y — [Gate S] — D1.
+Cực D0, Y, D1 thẳng hàng dọc giữa PMOS và NMOS, nối bằng li1 dọc; cắt rời thanh poly giữa NMOS (Y=[0.520, 1.200]) và PMOS (Y=[1.570, 2.670]) thỏa poly.2 ≥ 0.210 µm, nối chéo cặp gate S và SB sạch DRC bằng pc + li1/metal1 (dùng metal2 + via1 nếu cần nhảy cầu tránh cắt nhau).
+Bắt buộc tích hợp P-tap nối GND và N-tap nối VDD để bảo đảm cực bulk PMOS = VDD và bulk NMOS = GND khi LVS độc lập.
+Gắn nhãn và port make cho đủ 7 chân: D0, D1, S, SB, Y, VDD, GND (khớp 100% tên pin trong verification/lvs/cell_mux2_sch.spice), giữ khoảng hở biên trái/phải đạt chuẩn abutment.
+Chạy ./scripts/run_drc_lvs.sh cell_mux2, lưu toàn bộ log vào logs/T35_cell_mux2.log, xác nhận 0 lỗi DRC (drc(full)), LVS Circuits match uniquely. và không còn file .ext tạm.
+Xuất ảnh trực quan reports/t35_cell_mux2_layout.png hiển thị rõ các lớp, 4 MOSFET TG, đường nối chéo S/SB, 7 pin và kích thước W_cell × 3.600 µm.
+Viết reports/RR_T35.md (ghi rõ tọa độ & lớp của 5 pin tín hiệu D0, D1, S, SB, Y để tái dùng ở T37), cập nhật TASKS.md (T34 → [x], T35 → [R]), STATE.md, CHANGELOG.md và commit Git sạch.
+Đầu ra bắt buộc:
+layout/cell/cell_mux2.mag và scripts/gen_cell_mux2.tcl
+verification/drc/cell_mux2_drc.rpt
+verification/lvs/cell_mux2_lay.spice và verification/lvs/cell_mux2_lvs.rpt
+reports/t35_cell_mux2_layout.png
+logs/T35_cell_mux2.log và reports/RR_T35.md
+Tiêu chí PASS:
+layout/cell/cell_mux2.mag tuân thủ đúng chuẩn H_cell = 3.600 µm và bảng tọa độ Y trong docs/layout_rules.md §3.2 (ray VDD/GND và N-well phủ suốt chiều rộng cell, khoảng hở biên đạt chuẩn abutment).
+verification/drc/cell_mux2_drc.rpt báo 0 lỗi DRC ở chế độ drc(full).
+verification/lvs/cell_mux2_lay.spice trích đúng 4 MOSFET (2× sky130_fd_pr__pfet_01v8 W=0.84 L=0.15 bulk VDD, 2× sky130_fd_pr__nfet_01v8 W=0.42 L=0.15 bulk GND), và verification/lvs/cell_mux2_lvs.rpt báo Circuits match uniquely. với 0 property error và đủ 7 pin tương đương (D0, D1, S, SB, Y, VDD, GND).
+reports/t35_cell_mux2_layout.png tồn tại (> 0 B), rõ ràng; không còn sót file .ext tạm.
+Đã gắn tag pass-T34, cập nhật TASKS.md (T34 → [x], T35 → [R]), STATE.md, CHANGELOG.md, reports/RR_T35.md và commit Git sạch.
+Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
+[SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) (poly.2, licon.8a, licon.14, li.3, met1.2, via.1a, met2.1/2).
+[Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html).
+```

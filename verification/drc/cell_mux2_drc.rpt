@@ -1,0 +1,10 @@
+==============================================================================
+BÁO CÁO DRC: cell_mux2
+File layout: layout/cell/cell_mux2.mag
+Thời gian kiểm tra: Sun Nov 29 01:44:02 PM CET 2026
+PDK: /foss/pdks/sky130A
+DRC Style: drc(full)
+==============================================================================
+TỔNG SỐ LỖI DRC: 0
+
+DRC RESULT: CLEAN (0 errors)

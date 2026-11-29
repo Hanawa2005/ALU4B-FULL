@@ -1,0 +1,9 @@
+* NGSPICE file created from cell_mux2.ext - technology: sky130A
+
+.subckt cell_mux2 GND VDD D0 Y D1 S SB
+X0 D1 SB Y VDD sky130_fd_pr__pfet_01v8 ad=0.6048 pd=3.12 as=0.777 ps=2.69 w=0.84 l=0.15
+X1 D1 S Y GND sky130_fd_pr__nfet_01v8 ad=0.3024 pd=2.28 as=0.3885 ps=2.27 w=0.42 l=0.15
+X2 Y S D0 VDD sky130_fd_pr__pfet_01v8 ad=0.777 pd=2.69 as=0.6048 ps=3.12 w=0.84 l=0.15
+X3 Y SB D0 GND sky130_fd_pr__nfet_01v8 ad=0.3885 pd=2.27 as=0.3024 ps=2.28 w=0.42 l=0.15
+.ends
+
