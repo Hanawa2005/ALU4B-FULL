@@ -3,7 +3,7 @@
 - Task ID: T33
 - Trạng thái: Hoàn thành (READY_FOR_REVIEW)
 - Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 18:11:35 +07 2026 – Sun Nov 29 18:19:00 +07 2026
-- Commit git: (cập nhật sau khi commit: `T33: layout cell_nor2 dat DRC 0 loi va Netgen LVS match uniquely`)
+- Commit git: `ce7a237d7874a201909d798b5d17e7853122e974` ("T33: layout cell_nor2 dat DRC 0 loi va Netgen LVS match uniquely", 13 files)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận chỉ thị và phán quyết `VERDICT | T32 | PASS` cùng Task Card T33 vào [INBOX.md](file:///home/hanyuihanawa/VLSI/alu4/INBOX.md).
