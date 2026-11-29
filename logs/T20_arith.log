@@ -65,3 +65,22 @@ TONG KET:
 - Ti le khop:         100.00%
 KET LUAN: TAT CA 12 VECTOR (60/60 BIT) KHOP 100% KY VONG TOAN HOC (EXIT_CODE: 0)
 EXIT_CODE: 0
+commit da9ace4dfa968c2d2ec1fb5e962a55f3f71c3ce0
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 13:17:24 2026 +0700
+
+    T20: testbench va mo phong pre-layout ADD SUB cho top_alu4
+
+ CHANGELOG.md                          |    3 +
+ INBOX.md                              |   60 +
+ STATE.md                              |   21 +-
+ TASKS.md                              |   16 +-
+ logs/T18_top_alu4.log                 |   20 +
+ logs/T20_arith.log                    |   67 +
+ logs/T20_ngspice.log                  |   79 +
+ reports/RR_T18.md                     |   28 +-
+ reports/RR_T20.md                     |  148 +
+ scripts/verify_t20_arith.py           |  165 ++
+ sim/pre_layout/tb_alu4_arith_wave.dat | 4882 +++++++++++++++++++++++++++++++++
+ sim/tb/tb_alu4_arith.spice            |  112 +
+ 12 files changed, 5583 insertions(+), 18 deletions(-)

@@ -1,0 +1,79 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: * t21 testbench: tb_alu4_logic (and, or, xor, not: normal + edge vectors + cout gating)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 4874
+
+  Measurements for Transient Analysis
+
+r0_v00              =  1.21631e-06
+r1_v00              =  1.21631e-06
+r2_v00              =  1.21631e-06
+r3_v00              =  1.80000e+00
+cout_v00            =  1.21631e-06
+r0_v01              =  1.80000e+00
+r1_v01              =  1.80000e+00
+r2_v01              =  1.80000e+00
+r3_v01              =  1.80000e+00
+cout_v01            =  1.21571e-06
+r0_v02              =  1.21784e-06
+r1_v02              =  1.21783e-06
+r2_v02              =  1.21783e-06
+r3_v02              =  1.21783e-06
+cout_v02            =  1.21616e-06
+r0_v03              =  1.80000e+00
+r1_v03              =  1.80000e+00
+r2_v03              =  1.80000e+00
+r3_v03              =  1.80000e+00
+cout_v03            =  1.21705e-06
+r0_v04              =  5.91424e-07
+r1_v04              =  2.70889e-06
+r2_v04              =  5.94330e-07
+r3_v04              =  2.67952e-06
+cout_v04            =  1.43674e-06
+r0_v05              =  1.80000e+00
+r1_v05              =  1.80000e+00
+r2_v05              =  1.80000e+00
+r3_v05              =  1.80000e+00
+cout_v05            =  1.15461e-06
+r0_v06              =  1.92972e-06
+r1_v06              =  1.80000e+00
+r2_v06              =  1.80000e+00
+r3_v06              =  1.96287e-06
+cout_v06            =  1.27459e-06
+r0_v07              =  1.21295e-06
+r1_v07              =  3.65490e-07
+r2_v07              =  6.77824e-07
+r3_v07              =  1.21732e-06
+cout_v07            =  1.21512e-06
+r0_v08              =  1.80000e+00
+r1_v08              =  1.80000e+00
+r2_v08              =  1.80000e+00
+r3_v08              =  1.80000e+00
+cout_v08            =  1.21616e-06
+r0_v09              =  1.80000e+00
+r1_v09              =  1.40533e-06
+r2_v09              =  1.80000e+00
+r3_v09              =  1.40705e-06
+cout_v09            =  1.10421e-06
+r0_v10              =  1.80000e+00
+r1_v10              =  1.21628e-06
+r2_v10              =  1.80000e+00
+r3_v10              =  1.21627e-06
+cout_v10            =  1.20869e-06
+r0_v11              =  1.80000e+00
+r1_v11              =  1.80000e+00
+r2_v11              =  1.80000e+00
+r3_v11              =  1.80000e+00
+cout_v11            =  1.21645e-06
+
+ngspice-46 done

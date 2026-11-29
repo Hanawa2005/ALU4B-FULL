@@ -1,18 +1,18 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T20 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
-- Bước vừa xong: Hoàn tất `T20`: tạo testbench `tb_alu4_arith.spice` (12 vector: 6 ADD + 6 SUB thường & biên, CL=10 fF trên 5 ngõ ra, giữ 20 ns/vector = 240 ns), mô phỏng Ngspice `tt` KLU ra `tb_alu4_arith_wave.dat` (`2192018` B), chạy `verify_t20_arith.py` xác minh 12/12 vector (60/60 bit) khớp 100% kỳ vọng toán học, viết `reports/RR_T20.md`, cập nhật docs & chuẩn bị commit `T20`
-- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T20` (gắn tag `pass-T20`) và phát hành Task Card `T21` (`tb_alu4_logic`)
-- File đang dở: (không — `T20` `READY_FOR_REVIEW`)
+- Task hiện tại: T21 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
+- Bước vừa xong: Hoàn tất `T21`: tạo testbench `tb_alu4_logic.spice` (12 vector: 3 AND + 3 OR + 3 XOR + 3 NOT thường & biên, CL=10 fF trên 5 ngõ ra, giữ 20 ns/vector = 240 ns), mô phỏng Ngspice `tt` KLU ra `tb_alu4_logic_wave.dat` (`2500362` B), chạy `verify_t21_logic.py` xác minh 12/12 vector (60/60 bit) khớp 100% kỳ vọng toán học, chứng minh NOT độc lập B (V09==V10) và Cout = 0 trên 12/12 vector, viết `reports/RR_T21.md`, cập nhật docs & chuẩn bị commit `T21`
+- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T21` (gắn tag `pass-T21`) và phát hành Task Card `T22` (`tb_alu4_shift`)
+- File đang dở: (không — `T21` `READY_FOR_REVIEW`)
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Ghi `T18 PASS` (tag `pass-T18`) + Task Card `T20` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
-- [x] Tạo testbench `sim/tb/tb_alu4_arith.spice` gọi `sim/pre_layout/top_alu4.spice`, nạp `sky130.lib.spice tt`, đặt tụ tải `CL = 10 fF` tại 5 ngõ ra `Result0..Result3, Cout`, cấp nguồn `VDD = 1.8 V`, ngõ vào PWL `tr = tf = 100 ps`, giữ 20 ns/vector (12 vector: 6 ADD + 6 SUB = 240 ns), đo 60 điện áp ngõ ra tại cuối khoảng giữ (AT=19n..239n) và xuất waveform `tb_alu4_arith_wave.dat`
-- [x] Chạy Ngspice batch qua `./scripts/run_eda.sh` (`timeout 300`) → `logs/T20_ngspice.log`
-- [x] Viết script `scripts/verify_t20_arith.py` tính độc lập 4-bit, kiểm tra khớp 100% (12/12 vector, 60/60 bit, < 0.1 V → 0, > 1.7 V → 1) từ `logs/T20_ngspice.log`
-- [x] Gắn `pass-T18` (đã xong), viết `reports/RR_T20.md`, cập nhật `TASKS.md` (`T18 → [x]`, `T20 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T20: testbench va mo phong pre-layout ADD SUB cho top_alu4"`
+- [x] Ghi `T20 PASS` (tag `pass-T20`) + Task Card `T21` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
+- [x] Tạo testbench `sim/tb/tb_alu4_logic.spice` gọi `sim/pre_layout/top_alu4.spice`, nạp `sky130.lib.spice tt`, đặt tụ tải `CL = 10 fF` tại 5 ngõ ra `Result0..Result3, Cout`, cấp nguồn `VDD = 1.8 V`, ngõ vào PWL `tr = tf = 100 ps`, giữ 20 ns/vector (12 vector: 3 AND + 3 OR + 3 XOR + 3 NOT = 240 ns), đo 60 điện áp ngõ ra tại cuối khoảng giữ (AT=19n..239n) và xuất waveform `tb_alu4_logic_wave.dat`
+- [x] Chạy Ngspice batch qua `./scripts/run_eda.sh` (`timeout 300`) → `logs/T21_ngspice.log`
+- [x] Viết script `scripts/verify_t21_logic.py` tính độc lập 4-bit, kiểm tra khớp 100% (12/12 vector, 60/60 bit, < 0.1 V → 0, > 1.7 V → 1), kiểm chứng NOT độc lập B (V09 == V10) và Cout < 0.1 V trên toàn bộ 12 vector
+- [x] Gắn `pass-T20` (đã xong), viết `reports/RR_T21.md`, cập nhật `TASKS.md` (`T20 → [x]`, `T21 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T21: testbench va mo phong pre-layout AND OR XOR NOT cho top_alu4"`
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)
@@ -35,4 +35,4 @@
 - Lệnh chạy ngspice: `./scripts/run_eda.sh 'ngspice -b -o <log> <tb>'`
 
 ## Cập nhật lần cuối
-Sun Nov 29 13:16:49 +07 2026
+Sun Nov 29 13:29:09 +07 2026

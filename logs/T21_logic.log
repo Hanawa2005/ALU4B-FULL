@@ -1,0 +1,72 @@
+=== Chay Ngspice batch tren sim/tb/tb_alu4_logic.spice ===
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: logs/T21_ngspice.log
+
+EXIT_CODE: 0
+=== Chay scripts/verify_t21_logic.py qua run_eda.sh ===
+===============================================================================================
+KIEM TRA KET QUA MO PHONG PRE-LAYOUT: top_alu4 (AND, OR, XOR, NOT - 12 VECTORS)
+Log file: logs/T21_ngspice.log
+===============================================================================================
+Vec  | Mo ta                          | Ky vong (C R3..0)  | Thuc do (V)                    | KQ  
+-----------------------------------------------------------------------------------------------
+V00  | AND 1010 & 1100                | C=0 R=1000         | C=0 R=1000 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2163e-06 V, R3= 1.8000e+00 V, R2= 1.2163e-06 V, R1= 1.2163e-06 V, R0= 1.2163e-06 V
+-----------------------------------------------------------------------------------------------
+V01  | AND 1111 & 1111 (cout_raw=1)   | C=0 R=1111         | C=0 R=1111 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2157e-06 V, R3= 1.8000e+00 V, R2= 1.8000e+00 V, R1= 1.8000e+00 V, R0= 1.8000e+00 V
+-----------------------------------------------------------------------------------------------
+V02  | AND 1111 & 0000 (mask 0)       | C=0 R=0000         | C=0 R=0000 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2162e-06 V, R3= 1.2178e-06 V, R2= 1.2178e-06 V, R1= 1.2178e-06 V, R0= 1.2178e-06 V
+-----------------------------------------------------------------------------------------------
+V03  | OR  1010 | 0101 (xen ke)       | C=0 R=1111         | C=0 R=1111 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2171e-06 V, R3= 1.8000e+00 V, R2= 1.8000e+00 V, R1= 1.8000e+00 V, R0= 1.8000e+00 V
+-----------------------------------------------------------------------------------------------
+V04  | OR  0000 | 0000 (toan 0)       | C=0 R=0000         | C=0 R=0000 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.4367e-06 V, R3= 2.6795e-06 V, R2= 5.9433e-07 V, R1= 2.7089e-06 V, R0= 5.9142e-07 V
+-----------------------------------------------------------------------------------------------
+V05  | OR  1111 | 1111 (cout_raw=1)   | C=0 R=1111         | C=0 R=1111 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.1546e-06 V, R3= 1.8000e+00 V, R2= 1.8000e+00 V, R1= 1.8000e+00 V, R0= 1.8000e+00 V
+-----------------------------------------------------------------------------------------------
+V06  | XOR 1010 ^ 1100 (thuong)       | C=0 R=0110         | C=0 R=0110 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2746e-06 V, R3= 1.9629e-06 V, R2= 1.8000e+00 V, R1= 1.8000e+00 V, R0= 1.9297e-06 V
+-----------------------------------------------------------------------------------------------
+V07  | XOR 1111 ^ 1111 (cout_raw=1)   | C=0 R=0000         | C=0 R=0000 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2151e-06 V, R3= 1.2173e-06 V, R2= 6.7782e-07 V, R1= 3.6549e-07 V, R0= 1.2129e-06 V
+-----------------------------------------------------------------------------------------------
+V08  | XOR 1010 ^ 0101 (doi nhau)     | C=0 R=1111         | C=0 R=1111 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2162e-06 V, R3= 1.8000e+00 V, R2= 1.8000e+00 V, R1= 1.8000e+00 V, R0= 1.8000e+00 V
+-----------------------------------------------------------------------------------------------
+V09  | NOT ~1010 (B=0000)             | C=0 R=0101         | C=0 R=0101 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.1042e-06 V, R3= 1.4070e-06 V, R2= 1.8000e+00 V, R1= 1.4053e-06 V, R0= 1.8000e+00 V
+-----------------------------------------------------------------------------------------------
+V10  | NOT ~1010 (B=1111)             | C=0 R=0101         | C=0 R=0101 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2087e-06 V, R3= 1.2163e-06 V, R2= 1.8000e+00 V, R1= 1.2163e-06 V, R0= 1.8000e+00 V
+-----------------------------------------------------------------------------------------------
+V11  | NOT ~0000 (B=1010)             | C=0 R=1111         | C=0 R=1111 (PASS) | PASS
+     | dien ap do duoc: Cout= 1.2165e-06 V, R3= 1.8000e+00 V, R2= 1.8000e+00 V, R1= 1.8000e+00 V, R0= 1.8000e+00 V
+-----------------------------------------------------------------------------------------------
+
+TONG KET:
+- So vector kiem tra: 12
+- So bit kiem tra:    60 / 60 bit dat nguong logic (<0.1V hoac >1.7V) va dung ky vong
+- Ti le khop:         100.00%
+- Kiem chung NOT doc lap B (V09 == V10): PASS
+  V09 (~1010, B=0000) -> R=0101, C=0
+  V10 (~1010, B=1111) -> R=0101, C=0
+- Kiem chung Cout = 0 tren ca 12 vector: PASS
+
+KET LUAN: TAT CA 12 VECTOR (60/60 BIT) KHOP 100% KY VONG TOAN HOC (EXIT_CODE: 0)
+EXIT_CODE: 0

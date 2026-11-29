@@ -2,8 +2,8 @@
 
 - Task ID: T20
 - Trạng thái: READY_FOR_REVIEW
-- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 13:11:27 +07 2026 – Sun Nov 29 13:15:38 +07 2026
-- Commit git: (sẽ điền ngay sau `git commit`)
+- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 13:11:27 +07 2026 – Sun Nov 29 13:17:24 +07 2026
+- Commit git: `da9ace4dfa968c2d2ec1fb5e962a55f3f71c3ce0` (`T20: testbench va mo phong pre-layout ADD SUB cho top_alu4`)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T18 | PASS` + Task Card `T20` vào `INBOX.md`, gắn tag `pass-T18` trên commit `1fed6788835f4babd61a80cff29117c0de9a04bc`.
@@ -146,3 +146,26 @@ EXIT_CODE: 0
 ## 7. Điều chưa chắc / cần hỏi
 - (Không có điểm chặn. Sẵn sàng tiếp tục Task `T21`: testbench kiểm chứng các phép logic AND, OR, XOR, NOT trên `top_alu4`.)
 - (Không tự phán quyết PASS. Phán quyết do Gemini.)
+
+## 8. Git log xác nhận
+```text
+commit da9ace4dfa968c2d2ec1fb5e962a55f3f71c3ce0
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 13:17:24 2026 +0700
+
+    T20: testbench va mo phong pre-layout ADD SUB cho top_alu4
+
+ CHANGELOG.md                          |    3 +
+ INBOX.md                              |   60 +
+ STATE.md                              |   21 +-
+ TASKS.md                              |   16 +-
+ logs/T18_top_alu4.log                 |   20 +
+ logs/T20_arith.log                    |   67 +
+ logs/T20_ngspice.log                  |   79 +
+ reports/RR_T18.md                     |   28 +-
+ reports/RR_T20.md                     |  148 +
+ scripts/verify_t20_arith.py           |  165 ++
+ sim/pre_layout/tb_alu4_arith_wave.dat | 4882 +++++++++++++++++++++++++++++++++
+ sim/tb/tb_alu4_arith.spice            |  112 +
+ 12 files changed, 5583 insertions(+), 18 deletions(-)
+```
