@@ -1,17 +1,18 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T22 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
-- Bước vừa xong: Hoàn tất `T22`: tạo testbench `tb_alu4_shift.spice` (10 vector: 5 SHL + 5 SHR thường & biên, CL=10 fF trên 5 ngõ ra, giữ 20 ns/vector = 200 ns), mô phỏng Ngspice `tt` KLU ra `tb_alu4_shift_wave.dat` (`2083806` B), chạy `verify_t22_shift.py` xác minh 10/10 vector (50/50 bit) khớp 100% kỳ vọng toán học, chứng minh bit mới điền 0 (R0=0 mọi SHL, R3=0 mọi SHR) và Cout = 0 trên 10/10 vector, viết `reports/RR_T22.md`
-- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T22` (gắn tag `pass-T22`) và phát hành Task Card `T23` (Hồi quy đủ 8 phép ALU)
-- File đang dở: (không — `T22` `READY_FOR_REVIEW`)
+- Task hiện tại: T23 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
+- Bước vừa xong: Hoàn tất `T23`: tạo testbench hồi quy `tb_alu4_regression.spice` (24 vector = 480 ns, đủ 8 phép), mô phỏng Ngspice `tt` KLU ra `tb_alu4_regression_wave.dat` (`5001237` B), chạy `verify_t23_regression.py` xác minh 24/24 vector (120/120 bit) khớp 100% mô hình vàng độc lập, xuất `reports/t23_regression_table.md`, vẽ ảnh dạng sóng `reports/t23_regression_waveform.png` và viết `reports/RR_T23.md`
+- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T23` (gắn tag `pass-T23`) và phát hành Task Card `T24` (Đo delay pre-layout & critical path carry bit0→bit3)
+- File đang dở: (không — `T23` `READY_FOR_REVIEW`)
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Tạo testbench `sim/tb/tb_alu4_shift.spice` gọi `sim/pre_layout/top_alu4.spice`, nạp `sky130.lib.spice tt`, đặt tụ tải `CL = 10 fF` tại 5 ngõ ra `Result0..Result3, Cout`, cấp nguồn `VDD = 1.8 V`, ngõ vào PWL `tr = tf = 100 ps`, giữ 20 ns/vector (10 vector: 5 SHL + 5 SHR = 200 ns), đo 50 điện áp ngõ ra tại cuối khoảng giữ (AT=19n..199n) và xuất waveform `tb_alu4_shift_wave.dat`
-- [x] Bước 2: Chạy Ngspice batch qua `./scripts/run_eda.sh` (`timeout 300`) → `logs/T22_ngspice.log`
-- [x] Bước 3: Viết script `scripts/verify_t22_shift.py` tính độc lập 4-bit, kiểm tra khớp 100% (10/10 vector, 50/50 bit, < 0.1 V → 0, > 1.7 V → 1), kiểm chứng bit mới điền 0 (R0=0 mọi SHL, R3=0 mọi SHR) và Cout < 0.1 V trên toàn bộ 10 vector
-- [x] Bước 4: Gắn `pass-T21` (đã gắn tag), viết `reports/RR_T22.md`, cập nhật `TASKS.md` (`T21 → [x]`, `T22 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T22: testbench va mo phong pre-layout SHL SHR cho top_alu4"`
+- [x] Bước 1: Tạo testbench hồi quy `sim/tb/tb_alu4_regression.spice` gọi `sim/pre_layout/top_alu4.spice`, nạp `sky130.lib.spice tt`, đặt tụ tải `CL = 10 fF` tại đủ 5 ngõ ra `Result0..3, Cout`, cấp nguồn `VDD = 1.8 V`, ngõ vào PWL `tr = tf = 100 ps`, giữ 20 ns/vector gồm 24 vector (3 vector/phép × 8 phép = 480 ns), đo 120 điện áp `.meas tran` tại cuối mỗi khoảng giữ (`AT=19n..479n`) và xuất waveform `tb_alu4_regression_wave.dat`
+- [x] Bước 2: Chạy Ngspice batch qua `./scripts/run_eda.sh` (`timeout 600`) → `logs/T23_ngspice.log`
+- [x] Bước 3: Viết script `scripts/verify_t23_regression.py` (hỗ trợ `--log`) tính độc lập theo mô hình vàng 4-bit cả 8 opcode, đối chiếu 100% vector (24/24 vector, 120/120 bit, < 0.1 V → 0, > 1.7 V → 1), xuất bảng tổng hợp `reports/t23_regression_table.md`, chạy qua `run_eda.sh` (`timeout 60`) → `logs/T23_regression.log`
+- [x] Bước 4: Viết script `scripts/plot_t23_regression.py` vẽ đồ thị waveform từ `sim/pre_layout/tb_alu4_regression_wave.dat` (trục thời gian 0..480 ns, phân vùng 8 phép toán) xuất ra ảnh `reports/t23_regression_waveform.png`
+- [x] Bước 5: Gắn `pass-T22` (đã gắn tag), viết `reports/RR_T23.md`, cập nhật `TASKS.md` (`T22 → [x]`, `T23 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T23: hoi quy du 8 phep va mo hinh vang doc lap cho top_alu4"`
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)
@@ -34,4 +35,4 @@
 - Lệnh chạy ngspice: `./scripts/run_eda.sh 'ngspice -b -o <log> <tb>'`
 
 ## Cập nhật lần cuối
-Sun Nov 29 13:41:11 +07 2026
+Sun Nov 29 13:52:17 +07 2026

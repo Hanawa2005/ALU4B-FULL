@@ -1117,3 +1117,59 @@ scripts/verify_t22_shift.py trả EXIT_CODE: 0, xác nhận khớp 100% (10/10 v
 sim/pre_layout/tb_alu4_shift_wave.dat > 0 B; đã gắn pass-T21, cập nhật TASKS.md (T21 → [x], T22 → [R]), STATE.md, CHANGELOG.md, reports/RR_T22.md và commit Git sạch.
 Nguồn tài liệu tham chiếu:
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) & [Ngspice User's Manual v46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)
+
+
+[Sun Nov 29 13:46:17 +07 2026]
+PHÁN QUYẾT — T22
+VERDICT | T22 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T22_shift.log (L1–18) & logs/T22_ngspice.log (L1–69): ngspice -b -o logs/T22_ngspice.log sim/tb/tb_alu4_shift.spice trả EXIT_CODE: 0, Using KLU as Direct Linear Solver, No. of Data Rows : 4062, đủ 50 phép đo .meas tran cho 10 vector (5 SHL + 5 SHR) trên sim/pre_layout/top_alu4.spice.
+[ĐO ĐƯỢC] logs/T22_shift.log (L19–67): python3 scripts/verify_t22_shift.py trả EXIT_CODE: 0, xác nhận khớp 100.00% (10/10 vector, 50/50 bit) (1.8000e+00 V cho logic 1, ≤ 1.4258e-06 V cho logic 0); xác minh riêng R0 ≤ 1.2435e-06 V ở mọi SHL (V00..V04), R3 ≤ 1.2262e-06 V ở mọi SHR (V05..V09), bit bị dịch ra (V02, V07) không rò sang Cout, và Cout ≤ 1.4258e-06 V trên cả 10/10 vector (kể cả khi A=1111, B=1111).
+[ĐO ĐƯỢC] logs/T22_shift.log (L68+) & reports/RR_T22.md §8: sim/pre_layout/tb_alu4_shift_wave.dat (2083806 B, 4062 dòng), gắn pass-T21, commit 723daf013ce7407233e02c2f488a06aa12bfee3a ("T22: testbench va mo phong pre-layout SHL SHR cho top_alu4", 12 files).
+Sai lệch: Không có.
+Điểm chưa xác minh: Chưa đọc trực tiếp nội dung text của sim/tb/tb_alu4_shift.spice và scripts/verify_t22_shift.py (kết quả chạy và giá trị .meas đã xác minh trực tiếp từ logs/T22_shift.log và logs/T22_ngspice.log).
+Task tiếp theo: Chuyển sang Task Card T23 bên dưới.
+TASK CARD — T23
+Task ID: T23
+Bước: P2 — Hồi quy hợp nhất đủ 8 phép trên top_alu4: bảng expected (tính độc lập từ script) vs actual (dep: T20–T22)
+Mục tiêu: Xây dựng testbench hồi quy thống nhất sim/tb/tb_alu4_regression.spice chạy liên tiếp đủ cả 8 phép (ADD, SUB, AND, OR, XOR, NOT, SHL, SHR) trong cùng một lần mô phỏng trên sim/pre_layout/top_alu4.spice (sẽ tái sử dụng lại cho post-layout ở T51), kết hợp mô hình vàng độc lập bằng Python (scripts/verify_t23_regression.py) để đối chiếu 100% vector (24 vector = 120 bit ngõ ra) và xuất bảng đối chiếu + ảnh waveform tổng quan.
+Đầu vào: sim/pre_layout/top_alu4.spice (từ T18), kết quả T20–T22, DECISIONS.md (VDD = 1.8 V, CL = 10 fF trên Result[3:0] và Cout, tr = tf = 100 ps, giữ 20 ns/vector, corner tt), TASKS.md, scripts/run_eda.sh.
+Hành động yêu cầu:
+Ràng buộc: Chạy mọi lệnh EDA/Python qua ./scripts/run_eda.sh kèm timeout (timeout 600 cho Ngspice vì 24 vector = 480 ns trên 488 MOSFET; timeout 60 cho Python/Git). Không sửa PDK, không sudo, giữ sky130.lib.spice tt. Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T23_regression.log.
+Tạo testbench hồi quy sim/tb/tb_alu4_regression.spice:
+.include "../pre_layout/top_alu4.spice" (tách gọn để T51 có thể đổi sang netlist post-layout), .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt, Vdd VDD 0 1.8, GND nối 0, CL = 10 fF tại đủ 5 ngõ ra Result0..3, Cout.
+Nguồn PWL (tr = tf = 100 ps, giữ 20 ns/vector) gồm 24 vector (3 vector/phép × 8 phép = 480 ns), kiểm tra cả chuyển đổi opcode liên tiếp lẫn vector thường & biên:
+000 ADD (V00–V02): 0000+0000, 0101+0011, 1111+0001 (carry lan 0→3)
+001 SUB (V03–V05): 0111-0010 (A>B), 1010-1010 (A=B), 0000-0001 (borrow toàn 4 bit)
+010 AND (V06–V08): 1010&1100, 1111&1111 (cout_raw=1), 1111&0000
+011 OR (V09–V11): 1010|0101, 0000|0000, 1111|1111 (cout_raw=1)
+100 XOR (V12–V14): 1010^1100, 1111^1111 (cout_raw=1), 1010^0101
+101 NOT (V15–V17): ~1010 (B=0000), ~1010 (B=1111) (độc lập B), ~0000 (B=1010)
+110 SHL (V18–V20): 0101, 1000 (A3 rớt), 1111 (B=1111) (R0=0, Cout=0)
+111 SHR (V21–V23): 1010, 0001 (A0 rớt), 1111 (B=1111) (R3=0, Cout=0)
+Chạy .tran 50p 480n, dùng .meas tran đo 5 ngõ ra Result0..3, Cout tại cuối mỗi khoảng giữ (AT=19n, 39n, ..., 479n, tổng 24 × 5 = 120 phép đo).
+Xuất waveform sim/pre_layout/tb_alu4_regression_wave.dat bằng wrdata.
+Chạy Ngspice & kiểm chứng bằng mô hình vàng độc lập (scripts/verify_t23_regression.py):
+timeout 600 ./scripts/run_eda.sh 'ngspice -b -o logs/T23_ngspice.log sim/tb/tb_alu4_regression.spice'
+Viết scripts/verify_t23_regression.py hỗ trợ tham số --log (mặc định logs/T23_ngspice.log) để tái dùng ở T51: cài đặt hàm mô hình vàng 4-bit độc lập cho cả 8 opcode, đọc toàn bộ 120 phép đo .meas, đối chiếu từng bit (< 0.1 V → 0, > 1.7 V → 1), xuất bảng tổng hợp reports/t23_regression_table.md, trả EXIT_CODE: 0 chỉ khi khớp 100% (24/24 vector, 120/120 bit).
+Chạy: timeout 60 ./scripts/run_eda.sh 'python3 scripts/verify_t23_regression.py' và ghi nguyên văn vào logs/T23_regression.log.
+Vẽ ảnh waveform tổng quan (reports/t23_regression_waveform.png):
+Viết scripts/plot_t23_regression.py vẽ dạng sóng S[2:0], Result[3:0], Cout theo thời gian (0..480 ns, đánh dấu ranh giới 8 vùng phép toán) từ sim/pre_layout/tb_alu4_regression_wave.dat, lưu tại reports/t23_regression_waveform.png.
+Cập nhật tài liệu & Git:
+Gắn git tag pass-T22 723daf013ce7407233e02c2f488a06aa12bfee3a.
+Viết reports/RR_T23.md (trích nguyên văn kết quả verify_t23_regression.py, tóm tắt bảng 24 vector kèm file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T22 → [x], T23 → [R]), STATE.md, CHANGELOG.md và commit "T23: hoi quy du 8 phep va mo hinh vang doc lap cho top_alu4".
+Đầu ra bắt buộc (đường dẫn file):
+sim/tb/tb_alu4_regression.spice
+sim/pre_layout/tb_alu4_regression_wave.dat
+scripts/verify_t23_regression.py, scripts/plot_t23_regression.py
+reports/t23_regression_table.md, reports/t23_regression_waveform.png
+logs/T23_regression.log, logs/T23_ngspice.log
+reports/RR_T23.md
+Tiêu chí PASS (đo được):
+sim/tb/tb_alu4_regression.spice phủ đủ 8 phép (24 vector = 480 ns, 3 vector/phép, CL=10 fF, VDD=1.8 V, tr=tf=100 ps, sky130.lib.spice tt).
+Ngspice chạy trả EXIT_CODE: 0, dùng KLU, không lỗi model/convergence.
+scripts/verify_t23_regression.py trả EXIT_CODE: 0, xác nhận khớp 100% (24/24 vector, 120/120 bit) giữa mô hình vàng độc lập và logs/T23_ngspice.log.
+reports/t23_regression_table.md, sim/pre_layout/tb_alu4_regression_wave.dat và reports/t23_regression_waveform.png đều tồn tại (> 0 B); đã gắn pass-T22, cập nhật TASKS.md (T22 → [x], T23 → [R]), STATE.md, CHANGELOG.md, reports/RR_T23.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) & [Ngspice User's Manual v46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)
