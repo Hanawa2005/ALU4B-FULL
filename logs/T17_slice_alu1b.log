@@ -214,3 +214,25 @@ ngspice-46 done
  4.00000000e-13  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.80000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.79999999e+00  4.86520690e-06 
  8.00000000e-13  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.80000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.79999999e+00  4.86520690e-06 
 17105 sim/pre_layout/tb_slice_alu1b_wave.dat
+commit d8525aecb78f117349e95e0ad728ca9c538a5f1f
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 12:57:40 2026 +0700
+
+    T17: schematic symbol slice_alu1b va mo phong du 8 phep
+
+ CHANGELOG.md                           |     3 +
+ INBOX.md                               |    85 +
+ STATE.md                               |    22 +-
+ TASKS.md                               |    14 +-
+ logs/T16_cell_fa.log                   |    33 +
+ logs/T17_ngspice.log                   |    41 +
+ logs/T17_slice_alu1b.log               |   216 +
+ reports/RR_T16.md                      |    30 +-
+ reports/RR_T17.md                      |   167 +
+ schematic/slice/slice_alu1b.sch        |   143 +
+ schematic/slice/slice_alu1b.sym        |    60 +
+ sim/pre_layout/slice_alu1b.spice       |   105 +
+ sim/pre_layout/tb_slice_alu1b_wave.dat | 17105 +++++++++++++++++++++++++++++++
+ sim/tb/tb_slice_alu1b.spice            |    86 +
+ verification/lvs/slice_alu1b_sch.spice |    91 +
+ 15 files changed, 18184 insertions(+), 17 deletions(-)

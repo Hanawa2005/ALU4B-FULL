@@ -1,19 +1,19 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T17 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
-- Bước vừa xong: Hoàn tất `T17`: tạo `slice_alu1b.sch` (ghép 6 cell đã PASS = 118 MOSFET) & `slice_alu1b.sym` (15 chân), xuất `sim/pre_layout/slice_alu1b.spice` (`4999` B) & `verification/lvs/slice_alu1b_sch.spice` (`3557` B), mô phỏng Ngspice `tt` 17 vector phủ đủ 8 phép khớp 100% (`1.80000e+00 V` khi 1, `≤ 5.75686e-06 V` khi 0; `tb_slice_alu1b_wave.dat` `3027585` B), viết `reports/RR_T17.md`, cập nhật docs & chuẩn bị commit `T17`
-- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T17` (gắn tag `pass-T17`) và phát hành Task Card `T18` (`top_alu4`)
-- File đang dở: (không — `T17` `READY_FOR_REVIEW`)
+- Task hiện tại: T18 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
+- Bước vừa xong: Hoàn tất `T18`: tạo `top_alu4.sch` (4× `slice_alu1b` + 3× `cell_inv` S đảo + gating Cout = 488 MOSFET) & `top_alu4.sym` (18 chân ngoài), xuất `sim/pre_layout/top_alu4.spice` (`5936` B) & `verification/lvs/top_alu4_sch.spice` (`4494` B), viết & chạy `scripts/count_devices.py` xác minh 488 MOSFET (244 pfet, 244 nfet) khớp 100%, viết `reports/RR_T18.md`, cập nhật docs & chuẩn bị commit `T18`
+- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T18` (gắn tag `pass-T18`) và phát hành Task Card `T20` (P2 Testbench mức top)
+- File đang dở: (không — `T18` `READY_FOR_REVIEW`)
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Ghi `T16 PASS` (tag `pass-T16`) + Task Card `T17` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
-- [x] Tạo `schematic/slice/slice_alu1b.sch` (ghép 6 cell đã PASS = 118 MOSFET, 15 chân ngoài)
-- [x] Tạo `schematic/slice/slice_alu1b.sym` (`type=subcircuit`, 15 chân khớp tên)
-- [x] Xuất 2 netlist chuẩn (`sim/pre_layout/slice_alu1b.spice` `top_is_subckt=1`, `verification/lvs/slice_alu1b_sch.spice` `lvs_netlist=1`) & kiểm tra 118 MOSFET
-- [x] Tạo `sim/tb/tb_slice_alu1b.spice` (≥ 12 vector phủ đủ 8 phép, `CL=10 fF`) và chạy Ngspice `tt` (`timeout 180`) → `logs/T17_ngspice.log`
-- [x] Viết `reports/RR_T17.md`, cập nhật `TASKS.md` (`T17 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T17: schematic symbol slice_alu1b va mo phong du 8 phep"`
+- [x] Ghi `T17 PASS` (tag `pass-T17`) + Task Card `T18` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
+- [x] Tạo `schematic/top/top_alu4.sch` (phân cấp 100%, 4× `slice_alu1b` + 3× `cell_inv` cho S0B/S1B/S2B + gating Cout bằng 1× `cell_nor2` + 1× `cell_nand2` + 1× `cell_inv`, 18 chân: A0..A3, B0..B3, S0..S2, Result0..Result3, Cout, VDD, GND)
+- [x] Tạo `schematic/top/top_alu4.sym` (`type=subcircuit`, `format="@name @pinlist @symname"`, 18 chân khớp tên)
+- [x] Xuất 2 netlist chuẩn từ Xschem: `sim/pre_layout/top_alu4.spice` (`set top_is_subckt 1`) và `verification/lvs/top_alu4_sch.spice` (`set lvs_netlist 1`), kiểm tra không có `IS MISSING` hay nút nguồn nổi
+- [x] Viết script `scripts/count_devices.py`, chạy qua `run_eda.sh` kiểm đếm phân cấp đệ quy 2 netlist, xác nhận 488 MOSFET (244 pfet + 244 nfet) khớp 100%
+- [x] Gắn `pass-T17` (đã xong), viết `reports/RR_T18.md`, cập nhật `TASKS.md` (`T17 → [x]`, `T18 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T18: schematic symbol top_alu4 va kiem dem thiet bi tu netlist"`
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)
@@ -36,4 +36,4 @@
 - Lệnh chạy ngspice: `./scripts/run_eda.sh 'ngspice -b -o <log> <tb>'`
 
 ## Cập nhật lần cuối
-Sun Nov 29 12:57:30 +07 2026
+Sun Nov 29 13:07:35 +07 2026

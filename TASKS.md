@@ -105,7 +105,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 5: Gắn `pass-T15`, viết `reports/RR_T16.md` (8 tổ hợp `Sum` & `Cout`, đếm 44 MOSFET), cập nhật `TASKS.md` (`T15 → [x]`, `T16 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T16: schematic symbol cell_fa va mo phong 8 to hop"`
   - PASS: đã được Gemini phán quyết PASS (`pass-T16`)
   - Với mỗi cell PASS khi: schematic hoàn toàn bằng transistor; symbol đủ chân (kể cả VDD/GND); bảng chân trị mô phỏng khớp 100%; log đính kèm
-- [R] T17 slice_alu1b: 1-bit slice (adder-path + logic-unit + MUX 8:1) + symbol  dep: T12–T16 *(nguồn: INBOX.md `[Sun Nov 29 12:52:34 +07 2026]`)*
+- [x] T17 slice_alu1b: 1-bit slice (adder-path + logic-unit + MUX 8:1) + symbol  dep: T12–T16 *(nguồn: INBOX.md `[Sun Nov 29 12:52:34 +07 2026]`)*
   - Đầu ra: `schematic/slice/slice_alu1b.sch`, `schematic/slice/slice_alu1b.sym`, `sim/pre_layout/slice_alu1b.spice`, `verification/lvs/slice_alu1b_sch.spice`, `sim/tb/tb_slice_alu1b.spice`, `sim/pre_layout/tb_slice_alu1b_wave.dat`, `logs/T17_slice_alu1b.log`, `logs/T17_ngspice.log`, `reports/RR_T17.md`
   - Checklist thực thi (tách từ Task Card T17):
     - [x] Bước 1: Tạo `schematic/slice/slice_alu1b.sch` ghép hoàn toàn từ 6 cell đã PASS (`Xxor_b` + `Xfa`; `Xnand_and+Xinv_and`, `Xnor_or+Xinv_or`, `Xxor_log`, `Xinv_not`; cây `6× cell_mux2`; buffer `Xbuf1+Xbuf2` = 118 MOSFET), nối đủ `VDD`/`GND` và 15 chân ngoài `A, B, Cin, A_prev, A_next, S0, S1, S2, S0B, S1B, S2B, Result, Cout, VDD, GND`
@@ -113,7 +113,15 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Xuất 2 netlist chuẩn từ Xschem: `sim/pre_layout/slice_alu1b.spice` (`set top_is_subckt 1`) và `verification/lvs/slice_alu1b_sch.spice` (`set lvs_netlist 1`), kiểm tra mở rộng đủ 6 cell con, không `IS MISSING`/nút nổi, đếm đủ `118` MOSFET
     - [x] Bước 4: Tạo `sim/tb/tb_slice_alu1b.spice` (tạo `S0B/S1B/S2B` bằng `3× cell_inv`, `CL=10 fF` tại `Result` & `Cout`, ≥ 12 vector giữ `20 ns`/vector phủ đủ 8 phép `ADD, SUB, AND, OR, XOR, NOT, SHL, SHR`, `.meas tran`, `wrdata sim/pre_layout/tb_slice_alu1b_wave.dat`) và chạy Ngspice `tt` (`timeout 180`) → `logs/T17_ngspice.log`
     - [x] Bước 5: Gắn `pass-T16`, viết `reports/RR_T17.md` (expected vs actual đủ 8 phép, bảng đếm 118 MOSFET), cập nhật `TASKS.md` (`T16 → [x]`, `T17 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T17: schematic symbol slice_alu1b va mo phong du 8 phep"`
-- [ ] T18 top_alu4 schematic (4 slice nối carry) + symbol  dep: T17
+  - PASS: đã được Gemini phán quyết PASS (`pass-T17`)
+- [R] T18 top_alu4 schematic (4 slice nối carry) + symbol  dep: T17 *(nguồn: INBOX.md `[Sun Nov 29 13:01:09 +07 2026]`)*
+  - Đầu ra: `schematic/top/top_alu4.sch`, `schematic/top/top_alu4.sym`, `sim/pre_layout/top_alu4.spice`, `verification/lvs/top_alu4_sch.spice`, `scripts/count_devices.py`, `logs/T18_top_alu4.log`, `reports/RR_T18.md`
+  - Checklist thực thi (tách từ Task Card T18):
+    - [x] Bước 1: Tạo `schematic/top/top_alu4.sch` (phân cấp 100%, 4× `slice_alu1b` + 3× `cell_inv` cho S0B/S1B/S2B + gating Cout bằng 1× `cell_nor2` + 1× `cell_nand2` + 1× `cell_inv`, 18 chân: A0..A3, B0..B3, S0..S2, Result0..Result3, Cout, VDD, GND)
+    - [x] Bước 2: Tạo `schematic/top/top_alu4.sym` (`type=subcircuit`, `format="@name @pinlist @symname"`, 18 chân khớp tên)
+    - [x] Bước 3: Xuất 2 netlist chuẩn từ Xschem: `sim/pre_layout/top_alu4.spice` (`set top_is_subckt 1`) và `verification/lvs/top_alu4_sch.spice` (`set lvs_netlist 1`), kiểm tra không có `IS MISSING` hay nút nguồn nổi
+    - [x] Bước 4: Viết script `scripts/count_devices.py`, chạy qua `run_eda.sh` kiểm đếm phân cấp đệ quy 2 netlist, xác nhận 488 MOSFET (244 pfet + 244 nfet) khớp 100%
+    - [x] Bước 5: Gắn `pass-T17`, viết `reports/RR_T18.md`, cập nhật `TASKS.md` (`T17 → [x]`, `T18 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T18: schematic symbol top_alu4 va kiem dem thiet bi tu netlist"`
   - PASS: netlist xuất được; đếm thiết bị khớp số liệu từ netlist (ghi file nguồn)
 
 ## P2 – Testbench + mô phỏng pre-layout

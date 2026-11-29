@@ -2,8 +2,8 @@
 
 - Task ID: T17
 - Trạng thái: READY_FOR_REVIEW
-- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 12:52:34 +07 2026 – Sun Nov 29 12:56:20 +07 2026
-- Commit git: (sẽ điền ngay sau `git commit`)
+- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 12:52:34 +07 2026 – Sun Nov 29 12:57:40 +07 2026
+- Commit git: `d8525aecb78f117349e95e0ad728ca9c538a5f1f` (`T17: schematic symbol slice_alu1b va mo phong du 8 phep`)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T16 | PASS` + Task Card `T17` vào `INBOX.md`, gắn tag `pass-T16` trên commit `34f37e77ac432f6836fbee476e68fe40d27a0a02`.
@@ -165,3 +165,29 @@ ngspice-46 done
 ## 7. Điều chưa chắc / cần hỏi
 - (Không có điểm chặn. Sẵn sàng sang `T18` ghép 4 slice thành `top_alu4` kèm mạch gating `Cout = 0` khi không phải `ADD/SUB` và inverter tạo `S0B, S1B, S2B` dùng chung ở mức top.)
 - (Không tự phán quyết PASS. Phán quyết do Gemini.)
+
+## 8. Git log xác nhận
+```text
+commit d8525aecb78f117349e95e0ad728ca9c538a5f1f
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 12:57:40 2026 +0700
+
+    T17: schematic symbol slice_alu1b va mo phong du 8 phep
+
+ CHANGELOG.md                           |     3 +
+ INBOX.md                               |    85 +
+ STATE.md                               |    22 +-
+ TASKS.md                               |    14 +-
+ logs/T16_cell_fa.log                   |    33 +
+ logs/T17_ngspice.log                   |    41 +
+ logs/T17_slice_alu1b.log               |   216 +
+ reports/RR_T16.md                      |    30 +-
+ reports/RR_T17.md                      |   167 +
+ schematic/slice/slice_alu1b.sch        |   143 +
+ schematic/slice/slice_alu1b.sym        |    60 +
+ sim/pre_layout/slice_alu1b.spice       |   105 +
+ sim/pre_layout/tb_slice_alu1b_wave.dat | 17105 +++++++++++++++++++++++++++++++
+ sim/tb/tb_slice_alu1b.spice            |    86 +
+ verification/lvs/slice_alu1b_sch.spice |    91 +
+ 15 files changed, 18184 insertions(+), 17 deletions(-)
+```

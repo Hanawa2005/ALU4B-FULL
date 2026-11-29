@@ -888,3 +888,67 @@ Nguồn tài liệu tham chiếu:
 [XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
 ```
+
+[Sun Nov 29 13:01:09 +07 2026]
+PHÁN QUYẾT — T17
+VERDICT | T17 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T17_slice_alu1b.log (L1–148): xuất thành công 2 netlist từ schematic/slice/slice_alu1b.sch (EXIT_CODE: 0): sim/pre_layout/slice_alu1b.spice (4999 B, top_is_subckt=1, đủ ad/as/pd/ps/nrd/nrs) và verification/lvs/slice_alu1b_sch.spice (3557 B, lvs_netlist=1); mở rộng đủ cả 6 cell con (cell_inv, cell_nand2, cell_nor2, cell_xor2, cell_mux2, cell_fa), 16 instance con nối đúng VDD GND (tổng 118 MOSFET), đủ 15 chân A B Cin A_prev A_next S0 S1 S2 S0B S1B S2B Result Cout VDD GND, không có IS MISSING.
+[ĐO ĐƯỢC] logs/T17_ngspice.log (L1–41) & logs/T17_slice_alu1b.log (L149–216): ngspice -b -o logs/T17_ngspice.log sim/tb/tb_slice_alu1b.spice trả EXIT_CODE: 0, Using KLU as Direct Linear Solver, No. of Data Rows : 17104; toàn bộ 17/17 vector phủ đủ cả 8 phép (ADD, SUB, AND, OR, XOR, NOT độc lập B, SHL theo A_prev, SHR theo A_next) khớp kỳ vọng 100% (1.80000e+00 V khi logic 1, ≤ 5.75686e-06 V khi logic 0).
+[ĐO ĐƯỢC] logs/T17_slice_alu1b.log (L210–216+): sim/pre_layout/tb_slice_alu1b_wave.dat (3027585 B, 17105 dòng), gắn pass-T16, commit d8525aecb78f117349e95e0ad728ca9c538a5f1f ("T17: schematic symbol slice_alu1b va mo phong du 8 phep", 15 files).
+Sai lệch: Không có.
+Điểm chưa xác minh: Chưa đọc trực tiếp nội dung schematic/slice/slice_alu1b.sym, STATE.md, TASKS.md, CHANGELOG.md (slice_alu1b.sym sẽ được kiểm chứng phân cấp trực tiếp trong T18).
+Task tiếp theo: Chuyển sang Task Card T18 bên dưới (task cuối của giai đoạn P1).
+TASK CARD — T18
+Task ID: T18
+Bước: P1 — Schematic + symbol top-level: top_alu4 (ghép 4 slice_alu1b, carry chain, Cout gating & shared S inverters) (dep: T17)
+Mục tiêu: Thiết kế schematic phân cấp mức top schematic/top/top_alu4.sch và symbol đủ 18 chân schematic/top/top_alu4.sym ghép 4 instance slice/slice_alu1b.sym, 3 inverter dùng chung tạo S0B/S1B/S2B và mạch gate Cout = 0 cho các phép không phải ADD/SUB theo đúng DECISIONS.md mục A–C; xuất đủ 2 netlist chuẩn (pre-layout top_is_subckt=1 và LVS lvs_netlist=1), kiểm chứng phân cấp symbol và đếm chính xác tổng số thiết bị từ netlist.
+Đầu vào: schematic/slice/slice_alu1b.{sch,sym} (từ T17), schematic/cell/{cell_inv,cell_nand2,cell_nor2}.{sch,sym}, DECISIONS.md (mục A, B, C), TASKS.md, scripts/run_eda.sh.
+Hành động yêu cầu:
+Ràng buộc: Mọi lệnh EDA/Python/Git chạy qua ./scripts/run_eda.sh (cho Xschem/Python) kèm timeout 60 (timeout 30 cho Git). Không sửa PDK, không sudo. Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T18_top_alu4.log.
+Tạo schematic/top/top_alu4.sch (phân cấp 100%, không dùng standard cell):
+Quy ước 18 chân ngoài (dùng tên chân rời đồng nhất cho SPICE/Magic/Netgen, không có Cin ngoài theo DECISIONS.md mục B):
+Ngõ vào (11): A0, A1, A2, A3, B0, B1, B2, B3, S0, S1, S2 (ipin)
+Ngõ ra (5): Result0, Result1, Result2, Result3, Cout (opin)
+Nguồn (2): VDD, GND (iopin)
+3 inverter dùng chung ở mức top (DECISIONS.md mục C):
+Xinv_s0: S0B = cell_inv(S0)
+Xinv_s1: S1B = cell_inv(S1)
+Xinv_s2: S2B = cell_inv(S2)
+4 bit-slice (slice/slice_alu1b.sym) nối ripple-carry và đi dây dịch SHL/SHR (DECISIONS.md mục A & B):
+Xslice0: A=A0, B=B0, Cin=S0 (nội bộ), A_prev=GND, A_next=A1, Result=Result0, Cout=c1
+Xslice1: A=A1, B=B1, Cin=c1, A_prev=A0, A_next=A2, Result=Result1, Cout=c2
+Xslice2: A=A2, B=B2, Cin=c2, A_prev=A1, A_next=A3, Result=Result2, Cout=c3
+Xslice3: A=A3, B=B3, Cin=c3, A_prev=A2, A_next=GND, Result=Result3, Cout=cout_raw
+Cả 4 slice dùng chung S0, S1, S2, S0B, S1B, S2B, VDD, GND.
+Mạch gate Cout = 0 khi không phải ADD/SUB (DECISIONS.md mục B):
+Xnor_en: en_arith = cell_nor2(S2, S1) (1 chỉ khi S2S1 = 00)
+Xnand_cout: cout_n = cell_nand2(cout_raw, en_arith)
+Xinv_cout: Cout = cell_inv(cout_n)
+Tạo symbol schematic/top/top_alu4.sym:
+type=subcircuit, format="@name @pinlist @symname", đủ 18 chân khớp tên chính xác với top_alu4.sch ([XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)).
+Xuất 2 netlist chuẩn từ Xschem:
+Pre-layout (top_is_subckt=1): sim/pre_layout/top_alu4.spice
+LVS (lvs_netlist=1): verification/lvs/top_alu4_sch.spice
+Ghi phần .subckt top_alu4 ... .ends và kiểm tra mở rộng tất cả subcircuit con (slice_alu1b, cell_fa, cell_xor2, cell_mux2, cell_nand2, cell_nor2, cell_inv), không có IS MISSING hay nút nguồn nổi vào logs/T18_top_alu4.log.
+Đếm thiết bị tự động từ netlist (bắt buộc theo TASKS.md):
+Viết script kiểm đếm scripts/count_devices.py (đọc trực tiếp sim/pre_layout/top_alu4.spice và verification/lvs/top_alu4_sch.spice, duyệt đệ quy phân cấp .subckt), chạy qua ./scripts/run_eda.sh và ghi nguyên văn kết quả vào logs/T18_top_alu4.log:
+Kiểm chứng tổng số instance từng loại và tổng MOSFET sau trải phẳng: kỳ vọng 4 × 118 + 3 × 2 + 10 = 488 MOSFET (244 sky130_fd_pr__pfet_01v8 + 244 sky130_fd_pr__nfet_01v8), khớp nhau 100% giữa bản pre-layout và bản LVS.
+Cập nhật tài liệu & Git:
+Gắn git tag pass-T17 d8525aecb78f117349e95e0ad728ca9c538a5f1f.
+Viết reports/RR_T18.md (trích nguyên văn .subckt top_alu4, đầu ra script đếm thiết bị, bảng đối chiếu số lượng từng loại MOSFET & subcircuit kèm file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T17 → [x], T18 → [R]), STATE.md, CHANGELOG.md và commit "T18: schematic symbol top_alu4 va kiem dem thiet bi tu netlist".
+Đầu ra bắt buộc (đường dẫn file):
+schematic/top/top_alu4.sch, schematic/top/top_alu4.sym
+sim/pre_layout/top_alu4.spice, verification/lvs/top_alu4_sch.spice
+scripts/count_devices.py
+logs/T18_top_alu4.log
+reports/RR_T18.md
+Tiêu chí PASS (đo được):
+schematic/top/top_alu4.sch ghép đúng 4× slice_alu1b + 3× cell_inv (shared S0B/S1B/S2B) + mạch gate Cout (1× cell_nor2 + 1× cell_nand2 + 1× cell_inv); nối đúng Cin_0 = S0, A_prev_0 = GND, A_next_3 = GND, ripple carry c1/c2/c3; top_alu4.sym đủ 18 chân khớp tên.
+sim/pre_layout/top_alu4.spice (top_is_subckt=1, đủ ad/as/pd/ps/nrd/nrs) và verification/lvs/top_alu4_sch.spice (lvs_netlist=1) đều xuất tự động EXIT_CODE: 0, không có IS MISSING hay nút nguồn nổi.
+Script scripts/count_devices.py chạy EXIT_CODE: 0, chứng minh số MOSFET trải phẳng khớp 100% giữa 2 netlist (488 MOSFET: 244 sky130_fd_pr__pfet_01v8 + 244 sky130_fd_pr__nfet_01v8), có log đính kèm.
+Đã gắn pass-T17, cập nhật TASKS.md (T17 → [x], T18 → [R]), STATE.md, CHANGELOG.md, reports/RR_T18.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
+[XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)

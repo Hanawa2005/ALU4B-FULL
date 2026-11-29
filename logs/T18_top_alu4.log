@@ -1,0 +1,140 @@
+=== Xuat netlist Pre-layout (top_is_subckt 1) ===
+EXIT_CODE: 0
+
+=== Xuat netlist LVS (lvs_netlist 1) ===
+EXIT_CODE: 0
+=== Chay scripts/count_devices.py qua run_eda.sh ===
+======================================================================
+NETLIST: sim/pre_layout/top_alu4.spice (Pre-layout (top_is_subckt 1))
+======================================================================
+Top-level cell: top_alu4
+Truc tiep trong top_alu4:
+  - Xinv_s0     : cell_inv
+  - Xinv_s1     : cell_inv
+  - Xinv_s2     : cell_inv
+  - Xslice0     : slice_alu1b
+  - Xslice1     : slice_alu1b
+  - Xslice2     : slice_alu1b
+  - Xslice3     : slice_alu1b
+  - Xnor_en     : cell_nor2
+  - Xnand_cout  : cell_nand2
+  - Xinv_cout   : cell_inv
+
+Tong so instance tung loai subcircuit (sau trai phang phan cap):
+  - cell_fa         :    4 instances
+  - cell_inv        :   24 instances
+  - cell_mux2       :   24 instances
+  - cell_nand2      :   81 instances
+  - cell_nor2       :    5 instances
+  - cell_xor2       :   16 instances
+  - slice_alu1b     :    4 instances
+
+Tong so linh kien MOSFET (trai phang):
+  - sky130_fd_pr__pfet_01v8 (PMOS):  244
+  - sky130_fd_pr__nfet_01v8 (NMOS):  244
+  - TONG SO MOSFET               :  488
+======================================================================
+
+======================================================================
+NETLIST: verification/lvs/top_alu4_sch.spice (LVS (lvs_netlist 1))
+======================================================================
+Top-level cell: top_alu4
+Truc tiep trong top_alu4:
+  - Xinv_s0     : cell_inv
+  - Xinv_s1     : cell_inv
+  - Xinv_s2     : cell_inv
+  - Xslice0     : slice_alu1b
+  - Xslice1     : slice_alu1b
+  - Xslice2     : slice_alu1b
+  - Xslice3     : slice_alu1b
+  - Xnor_en     : cell_nor2
+  - Xnand_cout  : cell_nand2
+  - Xinv_cout   : cell_inv
+
+Tong so instance tung loai subcircuit (sau trai phang phan cap):
+  - cell_fa         :    4 instances
+  - cell_inv        :   24 instances
+  - cell_mux2       :   24 instances
+  - cell_nand2      :   81 instances
+  - cell_nor2       :    5 instances
+  - cell_xor2       :   16 instances
+  - slice_alu1b     :    4 instances
+
+Tong so linh kien MOSFET (trai phang):
+  - sky130_fd_pr__pfet_01v8 (PMOS):  244
+  - sky130_fd_pr__nfet_01v8 (NMOS):  244
+  - TONG SO MOSFET               :  488
+======================================================================
+
+######################################################################
+XAC MINH DOI CHIEU SO LIEU:
+1. Pre-layout PMOS = 244 (ky vong 244): PASS
+2. Pre-layout NMOS = 244 (ky vong 244): PASS
+3. Pre-layout TONG = 488 (ky vong 488): PASS
+4. LVS PMOS        = 244 (ky vong 244): PASS
+5. LVS NMOS        = 244 (ky vong 244): PASS
+6. LVS TONG        = 488 (ky vong 488): PASS
+7. Khop 100% giua Pre-layout va LVS: PASS
+######################################################################
+KET QUA: TAT CA DIEU KIEN KIEM DEM DEU DAT (EXIT_CODE: 0)
+EXIT_CODE: 0
+
+=== Kiem tra .subckt top_alu4 ... .ends trong sim/pre_layout/top_alu4.spice ===
+** sch_path: /foss/designs/schematic/top/top_alu4.sch
+.subckt top_alu4 A0 A1 A2 A3 B0 B1 B2 B3 S0 S1 S2 Result0 Result1 Result2 Result3 Cout VDD GND
+*.PININFO A0:I A1:I A2:I A3:I B0:I B1:I B2:I B3:I S0:I S1:I S2:I Result0:O Result1:O Result2:O Result3:O Cout:O VDD:B GND:B
+Xinv_s0 S0 S0B VDD GND cell_inv
+Xinv_s1 S1 S1B VDD GND cell_inv
+Xinv_s2 S2 S2B VDD GND cell_inv
+Xslice0 A0 B0 S0 GND A1 S0 S1 S2 S0B S1B S2B Result0 c1 VDD GND slice_alu1b
+Xslice1 A1 B1 c1 A0 A2 S0 S1 S2 S0B S1B S2B Result1 c2 VDD GND slice_alu1b
+Xslice2 A2 B2 c2 A1 A3 S0 S1 S2 S0B S1B S2B Result2 c3 VDD GND slice_alu1b
+Xslice3 A3 B3 c3 A2 GND S0 S1 S2 S0B S1B S2B Result3 cout_raw VDD GND slice_alu1b
+Xnor_en S2 S1 en_arith VDD GND cell_nor2
+Xnand_cout cout_raw en_arith cout_n VDD GND cell_nand2
+Xinv_cout cout_n Cout VDD GND cell_inv
+.ends
+
+
+=== Kiem tra cac subcircuit duoc mo rong ===
+.subckt top_alu4 A0 A1 A2 A3 B0 B1 B2 B3 S0 S1 S2 Result0 Result1 Result2 Result3 Cout VDD GND
+.subckt cell_inv A Y VDD GND
+.subckt slice_alu1b A B Cin A_prev A_next S0 S1 S2 S0B S1B S2B Result Cout VDD GND
+.subckt cell_nor2 A B Y VDD GND
+.subckt cell_nand2 A B Y VDD GND
+.subckt cell_xor2 A B Y VDD GND
+.subckt cell_fa A B Cin Sum Cout VDD GND
+.subckt cell_mux2 D0 D1 S SB Y VDD GND
+
+=== Kiem tra IS MISSING / loi noi day ===
+KHONG CO 'IS MISSING'
+
+=== Kiem tra .subckt top_alu4 ... .ends trong verification/lvs/top_alu4_sch.spice ===
+** sch_path: /foss/designs/schematic/top/top_alu4.sch
+.subckt top_alu4 A0 A1 A2 A3 B0 B1 B2 B3 S0 S1 S2 Result0 Result1 Result2 Result3 Cout VDD GND
+*.PININFO A0:I A1:I A2:I A3:I B0:I B1:I B2:I B3:I S0:I S1:I S2:I Result0:O Result1:O Result2:O Result3:O Cout:O VDD:B GND:B
+Xinv_s0 S0 S0B VDD GND cell_inv
+Xinv_s1 S1 S1B VDD GND cell_inv
+Xinv_s2 S2 S2B VDD GND cell_inv
+Xslice0 A0 B0 S0 GND A1 S0 S1 S2 S0B S1B S2B Result0 c1 VDD GND slice_alu1b
+Xslice1 A1 B1 c1 A0 A2 S0 S1 S2 S0B S1B S2B Result1 c2 VDD GND slice_alu1b
+Xslice2 A2 B2 c2 A1 A3 S0 S1 S2 S0B S1B S2B Result2 c3 VDD GND slice_alu1b
+Xslice3 A3 B3 c3 A2 GND S0 S1 S2 S0B S1B S2B Result3 cout_raw VDD GND slice_alu1b
+Xnor_en S2 S1 en_arith VDD GND cell_nor2
+Xnand_cout cout_raw en_arith cout_n VDD GND cell_nand2
+Xinv_cout cout_n Cout VDD GND cell_inv
+.ends
+
+
+=== Kiem tra cac subcircuit trong verification/lvs/top_alu4_sch.spice ===
+.subckt top_alu4 A0 A1 A2 A3 B0 B1 B2 B3 S0 S1 S2 Result0 Result1 Result2 Result3 Cout VDD GND
+.subckt cell_inv A Y VDD GND
+.subckt slice_alu1b A B Cin A_prev A_next S0 S1 S2 S0B S1B S2B Result Cout VDD GND
+.subckt cell_nor2 A B Y VDD GND
+.subckt cell_nand2 A B Y VDD GND
+.subckt cell_xor2 A B Y VDD GND
+.subckt cell_fa A B Cin Sum Cout VDD GND
+.subckt cell_mux2 D0 D1 S SB Y VDD GND
+
+=== Kiem tra IS MISSING trong LVS netlist ===
+KHONG CO 'IS MISSING'
