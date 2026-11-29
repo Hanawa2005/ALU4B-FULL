@@ -4,7 +4,7 @@
 - Task ID: T30
 - Trạng thái: Hoàn thành (READY_FOR_REVIEW)
 - Giờ bắt đầu – kết thúc: Sun Nov 29 14:53:57 +07 2026 – Sun Nov 29 15:10:00 +07 2026
-- Commit git: (cập nhật sau khi commit: `T30: quy tac layout SKY130 va script run_drc_lvs.sh`)
+- Commit git: 3c15e1d8820c754d9c79f9c7be77bf9eead0635f ("T30: quy tac layout SKY130 va script run_drc_lvs.sh")
 
 ---
 
