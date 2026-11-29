@@ -1,0 +1,52 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: * t25: testbench do cong suat va nang luong hoi quy du 8 phep toan (24 vectors = 480 ns)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 9749
+
+  Measurements for Transient Analysis
+
+i_avg_reg           =  -1.45062e-05 from=  0.00000e+00 to=  4.80000e-07
+p_avg_reg           =  2.61112e-05
+q_total_reg         =   -6.95600e-12 from=  0.00000e+00 to=  4.80000e-07
+e_total_reg         =  1.25208e-11
+e_per_vec           =  5.21700e-13
+pdp_reg             =  2.14788e-14
+i_min_reg           =  -2.46025e-03 at=  4.20100e-07
+i_peak_reg          =  2.46025e-03
+p_peak_reg          =  4.42845e-03
+q_add               =   -3.46064e-13 from=  0.00000e+00 to=  6.00000e-08
+e_add               =  6.22914e-13
+p_add               =  1.03819e-05
+q_sub               =   -1.27845e-12 from=  6.00000e-08 to=  1.20000e-07
+e_sub               =  2.30121e-12
+p_sub               =  3.83535e-05
+q_and               =   -8.41206e-13 from=  1.20000e-07 to=  1.80000e-07
+e_and               =  1.51417e-12
+p_and               =  2.52362e-05
+q_or                =   -1.20364e-12 from=  1.80000e-07 to=  2.40000e-07
+e_or                =  2.16655e-12
+p_or                =  3.61092e-05
+q_xor               =   -9.79793e-13 from=  2.40000e-07 to=  3.00000e-07
+e_xor               =  1.76363e-12
+p_xor               =  2.93938e-05
+q_not               =   -7.59314e-13 from=  3.00000e-07 to=  3.60000e-07
+e_not               =  1.36677e-12
+p_not               =  2.27794e-05
+q_shl               =   -6.90885e-13 from=  3.60000e-07 to=  4.20000e-07
+e_shl               =  1.24359e-12
+p_shl               =  2.07265e-05
+q_shr               =   -8.57473e-13 from=  4.20000e-07 to=  4.80000e-07
+e_shr               =  1.54345e-12
+p_shr               =  2.57242e-05
+
+ngspice-46 done

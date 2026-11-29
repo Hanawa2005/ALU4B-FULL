@@ -1,0 +1,36 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: * t25: testbench do cong suat va nang luong kich ban duong toi han (critical path)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 6020
+
+  Measurements for Transient Analysis
+
+i_stat_0            =  -4.41909e-08 from=  1.00000e-08 to=  1.90028e-08
+p_stat_0            =  7.95436e-08
+i_stat_1            =  -6.18049e-08 from=  3.00000e-08 to=  3.90050e-08
+p_stat_1            =  1.11249e-07
+p_stat_avg          =  9.53962e-08
+i_avg_crit          =  -1.07473e-05 from=  1.90000e-08 to=  5.90050e-08
+p_avg_crit          =  1.93451e-05
+q_rise              =   -1.90868e-13 from=  1.95000e-08 to=  2.50000e-08
+e_rise              =  3.43562e-13
+q_fall              =   -2.36864e-13 from=  3.95000e-08 to=  4.50000e-08
+e_fall              =  4.26355e-13
+e_sw_avg            =  3.84959e-13
+i_min_crit          =  -5.18396e-04 at=  4.06950e-08
+i_peak_crit         =  5.18396e-04
+p_peak_crit         =  9.33113e-04
+pdp_crit            =  1.59131e-14
+e_cycle_crit        =  7.73804e-13
+
+ngspice-46 done

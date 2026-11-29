@@ -156,7 +156,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Viết script `scripts/plot_t23_regression.py` vẽ đồ thị waveform từ `sim/pre_layout/tb_alu4_regression_wave.dat` (trục thời gian 0..480 ns, phân vùng 8 phép toán) xuất ra ảnh `reports/t23_regression_waveform.png`
     - [x] Bước 5: Gắn `pass-T22`, viết `reports/RR_T23.md`, cập nhật `TASKS.md` (`T22 → [x]`, `T23 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T23: hoi quy du 8 phep va mo hinh vang doc lap cho top_alu4"`
   - PASS: đã được Gemini phán quyết PASS (`pass-T23`)
-- [R] T24 Đo delay pre-layout: tpLH, tpHL, tpd, tr, tf (50% VDD, có CL); critical path carry bit0→bit3  dep: T23, DECISIONS mục C *(nguồn: INBOX.md `[Sun Nov 29 14:22:27 +07 2026]`)*
+- [x] T24 Đo delay pre-layout: tpLH, tpHL, tpd, tr, tf (50% VDD, có CL); critical path carry bit0→bit3  dep: T23, DECISIONS mục C *(PASS bởi Gemini `[Sun Nov 29 14:39:06 +07 2026]`, tag `pass-T24` trên commit `9f3ee56`, xem `reports/RR_T24.md`)*
   - Đầu ra: `sim/tb/tb_alu4_delay.spice`, `sim/pre_layout/tb_alu4_delay_wave.dat`, `scripts/plot_t24_delay.py`, `reports/t24_critical_path_waveform.png`, `logs/T24_delay.log`, `logs/T24_ngspice.log`, `reports/RR_T24.md`
   - Checklist thực thi (tách từ Task Card T24):
     - [x] Bước 1: Gắn tag `pass-T23 dcc5a5c7e445752038a26bf221ec1d3749297b15`, cập nhật `TASKS.md` (`T23 → [x]`, `T24 → [~]`), `STATE.md`
@@ -165,8 +165,17 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Viết `scripts/plot_t24_delay.py` và chạy xuất ảnh waveform phóng đại `reports/t24_critical_path_waveform.png` (2 khung: 19.8..22.5 ns và 39.8..42.5 ns, chú thích các giá trị delay đo được, đường ngưỡng 0.9 V)
     - [x] Bước 5: Viết Run Report `reports/RR_T24.md` đầy đủ số liệu đo từ log thật, bảng delay, bảng kiểm chứng chuỗi carry tăng nghiêm ngặt t(B0) < t(c1) < t(c2) < t(c3) < t(Cout) và < t(Result3)
     - [x] Bước 6: Cập nhật `TASKS.md` (`T24 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T24: do delay pre-layout va chung minh critical path carry 0->3"`
-  - PASS: số đo lấy từ .meas/log; nêu rõ vector và cặp trig/targ; chứng minh thứ tự lan truyền carry tăng nghiêm ngặt
-- [ ] T25 [ADV] Power trung bình + PDP (pre-layout)  dep: T24
+  - PASS: đã được Gemini phán quyết PASS (`pass-T24`)
+- [R] T25 [ADV] Power trung bình + PDP (pre-layout)  dep: T24 *(nguồn: INBOX.md `[Sun Nov 29 14:39:06 +07 2026]`)*
+  - Đầu ra: `sim/tb/tb_alu4_power_crit.spice`, `sim/tb/tb_alu4_power_reg.spice`, `sim/pre_layout/tb_alu4_power_crit_wave.dat`, `scripts/plot_t25_power.py`, `reports/t25_power_waveform.png`, `logs/T25_ngspice_crit.log`, `logs/T25_ngspice_reg.log`, `logs/T25_power.log`, `reports/RR_T25.md`
+  - Checklist thực thi (tách từ Task Card T25):
+    - [x] Bước 1: Gắn tag `pass-T24 9f3ee563ede71a00e2bb9e9c97ef3414d8b15da2`, cập nhật `TASKS.md` (`T24 → [x]`, `T25 → [~]`), `STATE.md`
+    - [x] Bước 2a: Tạo testbench đo công suất kịch bản đường tới hạn `sim/tb/tb_alu4_power_crit.spice` (nguồn Vvdd 1.8V cấp riêng cho Xalu, đo P_static, P_avg_crit, E_rise, E_fall, E_sw_avg, P_peak_crit, PDP_crit, xuất waveform `tb_alu4_power_crit_wave.dat`)
+    - [x] Bước 2b: Tạo testbench đo công suất kịch bản 24 vector hồi quy 8 phép `sim/tb/tb_alu4_power_reg.spice` (nguồn Vvdd 1.8V cấp riêng cho Xalu, đo P_avg_reg, E_total_reg, E_per_vec, PDP_reg trên 0..480 ns)
+    - [x] Bước 3: Chạy cả 2 mô phỏng Ngspice batch qua `./scripts/run_eda.sh` → `logs/T25_ngspice_crit.log`, `logs/T25_ngspice_reg.log` và ghi log tổng thể vào `logs/T25_power.log`
+    - [x] Bước 4: Viết script `scripts/plot_t25_power.py` và xuất ảnh biểu đồ công suất/dòng điện tức thời `reports/t25_power_waveform.png` (bố cục rõ ràng, hộp thông số tránh đè sóng)
+    - [x] Bước 5: Viết Run Report `reports/RR_T25.md` (trích nguyên văn log, lập bảng số liệu P_static, P_avg, E_sw, PDP, kiểm tra tự nhất quán toán học)
+    - [x] Bước 6: Cập nhật `TASKS.md` (`T25 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T25: do cong suat trung binh nang luong va PDP pre-layout"`
 
 ## P3 – Layout (Magic, sky130A)
 - [ ] T30 Quy ước layout cell: chiều cao chuẩn, rail VDD trên/GND dưới thẳng hàng, vị trí tap, quy tắc đặt chân; ghi docs/layout_rules.md kèm nguồn tài liệu

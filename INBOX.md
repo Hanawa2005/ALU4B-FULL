@@ -1231,3 +1231,71 @@ sim/pre_layout/tb_alu4_delay_wave.dat và reports/t24_critical_path_waveform.png
 Nguồn tài liệu tham chiếu:
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html) & [Ngspice User's Manual v46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)
 ```
+
+
+### [Sun Nov 29 14:39:06 +07 2026] Nguồn: USER (Phán quyết T24 + Task Card T25 từ Gemini) → đã chuyển thành T25
+```
+VERDICT | T24 | PASS
+Bằng chứng đã kiểm
+Thực thi mô phỏng & xuất ảnh [ĐO ĐƯỢC]: logs/T24_delay.log L3, L18 (COMMAND: timeout 300 ./scripts/run_eda.sh 'ngspice -b -o logs/T24_ngspice.log sim/tb/tb_alu4_delay.spice', EXIT_CODE: 0); logs/T24_delay.log L21–26 (python3 scripts/plot_t24_delay.py, Loaded 6020 points, Loaded 38 measurements, lưu reports/t24_critical_path_waveform.png 511816 bytes, EXIT_CODE: 0).
+Động cơ giải & xác nhận logic [ĐO ĐƯỢC]: logs/T24_ngspice.log L10–14 (TEMP = 27.000000, Using KLU as Direct Linear Solver, No. of Data Rows : 6020, ngspice-46 done); logic tại 3 mốc 19 ns (R=1111, Cout=0), 39 ns (R=0000, Cout=1), 59 ns (R=1111, Cout=0) đạt rail-to-rail 1.80000e+00 V cho mức 1 và ≤ 1.21655e-06 V cho mức 0 (logs/T24_ngspice.log L18–32).
+Thông số trễ truyền dẫn (ngưỡng 50% $V_{DD} = 0.9\text{ V}$, $C_L = 10\text{ fF}$, tt) [ĐO ĐƯỢC] (nguồn: logs/T24_ngspice.log L33–38, lệnh ngspice -b -o logs/T24_ngspice.log sim/tb/tb_alu4_delay.spice):
+Result3 (đường tới hạn): tphl_r3 = 813.163 ps, tplh_r3 = 832.017 ps, tpd_r3 = 822.590 ps.
+Cout: tplh_cout = 665.234 ps, tphl_cout = 670.872 ps, tpd_cout = 668.053 ps.
+Thời gian chuyển tiếp (10% ↔ 90% $V_{DD}$) [ĐO ĐƯỢC] (logs/T24_ngspice.log L39–42): tf_r3 = 101.385 ps, tr_r3 = 144.905 ps, tr_cout = 146.433 ps, tf_cout = 100.162 ps — khớp rất sát với tầng đệm cell_inv ở T11 (tr = 145.768 ps, tf = 99.6689 ps).
+Chứng minh chuỗi lan truyền carry bit 0 → 3 [ĐO ĐƯỢC] (logs/T24_ngspice.log L43–55): thứ tự tăng nghiêm ngặt t_b0 (20.0500 ns) < t_c1 (20.2601 ns) < t_c2 (20.3758 ns) < t_c3 (20.4922 ns) < t_cout (20.7152 ns) < t_r3 (20.8632 ns); độ trễ mỗi tầng carry nội đồng nhất (tdelay_c1_c2 = 115.641 ps, tdelay_c2_c3 = 116.447 ps).
+Kiểm tra trực quan biểu đồ [ĐO ĐƯỢC]: t24_critical_path_waveform.jpg hiển thị rõ bậc thang lan truyền 6 tín hiệu tại cạnh lên và cạnh xuống của B0, các mũi tên và hộp thông số khớp 100% với logs/T24_ngspice.log.
+Quản trị Git [ĐO ĐƯỢC]: đã gắn tag pass-T23 trên dcc5a5c7e445752038a26bf221ec1d3749297b15, commit T24 tại 9f3ee563ede71a00e2bb9e9c97ef3414d8b15da2 (RR_T24.md).
+Sai lệch
+Không có sai lệch tiêu chí PASS.
+Ghi chú thẩm mỹ nhỏ (không chặn PASS): ở khung đồ thị dưới của t24_critical_path_waveform.jpg, hộp tóm tắt thông số góc dưới trái hơi đè nhẹ lên chân xung v(B0) và v(c1) quanh mức 0–0.5 V (không che ngưỡng 0.9 V); có thể dời sang khoảng trống bên phải (t = 41.5–42.4 ns) khi hoàn thiện hình cho báo cáo ở P6.
+Điểm chưa xác minh
+Không có.
+Lưu ý quyết định Sizing (DECISIONS.md §C) [SUY LUẬN]: Với kích thước ban đầu L = 0.15 µm, Wn = 0.42 µm, Wp = 0.84 µm, độ đối xứng cạnh lên/xuống của đường tới hạn rất tốt (tphl_r3 = 813.163 ps vs tplh_r3 = 832.017 ps, lệch ~2.3%). Nếu bạn muốn giữ nguyên sizing này để khóa trước khi vào layout (P3), hãy chạy ngay Task Card T25 bên dưới; nếu muốn tinh chỉnh kích thước transistor, hãy báo trước khi chạy T25.
+Task tiếp theo
+Chuyển sang T25 [ADV] (đo công suất trung bình P_avg, năng lượng chuyển mạch và PDP pre-layout trên top_alu4 — hạng mục [ADV] ưu tiên số 1 trong DECISIONS.md).
+TASK CARD — T25
+Task ID: T25
+Bước: P2 — Mô phỏng công suất trung bình (P_avg), công suất tĩnh (P_static), năng lượng chuyển mạch và tích công suất–trễ (PDP) pre-layout ([ADV], ưu tiên #1).
+Mục tiêu: Đo chính xác công suất và năng lượng tiêu thụ của top_alu4 ở corner tt (VDD = 1.8 V, CL = 10 fF, T = 27 °C) trên cả 2 kịch bản: (1) chuyển mạch đường tới hạn (critical path của T24) và (2) toàn bộ chuỗi 24 vector của 8 phép toán (T23), từ đó tính PDP pre-layout làm mốc chuẩn so sánh với post-layout và các corner ở P5.
+Đầu vào:
+Netlist pre-layout: sim/pre_layout/top_alu4.spice (488 MOSFET từ T18).
+Các testbench tham chiếu: sim/tb/tb_alu4_delay.spice (T24) và sim/tb/tb_alu4_regression.spice (T23).
+Kết quả trễ tới hạn từ T24: tpd_r3 = 822.590 ps, tpd_cout = 668.053 ps (logs/T24_ngspice.log L35, L38).
+Tag Git cần gắn trước khi chạy T25: pass-T24 trên commit 9f3ee563ede71a00e2bb9e9c97ef3414d8b15da2.
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T24 | PASS + Task Card T25; gắn tag Git pass-T24 trên commit 9f3ee563ede71a00e2bb9e9c97ef3414d8b15da2.
+Tạo testbench sim/tb/tb_alu4_power_crit.spice (tái sử dụng nguyên vẹn điều kiện và nguồn kích thích của tb_alu4_delay.spice: ADD, A=1111, B0 PULSE(0 1.8 20n 100p 100p 20n 60n), CL = 10 fF trên 5 ngõ ra, VDD = 1.8 V cấp riêng cho Xalu qua Vvdd VDD 0 1.8, .tran 10p 60n):
+Theo quy ước SPICE, dòng i(Vvdd) dương khi đi vào cực + của nguồn nên dòng cung cấp cho DUT là -i(Vvdd). Dùng .meas tran ... AVG i(Vvdd) FROM=... TO=... và .meas tran ... INTEG i(Vvdd) FROM=... TO=... (cú pháp chính thức Ngspice) kết hợp PARAM để đo:
+Công suất tĩnh (leakage) ở 2 trạng thái ổn định: i_stat_0 (FROM=10n TO=19n), p_stat_0 = -1.8 * i_stat_0; i_stat_1 (FROM=30n TO=39n), p_stat_1 = -1.8 * i_stat_1.
+Công suất trung bình toàn chu kỳ chuyển mạch ($\Delta T = 40\text{ ns}$, FROM=19n TO=59n): i_avg_crit, p_avg_crit = -1.8 * i_avg_crit.
+Năng lượng chuyển mạch tích phân trực tiếp: cạnh lên B0: 0→1 (FROM=19.5n TO=25n: q_rise, e_rise = -1.8 * q_rise), cạnh xuống B0: 1→0 (FROM=39.5n TO=45n: q_fall, e_fall = -1.8 * q_fall), năng lượng trung bình 1 lần chuyển mạch e_sw_avg = (e_rise + e_fall) / 2.
+Dòng đỉnh nguồn (i_peak_crit = -MIN i(Vvdd) trên FROM=19n TO=59n, hoặc MAX -i(Vvdd) tùy cú pháp kiểm chứng trên Ngspice-46) và công suất đỉnh p_peak_crit = 1.8 * i_peak_crit.
+Tính pdp_crit = p_avg_crit * 822.590e-12 (ghi rõ gắn với cửa sổ $\Delta T = 40\text{ ns}$ và tpd_r3 = 822.590 ps).
+Xuất dữ liệu sim/pre_layout/tb_alu4_power_crit_wave.dat bằng wrdata gồm v(B0), v(Result3), v(Cout), i(Vvdd) để vẽ đồ thị dòng/công suất tức thời.
+Tạo testbench sim/tb/tb_alu4_power_reg.spice (tái sử dụng nguyên vẹn 24 vector của tb_alu4_regression.spice trên 0..480 ns, CL = 10 fF, VDD = 1.8 V, tt) để đo:
+Công suất trung bình trên toàn chuỗi 8 phép toán (FROM=0n TO=480n): i_avg_reg, p_avg_reg = -1.8 * i_avg_reg.
+Tổng năng lượng tiêu thụ e_total_reg = -1.8 * q_total_reg (INTEG i(Vvdd) FROM=0n TO=480n) và năng lượng trung bình mỗi vector e_per_vec = e_total_reg / 24.
+Tính pdp_reg = p_avg_reg * 822.590e-12 (ghi rõ gắn với T_vec = 20 ns, tpd_r3 = 822.590 ps).
+Chạy cả 2 mô phỏng trong Docker qua ./scripts/run_eda.sh với timeout 300 (hoặc 600 cho bản regression nếu cần), ghi log đầy đủ:
+logs/T25_ngspice_crit.log
+logs/T25_ngspice_reg.log
+logs/T25_power.log (log tổng hợp lệnh chạy + exit code + kiểm tra số liệu).
+Viết script scripts/plot_t25_power.py vẽ biểu đồ reports/t25_power_waveform.png hiển thị dạng sóng v(B0), v(Result3), v(Cout) và công suất tức thời P(t) = -1.8 * i(Vvdd) (hoặc dòng nguồn -i(Vvdd)) phóng đại quanh 2 cạnh chuyển mạch (19.8..22.5 ns và 39.8..42.5 ns), có chú thích P_peak, E_rise, E_fall, P_avg_crit, PDP.
+Viết reports/RR_T25.md, cập nhật TASKS.md (T24 → [x], T25 → [R]), STATE.md, CHANGELOG.md và commit Git sạch.
+Đầu ra bắt buộc:
+sim/tb/tb_alu4_power_crit.spice và sim/tb/tb_alu4_power_reg.spice
+sim/pre_layout/tb_alu4_power_crit_wave.dat
+scripts/plot_t25_power.py và reports/t25_power_waveform.png
+logs/T25_ngspice_crit.log, logs/T25_ngspice_reg.log, logs/T25_power.log
+reports/RR_T25.md (trích nguyên văn toàn bộ phần Measurements for Transient Analysis của cả 2 log Ngspice và bảng số liệu kèm dòng nguồn).
+Tiêu chí PASS:
+Cả 2 lần chạy Ngspice (tb_alu4_power_crit.spice và tb_alu4_power_reg.spice) trả EXIT_CODE: 0, dùng KLU Direct Linear Solver, không lỗi hội tụ/model.
+Nguồn Vvdd tách riêng chỉ cấp cho Xalu; tất cả giá trị công suất và năng lượng (p_stat_0, p_stat_1, p_avg_crit, e_rise, e_fall, e_sw_avg, p_peak_crit, pdp_crit, p_avg_reg, e_total_reg, e_per_vec, pdp_reg) đều là số thực dương hợp lệ (không bị failed hoặc âm do sai dấu i(Vvdd)).
+Kiểm tra tự nhất quán toán học khớp trong sai số làm tròn: p_avg_crit * 40e-9 ≈ e_rise + e_fall + p_stat * ΔT_idle và p_avg_reg * 480e-9 ≈ e_total_reg.
+File reports/t25_power_waveform.png tồn tại (> 0 B), hiển thị rõ đỉnh dòng/công suất tại 2 cạnh chuyển mạch và chú thích khớp 100% với log.
+Đã gắn tag pass-T24, cập nhật TASKS.md (T24 → [x], T25 → [R]), STATE.md, CHANGELOG.md, reports/RR_T25.md và commit Git sạch.
+Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
+[Ngspice User's Manual Version 46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf) — Section 11.4.7 AVG|MIN|MAX|PP|RMS|MIN_AT|MAX_AT (tr. 340) & Section 11.4.8 Integ.
+[Ngspice Official Example simple-meas-tran.sp](https://github.com/imr/ngspice/blob/master/examples/measure/simple-meas-tran.sp) — cú pháp meas tran <name> AVG <expr> from=<t1> to=<t2> và INTEG <expr> from=<t1> to=<t2>. báo cáo ngắn gọn: "bảng và số liệu, không giải thích dài" ở các task lặp lại như cell cùng loại.
+```

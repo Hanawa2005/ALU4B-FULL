@@ -1,0 +1,97 @@
+* T25: Testbench do cong suat va nang luong kich ban duong toi han (critical path)
+* Mach: top_alu4 (pre-layout), PDK sky130A (tt), VDD = 1.8 V, CL = 10 fF tren 5 ngo ra
+* Che do: ADD (S2=0, S1=0, S0=0), giu A=1111, B0 PULSE(0 1.8 20n 100p 100p 20n 60n)
+* Thoi gian mo phong: .tran 10p 60n
+
+.include "../pre_layout/top_alu4.spice"
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* Nguon cap VDD tach rieng cap cho Xalu de do dong i(Vvdd)
+Vvdd VDD 0 1.8
+
+* Ngo vao dieu khien Opcode: ADD (S=000)
+Vs0 S0 0 0
+Vs1 S1 0 0
+Vs2 S2 0 0
+
+* Ngo vao A: giu co dinh 1111 (1.8 V)
+Va0 A0 0 1.8
+Va1 A1 0 1.8
+Va2 A2 0 1.8
+Va3 A3 0 1.8
+
+* Ngo vao B: B3=B2=B1=0, B0 tao xung PULSE
+Vb1 B1 0 0
+Vb2 B2 0 0
+Vb3 B3 0 0
+Vb0 B0 0 PULSE(0 1.8 20n 100p 100p 20n 60n)
+
+* Mach duoc kiem tra (DUT): top_alu4
+* .subckt top_alu4 A0 A1 A2 A3 B0 B1 B2 B3 S0 S1 S2 Result0 Result1 Result2 Result3 Cout VDD GND
+Xalu A0 A1 A2 A3 B0 B1 B2 B3 S0 S1 S2 Result0 Result1 Result2 Result3 Cout VDD 0 top_alu4
+
+* Tu tai CL = 10 fF tai du 5 ngo ra
+Cload0 Result0 0 10f
+Cload1 Result1 0 10f
+Cload2 Result2 0 10f
+Cload3 Result3 0 10f
+CloadC Cout 0 10f
+
+* Thiet lap mo phong transient buoc 10 ps
+.tran 10p 60n
+
+* ==============================================================================
+* 1. CONG SUAT TINH (STATIC LEAKAGE POWER) TAI 2 TRANG THAI ON DINH
+* Trang thai 0 (0..20ns, do trong khoang 10ns..19ns khi mach hoan toan tinh)
+* Trang thai 1 (20..40ns, do trong khoang 30ns..39ns khi mach hoan toan tinh)
+* ==============================================================================
+.meas tran i_stat_0 AVG i(Vvdd) FROM=10n TO=19n
+.meas tran p_stat_0 PARAM='-1.8 * i_stat_0'
+
+.meas tran i_stat_1 AVG i(Vvdd) FROM=30n TO=39n
+.meas tran p_stat_1 PARAM='-1.8 * i_stat_1'
+
+.meas tran p_stat_avg PARAM='(p_stat_0 + p_stat_1)/2'
+
+* ==============================================================================
+* 2. CONG SUAT TRUNG BINH TOAN CHU KY CHUYEN MACH (DELTA T = 40 ns: 19ns -> 59ns)
+* Bao gom ca 2 su kien chuyen mach: canh len B0 (20ns) va canh xuong B0 (40ns)
+* ==============================================================================
+.meas tran i_avg_crit AVG i(Vvdd) FROM=19n TO=59n
+.meas tran p_avg_crit PARAM='-1.8 * i_avg_crit'
+
+* ==============================================================================
+* 3. NANG LUONG CHUYEN MACH TICH PHAN TRUC TIEP
+* Canh len B0: 0 -> 1 (tich phan tu 19.5ns den 25ns)
+* Canh xuong B0: 1 -> 0 (tich phan tu 39.5ns den 45ns)
+* Nang luong trung binh 1 lan chuyen mach: e_sw_avg = (e_rise + e_fall)/2
+* ==============================================================================
+.meas tran q_rise INTEG i(Vvdd) FROM=19.5n TO=25n
+.meas tran e_rise PARAM='-1.8 * q_rise'
+
+.meas tran q_fall INTEG i(Vvdd) FROM=39.5n TO=45n
+.meas tran e_fall PARAM='-1.8 * q_fall'
+
+.meas tran e_sw_avg PARAM='(e_rise + e_fall)/2'
+
+* ==============================================================================
+* 4. DONG DIEN DINH VA CONG SUAT DINH TREN TOAN CHU KY (19ns -> 59ns)
+* Trong SPICE, dong cap cho DUT la -i(Vvdd), do do dong dinh ung voi cuc tieu i(Vvdd)
+* ==============================================================================
+.meas tran i_min_crit MIN i(Vvdd) FROM=19n TO=59n
+.meas tran i_peak_crit PARAM='-i_min_crit'
+.meas tran p_peak_crit PARAM='1.8 * i_peak_crit'
+
+* ==============================================================================
+* 5. POWER-DELAY PRODUCT (PDP) TREN DUONG TOI HAN
+* tpd_r3 = 822.590 ps (tu logs/T24_ngspice.log)
+* ==============================================================================
+.meas tran pdp_crit PARAM='p_avg_crit * 822.590e-12'
+.meas tran e_cycle_crit PARAM='p_avg_crit * 40e-9'
+
+.control
+run
+wrdata sim/pre_layout/tb_alu4_power_crit_wave.dat v(B0) v(Result3) v(Cout) i(Vvdd)
+quit
+.endc
+.end

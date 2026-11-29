@@ -1,0 +1,47 @@
+=== T25: Power & Energy Simulation ===
+TIMESTAMP: 2026-11-29 14:42:39 +07
+--- 1. Running tb_alu4_power_crit.spice ---
+COMMAND: timeout 300 ./scripts/run_eda.sh 'ngspice -b -o logs/T25_ngspice_crit.log sim/tb/tb_alu4_power_crit.spice'
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: logs/T25_ngspice_crit.log
+
+EXIT_CODE_CRIT: 0
+--- 2. Running tb_alu4_power_reg.spice ---
+COMMAND: timeout 600 ./scripts/run_eda.sh 'ngspice -b -o logs/T25_ngspice_reg.log sim/tb/tb_alu4_power_reg.spice'
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: logs/T25_ngspice_reg.log
+
+EXIT_CODE_REG: 0
+TIMESTAMP_END: 2026-11-29 14:44:33 +07
+
+=== Plot Power & Energy Waveform ===
+COMMAND: timeout 60 ./scripts/run_eda.sh 'python3 scripts/plot_t25_power.py'
+Loading power waveform from sim/pre_layout/tb_alu4_power_crit_wave.dat...
+Loaded 17 measurements from logs/T25_ngspice_crit.log.
+Loaded 33 measurements from logs/T25_ngspice_reg.log.
+Saved power waveform plot successfully to reports/t25_power_waveform.png (428384 bytes).
+EXIT_CODE: 0

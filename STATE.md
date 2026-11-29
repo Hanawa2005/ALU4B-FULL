@@ -1,22 +1,23 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T24 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
-- Bước vừa xong: Hoàn tất `T24`: tạo testbench đo delay chuyên biệt `sim/tb/tb_alu4_delay.spice` (ADD, A=1111, B: 0000→0001→0000), mô phỏng Ngspice `tt` KLU ra `sim/pre_layout/tb_alu4_delay_wave.dat` (`1739780` B), đo đủ 10 thông số timing (tpd_r3=822.59 ps, tpd_cout=668.05 ps, tf_r3=101.39 ps, tr_r3=144.91 ps), chứng minh thứ tự lan truyền carry tăng nghiêm ngặt t(B0) < t(c1) < t(c2) < t(c3) < t(Cout) < t(Result3), vẽ ảnh waveform 2 khung phóng đại `reports/t24_critical_path_waveform.png` (`511816` B) và viết `reports/RR_T24.md`
-- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T24` (gắn tag `pass-T24`) và phát hành Task Card `T25` ([ADV] Power trung bình + PDP) hoặc chuyển sang P3 layout
-- File đang dở: (không — `T24` `READY_FOR_REVIEW`)
+- Task hiện tại: T25 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
+- Bước vừa xong: Hoàn tất `T25`: tạo 2 testbench đo công suất `tb_alu4_power_crit.spice` và `tb_alu4_power_reg.spice`, chạy mô phỏng Ngspice `tt` KLU thành công, đo đầy đủ P_static=95.40 nW, P_avg,crit=19.35 µW, E_sw,avg=384.96 fJ, PDP_crit=15.91 fJ (T=40ns), P_avg,reg=26.11 µW, E_total=12.52 pJ, PDP_reg=21.48 fJ (T=480ns), vẽ biểu đồ 2×2 dạng sóng `reports/t25_power_waveform.png` (`428384` B) và viết `reports/RR_T25.md`
+- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T25` (gắn tag `pass-T25`) và chuyển sang giai đoạn P3 (Layout - bắt đầu từ T30 Quy ước layout cell)
+- File đang dở: (không — `T25` `READY_FOR_REVIEW`)
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Gắn tag `pass-T23 dcc5a5c7e445752038a26bf221ec1d3749297b15`, cập nhật `TASKS.md` (`T23 → [x]`, `T24 → [~]`), `STATE.md`
-- [x] Bước 2: Tạo testbench đo delay chuyên biệt `sim/tb/tb_alu4_delay.spice` cho `sim/pre_layout/top_alu4.spice` (VDD=1.8V, CL=10fF trên 5 ngõ ra, S=000, A=1111, B: 0000→0001→0000 qua PULSE trên B0, .tran 10p 60n, đầy đủ .meas tran đo logic, tpHL, tpLH, tpd, tr, tf cho Result3 và Cout, đo lan truyền carry B0→c1→c2→c3→Cout/Result3, xuất waveform `tb_alu4_delay_wave.dat`)
-- [x] Bước 3: Chạy Ngspice batch qua `./scripts/run_eda.sh` (`timeout 300`) → `logs/T24_ngspice.log` và ghi log tổng thể vào `logs/T24_delay.log`
-- [x] Bước 4: Viết `scripts/plot_t24_delay.py` và chạy xuất ảnh waveform phóng đại `reports/t24_critical_path_waveform.png` (2 khung: 19.8..22.5 ns và 39.8..42.5 ns, chú thích các giá trị delay đo được, đường ngưỡng 0.9 V)
-- [x] Bước 5: Viết Run Report `reports/RR_T24.md` đầy đủ số liệu đo từ log thật, bảng delay, bảng kiểm chứng chuỗi carry tăng nghiêm ngặt t(B0) < t(c1) < t(c2) < t(c3) < t(Cout) và < t(Result3)
-- [x] Bước 6: Cập nhật `TASKS.md` (`T24 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T24: do delay pre-layout va chung minh critical path carry 0->3"`
+- [x] Bước 1: Gắn tag `pass-T24 9f3ee563ede71a00e2bb9e9c97ef3414d8b15da2`, cập nhật `TASKS.md` (`T24 → [x]`, `T25 → [~]`), `STATE.md`
+- [x] Bước 2a: Tạo testbench đo công suất kịch bản đường tới hạn `sim/tb/tb_alu4_power_crit.spice` (nguồn Vvdd 1.8V cấp riêng cho Xalu, đo P_static, P_avg_crit, E_rise, E_fall, E_sw_avg, P_peak_crit, PDP_crit, xuất waveform `tb_alu4_power_crit_wave.dat`)
+- [x] Bước 2b: Tạo testbench đo công suất kịch bản 24 vector hồi quy 8 phép `sim/tb/tb_alu4_power_reg.spice` (nguồn Vvdd 1.8V cấp riêng cho Xalu, đo P_avg_reg, E_total_reg, E_per_vec, PDP_reg trên 0..480 ns)
+- [x] Bước 3: Chạy cả 2 mô phỏng Ngspice batch qua `./scripts/run_eda.sh` → `logs/T25_ngspice_crit.log`, `logs/T25_ngspice_reg.log` và ghi log tổng thể vào `logs/T25_power.log`
+- [x] Bước 4: Viết script `scripts/plot_t25_power.py` và xuất ảnh biểu đồ công suất/dòng điện tức thời `reports/t25_power_waveform.png` (bố cục rõ ràng, hộp thông số tránh đè sóng)
+- [x] Bước 5: Viết Run Report `reports/RR_T25.md` (trích nguyên văn log, lập bảng số liệu P_static, P_avg, E_sw, PDP, kiểm tra tự nhất quán toán học)
+- [x] Bước 6: Cập nhật `TASKS.md` (`T25 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T25: do cong suat trung binh nang luong va PDP pre-layout"`
 
 ## Cập nhật lần cuối
-Sun Nov 29 14:31:00 +07 2026
+Sun Nov 29 14:48:00 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)
