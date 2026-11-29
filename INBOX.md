@@ -739,3 +739,67 @@ Nguồn tài liệu tham chiếu:
 [XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
 ```
+
+
+### [Sun Nov 29 12:37:06 +07 2026] Nguồn: USER (phán quyết T15 PASS + Task Card T16 từ Gemini)
+```
+PHÁN QUYẾT — T15
+VERDICT | T15 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T15_cell_mux2.log (L1–28): xuất thành công 2 netlist từ schematic/cell/cell_mux2.sch (EXIT_CODE: 0): sim/pre_layout/cell_mux2.spice (796 B, top_is_subckt=1, đủ ad/as/pd/ps/nrd/nrs) và verification/lvs/cell_mux2_sch.spice (384 B, lvs_netlist=1); khớp cấu trúc 4 MOSFET Transmission Gate (XMp0 Y S D0 VDD, XMn0 D0 SB Y GND, XMp1 D1 SB Y VDD, XMn1 Y S D1 GND, Wp=0.84, Wn=0.42, L=0.15), đủ 7 chân D0 D1 S SB Y VDD GND.
+[ĐO ĐƯỢC] logs/T15_ngspice.log (L1–30) & logs/T15_cell_mux2.log (L29–85): ngspice -b -o logs/T15_ngspice.log sim/tb/tb_mux2.spice (tạo SB qua cell_inv) trả EXIT_CODE: 0, Using KLU as Direct Linear Solver, No. of Data Rows : 16050; đủ 8 tổ hợp (S,D0,D1) khớp 100% và full rail-to-rail (y_000 = 7.25664e-09 V, y_001 = 1.21975e-06 V, y_010 = 1.80000e+00 V, y_011 = 1.80000e+00 V, y_100 = 8.77408e-09 V, y_101 = 1.80000e+00 V, y_110 = 1.21975e-06 V, y_111 = 1.80000e+00 V); đo được tplh = 58.0190 ps, tphl = 57.6770 ps, tphl_sel = 78.3768 ps tại 0.9 V, CL=10 fF.
+[ĐO ĐƯỢC] logs/T15_cell_mux2.log (L79–86+): sim/pre_layout/tb_mux2_wave.dat (1556947 B, 16051 dòng), gắn pass-T14, commit c55b9997cb7719fc2caaa64948d727e82200801a ("T15: schematic symbol cell_mux2 TG va mo phong 8 to hop", 15 files).
+Sai lệch: Không có.
+Điểm chưa xác minh: Chưa đọc trực tiếp nội dung schematic/cell/cell_mux2.sym, STATE.md, TASKS.md, CHANGELOG.md (xác nhận qua git log -n 1 --stat và tường thuật trong reports/RR_T15.md; cell_mux2.sym sẽ được kiểm chứng phân cấp ở T17).
+Task tiếp theo: Chuyển sang Task Card T16 bên dưới.
+TASK CARD — T16
+Task ID: T16
+Bước: P1 — Schematic + symbol mức transistor: cell_fa (Full Adder 1 bit) & kiểm chứng 8 tổ hợp (dep: T14)
+Mục tiêu: Thiết kế schematic phân cấp mức transistor cho bộ cộng toàn phần 1 bit schematic/cell/cell_fa.sch ghép từ 2× cell/cell_xor2.sym + 3× cell/cell_nand2.sym (tổng 44 MOSFET CMOS tĩnh, khớp phụ thuộc dep: T14 và T36 dep: T16, T34 trong TASKS.md) cùng symbol đủ 7 chân (A, B, Cin, Sum, Cout, VDD, GND) schematic/cell/cell_fa.sym, xuất đủ 2 netlist chuẩn (pre-layout top_is_subckt=1 và LVS lvs_netlist=1), kiểm chứng đủ 8 tổ hợp bảng chân trị (A, B, Cin) cho cả Sum và Cout trên Ngspice (sim/tb/tb_fa.spice) khớp 100% và đo delay tại 0.9 V có CL = 10 fF trên cả Sum và Cout.
+Đầu vào: schematic/cell/cell_xor2.{sch,sym} (từ T14), schematic/cell/cell_nand2.{sch,sym} (từ T12), DECISIONS.md, TASKS.md, scripts/run_eda.sh.
+Hành động yêu cầu:
+Ràng buộc: Mọi lệnh EDA chạy qua ./scripts/run_eda.sh kèm timeout (timeout 30–60 cho Xschem/Git; timeout 120 cho Ngspice). Không sửa PDK, không sudo, giữ sky130.lib.spice tt. Nối dây vật lý rail VDD/GND tới toàn bộ instance con (tránh lỗi nút nổi). Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T16_cell_fa.log.
+Tạo schematic/cell/cell_fa.sch (phân cấp 2× cell_xor2 + 3× cell_nand2, 44 MOSFET):
+Xxor1: p = A ⊕ B (cell/cell_xor2.sym)
+Xxor2: Sum = p ⊕ Cin (cell/cell_xor2.sym)
+Xnand1: n_ab = NAND(A, B) (cell/cell_nand2.sym)
+Xnand2: n_pc = NAND(p, Cin) (cell/cell_nand2.sym)
+Xnand3: Cout = NAND(n_ab, n_pc) = (A·B) + ((A⊕B)·Cin) (cell/cell_nand2.sym)
+Đủ 7 chân ngoài: A (ipin), B (ipin), Cin (ipin), Sum (opin), Cout (opin), VDD (iopin), GND (iopin).
+Tạo symbol schematic/cell/cell_fa.sym:
+type=subcircuit, format="@name @pinlist @symname", đủ 7 chân khớp chính xác tên: A, B, Cin, Sum, Cout, VDD, GND ([XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)).
+Xuất 2 netlist chuẩn từ Xschem:
+Pre-layout (top_is_subckt=1): sim/pre_layout/cell_fa.spice (xác nhận Xschem mở rộng đúng cả cell_xor2 và cell_nand2 kèm ad/as/pd/ps/nrd/nrs, không có IS MISSING, mọi instance nối đúng VDD GND).
+LVS (lvs_netlist=1): verification/lvs/cell_fa_sch.spice.
+Ghi nguyên văn cả 2 file vào logs/T16_cell_fa.log.
+Tạo testbench sim/tb/tb_fa.spice & chạy Ngspice (corner tt):
+.include "../pre_layout/cell_fa.spice", .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt, VDD = 1.8 V, chân GND nối nút 0, tụ tải CL = 10 fF tại cả Sum và Cout, tr = tf = 100 ps.
+Phủ đủ 8 tổ hợp bảng chân trị (A, B, Cin) = 000 → 001 → 010 → 011 → 100 → 101 → 110 → 111, mỗi vector giữ 20 ns (tổng 160 ns).
+.meas tran đo điện áp ổn định ở cuối mỗi khoảng giữ cho đủ 8 tổ hợp của cả Sum (sum_000...sum_111) và Cout (cout_000...cout_111), kèm đo delay tại 0.9 V (50% VDD):
+t_cin_cout_lh: Cin lên → Cout lên (tại 010→011, đường lan truyền carry)
+t_cin_sum_lh: Cin lên → Sum lên (tại 000→001)
+t_cin_sum_hl: Cin lên → Sum xuống (tại 010→011)
+Ghi rõ cặp trig/targ cho từng số đo.
+Xuất sim/pre_layout/tb_fa_wave.dat bằng wrdata.
+Chạy: timeout 120 ./scripts/run_eda.sh 'ngspice -b -o logs/T16_ngspice.log sim/tb/tb_fa.spice'.
+Cập nhật tài liệu & Git:
+Gắn git tag pass-T15 c55b9997cb7719fc2caaa64948d727e82200801a.
+Viết reports/RR_T16.md (bảng chân trị 8 tổ hợp expected vs actual cho cả Sum và Cout, đếm thiết bị = 44 MOSFET từ netlist, nguyên văn 2 netlist và logs/T16_ngspice.log, file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T15 → [x], T16 → [R]), STATE.md, CHANGELOG.md và commit "T16: schematic symbol cell_fa va mo phong 8 to hop".
+Đầu ra bắt buộc (đường dẫn file):
+schematic/cell/cell_fa.sch, schematic/cell/cell_fa.sym
+sim/pre_layout/cell_fa.spice, verification/lvs/cell_fa_sch.spice
+sim/tb/tb_fa.spice, sim/pre_layout/tb_fa_wave.dat
+logs/T16_cell_fa.log, logs/T16_ngspice.log
+reports/RR_T16.md
+Tiêu chí PASS (đo được):
+schematic/cell/cell_fa.sch ghép đúng 2× cell/cell_xor2.sym + 3× cell/cell_nand2.sym (tổng 44 MOSFET mức transistor, không dùng standard cell); cell_fa.sym đủ 7 chân khớp tên (A, B, Cin, Sum, Cout, VDD, GND).
+sim/pre_layout/cell_fa.spice (đủ ad/as/pd/ps/nrd/nrs) và verification/lvs/cell_fa_sch.spice (lvs_netlist=1) đều xuất tự động EXIT_CODE: 0, mở rộng đủ cell_xor2 và cell_nand2, không có IS MISSING hay nút nguồn nổi.
+Ngspice chạy sim/tb/tb_fa.spice trả EXIT_CODE: 0, không lỗi model/convergence.
+Đủ 8 tổ hợp (A, B, Cin) của cả Sum và Cout trong logs/T16_ngspice.log khớp 100% (< 0.1 V khi logic 0, > 1.7 V khi logic 1); có đủ 3 giá trị dương đo được t_cin_cout_lh, t_cin_sum_lh, t_cin_sum_hl tại 0.9 V kèm cặp trig/targ.
+sim/pre_layout/tb_fa_wave.dat > 0 B; đã gắn pass-T15, cập nhật TASKS.md (T15 → [x], T16 → [R]), STATE.md, CHANGELOG.md, reports/RR_T16.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
+[XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
+```

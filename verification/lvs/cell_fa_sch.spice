@@ -1,0 +1,33 @@
+** sch_path: /foss/designs/schematic/cell/cell_fa.sch
+.subckt cell_fa A B Cin Sum Cout VDD GND
+*.PININFO VDD:B A:I B:I Cin:I Sum:O Cout:O GND:B
+Xxor1 A B net1 VDD GND cell_xor2
+Xxor2 net1 Cin Sum VDD GND cell_xor2
+Xnand1 A B net2 VDD GND cell_nand2
+Xnand2 net1 Cin net3 VDD GND cell_nand2
+Xnand3 net2 net3 Cout VDD GND cell_nand2
+.ends
+
+* expanding   symbol:  cell/cell_xor2.sym # of pins=5
+** sym_path: /foss/designs/schematic/cell/cell_xor2.sym
+** sch_path: /foss/designs/schematic/cell/cell_xor2.sch
+.subckt cell_xor2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+X1 A B net1 VDD GND cell_nand2
+X2 A net1 net2 VDD GND cell_nand2
+X3 net1 B net3 VDD GND cell_nand2
+X4 net2 net3 Y VDD GND cell_nand2
+.ends
+
+
+* expanding   symbol:  cell/cell_nand2.sym # of pins=5
+** sym_path: /foss/designs/schematic/cell/cell_nand2.sym
+** sch_path: /foss/designs/schematic/cell/cell_nand2.sch
+.subckt cell_nand2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+XMp1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMp2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1
+XMn1 Y A net1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+XMn2 net1 B GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1
+.ends
+

@@ -1,0 +1,60 @@
+* T16 Testbench: cell_fa (Full Adder 1-bit) 8-combo truth table & delay (sky130A corner tt)
+* Ref params (DECISIONS.md): VDD=1.8 V, CL=10 fF at Sum & Cout, tr=tf=100 ps, hold=20 ns/vector
+
+.include "../pre_layout/cell_fa.spice"
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* Power supply (GND is global reference node 0 in SPICE)
+Vdd VDD 0 1.8
+
+* Input sequence (A, B, Cin) = 000 -> 001 -> 010 -> 011 -> 100 -> 101 -> 110 -> 111 (20 ns/vector, 160 ns total)
+VinA   A   0 PWL(0 0 80n 0 80.1n 1.8 160n 1.8)
+VinB   B   0 PWL(0 0 40n 0 40.1n 1.8 80n 1.8 80.1n 0 120n 0 120.1n 1.8 160n 1.8)
+VinCin Cin 0 PWL(0 0 20n 0 20.1n 1.8 40n 1.8 40.1n 0 60n 0 60.1n 1.8 80n 1.8 80.1n 0 100n 0 100.1n 1.8 120n 1.8 120.1n 0 140n 0 140.1n 1.8 160n 1.8)
+
+* DUT: subcircuit exported from schematic/cell/cell_fa.sch (44 MOSFETs)
+Xfa A B Cin Sum Cout VDD 0 cell_fa
+
+* Load capacitances at Sum and Cout
+CloadSum  Sum  0 10f
+CloadCout Cout 0 10f
+
+* Transient simulation
+.tran 10p 160n
+
+* Truth table steady-state checks at end of each 20 ns hold window (A, B, Cin)
+.meas tran sum_000  FIND v(Sum)  AT=19n
+.meas tran sum_001  FIND v(Sum)  AT=39n
+.meas tran sum_010  FIND v(Sum)  AT=59n
+.meas tran sum_011  FIND v(Sum)  AT=79n
+.meas tran sum_100  FIND v(Sum)  AT=99n
+.meas tran sum_101  FIND v(Sum)  AT=119n
+.meas tran sum_110  FIND v(Sum)  AT=139n
+.meas tran sum_111  FIND v(Sum)  AT=159n
+
+.meas tran cout_000 FIND v(Cout) AT=19n
+.meas tran cout_001 FIND v(Cout) AT=39n
+.meas tran cout_010 FIND v(Cout) AT=59n
+.meas tran cout_011 FIND v(Cout) AT=79n
+.meas tran cout_100 FIND v(Cout) AT=99n
+.meas tran cout_101 FIND v(Cout) AT=119n
+.meas tran cout_110 FIND v(Cout) AT=139n
+.meas tran cout_111 FIND v(Cout) AT=159n
+
+* Propagation delays at 50% VDD (0.9 V):
+* t_cin_cout_lh: Cin rises -> Cout rises (010->011 at 60n)
+* t_cin_sum_lh:  Cin rises -> Sum rises  (000->001 at 20n)
+* t_cin_sum_hl:  Cin rises -> Sum falls  (010->011 at 60n, TD=55n to skip 40n transition)
+.meas tran t_cin_cout_lh TRIG v(Cin) VAL=0.9 RISE=2 TARG v(Cout) VAL=0.9 RISE=1
+.meas tran t_cin_sum_lh  TRIG v(Cin) VAL=0.9 RISE=1 TARG v(Sum)  VAL=0.9 RISE=1
+.meas tran t_cin_sum_hl  TRIG v(Cin) VAL=0.9 RISE=2 TARG v(Sum)  VAL=0.9 FALL=1 TD=55n
+
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata sim/pre_layout/tb_fa_wave.dat v(A) v(B) v(Cin) v(Sum) v(Cout)
+quit
+.endc
+
+.end

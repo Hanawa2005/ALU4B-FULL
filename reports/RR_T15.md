@@ -2,8 +2,8 @@
 
 - Task ID: T15
 - Trạng thái: READY_FOR_REVIEW
-- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 12:26:36 +07 2026 – Sun Nov 29 12:31:15 +07 2026
-- Commit git: (sẽ điền ngay sau `git commit`)
+- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 12:26:36 +07 2026 – Sun Nov 29 12:32:46 +07 2026
+- Commit git: `c55b9997cb7719fc2caaa64948d727e82200801a` (`T15: schematic symbol cell_mux2 TG va mo phong 8 to hop`, 15 files)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T14 | PASS` + Task Card `T15` vào `INBOX.md`, gắn tag `pass-T14` trên commit `02aa302ce7559d68e73b46b4806cd5190073b3bc`.
@@ -145,3 +145,29 @@ ngspice-46 done
 ## 7. Điều chưa chắc / cần hỏi
 - (Không có điểm chặn. `cell_mux2` hoạt động full rail-to-rail khi nhận `S` và `SB` tạo bởi `cell_inv`.)
 - (Không tự phán quyết PASS. Phán quyết do Gemini.)
+
+## 8. Git log xác nhận
+```text
+commit c55b9997cb7719fc2caaa64948d727e82200801a
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 12:32:46 2026 +0700
+
+    T15: schematic symbol cell_mux2 TG va mo phong 8 to hop
+
+ CHANGELOG.md                         |     3 +
+ INBOX.md                             |    62 +
+ STATE.md                             |    22 +-
+ TASKS.md                             |    12 +-
+ logs/T14_cell_xor2.log               |    33 +
+ logs/T15_cell_mux2.log               |    86 +
+ logs/T15_ngspice.log                 |    30 +
+ reports/RR_T14.md                    |    30 +-
+ reports/RR_T15.md                    |   147 +
+ schematic/cell/cell_mux2.sch         |    73 +
+ schematic/cell/cell_mux2.sym         |    36 +
+ sim/pre_layout/cell_mux2.spice       |    12 +
+ sim/pre_layout/tb_mux2_wave.dat      | 16051 +++++++++++++++++++++++++++++++++
+ sim/tb/tb_mux2.spice                 |    52 +
+ verification/lvs/cell_mux2_sch.spice |     8 +
+ 15 files changed, 16642 insertions(+), 15 deletions(-)
+```
