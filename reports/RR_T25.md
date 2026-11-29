@@ -3,7 +3,7 @@
 - Task ID: T25
 - Trạng thái: READY_FOR_REVIEW
 - Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 14:39:06 +07 2026 – Sun Nov 29 14:46:21 +07 2026
-- Commit git: (sẽ cập nhật sau commit hoàn thiện T25)
+- Commit git: `12a35cb6d3da1c87b90abf54574b5bf556f31113` (`T25: do cong suat trung binh nang luong va PDP pre-layout`)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T24 | PASS` + Task Card `T25` vào `INBOX.md`, gắn tag `pass-T24` trên commit `9f3ee563ede71a00e2bb9e9c97ef3414d8b15da2`.
