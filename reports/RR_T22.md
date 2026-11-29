@@ -3,7 +3,7 @@
 - Task ID: T22
 - Trạng thái: READY_FOR_REVIEW
 - Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 13:34:10 +07 2026 – Sun Nov 29 13:41:11 +07 2026
-- Commit git: `PENDING_COMMIT` (`T22: testbench va mo phong pre-layout SHL SHR cho top_alu4`)
+- Commit git: `723daf013ce7407233e02c2f488a06aa12bfee3a` (`T22: testbench va mo phong pre-layout SHL SHR cho top_alu4`)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T21 | PASS` + Task Card `T22` vào `INBOX.md`, gắn tag `pass-T21` trên commit `e26fff1c7906d0069ce35ec504804a5097323cb3`.
@@ -159,4 +159,25 @@ Không tự phán quyết PASS. Báo cáo trạng thái `READY_FOR_REVIEW` và c
 ## 8. Nhật ký Git & Bằng chứng xác minh
 - Tag `pass-T21` đã gắn trên commit `e26fff1c7906d0069ce35ec504804a5097323cb3`:
   `git tag -l "pass-*"` xác nhận có `pass-T21`.
-- Commit cho task T22: `PENDING_COMMIT`.
+- Commit cho task T22: `723daf013ce7407233e02c2f488a06aa12bfee3a`.
+```text
+commit 723daf013ce7407233e02c2f488a06aa12bfee3a
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 13:43:14 2026 +0700
+
+    T22: testbench va mo phong pre-layout SHL SHR cho top_alu4
+
+ CHANGELOG.md                          |    2 +
+ INBOX.md                              |   56 +
+ STATE.md                              |   19 +-
+ TASKS.md                              |   11 +-
+ logs/T21_logic.log                    |   19 +
+ logs/T22_ngspice.log                  |   69 +
+ logs/T22_shift.log                    |   67 +
+ reports/RR_T21.md                     |   27 +-
+ reports/RR_T22.md                     |  162 ++
+ scripts/verify_t22_shift.py           |  184 ++
+ sim/pre_layout/tb_alu4_shift_wave.dat | 4062 +++++++++++++++++++++++++++++++++
+ sim/tb/tb_alu4_shift.spice            |  100 +
+ 12 files changed, 4764 insertions(+), 14 deletions(-)
+```

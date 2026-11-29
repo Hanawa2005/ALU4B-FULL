@@ -65,3 +65,22 @@ TONG KET:
 
 KET LUAN: TAT CA 10 VECTOR (50/50 BIT) KHOP 100% KY VONG TOAN HOC (EXIT_CODE: 0)
 EXIT_CODE: 0
+commit 723daf013ce7407233e02c2f488a06aa12bfee3a
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 13:43:14 2026 +0700
+
+    T22: testbench va mo phong pre-layout SHL SHR cho top_alu4
+
+ CHANGELOG.md                          |    2 +
+ INBOX.md                              |   56 +
+ STATE.md                              |   19 +-
+ TASKS.md                              |   11 +-
+ logs/T21_logic.log                    |   19 +
+ logs/T22_ngspice.log                  |   69 +
+ logs/T22_shift.log                    |   67 +
+ reports/RR_T21.md                     |   27 +-
+ reports/RR_T22.md                     |  162 ++
+ scripts/verify_t22_shift.py           |  184 ++
+ sim/pre_layout/tb_alu4_shift_wave.dat | 4062 +++++++++++++++++++++++++++++++++
+ sim/tb/tb_alu4_shift.spice            |  100 +
+ 12 files changed, 4764 insertions(+), 14 deletions(-)
