@@ -1502,3 +1502,60 @@ Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
 [SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) & [Device Details](https://skywater-pdk.readthedocs.io/en/main/rules/device-details.html).
 [Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html).
 ```
+
+
+### [Sun Nov 29 18:11:35 +07 2026] Nguồn: USER (Phán quyết T32 + Task Card T33 từ Gemini) → đã chuyển thành T33
+```
+Bạn đừng có thông báo Dưới đây là nội dung chi tiết của Run Report trên ô chat, tôi có thể mở file đọc được, nhằm tránh phí tokenVERDICT | T32 | PASS
+Bằng chứng đã kiểm
+Thực thi sinh layout & xác minh [ĐO ĐƯỢC]: logs/T32_cell_nand2.log L303–328 (GEN_EXIT=0, VERIFY_EXIT=0, [DRC] PASS: 0 lỗi DRC!, [LVS] PASS: Circuits match uniquely!, OVERALL VERDICT: PASS, CLEAN: No temporary .ext files found).
+Kiểm tra DRC (drc(full)) [ĐO ĐƯỢC]: verification/drc/cell_nand2_drc.rpt L8–10 (TỔNG SỐ LỖI DRC: 0, DRC RESULT: CLEAN (0 errors)).
+Trích xuất SPICE & đối chiếu Netgen LVS [ĐO ĐƯỢC]:
+cell_nand2_lay.spice L3–7: .subckt cell_nand2 GND VDD B A Y, 2× sky130_fd_pr__pfet_01v8 w=0.84 l=0.15 (song song, chung cực drain Y, bulk VDD), 2× sky130_fd_pr__nfet_01v8 w=0.42 l=0.15 (nối tiếp qua nút nội a_296_130#, bulk GND).
+cell_nand2_lvs.rpt L32–54: 4 devices vs 4 devices, 6 nets vs 6 nets, Netlists match uniquely., Cell pin lists are equivalent. (VDD, A, B, Y, GND), Final result: Circuits match uniquely., 0 property error.
+Chuẩn hình học & kiểm tra trực quan [ĐO ĐƯỢC]: t32_cell_nand2_layout.jpg (499797 bytes) xác nhận đúng H_cell = 3.600 µm × W_cell = 3.000 µm, ray VDD/GND và N-well phủ suốt chiều rộng, 2 gate thẳng hàng, chia sẻ diffusion chuẩn, khoảng hở biên trái/phải đạt chuẩn abutment.
+Quản trị Git [ĐO ĐƯỢC]: đã gắn tag pass-T31, commit T32 tại 0edc69a2c48d5224e0f06c6930091cdcc8b06c5b (RR_T32.md).
+Sai lệch
+Không có.
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Chuyển sang T33 — Thiết kế layout cell_nor2 (4 MOSFET, đối ngẫu với cell_nand2, H_cell = 3.600 µm) trong Magic, đạt DRC 0 lỗi và Netgen LVS Circuits match uniquely.
+TASK CARD — T33
+Task ID: T33
+Bước: P3 — Layout leaf cell cell_nor2 trong Magic (sky130A) + xác minh DRC & LVS.
+Mục tiêu: Tạo layout chuẩn pitch-matched cho cell_nor2 (4 MOSFET: 2 PMOS nối tiếp W=0.84 µm, L=0.15 µm và 2 NMOS song song W=0.42 µm, L=0.15 µm) tuân thủ tuyệt đối docs/layout_rules.md (H_cell = 3.600 µm), vượt qua DRC 0 lỗi (drc(full)) và Netgen LVS khớp 100% với schematic T13.
+Đầu vào:
+Quy chuẩn hình học & DRC: docs/layout_rules.md (H_cell = 3.600 µm, bảng tọa độ Y §3.2).
+Netlist schematic LVS chuẩn từ T13: verification/lvs/cell_nor2_sch.spice (pins: A, B, Y, VDD, GND).
+Layout tham chiếu đã PASS: layout/cell/cell_nand2.mag (scripts/gen_cell_nand2.tcl) và scripts/run_drc_lvs.sh.
+Tag Git cần gắn trước khi chạy T33: pass-T32 trên commit 0edc69a2c48d5224e0f06c6930091cdcc8b06c5b.
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T32 | PASS + Task Card T33; gắn tag Git pass-T32 trên commit 0edc69a2c48d5224e0f06c6930091cdcc8b06c5b.
+Đọc trước verification/lvs/cell_nor2_sch.spice để xác định chính xác MOSFET PMOS nào nối về VDD và MOSFET PMOS nào nối ra Y (gán đúng nhãn Gate A/B ngay từ đầu tránh đảo pin LVS).
+Xây dựng script Tcl tái lập scripts/gen_cell_nor2.tcl và chạy Magic batch sinh layout/cell/cell_nor2.mag thỏa toàn bộ docs/layout_rules.md:
+Chiều cao đúng H_cell = 3.600 µm (Y ∈ [0.000, 3.600] µm), chiều rộng W_cell = 3.000 µm (hoặc bội số 0.005 µm gọn); ray GND (Y=[0.000, 0.480]), VDD (Y=[3.120, 3.600]) và N-well (Y=[1.450, 3.600]) phủ suốt X ∈ [0, W_cell].
+Chia sẻ diffusion (Euler path):
+2 PMOS nối tiếp trên 1 dải pdiff liên tục (Y=[1.700, 2.540]): VDD — [Gate] — (nút nội không cần contact) — [Gate] — Y.
+2 NMOS song song trên 1 dải ndiff liên tục (Y=[0.650, 1.070]): GND — [Gate] — Y — [Gate] — GND, 2 đường poly thẳng hàng theo phương Y với 2 PMOS.
+Tích hợp P-tap (ptap/psc nối GND) và N-tap (ntap/nsc nối VDD) đạt licon.7; giữ khoảng hở biên trái/phải đạt chuẩn abutment (diff ≥ 0.135 µm, li1 ≥ 0.085 µm, met1 ≥ 0.070 µm).
+Gắn nhãn và port make trên metal1 cho đủ 5 chân: A, B, Y, VDD, GND khớp với verification/lvs/cell_nor2_sch.spice.
+Chạy ./scripts/run_drc_lvs.sh cell_nor2, lưu toàn bộ log vào logs/T33_cell_nor2.log, xác nhận không còn file .ext tạm.
+Xuất ảnh trực quan reports/t33_cell_nor2_layout.png hiển thị rõ các lớp, 4 MOSFET, 5 pin và kích thước W_cell × 3.600 µm.
+Viết reports/RR_T33.md, cập nhật TASKS.md (T32 → [x], T33 → [R]), STATE.md, CHANGELOG.md và commit Git sạch.
+Đầu ra bắt buộc:
+layout/cell/cell_nor2.mag và scripts/gen_cell_nor2.tcl
+verification/drc/cell_nor2_drc.rpt
+verification/lvs/cell_nor2_lay.spice và verification/lvs/cell_nor2_lvs.rpt
+reports/t33_cell_nor2_layout.png
+logs/T33_cell_nor2.log và reports/RR_T33.md
+Tiêu chí PASS:
+layout/cell/cell_nor2.mag tuân thủ đúng chuẩn H_cell = 3.600 µm và bảng tọa độ Y trong docs/layout_rules.md §3.2 (ray VDD/GND và N-well phủ suốt chiều rộng cell, khoảng hở biên đạt chuẩn abutment).
+verification/drc/cell_nor2_drc.rpt báo 0 lỗi DRC ở chế độ drc(full).
+verification/lvs/cell_nor2_lay.spice trích đúng 4 MOSFET (2× sky130_fd_pr__pfet_01v8 W=0.84 L=0.15 bulk VDD, 2× sky130_fd_pr__nfet_01v8 W=0.42 L=0.15 bulk GND), và verification/lvs/cell_nor2_lvs.rpt báo Circuits match uniquely. với 0 property error và đủ 5 pin tương đương (A, B, Y, VDD, GND).
+reports/t33_cell_nor2_layout.png tồn tại (> 0 B), rõ ràng; không còn file .ext tạm.
+Đã gắn tag pass-T32, cập nhật TASKS.md (T32 → [x], T33 → [R]), STATE.md, CHANGELOG.md, reports/RR_T33.md và commit Git sạch.
+Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
+[SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) & [Device Details](https://skywater-pdk.readthedocs.io/en/main/rules/device-details.html).
+[Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html).
+```

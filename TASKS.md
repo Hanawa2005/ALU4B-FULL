@@ -199,7 +199,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 5: Tạo ảnh visual layout `reports/t31_cell_inv_layout.png` thể hiện rõ các lớp và pin kèm kích thước
     - [x] Bước 6: Viết `reports/RR_T31.md`, cập nhật `TASKS.md` (`T31 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (không commit file .ext tạm)
   - PASS: đã được Gemini phán quyết PASS (`pass-T31`)
-- [R] T32 layout cell_nand2 + DRC + LVS         dep: T12, T31 *(nguồn: INBOX.md `[Sun Nov 29 17:53:05 +07 2026]`)*
+- [x] T32 layout cell_nand2 + DRC + LVS         dep: T12, T31 *(PASS bởi Gemini `[Sun Nov 29 18:11:35 +07 2026]`, tag `pass-T32` trên commit `0edc69a`, xem `reports/RR_T32.md`)*
   - Đầu ra: `layout/cell/cell_nand2.mag`, `scripts/gen_cell_nand2.tcl`, `verification/drc/cell_nand2_drc.rpt`, `verification/lvs/cell_nand2_lay.spice`, `verification/lvs/cell_nand2_lvs.rpt`, `reports/t32_cell_nand2_layout.png`, `logs/T32_cell_nand2.log`, `reports/RR_T32.md`
   - Checklist thực thi (tách từ Task Card T32):
     - [x] Bước 1: Gắn tag `pass-T31 79badc48528e476454515bf70bb0a88b60c3790f`, cập nhật `INBOX.md`, `TASKS.md` (`T31 → [x]`, `T32 → [~]`), `STATE.md`
@@ -208,7 +208,16 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_nand2` kiểm tra DRC 0 lỗi (drc(full)) và Netgen LVS `Circuits match uniquely.` → `logs/T32_cell_nand2.log`
     - [x] Bước 5: Viết `scripts/plot_layout_cell_nand2.py` xuất ảnh trực quan layout `reports/t32_cell_nand2_layout.png` thể hiện rõ các lớp, 4 MOSFET, 5 pin và kích thước
     - [x] Bước 6: Viết `reports/RR_T32.md`, cập nhật `TASKS.md` (`T32 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (không commit file .ext tạm)
-- [ ] T33 layout cell_nor2  + DRC + LVS         dep: T13, T31
+  - PASS: đã được Gemini phán quyết PASS (`pass-T32`)
+- [R] T33 layout cell_nor2  + DRC + LVS         dep: T13, T31 *(nguồn: INBOX.md `[Sun Nov 29 18:11:35 +07 2026]`)*
+  - Đầu ra: `layout/cell/cell_nor2.mag`, `scripts/gen_cell_nor2.tcl`, `verification/drc/cell_nor2_drc.rpt`, `verification/lvs/cell_nor2_lay.spice`, `verification/lvs/cell_nor2_lvs.rpt`, `reports/t33_cell_nor2_layout.png`, `logs/T33_cell_nor2.log`, `reports/RR_T33.md`
+  - Checklist thực thi (tách từ Task Card T33):
+    - [x] Bước 1: Gắn tag `pass-T32 0edc69a2c48d5224e0f06c6930091cdcc8b06c5b`, cập nhật `INBOX.md`, `TASKS.md` (`T32 → [x]`, `T33 → [~]`), `STATE.md`
+    - [x] Bước 2: Đọc trước `verification/lvs/cell_nor2_sch.spice` để xác định MOSFET PMOS nào nối VDD và PMOS nào nối Y; thiết kế hình học & phân bổ Euler path cho `cell_nor2`: PMOS nối tiếp (VDD — Gate — nút nội không contact — Gate — Y), NMOS song song (GND — Gate — Y — Gate — GND), 2 gate thẳng hàng theo phương Y, ray GND/VDD, N-well, P-tap/N-tap, 5 port `A, B, Y, VDD, GND` trên `metal1`
+    - [x] Bước 3: Tạo script Tcl tái lập `scripts/gen_cell_nor2.tcl` và sinh `layout/cell/cell_nor2.mag`
+    - [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_nor2` kiểm tra DRC 0 lỗi (drc(full)) và Netgen LVS `Circuits match uniquely.` → `logs/T33_cell_nor2.log`
+    - [x] Bước 5: Viết `scripts/plot_layout_cell_nor2.py` xuất ảnh trực quan layout `reports/t33_cell_nor2_layout.png` thể hiện rõ các lớp, 4 MOSFET, 5 pin và kích thước
+    - [x] Bước 6: Viết `reports/RR_T33.md`, cập nhật `TASKS.md` (`T33 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (không commit file .ext tạm)
 - [ ] T34 layout cell_xor2  + DRC + LVS         dep: T14, T32
 - [ ] T35 layout cell_mux2  + DRC + LVS         dep: T15, T31
 - [ ] T36 layout cell_fa    + DRC + LVS         dep: T16, T34
