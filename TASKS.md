@@ -179,7 +179,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
   - PASS: đã được Gemini phán quyết PASS (`pass-T25`)
 
 ## P3 – Layout (Magic, sky130A)
-- [R] T30 Quy ước layout cell: chiều cao chuẩn, rail VDD trên/GND dưới thẳng hàng, vị trí tap, quy tắc đặt chân; ghi docs/layout_rules.md kèm nguồn tài liệu *(nguồn: INBOX.md `[Sun Nov 29 14:53:57 +07 2026]`)*
+- [x] T30 Quy ước layout cell: chiều cao chuẩn, rail VDD trên/GND dưới thẳng hàng, vị trí tap, quy tắc đặt chân; ghi docs/layout_rules.md kèm nguồn tài liệu *(PASS bởi Gemini `[Sun Nov 29 15:18:02 +07 2026]`, tag `pass-T30` trên commit `3c15e1d`, xem `reports/RR_T30.md`)*
   - Đầu ra: `docs/layout_rules.md`, `scripts/run_drc_lvs.sh`, `logs/T30_tech_extract.log`, `logs/T30_layout_rules.log`, `reports/RR_T30.md`
   - Checklist thực thi (tách từ Task Card T30):
     - [x] Bước 1: Gắn tag `pass-T25 12a35cb6d3da1c87b90abf54574b5bf556f31113`, cập nhật `TASKS.md` (`T25 → [x]`, `T30 → [~]`), `STATE.md`
@@ -188,7 +188,16 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Tạo script thực thi `scripts/run_drc_lvs.sh` (chmod +x) tự động hóa kiểm tra DRC (Magic batch drc(full)) và LVS (Netgen batch với `sky130A_setup.tcl`), trả exit code 0 chỉ khi DRC=0 và Netgen match uniquely
     - [x] Bước 5: Kiểm thử cú pháp `bash -n scripts/run_drc_lvs.sh` và chạy thử nghiệm (smoke/dry-run), ghi log `logs/T30_layout_rules.log`
     - [x] Bước 6: Viết Run Report `reports/RR_T30.md`, cập nhật `TASKS.md` (`T30 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T30: quy tac layout SKY130 va script run_drc_lvs.sh"`
-- [ ] T31 layout cell_inv + DRC 0 + LVS match   dep: T11, T30
+  - PASS: đã được Gemini phán quyết PASS (`pass-T30`)
+- [R] T31 layout cell_inv + DRC 0 + LVS match   dep: T11, T30 *(nguồn: INBOX.md `[Sun Nov 29 15:18:02 +07 2026]`, hoàn thành `[Sun Nov 29 17:35:00 +07 2026]`, xem `reports/RR_T31.md`)*
+  - Đầu ra: `layout/cell/cell_inv.mag`, `scripts/gen_cell_inv.tcl`, `verification/drc/cell_inv_drc.rpt`, `verification/lvs/cell_inv_lay.spice`, `verification/lvs/cell_inv_lvs.rpt`, `reports/t31_cell_inv_layout.png`, `logs/T31_cell_inv.log`, `reports/RR_T31.md`
+  - Checklist thực thi (tách từ Task Card T31):
+    - [x] Bước 1: Gắn tag `pass-T30 3c15e1dd8135c7589e9255c132fdfa9ac086ee81`, cập nhật `INBOX.md`, `TASKS.md` (`T30 → [x]`, `T31 → [~]`), `STATE.md`
+    - [x] Bước 2: Tối ưu `scripts/run_drc_lvs.sh` bổ sung dọn dẹp file `.ext` sau khi extract để workspace luôn sạch
+    - [x] Bước 3: Tạo script `scripts/gen_cell_inv.tcl` sinh layout `layout/cell/cell_inv.mag` chuẩn $H_{cell} = 3.600\ \mu\text{m}$, ray GND/VDD ngang $0.48\ \mu\text{m}$, N-well, NMOS ($W=0.42, L=0.15$), PMOS ($W=0.84, L=0.15$), P-tap/N-tap đạt `licon.7`, 4 port `A, Y, VDD, GND` trên `metal1`
+    - [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_inv` kiểm tra DRC 0 lỗi và Netgen LVS `Circuits match uniquely.` → `logs/T31_cell_inv.log`
+    - [x] Bước 5: Tạo ảnh visual layout `reports/t31_cell_inv_layout.png` thể hiện rõ các lớp và pin kèm kích thước
+    - [x] Bước 6: Viết `reports/RR_T31.md`, cập nhật `TASKS.md` (`T31 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (không commit file .ext tạm)
 - [ ] T32 layout cell_nand2 + DRC + LVS         dep: T12, T31
 - [ ] T33 layout cell_nor2  + DRC + LVS         dep: T13, T31
 - [ ] T34 layout cell_xor2  + DRC + LVS         dep: T14, T32

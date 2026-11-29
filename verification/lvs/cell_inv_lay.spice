@@ -1,0 +1,7 @@
+* NGSPICE file created from cell_inv.ext - technology: sky130A
+
+.subckt cell_inv GND VDD A Y
+X0 Y A VDD VDD sky130_fd_pr__pfet_01v8 ad=0.294 pd=2.38 as=0.294 ps=2.38 w=0.84 l=0.15
+X1 Y A GND GND sky130_fd_pr__nfet_01v8 ad=0.147 pd=1.54 as=0.147 ps=1.54 w=0.42 l=0.15
+.ends
+
