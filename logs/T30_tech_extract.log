@@ -1,0 +1,523 @@
+=== T30: SKY130A TECH & DRC EXTRACTION LOG ===
+Source tech file: /foss/pdks/sky130A/libs.tech/magic/sky130A.tech (6230 lines)
+Source magicrc: /foss/pdks/sky130A/libs.tech/magic/sky130A.magicrc (71 lines)
+
+--- 1. GRID AND UNITS CONFIGURATION ---
+From sky130A.magicrc:
+  set scalefac [tech lambda]
+  scalegrid 1 2
+  drc euclidean on
+  snap lambda
+
+From sky130A.tech (cifoutput gdsii):
+  Line 698: style gdsii variants (),(origfill)
+  Line 701: scalefactor 10  nanometers
+  Line 703: gridlimit 5
+
+Grid Summary:
+  Internal magic unit: 1 unit = 0.005 um (5 nm) via scalegrid 1 2 (tech lambda = 0.01 um = 10 nm)
+  GDSII scalefactor: 10 nanometers, gridlimit: 5 nm
+  Snap setting: snap lambda (0.01 um) or 0.005 um internal
+  Angles allowed: 90 degrees strictly for diff, tap, poly, locali; 45 and 90 degrees for metal1, metal2, metal3
+
+--- 2. MAGIC LAYER DEFINITIONS & PHYSICAL MAPPINGS ---
+Planes:
+  Line 116: planes
+  Line 117: dwell,dw
+  Line 118: well,w
+  Line 119: active,a
+  Line 120: locali,li1,li
+  Line 121: metal1,m1
+  Line 122: metal2,m2
+  Line 123: metal3,m3
+  Line 124: cap1,c1
+  Line 125: metal4,m4
+  Line 126: cap2,c2
+  Line 127: metal5,m5
+  Line 128: metali,mi
+  Line 129: block,b
+  Line 130: comment,c
+  Line 131: end
+
+Types (Active, Wells, Metals):
+  Line 139: dwell dnwell,dnw
+  Line 140: dwell isosubstrate,isosub
+  Line 141: dwell photodiode,photo
+  Line 144: well nwell,nw
+  Line 145: well pwell,pw
+  Line 146: well rpw,rpwell
+  Line 147: -well obswell
+  Line 148: well pbase,npn
+  Line 149: well nbase,pnp
+  Line 152: active nmos,ntransistor,nfet
+  Line 153: -active scnmos,scntransistor,scnfet
+  Line 154: -active npd,npdfet,sramnfet
+  Line 155: -active npass,npassfet,srampassfet
+  Line 156: active pmos,ptransistor,pfet
+  Line 157: -active scpmos,scptransistor,scpfet
+  Line 158: -active ppu,ppufet,srampfet
+  Line 159: active nnmos,nntransistor,nnfet
+  Line 160: active mvnmos,mvntransistor,mvnfet
+  Line 161: active mvpmos,mvptransistor,mvpfet
+  Line 162: active mvnnmos,mvnntransistor,mvnnfet
+  Line 163: -active mvnmosesd,mvntransistoresd,mvnfetesd
+  Line 164: -active mvpmosesd,mvptransistoresd,mvpfetesd
+  Line 165: active varactor,varact,var
+  Line 166: active mvvaractor,mvvaract,mvvar
+  Line 168: active pmoslvt,pfetlvt
+  Line 169: active pmosmvt,pfetmvt
+  Line 170: active pmoshvt,pfethvt
+  Line 171: -active scpmoshvt,scpfethvt
+  Line 172: active nmoslvt,nfetlvt
+  Line 173: -active scnmoslvt,scnfetlvt
+  Line 174: active varactorhvt,varacthvt,varhvt
+  Line 175: -active nsonos,sonos
+  Line 176: -active sramnvar,corenvar,corenvaractor
+  Line 177: -active srampvar,corepvar,corepvaractor
+  Line 180: -active fomfill
+  Line 181: active ndiff,ndiffusion,ndif
+  Line 182: active pdiff,pdiffusion,pdif
+  Line 183: active mvndiff,mvndiffusion,mvndif
+  Line 184: active mvpdiff,mvpdiffusion,mvpdif
+  Line 185: active ndiffc,ndcontact,ndc
+  Line 186: active pdiffc,pdcontact,pdc
+  Line 187: active mvndiffc,mvndcontact,mvndc
+  Line 188: active mvpdiffc,mvpdcontact,mvpdc
+  Line 189: active psubdiff,psubstratepdiff,ppdiff,ppd,psd,ptap
+  Line 190: active nsubdiff,nsubstratendiff,nndiff,nnd,nsd,ntap
+  Line 191: active mvpsubdiff,mvpsubstratepdiff,mvppdiff,mvppd,mvpsd,mvptap
+  Line 192: active mvnsubdiff,mvnsubstratendiff,mvnndiff,mvnnd,mvnsd,mvntap
+  Line 193: active psubdiffcont,psubstratepcontact,psc,ptapc
+  Line 194: active nsubdiffcont,nsubstratencontact,nsc,ntapc
+  Line 195: active mvpsubdiffcont,mvpsubstratepcontact,mvpsc,mvptapc
+  Line 196: active mvnsubdiffcont,mvnsubstratencontact,mvnsc,mvntapc
+  Line 197: active extdrain,ed
+  Line 198: -active obsactive
+  Line 199: -active mvobsactive
+  Line 202: active poly,p,polysilicon
+  Line 203: active polycont,pc,pcontact,polycut,polyc
+  Line 204: active xpolycontact,xpolyc,xpc
+  Line 205: -active polyfill
+  Line 208: active npolyres,npres,mrp1
+  Line 209: active ppolyres,ppres,xhrpoly
+  Line 210: active xpolyres,xpres,xres,uhrpoly
+
+Contacts:
+  Line 303: contact
+  Line 304: pc       poly       locali
+  Line 305: ndc      ndiff      locali
+  Line 306: pdc      pdiff      locali
+  Line 307: nsc      nsd        locali
+  Line 308: psc      psd        locali
+  Line 309: ndic     ndiode     locali
+  Line 310: ndilvtc  ndiodelvt  locali
+  Line 311: nndic    nndiode    locali
+  Line 312: pdic     pdiode     locali
+  Line 313: pdilvtc  pdiodelvt  locali
+  Line 314: pdihvtc  pdiodehvt  locali
+  Line 315: xpc      xpc        locali
+  Line 317: mvndc   mvndiff   locali
+  Line 318: mvpdc   mvpdiff   locali
+  Line 319: mvnsc   mvnsd     locali
+  Line 320: mvpsc   mvpsd     locali
+  Line 321: mvndic  mvndiode  locali
+  Line 322: mvpdic  mvpdiode  locali
+  Line 324: mcon locali metal1
+  Line 325: obsmcon obsli metal1
+  Line 327: via1   metal1 metal2
+  Line 328: via2   metal2 metal3
+  Line 329: via3   metal3 metal4
+  Line 330: via4   metal4 metal5
+  Line 331: stackable
+  Line 334: mimcc  mimcap metal4
+  Line 335: mim2cc mimcap2 metal5
+
+--- 3. DRC CORE RULES EXTRACTION (LINES 4159-5006) ---
+
+=== NWELL Rules (Lines 4192-4210) ===
+4192: # NWELL
+4193: #-----------------------------
+4194: 
+4195:  width allnwell 840 "N-well width < %d (nwell.1)"
+4196:  spacing allnwell allnwell 1270 touching_ok "N-well spacing < %d (nwell.2a)"
+4197: 
+4198:  variants (full)
+4199:  cifmaxwidth nwell_missing_tap 0 bend_illegal \
+4200: 	"All nwells must contain metal-connected N+ taps (nwell.4)"
+4201: 
+4202:  cifspacing mvnwell lvnwell 2000 touching_illegal \
+4203: 	"Spacing of HV nwell to LV nwell < 2.0um (nwell.8)"
+4204:  cifspacing mvnwell mvnwell 2000 touching_ok \
+4205: 	"Spacing of HV nwell to HV nwell < 2.0um (nwell.8)"
+4206: 
+4207:  cifmaxwidth lvdiff_in_mvnwell 0 bend_illegal \
+4208: 	"All HV nwell can contain only HV diffusion (diff/tap.21)"
+4209: 
+4210:  variants (fast),(full)
+
+=== DIFF/TAP Rules (Lines 4213-4260) ===
+4213: # DIFF
+4214: #-----------------------------
+4215: 
+4216:  width *ndiff,nfet,scnfet,scnfetlvt,npd,npass,*nsd,*ndiode,ndiffres,*pdiff,pfet,scpfet,scpfethvt,ppu,*psd,*pdiode,pdiffres,fomfill \
+4217: 	150 "Diffusion width < %d (diff/tap.1)"
+4218:  width *mvndiff,mvnfet,mvnfetesd,mvnnfet,nnfet,*mvndiode,*nndiode,mvndiffres,*mvpdiff,mvpfet,mvpfetesd,*mvpdiode,mvpdiffres 290 \
+4219: 	"MV Diffusion width < %d (diff/tap.14)"
+4220: 
+4221:  width *mvnsd,*mvpsd 150 "MV Tap width < %d (diff/tap.1)"
+4222:  extend *mvpsd *mvndiff 700 "MV Butting tap length < %d (diff/tap.16)"
+4223:  extend *mvnsd *mvpdiff 700 "MV Butting tap length < %d (diff/tap.16)"
+4224:  extend *psd *ndiff 290 "Butting tap length < %d (diff/tap.4)"
+4225:  extend *nsd *pdiff 290 "Butting tap length < %d (diff/tap.4)"
+4226:  width mvpdiffres 150 "MV P-Diffusion resistor width < %d (diff/tap.14a)"
+4227:  spacing alldifflv,var,varhvt,corenvar,corepvar,fomfill \
+4228: 	 alldifflv,var,varhvt,corenvar,corepvar,fomfill 270 touching_ok \
+4229: 	"Diffusion spacing < %d (diff/tap.3)"
+4230:  spacing alldifflv,var,varhvt alldiffmv,mvvar 270 touching_illegal \
+4231: 	"LV to MV Diffusion spacing < %d (diff/tap.3)"
+4232:  spacing alldiffmvnontap,mvvar alldiffmvnontap,mvvar 300 touching_ok \
+4233: 	"MV Diffusion spacing < %d (diff/tap.15a)"
+4234:  spacing alldiffmv *mvnsd,*mvpsd 270 touching_ok \
+4235: 	"MV Diffusion to MV tap spacing < %d (diff/tap.3)"
+4236:  spacing *mvndiff,mvnfet,mvnfetesd,mvnnfet,nnfet,*mvndiode,*nndiode,mvndiffres,mvvar \
+4237: 	*mvpsd 370 touching_ok \
+4238: 	"MV P-Diffusion to MV N-tap spacing < %d (diff/tap.15b)"
+4239:  spacing *mvnsd,*mvpdiff,mvpfet,mvpfetesd,mvvar,*mvpdiode *mvpsd,*psd 760 \
+4240: 	touching_illegal \
+4241: 	"MV Diffusion in N-well to P-tap spacing < %d (diff/tap.20 + diff/tap.17,19)"
+4242:  spacing *ndiff,*ndiode,nfet allnwell 340 touching_illegal \
+4243: 	"N-Diffusion spacing to N-well < %d (diff/tap.9)"
+4244:  spacing *mvndiff,*mvndiode,mvnfet,mvnnfet,nnfet allnwell 430 touching_illegal \
+4245: 	"N-Diffusion spacing to N-well < %d (diff/tap.24)"
+4246:  spacing *psd allnwell 130 touching_illegal \
+4247: 	"P-tap spacing to N-well < %d (diff/tap.11)"
+4248:  spacing *mvpsd allnwell 130 touching_illegal \
+4249: 	"P-tap spacing to N-well < %d (diff/tap.11)"
+4250:  surround *nsd allnwell 180 absence_illegal \
+4251: 	"N-well overlap of N-tap < %d (diff/tap.10)"
+4252:  surround *mvnsd allnwell 330 absence_illegal \
+4253: 	"N-well overlap of MV N-tap < %d (diff/tap.19)"
+4254:  surround *pdiff,*pdiode,pfet,scpfet,ppu allnwell 180 absence_illegal \
+4255: 	"N-well overlap of P-Diffusion < %d (diff/tap.8)"
+4256:  surround *mvpdiff,*mvpdiode,mvpfet,mvpfetesd allnwell 330 absence_illegal \
+4257: 	"N-well overlap of P-Diffusion < %d (diff/tap.17)"
+4258:  surround mvvar allnwell 560 absence_illegal \
+4259: 	"N-well overlap of MV varactor < %d (lvtn.10 + lvtn.4b)"
+4260:  spacing *mvndiode *mvndiode 1070 touching_ok \
+
+=== Latchup Rules (Lines 4319-4328) ===
+4319:  # Latchup rules
+4320:  cifmaxwidth ptap_missing 0 bend_illegal \
+4321: 	"N-diff distance to P-tap must be < 15.0um (LU.2)"
+4322:  cifmaxwidth dptap_missing 0 bend_illegal \
+4323: 	"N-diff distance to P-tap in deep nwell.must be < 15.0um (LU.2.1)"
+4324:  cifmaxwidth ntap_missing 0 bend_illegal \
+4325: 	"P-diff distance to N-tap must be < 15.0um (LU.3)"
+4326: 
+4327:  variants (fast),(full)
+4328: 
+
+=== POLY Rules (Lines 4330-4350) ===
+4330: # POLY
+4331: #-----------------------------
+4332: 
+4333:  width allpoly,polyfill 150 "poly width < %d (poly.1a)"
+4334:  spacing allpoly,polyfill allpoly,polyfill 210 touching_ok "poly spacing < %d (poly.2)"
+4335: 
+4336:  spacing allpolynonfet,polyfill \
+4337: 	*ndiff,*mvndiff,*ndiode,*nndiode,ndiffres,*ndiodelvt,*pdiff,*mvpdiff,*pdiode,pdiffres,*pdiodelvt,*pdiodehvt \
+4338: 	75 corner_ok allfets \
+4339: 	"poly spacing to Diffusion < %d (poly.4)"
+4340:  spacing npres *nsd 480 touching_illegal \
+4341: 	"poly resistor spacing to N-tap < %d (poly.9)"
+4342:  overhang *ndiff,rndiff nfet,scnfet,scnfetlvt,npd,npass,nsonos 250 "N-Diffusion overhang of nFET < %d (poly.7)"
+4343:  overhang *mvndiff,mvrndiff mvnfet,mvnnfet,nnfet 250 \
+4344: 	"N-Diffusion overhang of nFET < %d (poly.7)"
+4345:  overhang *pdiff,rpdiff pfet,scpfet,ppu 250 "P-Diffusion overhang of pmos < %d (poly.7)"
+4346:  overhang *mvpdiff,mvrpdiff mvpfet,mvpfetesd 250 "P-Diffusion overhang of pmos < %d (poly.7)"
+4347:  overhang *poly allfetsstd,allfetsspecial 130 "poly overhang of transistor < %d (poly.8)"
+4348:  overhang *poly allfetscore 110 "poly overhang of SRAM core transistor < %d (poly.8)"
+4349:  rect_only allfets "No bends in transistors (poly.11)"
+4350:  extend  xpc/a xhrpoly,uhrpoly 2160 \
+
+=== LICON (Contact) Rules (Lines 4439-4485) ===
+4439: # CONT (LICON, contact between poly/diff and LI)
+4440: #--------------------------------------------------------------------
+4441: 
+4442:  width ndc/li 170 "N-diffusion contact width < %d (licon.1)"
+4443:  width nsc/li 170 "N-tap contact width     < %d (licon.1)"
+4444:  width pdc/li 170 "P-diffusion contact width < %d (licon.1)"
+4445:  width psc/li 170 "P-tap contact width     < %d (licon.1)"
+4446:  width ndic/li 170 "N-diode contact width < %d (licon.1)"
+4447:  width pdic/li 170 "P-diode contact width < %d (licon.1)"
+4448:  width pc/li  170 "poly contact width        < %d (licon.1)"
+4449: 
+4450:  width xpc/li  350 "poly resistor contact width < %d (licon.1b + 2 * li.5)"
+4451:  area  xpc/li  700000 350 "poly resistor contact length < 2.0um (licon.1c)"
+4452:  area allli,*obsli 56100 170 "Local interconnect minimum area < %a (li.6)"
+4453: 
+4454:  width mvndc/li 170 "N-diffusion contact width < %d (licon.1)"
+4455:  width mvnsc/li 170 "N-tap contact width     < %d (licon.1)"
+4456:  width mvpdc/li 170 "P-diffusion contact width < %d (licon.1)"
+4457:  width mvpsc/li 170 "P-tap contact width     < %d (licon.1)"
+4458:  width mvndic/li 170 "N-diode contact width < %d (licon.1)"
+4459:  width mvpdic/li 170 "P-diode contact width < %d (licon.1)"
+4460: 
+4461:  spacing allpdiffcont allndiffcont 170 touching_illegal \
+4462: 	"Diffusion contact spacing < %d (licon.2)"
+4463:  spacing allndiffcont allndiffcont 170 touching_ok \
+4464: 	"Diffusion contact spacing < %d (licon.2)"
+4465:  spacing allpdiffcont allpdiffcont 170 touching_ok \
+4466: 	"Diffusion contact spacing < %d (licon.2)"
+4467:  spacing pc pc 170 touching_ok "Poly1 contact spacing < %d (licon.2)"
+4468: 
+4469:  spacing pc alldiff 190 touching_illegal \
+4470: 	"poly contact spacing to diffusion < %d (licon.14)"
+4471:  spacing pc allpdifflv,allpdiffmv 235 touching_illegal \
+4472: 	"poly contact spacing to P-diffusion < %d (licon.9 + psdm.5a)"
+4473: 
+4474:  spacing ndc,pdc nfet,nfetlvt,pfet,pfethvt,pfetlvt,pfetmvt 55 touching_illegal \
+4475: 	"Diffusion contact to gate < %d (licon.11)"
+4476:  spacing ndc,pdc scnfet,scpfet,scnfetlvt,scpfethvt 50 touching_illegal \
+4477: 	"Diffusion contact to standard cell gate < %d (licon.11)"
+4478:  spacing ndc,pdc npd,npass,ppu 40 touching_illegal \
+4479: 	"Diffusion contact to SRAM gate < %d (licon.11)"
+4480:  spacing ndc,pdc nsonos 75 touching_illegal \
+4481: 	"Diffusion contact to SONOS gate < %d (licon.11)"
+4482:  spacing mvndc,mvpdc mvnfet,mvnfetesd,mvnnfet,nnfet,mvpfet,mvpfetesd 55 touching_illegal \
+4483: 	"Diffusion contact to gate < %d (licon.11)"
+4484:  spacing nsc varactor,varhvt 250 touching_illegal \
+4485: 	"Diffusion contact to varactor gate < %d (licon.10)"
+
+=== LICON Enclosure/Overlap Rules (Lines 4489-4520) ===
+4489:  surround ndc/a *ndiff,nfet,scnfet,scnfetlvt,npd,npass,nfetlvt,rnd 40 absence_illegal \
+4490: 	"N-diffusion overlap of N-diffusion contact < %d (licon.5a)"
+4491:  surround pdc/a *pdiff,pfet,scpfet,scpfethvt,ppu,pfethvt,pfetmvt,pfetlvt,rpd \
+4492: 	40 absence_illegal \
+4493: 	"P-diffusion overlap of P-diffusion contact < %d (licon.5a)"
+4494:  surround ndic/a *ndi 40 absence_illegal \
+4495: 	"N-diode overlap of N-diode contact < %d (licon.5a)"
+4496:  surround pdic/a *pdi 40 absence_illegal \
+4497: 	"P-diode overlap of N-diode contact < %d (licon.5a)"
+4498: 
+4499:  spacing psc/a allnactivenontap 60 touching_illegal \
+4500: 	"Min. space between P-tap contact and butting N diffusion < %d (licon.5b)"
+4501:  spacing nsc/a allpactivenontap 60 touching_illegal \
+4502: 	"Min. space between N-tap contact and butting P diffusion < %d (licon.5b)"
+4503: 
+4504:  surround ndc/a *ndiff,nfet,scnfet,scnfetlvt,npd,npass,nfetlvt,rnd 60 directional \
+4505: 	"N-diffusion overlap of N-diffusion contact < %d in one direction (licon.5c)"
+4506:  surround pdc/a *pdiff,pfet,scpfet,scpfethvt,ppu,pfethvt,pfetmvt,pfetlvt,rpd \
+4507: 	 60 directional \
+4508: 	"P-diffusion overlap of P-diffusion contact < %d in one direction (licon.5c)"
+4509:  surround ndic/a *ndi 60 directional \
+4510: 	"N-diode overlap of N-diode contact < %d in one direction (licon.5c)"
+4511:  surround pdic/a *pdi 60 directional \
+4512: 	"P-diode overlap of N-diode contact < %d in one direction (licon.5c)"
+4513: 
+4514:  surround nsc/a *nsd,pdiff,corenvar 120 directional \
+4515: 	"N-tap overlap of N-tap contact < %d in one direction (licon.7)"
+4516:  surround psc/a *psd,ndiff,corepvar 120 directional \
+4517: 	"P-tap overlap of P-tap contact < %d in one direction (licon.7)"
+4518: 
+4519:  surround mvndc/a *mvndiff,mvnfet,mvnfetesd,mvrnd 40 absence_illegal \
+4520: 	"N-diffusion overlap of N-diffusion contact < %d (licon.5a)"
+
+=== LOCAL INTERCONNECT (LI1) Rules (Lines 4555-4585) ===
+4555: # LI - Local interconnect layer
+4556: #-------------------------------------------------------------
+4557: 
+4558: variants *
+4559: 
+4560:  width *li 170 "Local interconnect width < %d (li.1)"
+4561:  width rli 290 "Local interconnect width < %d (li.7)"
+4562: 
+4563:  spacing *locali,rli *locali,rli,*obsli 170 touching_ok  \
+4564: 	"Local interconnect spacing < %d (li.3)"
+4565: 
+4566:  # Local interconnect in core (SRAM) cells has more relaxed rules.  There are
+4567:  # no special layers for the contacts in core cells, so they must be included
+4568:  # in the rule.
+4569:  width coreli,pc,ndc,nsc,pdc,psc,allli,*obsli 140 \
+4570: 	"Core local interconnect width < %d (li.c1)"
+4571: 
+4572:  spacing coreli,pc,ndc,nsc,pdc,psc,mcon allli,*obsli 140 touching_ok \
+4573: 	"Core local interconnect spacing < %d (li.c2)"
+4574: 
+4575:  surround pc/li *li,coreli 80 directional \
+4576: 	"Local interconnect overlap of poly contact < %d in one direction (li.5)"
+4577: 
+4578:  surround ndc/li,nsc/li,pdc/li,psc/li,ndic/li,pdic/li,mvndc/li,mvnsc/li,mvpdc/li,mvpsc/li,mvndic/li,mvpdic/li \
+4579: 	*li,rli,coreli 80 directional \
+4580: 	"Local interconnect overlap of diffusion contact < %d in one direction (li.5)"
+4581: 
+4582:  area allli,*obsli,coreli 56100 170 "Local interconnect minimum area < %a (li.6)"
+4583: 
+4584:  angles *locali,rli 90 "Only 90 degree angles permitted on local interconnect (x.2)"
+4585:  angles coreli 45 \
+
+=== MCON Rules (Lines 4589-4596) ===
+4589: # MCON - Contact between local interconnect and metal1
+4590: #-------------------------------------------------------------
+4591: 
+4592:  width mcon/m1 170 "mcon.width < %d (mcon.1)"
+4593:  spacing mcon/m1 mcon/m1,obsmcon/m1 190 touching_ok "mcon.spacing < %d (mcon.2)"
+4594: 
+4595:  exact_overlap mcon/li
+4596: 
+
+=== METAL1 Rules (Lines 4598-4625) ===
+4598: # METAL1 -
+4599: #-------------------------------------------------------------
+4600: 
+4601:  width *m1,rm1 140 "Metal1 width < %d (met1.1)"
+4602:  spacing allm1,m1fill allm1,*obsm1,m1fill 140 touching_ok "Metal1 spacing < %d (met1.2)"
+4603:  area allm1,*obsm1 83000 140 "Metal1 minimum area < %a (met1.6)"
+4604: 
+4605:  surround mcon/m1 *met1 30 absence_illegal \
+4606: 	"Metal1 overlap of local interconnect contact < %d (met1.4)"
+4607:  surround mcon/m1 *met1 60 directional \
+4608: 	"Metal1 overlap of local interconnect contact < %d in one direction (met1.5)"
+4609: 
+4610:  angles allm1,m1fill 45 "Only 45 and 90 degree angles permitted on metal1 (x.3a)"
+4611: 
+4612: variants (fast),(full)
+4613:  widespacing allm1 3005 allm1,*obsm1,m1fill 280 touching_ok \
+4614: 	"Metal1 > 3um spacing to unrelated m1 < %d (met1.3b)"
+4615:  widespacing *obsm1 3005 allm1 280 touching_ok \
+4616: 	"Metal1 > 3um spacing to unrelated m1 < %d (met1.3b)"
+4617: 
+4618: variants (full)
+4619:  cifmaxwidth m1_hole_empty 0 bend_illegal \
+4620: 	"Min area of metal1 holes > 0.14um^2 (met1.7)"
+4621: 
+4622:  cifspacing m1_large_halo m1_large_halo 280 touching_ok \
+4623: 	"Spacing of metal1 features attached to and within 0.28um of large metal1 < %d (met1.3a)"
+4624: variants *
+4625: 
+
+=== VIA1 Rules (Lines 4627-4640) ===
+4627: # VIA1
+4628: #--------------------------------------------------
+4629: 
+4630:  width v1/m1 260 "Via1 width < %d (via.1a + 2 * via.4a)"
+4631:  spacing v1 v1 60 touching_ok "Via1 spacing < %d (via.2 - 2 * via.4a)"
+4632:  surround v1/m1 *m1,rm1 30 directional \
+4633: 	"Metal1 overlap of Via1 < %d in one direction (via.5a - via.4a)"
+4634:  surround v1/m2 *m2,rm2 30 directional \
+4635: 	"Metal2 overlap of Via1 < %d in one direction (met2.5 - met2.4)"
+4636: 
+4637:  exact_overlap v1/m1
+4638: 
+4639: 
+4640: #--------------------------------------------------
+
+=== METAL2 Rules (Lines 4641-4663) ===
+4641: # METAL2 -
+4642: #--------------------------------------------------
+4643: 
+4644:  width allm2,m2fill 140 "Metal2 width < %d (met2.1)"
+4645:  spacing allm2  allm2,obsm2,m2fill 140 touching_ok       "Metal2 spacing < %d (met2.2)"
+4646:  area allm2,obsm2 67600 140 "Metal2 minimum area < %a (met2.6)"
+4647: 
+4648:  angles allm2 45 "Only 45 and 90 degree angles permitted on metal2 (x.3a)"
+4649: 
+4650: variants (fast),(full)
+4651:  widespacing allm2 3005 allm2,obsm2,m2fill  280 touching_ok \
+4652: 	"Metal2 > 3um spacing to unrelated m2 < %d (met2.3b)"
+4653:  widespacing obsm2 3005 allm2  280 touching_ok \
+4654: 	"Metal2 > 3um spacing to unrelated m2 < %d (met2.3b)"
+4655: 
+4656: variants (full)
+4657:  cifmaxwidth m2_hole_empty 0 bend_illegal \
+4658: 	"Min area of metal2 holes > 0.14um^2 (met2.7)"
+4659: 
+4660:  cifspacing m2_large_halo m2_large_halo 280 touching_ok \
+4661: 	"Spacing of metal2 features attached to and within 0.28um of large metal2 < %d (met2.3a)"
+4662: variants *
+4663: 
+
+=== VIA2 Rules (Lines 4665-4676) ===
+4665: # VIA2
+4666: #--------------------------------------------------
+4667: 
+4668:  width v2/m2 280 "via2 width < %d (via2.1a + 2 * via2.4)"
+4669: 
+4670:  spacing v2 v2 120 touching_ok "via2 spacing < %d (via2.2 - 2 * via2.4)"
+4671: 
+4672:  surround v2/m2 *m2,rm2 45 directional \
+4673: 	"Metal2 overlap of via2 < %d in one direction (via2.4a - via2.4)"
+4674:  surround v2/m3 *m3,rm3 25 absence_illegal "Metal3 overlap of via2 < %d (met3.4)"
+4675: 
+4676:  exact_overlap v2/m2
+
+=== METAL3 Rules (Lines 4678-4697) ===
+4678: #--------------------------------------------------
+4679: # METAL3 -
+4680: #--------------------------------------------------
+4681: 
+4682:  width allm3,m3fill 300 "Metal3 width < %d (met3.1)"
+4683:  spacing allm3 allm3,obsm3,m3fill  300 touching_ok "Metal3 spacing < %d (met3.2)"
+4684:  area allm3,obsm3 240000 300 "Metal3 minimum area < %a (met3.6)"
+4685: 
+4686:  angles allm3 45 "Only 45 and 90 degree angles permitted on metal3 (x.3a)"
+4687: 
+4688: variants (fast),(full)
+4689:  widespacing allm3,m3fill 3005 allm3,obsm3  400 touching_ok \
+4690: 	"Metal3 > 3um spacing to unrelated m3 < %d (met3.3d)"
+4691:  widespacing obsm3 3005 allm3  400 touching_ok \
+4692: 	"Metal3 > 3um spacing to unrelated m3 < %d (met3.3d)"
+4693: variants (full)
+4694:  cifspacing m3_large_halo m3_large_halo 400 touching_ok \
+4695: 	"Spacing of metal3 features attached to and within 0.40um of large metal3 < %d (met3.3c)"
+4696: variants *
+4697: 
+
+=== SUMMARY OF CORE MINIMUM VALUES (IN MICRONS) ===
+Layer Group  | Rule ID       | Magic Rule Description                      | Magic Line | Value (um) | Value (nm)
+-------------|---------------|---------------------------------------------|------------|------------|-----------
+NWELL        | nwell.1       | width allnwell                              | 4195       | 0.840      | 840
+NWELL        | nwell.2a      | spacing allnwell allnwell (touching_ok)     | 4196       | 1.270      | 1270
+DIFF/TAP     | diff/tap.1    | width ndiff, pdiff, tap                     | 4216       | 0.150      | 150
+DIFF/TAP     | diff/tap.3    | spacing alldifflv to alldifflv              | 4227       | 0.270      | 270
+DIFF/TAP     | diff/tap.9    | spacing ndiff to allnwell                   | 4242       | 0.340      | 340
+DIFF/TAP     | diff/tap.11   | spacing ptap (psd) to allnwell              | 4247       | 0.130      | 130
+DIFF/TAP     | diff/tap.10   | surround ntap (nsd) by allnwell             | 4250       | 0.180      | 180
+DIFF/TAP     | diff/tap.8    | surround pdiff, pfet by allnwell            | 4254       | 0.180      | 180
+LATCHUP      | LU.2          | N-diff distance to P-tap max                | 4320       | 15.000     | 15000
+LATCHUP      | LU.3          | P-diff distance to N-tap max                | 4324       | 15.000     | 15000
+POLY         | poly.1a       | width allpoly                               | 4333       | 0.150      | 150
+POLY         | poly.2        | spacing allpoly allpoly                     | 4334       | 0.210      | 210
+POLY         | poly.4        | spacing poly to diffusion (non-gate)        | 4336       | 0.075      | 75
+POLY         | poly.7        | diffusion overhang of gate                  | 4342       | 0.250      | 250
+POLY         | poly.8        | poly overhang of transistor (stdcell)       | 4347       | 0.130      | 130
+LICON        | licon.1       | width ndc, pdc, nsc, psc, pc                | 4442       | 0.170      | 170
+LICON        | licon.2       | spacing contact to contact                  | 4461       | 0.170      | 170
+LICON        | licon.14      | spacing pc (poly contact) to diffusion      | 4469       | 0.190      | 190
+LICON        | licon.11      | spacing diff contact to stdcell gate        | 4476       | 0.050      | 50
+LICON        | licon.5a      | diff overlap of diff contact (min)          | 4489       | 0.040      | 40
+LICON        | licon.5c      | diff overlap of diff contact in 1 dir       | 4504       | 0.060      | 60
+LICON        | licon.7       | tap overlap of tap contact in 1 dir         | 4514       | 0.120      | 120
+LICON        | licon.8       | poly overlap of poly contact                | 4547       | 0.050      | 50
+LICON        | licon.8a      | poly overlap of poly contact in 1 dir       | 4549       | 0.080      | 80
+LI1          | li.1          | width locali                                | 4560       | 0.170      | 170
+LI1          | li.3          | spacing locali to locali                    | 4563       | 0.170      | 170
+LI1          | li.5          | locali overlap of contact in 1 dir          | 4575       | 0.080      | 80
+LI1          | li.6          | minimum area locali                         | 4582       | 0.0561 um2 | 56100 nm2
+MCON         | mcon.1        | width mcon                                  | 4592       | 0.170      | 170
+MCON         | mcon.2        | spacing mcon to mcon                        | 4593       | 0.190      | 190
+METAL1       | met1.1        | width metal1                                | 4601       | 0.140      | 140
+METAL1       | met1.2        | spacing metal1 to metal1                    | 4602       | 0.140      | 140
+METAL1       | met1.4        | metal1 overlap of mcon                      | 4605       | 0.030      | 30
+METAL1       | met1.5        | metal1 overlap of mcon in 1 dir             | 4607       | 0.060      | 60
+METAL1       | met1.6        | minimum area metal1                         | 4603       | 0.0830 um2 | 83000 nm2
+VIA1         | via.1a+2via.4a| width via1 in magic                         | 4630       | 0.260      | 260
+VIA1         | via.2-2via.4a | spacing via1 in magic                       | 4631       | 0.060      | 60
+METAL2       | met2.1        | width metal2                                | 4644       | 0.140      | 140
+METAL2       | met2.2        | spacing metal2 to metal2                    | 4645       | 0.140      | 140
+METAL2       | met2.6        | minimum area metal2                         | 4646       | 0.0676 um2 | 67600 nm2
+VIA2         | via2.1a+2via2.4| width via2 in magic                        | 4668       | 0.280      | 280
+VIA2         | via2.2-2via2.4| spacing via2 in magic                       | 4670       | 0.120      | 120
+METAL3       | met3.1        | width metal3                                | 4682       | 0.300      | 300
+METAL3       | met3.2        | spacing metal3 to metal3                    | 4683       | 0.300      | 300
+METAL3       | met3.6        | minimum area metal3                         | 4684       | 0.2400 um2 | 240000 nm2

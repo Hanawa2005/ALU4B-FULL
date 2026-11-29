@@ -1,23 +1,22 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T25 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
-- Bước vừa xong: Hoàn tất `T25`: tạo 2 testbench đo công suất `tb_alu4_power_crit.spice` và `tb_alu4_power_reg.spice`, chạy mô phỏng Ngspice `tt` KLU thành công, đo đầy đủ P_static=95.40 nW, P_avg,crit=19.35 µW, E_sw,avg=384.96 fJ, PDP_crit=15.91 fJ (T=40ns), P_avg,reg=26.11 µW, E_total=12.52 pJ, PDP_reg=21.48 fJ (T=480ns), vẽ biểu đồ 2×2 dạng sóng `reports/t25_power_waveform.png` (`428384` B) và viết `reports/RR_T25.md`
-- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T25` (gắn tag `pass-T25`) và chuyển sang giai đoạn P3 (Layout - bắt đầu từ T30 Quy ước layout cell)
-- File đang dở: (không — `T25` `READY_FOR_REVIEW`)
+- Task hiện tại: T30 (`[R]` READY_FOR_REVIEW — quy ước layout SKY130 & chuẩn hóa script run_drc_lvs.sh)
+- Bước vừa xong: Hoàn thành toàn bộ 6 bước của Task Card T30, biên soạn `docs/layout_rules.md`, tạo script thực thi `scripts/run_drc_lvs.sh`, trích xuất PDK ra `logs/T30_tech_extract.log`, kiểm thử script ra `logs/T30_layout_rules.log`, viết `reports/RR_T30.md`, cập nhật `TASKS.md` (`T30 → [R]`) và commit Git
+- Bước kế tiếp: Chờ phán quyết của Gemini cho T30 để chuyển sang T31 (layout `cell_inv` + DRC 0 + LVS match)
+- File đang dở: (không)
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Gắn tag `pass-T24 9f3ee563ede71a00e2bb9e9c97ef3414d8b15da2`, cập nhật `TASKS.md` (`T24 → [x]`, `T25 → [~]`), `STATE.md`
-- [x] Bước 2a: Tạo testbench đo công suất kịch bản đường tới hạn `sim/tb/tb_alu4_power_crit.spice` (nguồn Vvdd 1.8V cấp riêng cho Xalu, đo P_static, P_avg_crit, E_rise, E_fall, E_sw_avg, P_peak_crit, PDP_crit, xuất waveform `tb_alu4_power_crit_wave.dat`)
-- [x] Bước 2b: Tạo testbench đo công suất kịch bản 24 vector hồi quy 8 phép `sim/tb/tb_alu4_power_reg.spice` (nguồn Vvdd 1.8V cấp riêng cho Xalu, đo P_avg_reg, E_total_reg, E_per_vec, PDP_reg trên 0..480 ns)
-- [x] Bước 3: Chạy cả 2 mô phỏng Ngspice batch qua `./scripts/run_eda.sh` → `logs/T25_ngspice_crit.log`, `logs/T25_ngspice_reg.log` và ghi log tổng thể vào `logs/T25_power.log`
-- [x] Bước 4: Viết script `scripts/plot_t25_power.py` và xuất ảnh biểu đồ công suất/dòng điện tức thời `reports/t25_power_waveform.png` (bố cục rõ ràng, hộp thông số tránh đè sóng)
-- [x] Bước 5: Viết Run Report `reports/RR_T25.md` (trích nguyên văn log, lập bảng số liệu P_static, P_avg, E_sw, PDP, kiểm tra tự nhất quán toán học)
-- [x] Bước 6: Cập nhật `TASKS.md` (`T25 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T25: do cong suat trung binh nang luong va PDP pre-layout"`
+- [x] Bước 1: Gắn tag `pass-T25 12a35cb6d3da1c87b90abf54574b5bf556f31113`, cập nhật `TASKS.md` (`T25 → [x]`, `T30 → [~]`), `STATE.md`
+- [x] Bước 2: Trích xuất thông số thực từ `sky130A.tech` trong Docker container (đơn vị lưới, tên lớp Magic, quy tắc DRC tối thiểu của 9 nhóm lớp) → `logs/T30_tech_extract.log`
+- [x] Bước 3: Biên soạn `docs/layout_rules.md` đầy đủ 5 mục (PDK/grid, bảng DRC cốt lõi, chuẩn hình học cell H_cell và tọa độ Y ray nguồn VDD/GND/ntap/ptap/PMOS/NMOS kèm phép cộng chứng minh, quy ước pin/port/body tap cho LVS, chuỗi lệnh DRC/LVS batch)
+- [x] Bước 4: Tạo script thực thi `scripts/run_drc_lvs.sh` (chmod +x) tự động hóa kiểm tra DRC (Magic batch drc(full)) và LVS (Netgen batch với `sky130A_setup.tcl`), trả exit code 0 chỉ khi DRC=0 và Netgen match uniquely
+- [x] Bước 5: Kiểm thử cú pháp `bash -n scripts/run_drc_lvs.sh` và chạy thử nghiệm (smoke/dry-run), ghi log `logs/T30_layout_rules.log`
+- [x] Bước 6: Viết Run Report `reports/RR_T30.md`, cập nhật `TASKS.md` (`T30 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T30: quy tac layout SKY130 va script run_drc_lvs.sh"`
 
 ## Cập nhật lần cuối
-Sun Nov 29 14:48:00 +07 2026
+Sun Nov 29 15:10:45 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

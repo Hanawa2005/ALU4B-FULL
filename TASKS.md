@@ -166,7 +166,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 5: Viết Run Report `reports/RR_T24.md` đầy đủ số liệu đo từ log thật, bảng delay, bảng kiểm chứng chuỗi carry tăng nghiêm ngặt t(B0) < t(c1) < t(c2) < t(c3) < t(Cout) và < t(Result3)
     - [x] Bước 6: Cập nhật `TASKS.md` (`T24 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T24: do delay pre-layout va chung minh critical path carry 0->3"`
   - PASS: đã được Gemini phán quyết PASS (`pass-T24`)
-- [R] T25 [ADV] Power trung bình + PDP (pre-layout)  dep: T24 *(nguồn: INBOX.md `[Sun Nov 29 14:39:06 +07 2026]`)*
+- [x] T25 [ADV] Power trung bình + PDP (pre-layout)  dep: T24 *(PASS bởi Gemini `[Sun Nov 29 14:53:57 +07 2026]`, tag `pass-T25` trên commit `12a35cb`, xem `reports/RR_T25.md`)*
   - Đầu ra: `sim/tb/tb_alu4_power_crit.spice`, `sim/tb/tb_alu4_power_reg.spice`, `sim/pre_layout/tb_alu4_power_crit_wave.dat`, `scripts/plot_t25_power.py`, `reports/t25_power_waveform.png`, `logs/T25_ngspice_crit.log`, `logs/T25_ngspice_reg.log`, `logs/T25_power.log`, `reports/RR_T25.md`
   - Checklist thực thi (tách từ Task Card T25):
     - [x] Bước 1: Gắn tag `pass-T24 9f3ee563ede71a00e2bb9e9c97ef3414d8b15da2`, cập nhật `TASKS.md` (`T24 → [x]`, `T25 → [~]`), `STATE.md`
@@ -176,9 +176,18 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Viết script `scripts/plot_t25_power.py` và xuất ảnh biểu đồ công suất/dòng điện tức thời `reports/t25_power_waveform.png` (bố cục rõ ràng, hộp thông số tránh đè sóng)
     - [x] Bước 5: Viết Run Report `reports/RR_T25.md` (trích nguyên văn log, lập bảng số liệu P_static, P_avg, E_sw, PDP, kiểm tra tự nhất quán toán học)
     - [x] Bước 6: Cập nhật `TASKS.md` (`T25 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T25: do cong suat trung binh nang luong va PDP pre-layout"`
+  - PASS: đã được Gemini phán quyết PASS (`pass-T25`)
 
 ## P3 – Layout (Magic, sky130A)
-- [ ] T30 Quy ước layout cell: chiều cao chuẩn, rail VDD trên/GND dưới thẳng hàng, vị trí tap, quy tắc đặt chân; ghi docs/layout_rules.md kèm nguồn tài liệu
+- [R] T30 Quy ước layout cell: chiều cao chuẩn, rail VDD trên/GND dưới thẳng hàng, vị trí tap, quy tắc đặt chân; ghi docs/layout_rules.md kèm nguồn tài liệu *(nguồn: INBOX.md `[Sun Nov 29 14:53:57 +07 2026]`)*
+  - Đầu ra: `docs/layout_rules.md`, `scripts/run_drc_lvs.sh`, `logs/T30_tech_extract.log`, `logs/T30_layout_rules.log`, `reports/RR_T30.md`
+  - Checklist thực thi (tách từ Task Card T30):
+    - [x] Bước 1: Gắn tag `pass-T25 12a35cb6d3da1c87b90abf54574b5bf556f31113`, cập nhật `TASKS.md` (`T25 → [x]`, `T30 → [~]`), `STATE.md`
+    - [x] Bước 2: Trích xuất thông số thực từ `sky130A.tech` trong Docker container (đơn vị lưới, tên lớp Magic, quy tắc DRC tối thiểu của 9 nhóm lớp) → `logs/T30_tech_extract.log`
+    - [x] Bước 3: Biên soạn `docs/layout_rules.md` đầy đủ 5 mục (PDK/grid, bảng DRC cốt lõi, chuẩn hình học cell H_cell và tọa độ Y ray nguồn VDD/GND/ntap/ptap/PMOS/NMOS kèm phép cộng chứng minh, quy ước pin/port/body tap cho LVS, chuỗi lệnh DRC/LVS batch)
+    - [x] Bước 4: Tạo script thực thi `scripts/run_drc_lvs.sh` (chmod +x) tự động hóa kiểm tra DRC (Magic batch drc(full)) và LVS (Netgen batch với `sky130A_setup.tcl`), trả exit code 0 chỉ khi DRC=0 và Netgen match uniquely
+    - [x] Bước 5: Kiểm thử cú pháp `bash -n scripts/run_drc_lvs.sh` và chạy thử nghiệm (smoke/dry-run), ghi log `logs/T30_layout_rules.log`
+    - [x] Bước 6: Viết Run Report `reports/RR_T30.md`, cập nhật `TASKS.md` (`T30 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T30: quy tac layout SKY130 va script run_drc_lvs.sh"`
 - [ ] T31 layout cell_inv + DRC 0 + LVS match   dep: T11, T30
 - [ ] T32 layout cell_nand2 + DRC + LVS         dep: T12, T31
 - [ ] T33 layout cell_nor2  + DRC + LVS         dep: T13, T31

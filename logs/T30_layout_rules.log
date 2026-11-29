@@ -1,0 +1,67 @@
+=== T30: LAYOUT RULES & SCRIPT VERIFICATION LOG ===
+
+--- 1. BASH SYNTAX CHECK ---
+Command: bash -n scripts/run_drc_lvs.sh
+Exit code: 0
+Stdout: 
+Stderr: 
+
+--- 2. HELP OPTION CHECK ---
+Command: ./scripts/run_drc_lvs.sh --help
+Exit code: 0
+Output:
+Cú pháp: ./scripts/run_drc_lvs.sh <cell_name> [options]
+
+Tham số bắt buộc:
+  cell_name       Tên khối cần kiểm tra (ví dụ: cell_inv, cell_nand2, slice_alu1b, top_alu4)
+
+Tùy chọn:
+  --mag <file>       Chỉ định file layout .mag (mặc định: tự tìm trong layout/cell, layout/slice, layout/top)
+  --sch <file>       Chỉ định file schematic LVS .spice (mặc định: verification/lvs/<cell>_sch.spice)
+  --sch-cell <name>  Chỉ định tên subcircuit trong schematic (mặc định: giống cell_name)
+  --drc-only         Chỉ thực hiện DRC, bỏ qua LVS
+  --lvs-only         Chỉ thực hiện LVS, bỏ qua DRC
+  --help             Hiển thị thông tin này
+
+Đầu ra:
+  verification/drc/<cell>_drc.rpt
+  verification/lvs/<cell>_lay.spice
+  verification/lvs/<cell>_lvs.rpt
+
+
+--- 3. NEGATIVE TEST (MISSING CELL) ---
+Command: ./scripts/run_drc_lvs.sh non_existent_cell_xyz
+Exit code: 1 (expected 1)
+Stderr:
+LỖI: Không tìm thấy file layout cho cell 'non_existent_cell_xyz'!
+Đã tìm: layout/cell/non_existent_cell_xyz.mag, layout/slice/non_existent_cell_xyz.mag, layout/top/non_existent_cell_xyz.mag
+
+--- 4. END-TO-END SMOKE TEST (CLEAN TEST CELL DRC 0) ---
+Command: ./scripts/run_drc_lvs.sh smoke_test --mag /tmp/smoke_test.mag --drc-only
+Exit code: 0 (expected 0)
+Stdout:
+==============================================================================
+BẮT ĐẦU XÁC MINH LAYOUT: smoke_test
+Thời gian: Sun Nov 29 09:09:14 AM CET 2026
+File layout: /tmp/smoke_test.mag
+==============================================================================
+--> [1/2] Đang chạy Magic DRC (drc(full))...
+    [DRC] PASS: 0 lỗi DRC!
+==============================================================================
+KẾT QUẢ TỔNG HỢP: smoke_test
+  - DRC (PASS): 0 errors  -> verification/drc/smoke_test_drc.rpt
+==============================================================================
+OVERALL VERDICT: PASS
+
+DRC Report contents:
+==============================================================================
+BÁO CÁO DRC: smoke_test
+File layout: /tmp/smoke_test.mag
+Thời gian kiểm tra: Sun Nov 29 09:09:15 AM CET 2026
+PDK: /foss/pdks/sky130A
+DRC Style: drc(full)
+==============================================================================
+TỔNG SỐ LỖI DRC: 0
+
+DRC RESULT: CLEAN (0 errors)
+

@@ -1299,3 +1299,78 @@ Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
 [Ngspice User's Manual Version 46](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf) — Section 11.4.7 AVG|MIN|MAX|PP|RMS|MIN_AT|MAX_AT (tr. 340) & Section 11.4.8 Integ.
 [Ngspice Official Example simple-meas-tran.sp](https://github.com/imr/ngspice/blob/master/examples/measure/simple-meas-tran.sp) — cú pháp meas tran <name> AVG <expr> from=<t1> to=<t2> và INTEG <expr> from=<t1> to=<t2>. báo cáo ngắn gọn: "bảng và số liệu, không giải thích dài" ở các task lặp lại như cell cùng loại.
 ```
+
+
+### [Sun Nov 29 14:53:57 +07 2026] Nguồn: USER (Phán quyết T25 + Task Card T30 từ Gemini) → đã chuyển thành T30
+```
+VERDICT | T25 | PASS
+Bằng chứng đã kiểm
+Thực thi mô phỏng & đồ thị [ĐO ĐƯỢC]: logs/T25_power.log L4–36 (tb_alu4_power_crit.spice → EXIT_CODE_CRIT: 0; tb_alu4_power_reg.spice → EXIT_CODE_REG: 0) và L39–46 (python3 scripts/plot_t25_power.py → lưu reports/t25_power_waveform.png 428384 bytes, EXIT_CODE: 0).
+Động cơ giải & điều kiện [ĐO ĐƯỢC]: cả logs/T25_ngspice_crit.log (L10–14, 6020 rows) và logs/T25_ngspice_reg.log (L10–14, 9749 rows) chạy TEMP = 27.000000, Using KLU as Direct Linear Solver, kết thúc sạch ngspice-46 done, 0 lỗi hội tụ/model.
+Kịch bản A — Đường tới hạn (ADD, $A=1111$, $B_0: 0 \to 1 \to 0$, $\Delta T = 40\text{ ns}$, $C_L=10\text{ fF}$, tt) [ĐO ĐƯỢC] (logs/T25_ngspice_crit.log L18–34, lệnh ngspice -b -o logs/T25_ngspice_crit.log sim/tb/tb_alu4_power_crit.spice):
+Công suất tĩnh: p_stat_0 = 79.5436 nW, p_stat_1 = 111.249 nW, p_stat_avg = 95.3962 nW.
+Công suất trung bình & đỉnh: p_avg_crit = 19.3451 µW, i_peak_crit = 518.396 µA, p_peak_crit = 933.113 µW (tại 40.695 ns).
+Năng lượng chuyển mạch & PDP: e_rise = 343.562 fJ, e_fall = 426.355 fJ, e_sw_avg = 384.959 fJ, pdp_crit = 15.9131 fJ (p_avg_crit × 822.590 ps).
+Kịch bản B — Chuỗi hồi quy 24 vector / 8 phép toán ($0..480\text{ ns}$, $C_L=10\text{ fF}$, tt) [ĐO ĐƯỢC] (logs/T25_ngspice_reg.log L18–50, lệnh ngspice -b -o logs/T25_ngspice_reg.log sim/tb/tb_alu4_power_reg.spice):
+p_avg_reg = 26.1112 µW, e_total_reg = 12.5208 pJ, e_per_vec = 521.700 fJ, pdp_reg = 21.4788 fJ, p_peak_reg = 4.42845 mW (tại 420.1 ns).
+Phân rã năng lượng theo 8 phép (60 ns/phép): ADD 0.6229 pJ, SUB 2.3012 pJ, AND 1.5142 pJ, OR 2.1666 pJ, XOR 1.7636 pJ, NOT 1.3668 pJ, SHL 1.2436 pJ, SHR 1.5435 pJ.
+Kiểm tra tự nhất quán toán học [ĐO ĐƯỢC]: kịch bản A lệch 0.145% (772.683 fJ vs 773.804 fJ); kịch bản B lệch 0.096% (p_avg_reg × 480 ns vs e_total_reg) và 0.013% (tổng 8 phép 12.5224 pJ vs 12.5208 pJ).
+Kiểm tra trực quan biểu đồ [ĐO ĐƯỢC]: t25_power_waveform.jpg bố cục 2×2 sạch, banner thông số đặt trên cùng không đè sóng, thể hiện rõ 4 đỉnh dòng nối tiếp khi carry lan truyền qua 4 bit-slice ở cạnh lên B0 và đỉnh 0.93 mW tại 40.695 ns ở cạnh xuống B0.
+Quản trị Git [ĐO ĐƯỢC]: đã gắn tag pass-T24 trên 9f3ee563ede71a00e2bb9e9c97ef3414d8b15da2, commit T25 tại 12a35cb6d3da1c87b90abf54574b5bf556f31113.
+Sai lệch
+Không có. (Gợn nhỏ quanh 0 mW ở vùng tĩnh trên đồ thị là đặc trưng tích phân hình thang của Ngspice với bước thời gian 10 ps trên tải tụ, triệt tiêu khi tích phân và không ảnh hưởng độ chính xác số đo.)
+Điểm chưa xác minh
+Không có. Toàn bộ Pha P2 (Pre-Layout Simulation — T20–T25) đã hoàn tất PASS.
+Task tiếp theo
+Chuyển sang Pha P3 (Layout trong Magic sky130A), bắt đầu với T30 — biên soạn docs/layout_rules.md (quy tắc DRC SKY130 trích từ sky130A.tech + tài liệu chính thức, chuẩn chiều cao/ray nguồn standard-cell cho pitch-matching) và chuẩn hóa script kiểm tra tự động scripts/run_drc_lvs.sh.
+TASK CARD — T30
+Task ID: T30
+Bước: P3 — Quy tắc thiết kế Layout SKY130 (docs/layout_rules.md) & chuẩn hóa quy trình kiểm tra DRC/LVS tự động (scripts/run_drc_lvs.sh).
+Mục tiêu:
+Khóa bộ quy tắc DRC cốt lõi của sky130A (trích trực tiếp từ /foss/pdks/sky130A/libs.tech/magic/sky130A.tech trong Docker và đối chiếu tài liệu chính thức SkyWater SKY130 PDK).
+Chốt chuẩn hình học cell cho toàn dự án (grid, chiều cao cell đồng nhất, tọa độ ray nguồn VDD/GND trên met1, quy ước ntap/ptap, phân tầng kim loại li1/met1/met2/met3, quy ước nhãn pin/port) để các leaf cell (T31–T36) ghép sát (abutment) mượt mà vào slice_alu1b (T37) và top_alu4 (T38).
+Tạo script dùng chung scripts/run_drc_lvs.sh phục vụ kiểm tra DRC (Magic batch) + LVS (Netgen batch) thống nhất cho toàn bộ P3–P4.
+Đầu vào:
+Techfile Magic trong container: /foss/pdks/sky130A/libs.tech/magic/sky130A.tech và /foss/pdks/sky130A/libs.tech/magic/sky130A.magicrc.
+File setup Netgen trong container: /foss/pdks/sky130A/libs.tech/netgen/sky130A_setup.tcl.
+Kích thước transistor đã khóa (DECISIONS.md §C): L = 0.15 µm, Wn = 0.42 µm, Wp = 0.84 µm (sky130_fd_pr__nfet_01v8 / pfet_01v8).
+Các quy ước thực thi batch từ T01: magic -dnull -noconsole -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" <script.tcl> < /dev/null.
+Tag Git cần gắn trước khi chạy T30: pass-T25 trên commit 12a35cb6d3da1c87b90abf54574b5bf556f31113.
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T25 | PASS + Task Card T30; gắn tag Git pass-T25 trên commit 12a35cb6d3da1c87b90abf54574b5bf556f31113.
+Chạy lệnh kiểm tra trong Docker (./scripts/run_eda.sh) để trích xuất chính xác các thông số thực từ /foss/pdks/sky130A/libs.tech/magic/sky130A.tech, lưu log ra logs/T30_tech_extract.log:
+Đơn vị lưới (tech lambda/centimicrons, cifostyle/cifistyle, độ phân giải tối thiểu 0.005 µm).
+Tên lớp Magic tương ứng với các lớp vật lý (nwell, pdiff, ndiff, pfet, nfet, poly, pdc, ndc, pc, li1, mcon, met1, via/m2c, met2, via2/m3c, met3, ptap/psc, ntap/nsc).
+Các giá trị DRC tối thiểu thực tế (width, spacing, enclosure, overhang/extension, area, tap-to-diff max distance) cho 9 nhóm lớp: nwell, difftap (ndiff/pdiff), poly, licon (ndc/pdc/pc), li1, mcon, met1, via, met2.
+Biên soạn docs/layout_rules.md gồm đầy đủ 5 phần:
+Mục 1 — Nguồn PDK & Đơn vị lưới: ghi rõ phiên bản sky130A, độ phân giải grid Magic (0.005 µm / scalegrid), cảnh báo không dùng góc chéo 45° trên các lớp bị cấm.
+Mục 2 — Bảng Quy tắc DRC cốt lõi (sky130A): bảng có cột Lớp | Quy tắc | Giá trị (µm) | Tên lớp Magic | Nguồn (dòng trong sky130A.tech + mục tài liệu SKY130).
+Mục 3 — Chuẩn hình học Standard Cell & Floorplan Pitch-Matching:
+Chọn và chứng minh bằng phép tính hình học 1 chiều cao chuẩn cố định H_cell cho toàn bộ leaf cell (cell_inv, cell_nand2, cell_nor2, cell_mux2) sao cho chứa thoải mái VDD rail (trên, met1) + N-well + ntap + PMOS (W=0.84 µm) + kênh routing li1/met1 + NMOS (W=0.42 µm) + ptap + GND rail (dưới, met1) mà không vi phạm bất kỳ luật spacing/enclosure nào.
+Khóa cứng tọa độ Y của VDD rail, GND rail, vùng N-well, vùng PMOS, vùng NMOS để khi đặt các cell cạnh nhau theo phương X, VDD/GND/N-well tự nối liền (abutment).
+Quy ước tầng kim loại: li1 (nội bộ cell) → met1 (ray nguồn ngang + pin I/O cell) → met2 (nối giữa các cell trong slice_alu1b) → met3 (bus toàn cục S[2:0], S0B..2B, A/B/Result và lưới nguồn top_alu4).
+Mục 4 — Quy ước Pin/Port & Body Tap để sạch LVS: tên nhãn khớp 100% với verification/lvs/<cell>_sch.spice; bắt buộc gắn port make trên lớp kim loại (met1/li1) và có kết nối ntap → VDD, ptap → GND trong từng leaf cell.
+Mục 5 — Quy trình DRC & LVS batch chuẩn: ghi rõ chuỗi lệnh Magic drc style drc(full); drc check; drc catchup; drc count total; drc why + extract all; ext2spice lvs; ext2spice và Netgen netgen -batch lvs "<ext_spice> <cell>" "<sch_spice> <cell>" "$PDKPATH/libs.tech/netgen/sky130A_setup.tcl" <lvs_report>.
+Tạo script thực thi scripts/run_drc_lvs.sh (executable chmod +x) nhận tham số <cell_name> (và tùy chọn đường dẫn file .mag / schematic LVS .spice), chạy hoàn toàn trong Docker qua run_eda.sh, thực hiện:
+DRC đầy đủ (drc(full)) → xuất verification/drc/<cell>_drc.rpt (kèm tổng số lỗi DRC).
+Trích xuất SPICE cho LVS (ext2spice lvs) → xuất verification/lvs/<cell>_lay.spice.
+Chạy Netgen LVS đối chiếu verification/lvs/<cell>_lay.spice với verification/lvs/<cell>_sch.spice → xuất verification/lvs/<cell>_lvs.rpt.
+Trả về exit code 0 chỉ khi DRC = 0 và Netgen báo Circuits match uniquely. (khác 0 nếu vi phạm).
+Kiểm thử nhanh scripts/run_drc_lvs.sh (kiểm tra cú pháp bash -n scripts/run_drc_lvs.sh và kiểm thử trên cell smoke test hoặc chế độ --help / dry-run, không sửa các file P1/P2), ghi log vào logs/T30_layout_rules.log.
+Viết reports/RR_T30.md, cập nhật TASKS.md (T25 → [x], T30 → [R]), STATE.md, CHANGELOG.md và commit Git sạch.
+Đầu ra bắt buộc:
+docs/layout_rules.md
+scripts/run_drc_lvs.sh
+logs/T30_tech_extract.log và logs/T30_layout_rules.log
+reports/RR_T30.md
+Tiêu chí PASS:
+docs/layout_rules.md tồn tại, đầy đủ 5 mục; mọi con số DRC đều khớp với bằng chứng trích từ /foss/pdks/sky130A/libs.tech/magic/sky130A.tech trong logs/T30_tech_extract.log và có dẫn chiếu nguồn tài liệu SKY130 chính thức.
+Chiều cao cell H_cell, tọa độ Y của VDD/GND rail, vùng N-well, PMOS (0.84 µm), NMOS (0.42 µm) và vị trí ntap/ptap được chứng minh bằng phép tính cộng chiều cao cụ thể, không chồng lấn và đúng bội số grid 0.005 µm.
+scripts/run_drc_lvs.sh có quyền thực thi, vượt qua bash -n, dùng đúng magic -dnull -noconsole (drc style drc(full), ext2spice lvs) và netgen -batch lvs với sky130A_setup.tcl.
+Đã gắn tag pass-T25, cập nhật TASKS.md (T25 → [x], T30 → [R]), STATE.md, CHANGELOG.md, reports/RR_T30.md và commit Git sạch.
+Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
+[SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) — quy tắc nwell, difftap, poly, licon, li, mcon, m1, via, m2.
+[SkyWater SKY130 Summary of Key Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/summary.html) — bảng tóm tắt back-end/front-end layers.
+[SkyWater SKY130 Layers Reference](https://skywater-pdk.readthedocs.io/en/main/rules/layers.html) & [Device Details](https://skywater-pdk.readthedocs.io/en/main/rules/device-details.html).
+[Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) (-dnull -noconsole -rcfile) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html) (netgen -batch lvs).
+```
