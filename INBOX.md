@@ -1374,3 +1374,75 @@ Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
 [SkyWater SKY130 Layers Reference](https://skywater-pdk.readthedocs.io/en/main/rules/layers.html) & [Device Details](https://skywater-pdk.readthedocs.io/en/main/rules/device-details.html).
 [Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) (-dnull -noconsole -rcfile) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html) (netgen -batch lvs).
 ```
+
+
+
+### [Sun Nov 29 15:18:02 +07 2026] Nguồn: USER (Phán quyết T30 + Task Card T31 từ Gemini) → đã chuyển thành T31
+```
+VERDICT | T30 | PASS
+Bằng chứng đã kiểm
+Tài liệu quy tắc layout [ĐO ĐƯỢC]: docs/layout_rules.md đầy đủ 5 mục, trích xuất trực tiếp từ /foss/pdks/sky130A/libs.tech/magic/sky130A.tech (6230 dòng, version 1.0.575-2-g7b70722) và sky130A.magicrc (71 dòng) khớp với logs/T30_tech_extract.log (L1–21, L476–523) và đối chiếu [SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html).
+Chuẩn hình học & phép tính pitch-matching [ĐO ĐƯỢC]: docs/layout_rules.md §3 khóa chiều cao H_cell = 3.600 µm (720 grid units 5 nm), ray nguồn GND [0.000, 0.480] µm và VDD [3.120, 3.600] µm, NMOS [0.650, 1.070] µm (Wn = 0.420 µm), PMOS [1.700, 2.540] µm (Wp = 0.840 µm), N-well [1.450, 3.600] µm, tích hợp P-tap/N-tap trong từng leaf cell; mọi tọa độ đều là bội số 0.005 µm.
+Kiểm thử script tự động scripts/run_drc_lvs.sh [ĐO ĐƯỢC] (logs/T30_layout_rules.log L1–67):
+bash -n scripts/run_drc_lvs.sh → Exit code: 0.
+./scripts/run_drc_lvs.sh --help → Exit code: 0.
+Kiểm thử âm tính (non_existent_cell_xyz) → Exit code: 1.
+Smoke test drc(full) trên hình học H_cell = 3.600 µm → TỔNG SỐ LỖI DRC: 0, OVERALL VERDICT: PASS, Exit code: 0.
+Quản trị Git [ĐO ĐƯỢC]: đã gắn tag pass-T25 trên 12a35cb6d3da1c87b90abf54574b5bf556f31113, commit T30 tại 3c15e1d8820c754d9c79f9c7be77bf9eead0635f (RR_T30.md).
+Sai lệch
+Không có sai lệch tiêu chí PASS.
+Lưu ý kỹ thuật nhỏ cho T31 trở đi [SUY LUẬN]:
+Trong scripts/run_drc_lvs.sh, lệnh extract all sinh file tạm *.ext ở thư mục hiện tại; cần dọn *.ext sau mỗi lần chạy (hoặc bổ sung rm -f "${CELL}.ext" trong cleanup) để tránh rác .ext khi commit Git.
+Với P-tap ([0.100, 0.380]) và N-tap ([2.900, 3.180]), phần dư tap theo phương Y là 0.055 µm mỗi bên nên theo phương X bắt buộc kéo dài tap vượt quá psc/nsc tối thiểu 0.120 µm ở ít nhất 1 hướng để thỏa licon.7 (docs/layout_rules.md §2).
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Chuyển sang T31 — Thiết kế layout cell_inv (Inverter chuẩn H_cell = 3.600 µm) trong Magic, đạt DRC 0 lỗi (drc(full)) và Netgen LVS Circuits match uniquely.
+TASK CARD — T31
+Task ID: T31
+Bước: P3 — Layout leaf cell cell_inv trong Magic (sky130A) + xác minh DRC & LVS.
+Mục tiêu: Tạo layout chuẩn pitch-matched cho cell_inv (2 MOSFET: PMOS W=0.84 µm, L=0.15 µm và NMOS W=0.42 µm, L=0.15 µm) tuân thủ tuyệt đối docs/layout_rules.md (H_cell = 3.600 µm), vượt qua DRC 0 lỗi và Netgen LVS khớp 100% với schematic T11.
+Đầu vào:
+Quy chuẩn hình học & DRC: docs/layout_rules.md (H_cell = 3.600 µm, tọa độ Y khóa cứng).
+Netlist schematic LVS chuẩn từ T11: verification/lvs/cell_inv_sch.spice (pins: A, Y, VDD, GND).
+Script xác minh tự động: scripts/run_drc_lvs.sh.
+Tag Git cần gắn trước khi chạy T31: pass-T30 trên commit 3c15e1d8820c754d9c79f9c7be77bf9eead0635f.
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T30 | PASS + Task Card T31; gắn tag Git pass-T30 trên commit 3c15e1d8820c754d9c79f9c7be77bf9eead0635f.
+(Tùy chọn dọn rác) Nếu scripts/run_drc_lvs.sh để lại file *.ext sau extract all, dọn sạch file .ext trong cleanup hoặc chạy extract trong thư mục tạm để repo luôn sạch.
+Tạo layout layout/cell/cell_inv.mag (khuyến khích sinh tái lập qua script Tcl scripts/gen_cell_inv.tcl chạy trong Magic batch) thỏa toàn bộ ràng buộc docs/layout_rules.md:
+Chiều cao đúng H_cell = 3.600 µm (Y ∈ [0.000, 3.600] µm), chiều rộng W_cell gọn, là bội số 0.005 µm (khuyến nghị bội số pitch 0.46 µm hoặc 0.10 µm để dễ ghép hàng).
+Ray nguồn GND (metal1, Y = [0.000, 0.480] µm) và VDD (metal1, Y = [3.120, 3.600] µm) chạy suốt từ X = 0 đến X = W_cell.
+N-well phủ Y = [1.450, 3.600] µm, chạy suốt từ X = 0 đến X = W_cell để tự nối liền khi đặt cạnh cell khác.
+PMOS (pfet, W = 0.840 µm, L = 0.150 µm) tại Y = [1.700, 2.540] µm; NMOS (nfet, W = 0.420 µm, L = 0.150 µm) tại Y = [0.650, 1.070] µm.
+Tích hợp P-tap (ptap/psc nối GND) và N-tap (ntap/nsc nối VDD) đạt licon.7; các vùng li1/met1 đạt li.6/met1.6.
+Gắn nhãn và port make trên metal1 cho đủ 4 chân: A, Y, VDD, GND (khớp tên chính xác với verification/lvs/cell_inv_sch.spice).
+Chạy xác minh bằng ./scripts/run_drc_lvs.sh cell_inv, lưu toàn bộ log chạy ra logs/T31_cell_inv.log, kiểm tra:
+verification/drc/cell_inv_drc.rpt → TỔNG SỐ LỖI DRC: 0.
+verification/lvs/cell_inv_lay.spice → trích đúng 2 MOSFET (W=0.84u L=0.15u và W=0.42u L=0.15u, bulk nối đúng VDD/GND).
+verification/lvs/cell_inv_lvs.rpt → chứa Circuits match uniquely. và Subcircuit pins: ... Circuits match uniquely. (khớp số device, kích thước W/L và pin).
+Xuất hình ảnh trực quan layout reports/t31_cell_inv_layout.png (vẽ từ file .mag hoặc GDS/Magic) hiển thị rõ các lớp nwell, pdiff/ndiff, poly, li1, met1, contact và nhãn A, Y, VDD, GND kèm kích thước W_cell × 3.600 µm.
+Viết reports/RR_T31.md, cập nhật TASKS.md (T30 → [x], T31 → [R]), STATE.md, CHANGELOG.md và commit Git sạch (không commit file .ext tạm).
+Đầu ra bắt buộc:
+layout/cell/cell_inv.mag (và scripts/gen_cell_inv.tcl nếu dùng script sinh)
+verification/drc/cell_inv_drc.rpt
+verification/lvs/cell_inv_lay.spice và verification/lvs/cell_inv_lvs.rpt
+reports/t31_cell_inv_layout.png
+logs/T31_cell_inv.log và reports/RR_T31.md
+Tiêu chí PASS:
+layout/cell/cell_inv.mag tuân thủ đúng chuẩn H_cell = 3.600 µm và bảng tọa độ Y trong docs/layout_rules.md §3.2 (ray VDD/GND và N-well chạy suốt chiều rộng cell).
+verification/drc/cell_inv_drc.rpt báo 0 lỗi DRC ở chế độ drc(full).
+verification/lvs/cell_inv_lay.spice trích đúng 2 MOSFET (sky130_fd_pr__pfet_01v8 W=0.84u L=0.15u bulk VDD, sky130_fd_pr__nfet_01v8 W=0.42u L=0.15u bulk GND), và verification/lvs/cell_inv_lvs.rpt báo Circuits match uniquely. với 0 property error.
+reports/t31_cell_inv_layout.png tồn tại (> 0 B), rõ ràng, dễ kiểm tra trực quan các lớp và pin.
+Đã gắn tag pass-T30, cập nhật TASKS.md (T30 → [x], T31 → [R]), STATE.md, CHANGELOG.md, reports/RR_T31.md và commit Git sạch.
+Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
+[SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) & [Device Details](https://skywater-pdk.readthedocs.io/en/main/rules/device-details.html).
+[Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) (-dnull -noconsole -rcfile, drc, extract, ext2spice).
+[Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html) (netgen -batch lvs).
+```
+
+
+### [Sun Nov 29 17:27:12 +07 2026] Nguồn: USER → tiếp tục thực thi T31
+```
+Tiếp tục
+```

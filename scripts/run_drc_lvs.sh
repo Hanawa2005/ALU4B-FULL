@@ -166,8 +166,12 @@ LAY_SPICE="verification/lvs/${CELL}_lay.spice"
 LVS_RPT="verification/lvs/${CELL}_lvs.rpt"
 TMP_DIR=$(mktemp -d "/tmp/drc_lvs_${CELL}_XXXXXX")
 
+MAG_DIR=$(dirname "$MAG_FILE")
+
 cleanup() {
     rm -rf "$TMP_DIR"
+    # Dọn dẹp file trích xuất tạm thời của Magic để tránh rác workspace
+    rm -f "${CELL}.ext" "${CELL}.spice" "${MAG_DIR}/${CELL}.ext" "${MAG_DIR}/${CELL}.spice"
 }
 trap cleanup EXIT
 

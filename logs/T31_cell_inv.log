@@ -1,0 +1,250 @@
+=== T31 EXECUTION LOG ===
+DATE: Sun Nov 29 17:32:33 +07 2026
+COMMAND 1: ./scripts/run_eda.sh magic -dnull -noconsole -rcfile $PDKPATH/libs.tech/magic/sky130A.magicrc scripts/gen_cell_inv.tcl < /dev/null
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "scripts/gen_cell_inv.tcl" from command line.
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Grid scaling is finer than limit set by the process!
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 0.000,  0.000), ( 0.000,  0.000)
+lambda:     0.00 x 0.00    (  0.00,  0.00 ), (  0.00,  0.00 )
+internal:      0 x 0       (     0,  0    ), (     0,  0    )
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   2.000 x 0.480   ( 0.000,  0.000), ( 2.000,  0.480)  0.960     
+lambda:   200.00 x 48.00   (  0.00,  0.00 ), ( 200.00,  48.00)  9600.00   
+internal:    400 x 96      (     0,  0    ), (   400,  96   )  38400     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   2.000 x 0.480   ( 0.000,  3.120), ( 2.000,  3.600)  0.960     
+lambda:   200.00 x 48.00   (  0.00,  312.00), ( 200.00,  360.00)  9600.00   
+internal:    400 x 96      (     0,  624  ), (   400,  720  )  38400     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   2.000 x 2.150   ( 0.000,  1.450), ( 2.000,  3.600)  4.300     
+lambda:   200.00 x 215.00  (  0.00,  145.00), ( 200.00,  360.00)  43000.00  
+internal:    400 x 430     (     0,  290  ), (   400,  720  )  172000    
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.500 x 0.280   ( 0.200,  0.100), ( 0.700,  0.380)  0.140     
+lambda:    50.00 x 28.00   ( 20.00,  10.00), ( 70.00,  38.00)  1400.00   
+internal:    100 x 56      (    40,  20   ), (   140,  76   )  5600      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 0.380,  0.155), ( 0.550,  0.325)  0.029     
+lambda:    17.00 x 17.00   ( 38.00,  15.50), ( 55.00,  32.50)  289.00    
+internal:     34 x 34      (    76,  31   ), (   110,  65   )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.330 x 0.170   ( 0.300,  0.155), ( 0.630,  0.325)  0.056     
+lambda:    33.00 x 17.00   ( 30.00,  15.50), ( 63.00,  32.50)  561.00    
+internal:     66 x 34      (    60,  31   ), (   126,  65   )  2244      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 0.380,  0.155), ( 0.550,  0.325)  0.029     
+lambda:    17.00 x 17.00   ( 38.00,  15.50), ( 55.00,  32.50)  289.00    
+internal:     34 x 34      (    76,  31   ), (   110,  65   )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.500 x 0.280   ( 0.200,  2.900), ( 0.700,  3.180)  0.140     
+lambda:    50.00 x 28.00   ( 20.00,  290.00), ( 70.00,  318.00)  1400.00   
+internal:    100 x 56      (    40,  580  ), (   140,  636  )  5600      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 0.380,  2.955), ( 0.550,  3.125)  0.029     
+lambda:    17.00 x 17.00   ( 38.00,  295.50), ( 55.00,  312.50)  289.00    
+internal:     34 x 34      (    76,  591  ), (   110,  625  )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.330 x 0.445   ( 0.300,  2.955), ( 0.630,  3.400)  0.147     
+lambda:    33.00 x 44.50   ( 30.00,  295.50), ( 63.00,  340.00)  1468.50   
+internal:     66 x 89      (    60,  591  ), (   126,  680  )  5874      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 0.380,  3.200), ( 0.550,  3.370)  0.029     
+lambda:    17.00 x 17.00   ( 38.00,  320.00), ( 55.00,  337.00)  289.00    
+internal:     34 x 34      (    76,  640  ), (   110,  674  )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.850 x 0.420   ( 0.950,  0.650), ( 1.800,  1.070)  0.357     
+lambda:    85.00 x 42.00   ( 95.00,  65.00), ( 180.00,  107.00)  3570.00   
+internal:    170 x 84      (   190,  130  ), (   360,  214  )  14280     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.150 x 0.680   ( 1.300,  0.520), ( 1.450,  1.200)  0.102     
+lambda:    15.00 x 68.00   ( 130.00,  52.00), ( 145.00,  120.00)  1020.00   
+internal:     30 x 136     (   260,  104  ), (   290,  240  )  4080      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 1.050,  0.775), ( 1.220,  0.945)  0.029     
+lambda:    17.00 x 17.00   ( 105.00,  77.50), ( 122.00,  94.50)  289.00    
+internal:     34 x 34      (   210,  155  ), (   244,  189  )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.825   ( 1.050,  0.200), ( 1.220,  1.025)  0.140     
+lambda:    17.00 x 82.50   ( 105.00,  20.00), ( 122.00,  102.50)  1402.50   
+internal:     34 x 165     (   210,  40   ), (   244,  205  )  5610      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 1.050,  0.200), ( 1.220,  0.370)  0.029     
+lambda:    17.00 x 17.00   ( 105.00,  20.00), ( 122.00,  37.00)  289.00    
+internal:     34 x 34      (   210,  40   ), (   244,  74   )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.850 x 0.840   ( 0.950,  1.700), ( 1.800,  2.540)  0.714     
+lambda:    85.00 x 84.00   ( 95.00,  170.00), ( 180.00,  254.00)  7140.00   
+internal:    170 x 168     (   190,  340  ), (   360,  508  )  28560     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.150 x 1.100   ( 1.300,  1.570), ( 1.450,  2.670)  0.165     
+lambda:    15.00 x 110.00  ( 130.00,  157.00), ( 145.00,  267.00)  1650.00   
+internal:     30 x 220     (   260,  314  ), (   290,  534  )  6600      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 1.050,  2.035), ( 1.220,  2.205)  0.029     
+lambda:    17.00 x 17.00   ( 105.00,  203.50), ( 122.00,  220.50)  289.00    
+internal:     34 x 34      (   210,  407  ), (   244,  441  )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 1.440   ( 1.050,  1.930), ( 1.220,  3.370)  0.245     
+lambda:    17.00 x 144.00  ( 105.00,  193.00), ( 122.00,  337.00)  2448.00   
+internal:     34 x 288     (   210,  386  ), (   244,  674  )  9792      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 1.050,  3.200), ( 1.220,  3.370)  0.029     
+lambda:    17.00 x 17.00   ( 105.00,  320.00), ( 122.00,  337.00)  289.00    
+internal:     34 x 34      (   210,  640  ), (   244,  674  )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.150 x 0.370   ( 1.300,  1.200), ( 1.450,  1.570)  0.055     
+lambda:    15.00 x 37.00   ( 130.00,  120.00), ( 145.00,  157.00)  555.00    
+internal:     30 x 74      (   260,  240  ), (   290,  314  )  2220      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.450 x 0.300   ( 0.850,  1.200), ( 1.300,  1.500)  0.135     
+lambda:    45.00 x 30.00   ( 85.00,  120.00), ( 130.00,  150.00)  1350.00   
+internal:     90 x 60      (   170,  240  ), (   260,  300  )  5400      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 0.950,  1.265), ( 1.120,  1.435)  0.029     
+lambda:    17.00 x 17.00   ( 95.00,  126.50), ( 112.00,  143.50)  289.00    
+internal:     34 x 34      (   190,  253  ), (   224,  287  )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.330 x 0.250   ( 0.870,  1.225), ( 1.200,  1.475)  0.082     
+lambda:    33.00 x 25.00   ( 87.00,  122.50), ( 120.00,  147.50)  825.00    
+internal:     66 x 50      (   174,  245  ), (   240,  295  )  3300      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 0.950,  1.265), ( 1.120,  1.435)  0.029     
+lambda:    17.00 x 17.00   ( 95.00,  126.50), ( 112.00,  143.50)  289.00    
+internal:     34 x 34      (   190,  253  ), (   224,  287  )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.350 x 0.350   ( 0.850,  1.175), ( 1.200,  1.525)  0.122     
+lambda:    35.00 x 35.00   ( 85.00,  117.50), ( 120.00,  152.50)  1225.00   
+internal:     70 x 70      (   170,  235  ), (   240,  305  )  4900      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 1.530,  0.775), ( 1.700,  0.945)  0.029     
+lambda:    17.00 x 17.00   ( 153.00,  77.50), ( 170.00,  94.50)  289.00    
+internal:     34 x 34      (   306,  155  ), (   340,  189  )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 1.530,  2.035), ( 1.700,  2.205)  0.029     
+lambda:    17.00 x 17.00   ( 153.00,  203.50), ( 170.00,  220.50)  289.00    
+internal:     34 x 34      (   306,  407  ), (   340,  441  )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 1.640   ( 1.530,  0.670), ( 1.700,  2.310)  0.279     
+lambda:    17.00 x 164.00  ( 153.00,  67.00), ( 170.00,  231.00)  2788.00   
+internal:     34 x 328     (   306,  134  ), (   340,  462  )  11152     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.170 x 0.170   ( 1.530,  1.265), ( 1.700,  1.435)  0.029     
+lambda:    17.00 x 17.00   ( 153.00,  126.50), ( 170.00,  143.50)  289.00    
+internal:     34 x 34      (   306,  253  ), (   340,  287  )  1156      
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.350 x 0.350   ( 1.450,  1.175), ( 1.800,  1.525)  0.122     
+lambda:    35.00 x 35.00   ( 145.00,  117.50), ( 180.00,  152.50)  1225.00   
+internal:     70 x 70      (   290,  235  ), (   360,  305  )  4900      
+GEN_EXIT: 0
+COMMAND 2: ./scripts/run_drc_lvs.sh cell_inv
+==============================================================================
+BẮT ĐẦU XÁC MINH LAYOUT: cell_inv
+Thời gian: Sun Nov 29 11:32:35 AM CET 2026
+File layout: layout/cell/cell_inv.mag
+File schematic LVS: verification/lvs/cell_inv_sch.spice
+==============================================================================
+--> [1/2] Đang chạy Magic DRC (drc(full))...
+    [DRC] PASS: 0 lỗi DRC!
+--> [2/2] Đang trích xuất SPICE và so sánh LVS (Netgen)...
+    Đã trích xuất layout SPICE: verification/lvs/cell_inv_lay.spice (274 bytes)
+    [LVS] PASS: Circuits match uniquely! Báo cáo: verification/lvs/cell_inv_lvs.rpt
+==============================================================================
+KẾT QUẢ TỔNG HỢP: cell_inv
+  - DRC (PASS): 0 errors  -> verification/drc/cell_inv_drc.rpt
+  - LVS (PASS): Circuits match uniquely = YES  -> verification/lvs/cell_inv_lvs.rpt
+==============================================================================
+OVERALL VERDICT: PASS
+VERIFY_EXIT: 0
+COMMAND 3: ls -la cell_inv.ext layout/cell/cell_inv.ext
+ls: cannot access 'cell_inv.ext': No such file or directory
+ls: cannot access 'layout/cell/cell_inv.ext': No such file or directory
+CLEAN: No temporary .ext files found
+=== SUMMARY ===
+GEN_EXIT=0, VERIFY_EXIT=0
