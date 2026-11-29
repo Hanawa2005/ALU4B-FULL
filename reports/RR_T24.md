@@ -3,7 +3,7 @@
 - Task ID: T24
 - Trạng thái: READY_FOR_REVIEW
 - Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 14:22:27 +07 2026 – Sun Nov 29 14:30:00 +07 2026
-- Commit git: (sẽ cập nhật sau commit hoàn thiện T24)
+- Commit git: `9f3ee563ede71a00e2bb9e9c97ef3414d8b15da2` (`T24: do delay pre-layout va chung minh critical path carry 0->3`)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T23 | PASS` + Task Card `T24` vào `INBOX.md`, gắn tag `pass-T23` trên commit `dcc5a5c7e445752038a26bf221ec1d3749297b15`.
