@@ -803,3 +803,88 @@ Nguồn tài liệu tham chiếu:
 [XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
 [ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
 ```
+
+
+### [Sun Nov 29 12:52:34 +07 2026] Nguồn: USER (phán quyết T16 PASS + Task Card T17 từ Gemini)
+```
+PHÁN QUYẾT — T16
+VERDICT | T16 | PASS
+Bằng chứng đã kiểm:
+[ĐO ĐƯỢC] logs/T16_cell_fa.log (L1–78): xuất thành công 2 netlist từ schematic/cell/cell_fa.sch (EXIT_CODE: 0): sim/pre_layout/cell_fa.spice (1609 B, top_is_subckt=1, đủ ad/as/pd/ps/nrd/nrs) và verification/lvs/cell_fa_sch.spice (1197 B, lvs_netlist=1); mở rộng đúng 2× cell_xor2 + 3× cell_nand2 (tổng 2×16 + 3×4 = 44 MOSFET), cả 5 instance nối đúng VDD GND, đủ 7 chân A B Cin Sum Cout VDD GND.
+[ĐO ĐƯỢC] logs/T16_ngspice.log (L1–38) & logs/T16_cell_fa.log (L79–143): ngspice -b -o logs/T16_ngspice.log sim/tb/tb_fa.spice trả EXIT_CODE: 0, Using KLU as Direct Linear Solver, No. of Data Rows : 16050; đủ 8 tổ hợp (A,B,Cin) của cả Sum và Cout khớp 100% (1.80000e+00 V / ≤ 4.86618e-06 V); đo được t_cin_cout_lh = 146.711 ps, t_cin_sum_lh = 146.244 ps, t_cin_sum_hl = 217.539 ps tại 0.9 V, CL=10 fF.
+[ĐO ĐƯỢC] logs/T16_cell_fa.log (L137–144+): sim/pre_layout/tb_fa_wave.dat (1556947 B, 16051 dòng), gắn pass-T15, commit 34f37e77ac432f6836fbee476e68fe40d27a0a02 ("T16: schematic symbol cell_fa va mo phong 8 to hop", 15 files).
+Sai lệch: Không có.
+Điểm chưa xác minh: Chưa đọc trực tiếp nội dung schematic/cell/cell_fa.sym, STATE.md, TASKS.md, CHANGELOG.md (cell_fa.sym sẽ được kiểm chứng phân cấp trực tiếp trong T17).
+Task tiếp theo: Chuyển sang Task Card T17 bên dưới.
+TASK CARD — T17
+Task ID: T17
+Bước: P1 — Schematic + symbol phân cấp: slice_alu1b (1-bit ALU slice) & kiểm chứng đủ 8 phép (dep: T12–T16)
+Mục tiêu: Thiết kế schematic phân cấp schematic/slice/slice_alu1b.sch và symbol đủ 15 chân schematic/slice/slice_alu1b.sym ghép hoàn toàn từ 6 cell cơ sở đã PASS (cell_inv, cell_nand2, cell_nor2, cell_xor2, cell_mux2, cell_fa) theo đúng kiến trúc DECISIONS.md, xuất đủ 2 netlist chuẩn (pre-layout top_is_subckt=1 và LVS lvs_netlist=1), kiểm chứng trên Ngspice (sim/tb/tb_slice_alu1b.spice) đúng cả 8 phép (ADD, SUB, AND, OR, XOR, NOT, SHL, SHR) và đếm tổng số thiết bị từ netlist.
+Đầu vào: schematic/cell/{cell_inv,cell_nand2,cell_nor2,cell_xor2,cell_mux2,cell_fa}.{sch,sym} (từ T11–T16), DECISIONS.md (mục A, B, C), TASKS.md, scripts/run_eda.sh.
+Hành động yêu cầu:
+Ràng buộc: Mọi lệnh EDA chạy qua ./scripts/run_eda.sh kèm timeout (timeout 60 cho Xschem/Git; timeout 180 cho Ngspice vì mạch 118 MOSFET). Không sửa PDK, không sudo, giữ sky130.lib.spice tt. Nối dây vật lý rail VDD/GND (hoặc devices/lab_pin.sym kiểm chứng không sinh nút nổi). Ghi nguyên văn lệnh, exit code và stdout/stderr vào logs/T17_slice_alu1b.log.
+Tạo schematic/slice/slice_alu1b.sch (phân cấp 100% từ 6 cell đã PASS):
+Đường cộng/trừ (chia sẻ bộ cộng theo DECISIONS.md mục A):
+Xxor_b: B_mod = cell_xor2(B, S0)
+Xfa: sum_i, Cout = cell_fa(A, B_mod, Cin) (chân Cout xuất thô để nối tiếp sang Cin slice kế tiếp; mạch gate Cout = 0 khi không phải ADD/SUB sẽ đặt duy nhất 1 lần ở top_alu4 T18)
+Khối logic (dùng A, B gốc theo DECISIONS.md mục A):
+Xnand_and + Xinv_and: y_and = INV(NAND(A, B))
+Xnor_or + Xinv_or: y_or = INV(NOR(A, B))
+Xxor_log: y_xor = cell_xor2(A, B)
+Xinv_not: y_not = cell_inv(A) (không dùng B)
+Cây MUX 8:1 bằng cell_mux2 (TG) + buffer 2 inverter ở ngõ ra (DECISIONS.md mục A & C):
+Tầng 1 (chọn S0, S0B, 3× cell_mux2 — nhánh 00x nối thẳng sum_i vào tầng 2 vì cả 000 ADD và 001 SUB đều chọn sum_i):
+Xmux_01: m0_1 = MUX2(y_and, y_or, S0, S0B) (010 AND / 011 OR)
+Xmux_10: m0_2 = MUX2(y_xor, y_not, S0, S0B) (100 XOR / 101 NOT)
+Xmux_11: m0_3 = MUX2(A_prev, A_next, S0, S0B) (110 SHL / 111 SHR)
+Tầng 2 (chọn S1, S1B, 2× cell_mux2):
+Xmux_l2_0: m1_0 = MUX2(sum_i, m0_1, S1, S1B)
+Xmux_l2_1: m1_1 = MUX2(m0_2, m0_3, S1, S1B)
+Tầng 3 (chọn S2, S2B, 1× cell_mux2):
+Xmux_l3: mux_out = MUX2(m1_0, m1_1, S2, S2B)
+Buffer ngõ ra 2 tầng inverter (DECISIONS.md mục C):
+Xbuf1: buf_n = cell_inv(mux_out)
+Xbuf2: Result = cell_inv(buf_n)
+Đủ 15 chân ngoài: A, B, Cin, A_prev, A_next, S0, S1, S2, S0B, S1B, S2B (ipin), Result, Cout (opin), VDD, GND (iopin).
+Tạo symbol schematic/slice/slice_alu1b.sym:
+type=subcircuit, format="@name @pinlist @symname", đủ 15 chân khớp tên chính xác với slice_alu1b.sch ([XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)).
+Xuất 2 netlist chuẩn từ Xschem:
+Pre-layout (top_is_subckt=1): sim/pre_layout/slice_alu1b.spice
+LVS (lvs_netlist=1): verification/lvs/slice_alu1b_sch.spice
+Xác nhận trong logs/T17_slice_alu1b.log: EXIT_CODE: 0, mở rộng đủ cả 6 subcircuit con (cell_inv, cell_nand2, cell_nor2, cell_xor2, cell_mux2, cell_fa), không có IS MISSING, mọi instance nối đúng VDD GND, và đếm tổng MOSFET (= 118 MOSFET).
+Tạo testbench sim/tb/tb_slice_alu1b.spice & chạy Ngspice (corner tt):
+.include "../pre_layout/slice_alu1b.spice", .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt, VDD = 1.8 V, chân GND nối nút 0, tụ tải CL = 10 fF tại cả Result và Cout, tr = tf = 100 ps, giữ mỗi vector 20 ns.
+Tạo S0B, S1B, S2B từ S0, S1, S2 bằng 3 instance cell_inv (mô phỏng đúng inverter dùng chung mức top).
+Chuỗi vector kiểm chứng đủ cả 8 phép (tối thiểu 12 vector, giữ 20 ns/vector = 240 ns), bao gồm:
+000 ADD: ít nhất 2 vector (có Cout=0 và Cout=1)
+001 SUB: ít nhất 2 vector (có Cout=1 không mượn và Cout=0 có mượn)
+010 AND: kiểm cả ngõ ra 1 (1,1) và 0 (1,0)
+011 OR: kiểm cả ngõ ra 1 (0,1) và 0 (0,0)
+100 XOR: kiểm cả ngõ ra 1 (1,0) và 0 (1,1)
+101 NOT: kiểm với B=0 và B=1 (ví dụ A=0, B=0 → 1 và A=0, B=1 → 1, hoặc A=1, B=0 → 0) để chứng minh không phụ thuộc B
+110 SHL: đặt A_prev ≠ A, A_next để xác nhận chọn đúng A_prev
+111 SHR: đặt A_next ≠ A, A_prev để xác nhận chọn đúng A_next
+.meas tran đo v(Result) và v(Cout) ở cuối mỗi khoảng giữ 20 ns cho mọi vector.
+Xuất sim/pre_layout/tb_slice_alu1b_wave.dat bằng wrdata.
+Chạy: timeout 180 ./scripts/run_eda.sh 'ngspice -b -o logs/T17_ngspice.log sim/tb/tb_slice_alu1b.spice'.
+Cập nhật tài liệu & Git:
+Gắn git tag pass-T16 34f37e77ac432f6836fbee476e68fe40d27a0a02.
+Viết reports/RR_T17.md (bảng expected vs actual đủ 8 phép, bảng đếm thiết bị từ netlist, trích slice_alu1b.spice và logs/T17_ngspice.log, file nguồn + dòng + lệnh).
+Cập nhật TASKS.md (T16 → [x], T17 → [R]), STATE.md, CHANGELOG.md và commit "T17: schematic symbol slice_alu1b va mo phong du 8 phep".
+Đầu ra bắt buộc (đường dẫn file):
+schematic/slice/slice_alu1b.sch, schematic/slice/slice_alu1b.sym
+sim/pre_layout/slice_alu1b.spice, verification/lvs/slice_alu1b_sch.spice
+sim/tb/tb_slice_alu1b.spice, sim/pre_layout/tb_slice_alu1b_wave.dat
+logs/T17_slice_alu1b.log, logs/T17_ngspice.log
+reports/RR_T17.md
+Tiêu chí PASS (đo được):
+schematic/slice/slice_alu1b.sch ghép hoàn toàn từ 6 cell đã PASS (cell_inv, cell_nand2, cell_nor2, cell_xor2, cell_mux2, cell_fa), tổng 118 MOSFET mức transistor; slice_alu1b.sym đủ 15 chân khớp tên.
+sim/pre_layout/slice_alu1b.spice (top_is_subckt=1) và verification/lvs/slice_alu1b_sch.spice (lvs_netlist=1) đều xuất tự động EXIT_CODE: 0, mở rộng đủ 6 cell con, không có IS MISSING hay nút nguồn nổi.
+Ngspice chạy sim/tb/tb_slice_alu1b.spice trả EXIT_CODE: 0, không lỗi model/convergence.
+100% vector phủ đủ 8 phép (ADD, SUB, AND, OR, XOR, NOT độc lập B, SHL theo A_prev, SHR theo A_next) trong logs/T17_ngspice.log khớp kỳ vọng (< 0.1 V cho logic 0, > 1.7 V cho logic 1).
+sim/pre_layout/tb_slice_alu1b_wave.dat > 0 B; đã gắn pass-T16, cập nhật TASKS.md (T16 → [x], T17 → [R]), STATE.md, CHANGELOG.md, reports/RR_T17.md và commit Git sạch.
+Nguồn tài liệu tham chiếu:
+[Run XSCHEM – Command Line Options](http://repo.hu/projects/xschem/xschem_man/run_xschem.html)
+[XSCHEM Symbol Property Syntax](http://repo.hu/projects/xschem/xschem_man/symbol_property_syntax.html)
+[ngspice tutorial for beginners](https://ngspice.sourceforge.io/ngspice-tutorial.html)
+```

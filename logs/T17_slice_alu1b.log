@@ -1,0 +1,216 @@
+=== T17 START Sun Nov 29 12:54:19 +07 2026 ===
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set top_is_subckt 1" -o sim/pre_layout -N slice_alu1b.spice schematic/slice/slice_alu1b.sch'
+EXIT_CODE: 0
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 4999 Nov 29 12:54 sim/pre_layout/slice_alu1b.spice
+** sch_path: /foss/designs/schematic/slice/slice_alu1b.sch
+.subckt slice_alu1b A B Cin A_prev A_next S0 S1 S2 S0B S1B S2B Result Cout VDD GND
+*.PININFO VDD:B GND:B A:I B:I Cin:I A_prev:I A_next:I S0:I S1:I S2:I S0B:I S1B:I S2B:I Result:O Cout:O
+Xxor_b B S0 B_mod VDD GND cell_xor2
+Xfa A B_mod Cin sum_i Cout VDD GND cell_fa
+Xnand_and A B and_n VDD GND cell_nand2
+Xinv_and and_n y_and VDD GND cell_inv
+Xnor_or A B or_n VDD GND cell_nor2
+Xinv_or or_n y_or VDD GND cell_inv
+Xxor_log A B y_xor VDD GND cell_xor2
+Xinv_not A y_not VDD GND cell_inv
+Xmux_01 y_and y_or S0 S0B m0_1 VDD GND cell_mux2
+Xmux_10 y_xor y_not S0 S0B m0_2 VDD GND cell_mux2
+Xmux_11 A_prev A_next S0 S0B m0_3 VDD GND cell_mux2
+Xmux_l2_0 sum_i m0_1 S1 S1B m1_0 VDD GND cell_mux2
+Xmux_l2_1 m0_2 m0_3 S1 S1B m1_1 VDD GND cell_mux2
+Xmux_l3 m1_0 m1_1 S2 S2B mux_out VDD GND cell_mux2
+Xbuf1 mux_out buf_n VDD GND cell_inv
+Xbuf2 buf_n Result VDD GND cell_inv
+.ends
+
+* expanding   symbol:  cell/cell_xor2.sym # of pins=5
+** sym_path: /foss/designs/schematic/cell/cell_xor2.sym
+** sch_path: /foss/designs/schematic/cell/cell_xor2.sch
+.subckt cell_xor2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+X1 A B net1 VDD GND cell_nand2
+X2 A net1 net2 VDD GND cell_nand2
+X3 net1 B net3 VDD GND cell_nand2
+X4 net2 net3 Y VDD GND cell_nand2
+.ends
+
+
+* expanding   symbol:  cell/cell_fa.sym # of pins=7
+** sym_path: /foss/designs/schematic/cell/cell_fa.sym
+** sch_path: /foss/designs/schematic/cell/cell_fa.sch
+.subckt cell_fa A B Cin Sum Cout VDD GND
+*.PININFO VDD:B A:I B:I Cin:I Sum:O Cout:O GND:B
+Xxor1 A B net1 VDD GND cell_xor2
+Xxor2 net1 Cin Sum VDD GND cell_xor2
+Xnand1 A B net2 VDD GND cell_nand2
+Xnand2 net1 Cin net3 VDD GND cell_nand2
+Xnand3 net2 net3 Cout VDD GND cell_nand2
+.ends
+
+
+* expanding   symbol:  cell/cell_nand2.sym # of pins=5
+** sym_path: /foss/designs/schematic/cell/cell_nand2.sym
+** sch_path: /foss/designs/schematic/cell/cell_nand2.sch
+.subckt cell_nand2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+XMp1 Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMp2 Y B VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMn1 Y A net1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+XMn2 net1 B GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+.ends
+
+
+* expanding   symbol:  cell/cell_inv.sym # of pins=4
+** sym_path: /foss/designs/schematic/cell/cell_inv.sym
+** sch_path: /foss/designs/schematic/cell/cell_inv.sch
+.subckt cell_inv A Y VDD GND
+*.PININFO VDD:B A:I Y:O GND:B
+XMp Y A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMn Y A GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+.ends
+
+
+* expanding   symbol:  cell/cell_nor2.sym # of pins=5
+** sym_path: /foss/designs/schematic/cell/cell_nor2.sym
+** sch_path: /foss/designs/schematic/cell/cell_nor2.sch
+.subckt cell_nor2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+XMp1 net1 A VDD VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMp2 Y B net1 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMn1 Y A GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+XMn2 Y B GND GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+.ends
+
+
+* expanding   symbol:  cell/cell_mux2.sym # of pins=7
+** sym_path: /foss/designs/schematic/cell/cell_mux2.sym
+** sch_path: /foss/designs/schematic/cell/cell_mux2.sch
+.subckt cell_mux2 D0 D1 S SB Y VDD GND
+*.PININFO VDD:B D0:I D1:I S:I SB:I Y:O GND:B
+XMp0 Y S D0 VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMn0 D0 SB Y GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+XMp1 D1 SB Y VDD sky130_fd_pr__pfet_01v8 L=0.15 W=0.84 nf=1 ad=0.2436 as=0.2436 pd=2.26 ps=2.26 nrd=0.345238095238095
++ nrs=0.345238095238095 sa=0 sb=0 sd=0 mult=1
+XMn1 Y S D1 GND sky130_fd_pr__nfet_01v8 L=0.15 W=0.42 nf=1 ad=0.1218 as=0.1218 pd=1.42 ps=1.42 nrd=0.69047619047619
++ nrs=0.69047619047619 sa=0 sb=0 sd=0 mult=1
+.ends
+
+=== EXPORT LVS NETLIST (lvs_netlist=1) Sun Nov 29 12:54:20 +07 2026 ===
+CMD: timeout 60 ./scripts/run_eda.sh 'xschem -n -s -q -x --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" --tcl "set lvs_netlist 1" -o verification/lvs -N slice_alu1b_sch.spice schematic/slice/slice_alu1b.sch'
+EXIT_CODE: 0
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 3557 Nov 29 12:54 verification/lvs/slice_alu1b_sch.spice
+** sch_path: /foss/designs/schematic/slice/slice_alu1b.sch
+.subckt slice_alu1b A B Cin A_prev A_next S0 S1 S2 S0B S1B S2B Result Cout VDD GND
+*.PININFO VDD:B GND:B A:I B:I Cin:I A_prev:I A_next:I S0:I S1:I S2:I S0B:I S1B:I S2B:I Result:O Cout:O
+Xxor_b B S0 B_mod VDD GND cell_xor2
+Xfa A B_mod Cin sum_i Cout VDD GND cell_fa
+Xnand_and A B and_n VDD GND cell_nand2
+Xinv_and and_n y_and VDD GND cell_inv
+Xnor_or A B or_n VDD GND cell_nor2
+Xinv_or or_n y_or VDD GND cell_inv
+Xxor_log A B y_xor VDD GND cell_xor2
+Xinv_not A y_not VDD GND cell_inv
+Xmux_01 y_and y_or S0 S0B m0_1 VDD GND cell_mux2
+Xmux_10 y_xor y_not S0 S0B m0_2 VDD GND cell_mux2
+Xmux_11 A_prev A_next S0 S0B m0_3 VDD GND cell_mux2
+Xmux_l2_0 sum_i m0_1 S1 S1B m1_0 VDD GND cell_mux2
+Xmux_l2_1 m0_2 m0_3 S1 S1B m1_1 VDD GND cell_mux2
+Xmux_l3 m1_0 m1_1 S2 S2B mux_out VDD GND cell_mux2
+Xbuf1 mux_out buf_n VDD GND cell_inv
+Xbuf2 buf_n Result VDD GND cell_inv
+.ends
+
+* expanding   symbol:  cell/cell_xor2.sym # of pins=5
+** sym_path: /foss/designs/schematic/cell/cell_xor2.sym
+** sch_path: /foss/designs/schematic/cell/cell_xor2.sch
+.subckt cell_xor2 A B Y VDD GND
+*.PININFO VDD:B A:I B:I Y:O GND:B
+X1 A B net1 VDD GND cell_nand2
+X2 A net1 net2 VDD GND cell_nand2
+X3 net1 B net3 VDD GND cell_nand2
+X4 net2 net3 Y VDD GND cell_nand2
+.ends
+
+
+* expanding   symbol:  cell/cell_fa.sym # of pins=7
+** sym_path: /foss/designs/schematic/cell/cell_fa.sym
+=== NGSPICE T17 SLICE_ALU1B Sun Nov 29 12:55:08 +07 2026 ===
+CMD: timeout 180 ./scripts/run_eda.sh 'ngspice -b -o logs/T17_ngspice.log sim/tb/tb_slice_alu1b.spice'
+******
+** ngspice-46 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Thu Apr 16 19:53:00 UTC 2026
+******
+
+Batch mode
+
+Comments and warnings go to log-file: logs/T17_ngspice.log
+
+EXIT_CODE: 0
+--- cat logs/T17_ngspice.log ---
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: * t17 testbench: slice_alu1b (1-bit alu slice) all 8 operations (sky130a corner tt)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 17104
+
+  Measurements for Transient Analysis
+
+res_v00             =  1.80000e+00
+cout_v00            =  4.86521e-06
+res_v01             =  1.80000e+00
+cout_v01            =  1.80000e+00
+res_v02             =  1.80000e+00
+cout_v02            =  1.80000e+00
+res_v03             =  1.21650e-06
+cout_v03            =  1.80000e+00
+res_v04             =  1.80000e+00
+cout_v04            =  5.75686e-06
+res_v05             =  1.80000e+00
+res_v06             =  1.24636e-06
+res_v07             =  1.80000e+00
+res_v08             =  1.24657e-06
+res_v09             =  1.80000e+00
+res_v10             =  1.21611e-06
+res_v11             =  1.80000e+00
+res_v12             =  1.80000e+00
+res_v13             =  1.21604e-06
+res_v14             =  1.80000e+00
+res_v15             =  1.80000e+00
+res_v16             =  1.21601e-06
+
+ngspice-46 done
+--- ls & head sim/pre_layout/tb_slice_alu1b_wave.dat ---
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 3027585 Nov 29 12:56 sim/pre_layout/tb_slice_alu1b_wave.dat
+ time            v(S2)           v(S1)           v(S0)           v(A)            v(B)            v(Cin)          v(A_prev)       v(A_next)       v(Result)       v(Cout)        
+ 0.00000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.80000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.79999999e+00  4.86520690e-06 
+ 2.00000000e-13  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.80000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.79999999e+00  4.86520690e-06 
+ 4.00000000e-13  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.80000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.79999999e+00  4.86520690e-06 
+ 8.00000000e-13  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.80000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  0.00000000e+00  1.79999999e+00  4.86520690e-06 
+17105 sim/pre_layout/tb_slice_alu1b_wave.dat

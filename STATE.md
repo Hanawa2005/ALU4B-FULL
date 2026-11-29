@@ -1,19 +1,19 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T16 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
-- Bước vừa xong: Hoàn tất `T16`: tạo `cell_fa.sch` (`2× cell_xor2 + 3× cell_nand2` = 44 MOSFET) & `cell_fa.sym` (7 chân), xuất `sim/pre_layout/cell_fa.spice` (`1609` B) & `verification/lvs/cell_fa_sch.spice` (`1197` B), mô phỏng Ngspice `tt` đủ 8 tổ hợp `Sum` & `Cout` khớp 100% (`1.80000e+00 V` khi 1, `≤ 4.86618e-06 V` khi 0; `t_cin_cout_lh=146.711 ps`, `t_cin_sum_lh=146.244 ps`, `t_cin_sum_hl=217.539 ps`; `tb_fa_wave.dat` `1556947` B), viết `reports/RR_T16.md`, cập nhật docs & chuẩn bị commit `T16`
-- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T16` (gắn tag `pass-T16`) và phát hành Task Card `T17` (`slice_alu1b`)
-- File đang dở: (không — `T16` `READY_FOR_REVIEW`)
+- Task hiện tại: T17 (`[R]` READY_FOR_REVIEW — chờ phán quyết PASS của Gemini)
+- Bước vừa xong: Hoàn tất `T17`: tạo `slice_alu1b.sch` (ghép 6 cell đã PASS = 118 MOSFET) & `slice_alu1b.sym` (15 chân), xuất `sim/pre_layout/slice_alu1b.spice` (`4999` B) & `verification/lvs/slice_alu1b_sch.spice` (`3557` B), mô phỏng Ngspice `tt` 17 vector phủ đủ 8 phép khớp 100% (`1.80000e+00 V` khi 1, `≤ 5.75686e-06 V` khi 0; `tb_slice_alu1b_wave.dat` `3027585` B), viết `reports/RR_T17.md`, cập nhật docs & chuẩn bị commit `T17`
+- Bước kế tiếp: Chờ người dùng dán phán quyết PASS của Gemini cho `T17` (gắn tag `pass-T17`) và phát hành Task Card `T18` (`top_alu4`)
+- File đang dở: (không — `T17` `READY_FOR_REVIEW`)
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Ghi `T15 PASS` (tag `pass-T15`) + Task Card `T16` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
-- [x] Tạo `schematic/cell/cell_fa.sch` (`2× cell_xor2 + 3× cell_nand2` = 44 MOSFET, nối dây vật lý `VDD`/`GND`, 7 chân `A, B, Cin, Sum, Cout, VDD, GND`)
-- [x] Tạo `schematic/cell/cell_fa.sym` (`type=subcircuit`, 7 chân `A, B, Cin, Sum, Cout, VDD, GND`)
-- [x] Xuất 2 netlist chuẩn (`sim/pre_layout/cell_fa.spice` `top_is_subckt=1`, `verification/lvs/cell_fa_sch.spice` `lvs_netlist=1`)
-- [x] Tạo `sim/tb/tb_fa.spice` (8 tổ hợp `000..111`, `CL=10 fF` tại `Sum` & `Cout`) và chạy Ngspice `tt` → `logs/T16_ngspice.log`
-- [x] Viết `reports/RR_T16.md`, cập nhật `TASKS.md` (`T16 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T16: schematic symbol cell_fa va mo phong 8 to hop"`
+- [x] Ghi `T16 PASS` (tag `pass-T16`) + Task Card `T17` vào `INBOX.md`, `TASKS.md`, `CHANGELOG.md`
+- [x] Tạo `schematic/slice/slice_alu1b.sch` (ghép 6 cell đã PASS = 118 MOSFET, 15 chân ngoài)
+- [x] Tạo `schematic/slice/slice_alu1b.sym` (`type=subcircuit`, 15 chân khớp tên)
+- [x] Xuất 2 netlist chuẩn (`sim/pre_layout/slice_alu1b.spice` `top_is_subckt=1`, `verification/lvs/slice_alu1b_sch.spice` `lvs_netlist=1`) & kiểm tra 118 MOSFET
+- [x] Tạo `sim/tb/tb_slice_alu1b.spice` (≥ 12 vector phủ đủ 8 phép, `CL=10 fF`) và chạy Ngspice `tt` (`timeout 180`) → `logs/T17_ngspice.log`
+- [x] Viết `reports/RR_T17.md`, cập nhật `TASKS.md` (`T17 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T17: schematic symbol slice_alu1b va mo phong du 8 phep"`
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)
@@ -36,4 +36,4 @@
 - Lệnh chạy ngspice: `./scripts/run_eda.sh 'ngspice -b -o <log> <tb>'`
 
 ## Cập nhật lần cuối
-Sun Nov 29 12:43:25 +07 2026
+Sun Nov 29 12:57:30 +07 2026

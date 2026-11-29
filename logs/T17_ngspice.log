@@ -1,0 +1,41 @@
+
+Note: Compatibility modes selected: hs a
+
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Circuit: * t17 testbench: slice_alu1b (1-bit alu slice) all 8 operations (sky130a corner tt)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+
+No. of Data Rows : 17104
+
+  Measurements for Transient Analysis
+
+res_v00             =  1.80000e+00
+cout_v00            =  4.86521e-06
+res_v01             =  1.80000e+00
+cout_v01            =  1.80000e+00
+res_v02             =  1.80000e+00
+cout_v02            =  1.80000e+00
+res_v03             =  1.21650e-06
+cout_v03            =  1.80000e+00
+res_v04             =  1.80000e+00
+cout_v04            =  5.75686e-06
+res_v05             =  1.80000e+00
+res_v06             =  1.24636e-06
+res_v07             =  1.80000e+00
+res_v08             =  1.24657e-06
+res_v09             =  1.80000e+00
+res_v10             =  1.21611e-06
+res_v11             =  1.80000e+00
+res_v12             =  1.80000e+00
+res_v13             =  1.21604e-06
+res_v14             =  1.80000e+00
+res_v15             =  1.80000e+00
+res_v16             =  1.21601e-06
+
+ngspice-46 done

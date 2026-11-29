@@ -2,8 +2,8 @@
 
 - Task ID: T16
 - Trạng thái: READY_FOR_REVIEW
-- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 12:37:06 +07 2026 – Sun Nov 29 12:42:47 +07 2026
-- Commit git: (sẽ điền ngay sau `git commit`)
+- Giờ bắt đầu – kết thúc (từ `date`): Sun Nov 29 12:37:06 +07 2026 – Sun Nov 29 12:46:02 +07 2026
+- Commit git: `34f37e77ac432f6836fbee476e68fe40d27a0a02` (`T16: schematic symbol cell_fa va mo phong 8 to hop`, 15 files)
 
 ## 1. Việc đã làm (lệnh nguyên văn, theo thứ tự)
 1. Ghi nhận `VERDICT | T15 | PASS` + Task Card `T16` vào `INBOX.md`, gắn tag `pass-T15` trên commit `c55b9997cb7719fc2caaa64948d727e82200801a`.
@@ -206,3 +206,29 @@ ngspice-46 done
 ## 7. Điều chưa chắc / cần hỏi
 - (Không có điểm chặn. Đã kiểm chứng chéo thành công `cell/cell_xor2.sym` ở chế độ phân cấp trong `cell_fa.sch` với `EXIT_CODE: 0`.)
 - (Không tự phán quyết PASS. Phán quyết do Gemini.)
+
+## 8. Git log xác nhận
+```text
+commit 34f37e77ac432f6836fbee476e68fe40d27a0a02
+Author: Hanyui Hanawa <182212565+Hanawa2005@users.noreply.github.com>
+Date:   Sun Nov 29 12:46:02 2026 +0700
+
+    T16: schematic symbol cell_fa va mo phong 8 to hop
+
+ CHANGELOG.md                       |     3 +
+ INBOX.md                           |    64 +
+ STATE.md                           |    22 +-
+ TASKS.md                           |    12 +-
+ logs/T15_cell_mux2.log             |    33 +
+ logs/T16_cell_fa.log               |   144 +
+ logs/T16_ngspice.log               |    38 +
+ reports/RR_T15.md                  |    30 +-
+ reports/RR_T16.md                  |   208 +
+ schematic/cell/cell_fa.sch         |    57 +
+ schematic/cell/cell_fa.sym         |    36 +
+ sim/pre_layout/cell_fa.spice       |    37 +
+ sim/pre_layout/tb_fa_wave.dat      | 16051 +++++++++++++++++++++++++++++++++++
+ sim/tb/tb_fa.spice                 |    60 +
+ verification/lvs/cell_fa_sch.spice |    33 +
+ 15 files changed, 16813 insertions(+), 15 deletions(-)
+```
