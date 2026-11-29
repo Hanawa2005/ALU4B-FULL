@@ -1,22 +1,22 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T31 (`[R]` READY_FOR_REVIEW — layout leaf cell `cell_inv` trong Magic, DRC 0 + Netgen LVS match)
-- Bước vừa xong: Bước 6 (chạy DRC 0 lỗi, LVS Circuits match uniquely, xuất `reports/t31_cell_inv_layout.png`, viết `reports/RR_T31.md`, sẵn sàng commit)
-- Bước kế tiếp: Chờ Gemini đánh giá và phán quyết PASS cho T31, nhận Task Card T32
+- Task hiện tại: T32 (`[R]` READY_FOR_REVIEW — layout leaf cell `cell_nand2` trong Magic, DRC 0 + Netgen LVS match)
+- Bước vừa xong: Bước 6 (chạy DRC 0 lỗi, LVS Circuits match uniquely, xuất `reports/t32_cell_nand2_layout.png`, viết `reports/RR_T32.md`, sẵn sàng commit)
+- Bước kế tiếp: Chờ Gemini đánh giá và phán quyết PASS cho T32, nhận Task Card T33
 - File đang dở: không
 - Lệnh đang chạy/đã chạy dở: (không)
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Gắn tag `pass-T30 3c15e1dd8135c7589e9255c132fdfa9ac086ee81`, cập nhật `INBOX.md`, `TASKS.md` (`T30 → [x]`, `T31 → [~]`), `STATE.md`
-- [x] Bước 2: Tối ưu `scripts/run_drc_lvs.sh` bổ sung dọn dẹp file `.ext` sau khi extract để workspace luôn sạch
-- [x] Bước 3: Tạo script `scripts/gen_cell_inv.tcl` sinh layout `layout/cell/cell_inv.mag` chuẩn $H_{cell} = 3.600\ \mu\text{m}$, ray GND/VDD ngang $0.48\ \mu\text{m}$, N-well, NMOS ($W=0.42, L=0.15$), PMOS ($W=0.84, L=0.15$), P-tap/N-tap đạt `licon.7`, 4 port `A, Y, VDD, GND` trên `metal1`
-- [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_inv` kiểm tra DRC 0 lỗi và Netgen LVS `Circuits match uniquely.` → `logs/T31_cell_inv.log`
-- [x] Bước 5: Tạo ảnh visual layout `reports/t31_cell_inv_layout.png` thể hiện rõ các lớp và pin kèm kích thước
-- [x] Bước 6: Viết `reports/RR_T31.md`, cập nhật `TASKS.md` (`T31 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (không commit file .ext tạm)
+- [x] Bước 1: Gắn tag `pass-T31 79badc48528e476454515bf70bb0a88b60c3790f`, cập nhật `INBOX.md`, `TASKS.md` (`T31 → [x]`, `T32 → [~]`), `STATE.md`
+- [x] Bước 2: Thiết kế hình học & phân bổ Euler path cho `cell_nand2`: PMOS song song (VDD — Gate B — Y — Gate A — VDD), NMOS nối tiếp (GND — Gate B — nút nội không contact — Gate A — Y), 2 gate thẳng hàng theo phương Y, ray GND/VDD, N-well, P-tap/N-tap, 5 port `A, B, Y, VDD, GND` trên `metal1`
+- [x] Bước 3: Tạo script Tcl tái lập `scripts/gen_cell_nand2.tcl` và sinh `layout/cell/cell_nand2.mag`
+- [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_nand2` kiểm tra DRC 0 lỗi (drc(full)) và Netgen LVS `Circuits match uniquely.` → `logs/T32_cell_nand2.log`
+- [x] Bước 5: Viết `scripts/plot_layout_cell_nand2.py` xuất ảnh trực quan layout `reports/t32_cell_nand2_layout.png` thể hiện rõ các lớp, 4 MOSFET, 5 pin và kích thước
+- [x] Bước 6: Viết `reports/RR_T32.md`, cập nhật `TASKS.md` (`T32 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (không commit file .ext tạm)
 
 ## Cập nhật lần cuối
-Sun Nov 29 17:35:30 +07 2026
+Sun Nov 29 18:02:30 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

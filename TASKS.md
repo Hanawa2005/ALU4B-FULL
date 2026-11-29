@@ -189,7 +189,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 5: Kiểm thử cú pháp `bash -n scripts/run_drc_lvs.sh` và chạy thử nghiệm (smoke/dry-run), ghi log `logs/T30_layout_rules.log`
     - [x] Bước 6: Viết Run Report `reports/RR_T30.md`, cập nhật `TASKS.md` (`T30 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git `"T30: quy tac layout SKY130 va script run_drc_lvs.sh"`
   - PASS: đã được Gemini phán quyết PASS (`pass-T30`)
-- [R] T31 layout cell_inv + DRC 0 + LVS match   dep: T11, T30 *(nguồn: INBOX.md `[Sun Nov 29 15:18:02 +07 2026]`, hoàn thành `[Sun Nov 29 17:35:00 +07 2026]`, xem `reports/RR_T31.md`)*
+- [x] T31 layout cell_inv + DRC 0 + LVS match   dep: T11, T30 *(PASS bởi Gemini `[Sun Nov 29 17:53:05 +07 2026]`, tag `pass-T31` trên commit `79badc4`, xem `reports/RR_T31.md`)*
   - Đầu ra: `layout/cell/cell_inv.mag`, `scripts/gen_cell_inv.tcl`, `verification/drc/cell_inv_drc.rpt`, `verification/lvs/cell_inv_lay.spice`, `verification/lvs/cell_inv_lvs.rpt`, `reports/t31_cell_inv_layout.png`, `logs/T31_cell_inv.log`, `reports/RR_T31.md`
   - Checklist thực thi (tách từ Task Card T31):
     - [x] Bước 1: Gắn tag `pass-T30 3c15e1dd8135c7589e9255c132fdfa9ac086ee81`, cập nhật `INBOX.md`, `TASKS.md` (`T30 → [x]`, `T31 → [~]`), `STATE.md`
@@ -198,7 +198,16 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_inv` kiểm tra DRC 0 lỗi và Netgen LVS `Circuits match uniquely.` → `logs/T31_cell_inv.log`
     - [x] Bước 5: Tạo ảnh visual layout `reports/t31_cell_inv_layout.png` thể hiện rõ các lớp và pin kèm kích thước
     - [x] Bước 6: Viết `reports/RR_T31.md`, cập nhật `TASKS.md` (`T31 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (không commit file .ext tạm)
-- [ ] T32 layout cell_nand2 + DRC + LVS         dep: T12, T31
+  - PASS: đã được Gemini phán quyết PASS (`pass-T31`)
+- [R] T32 layout cell_nand2 + DRC + LVS         dep: T12, T31 *(nguồn: INBOX.md `[Sun Nov 29 17:53:05 +07 2026]`)*
+  - Đầu ra: `layout/cell/cell_nand2.mag`, `scripts/gen_cell_nand2.tcl`, `verification/drc/cell_nand2_drc.rpt`, `verification/lvs/cell_nand2_lay.spice`, `verification/lvs/cell_nand2_lvs.rpt`, `reports/t32_cell_nand2_layout.png`, `logs/T32_cell_nand2.log`, `reports/RR_T32.md`
+  - Checklist thực thi (tách từ Task Card T32):
+    - [x] Bước 1: Gắn tag `pass-T31 79badc48528e476454515bf70bb0a88b60c3790f`, cập nhật `INBOX.md`, `TASKS.md` (`T31 → [x]`, `T32 → [~]`), `STATE.md`
+    - [x] Bước 2: Thiết kế hình học & phân bổ Euler path cho `cell_nand2`: PMOS song song (VDD — Gate B — Y — Gate A — VDD), NMOS nối tiếp (GND — Gate B — nút nội không contact — Gate A — Y), 2 gate thẳng hàng theo phương Y, ray GND/VDD, N-well, P-tap/N-tap, 5 port `A, B, Y, VDD, GND` trên `metal1`
+    - [x] Bước 3: Tạo script Tcl tái lập `scripts/gen_cell_nand2.tcl` và sinh `layout/cell/cell_nand2.mag`
+    - [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_nand2` kiểm tra DRC 0 lỗi (drc(full)) và Netgen LVS `Circuits match uniquely.` → `logs/T32_cell_nand2.log`
+    - [x] Bước 5: Viết `scripts/plot_layout_cell_nand2.py` xuất ảnh trực quan layout `reports/t32_cell_nand2_layout.png` thể hiện rõ các lớp, 4 MOSFET, 5 pin và kích thước
+    - [x] Bước 6: Viết `reports/RR_T32.md`, cập nhật `TASKS.md` (`T32 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (không commit file .ext tạm)
 - [ ] T33 layout cell_nor2  + DRC + LVS         dep: T13, T31
 - [ ] T34 layout cell_xor2  + DRC + LVS         dep: T14, T32
 - [ ] T35 layout cell_mux2  + DRC + LVS         dep: T15, T31
