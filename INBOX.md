@@ -1676,3 +1676,66 @@ Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
 [SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) (poly.2, licon.8a, licon.14, li.3, met1.2, via.1a, met2.1/2).
 [Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html).
 ```
+
+---
+### Chỉ thị nhận: Mon Nov 30 07:50:34 +07 2026
+
+VERDICT | T35 | PASS
+Bằng chứng đã kiểm
+Thực thi sinh layout & xác minh [ĐO ĐƯỢC]: logs/T35_cell_mux2.log L428–447, L501–505 (GEN_EXIT: 0, VERIFY_EXIT: 0, [DRC] PASS: 0 lỗi DRC!, [LVS] PASS: Circuits match uniquely!, OVERALL VERDICT: PASS, CLEAN: No temporary .ext files found.).
+Kiểm tra DRC (drc(full)) [ĐO ĐƯỢC]: verification/drc/cell_mux2_drc.rpt L8–10 (TỔNG SỐ LỖI DRC: 0, DRC RESULT: CLEAN (0 errors)).
+Trích xuất SPICE & đối chiếu Netgen LVS [ĐO ĐƯỢC]:
+cell_mux2_lay.spice L3–7: .subckt cell_mux2 GND VDD D0 Y D1 S SB, đúng 4 MOSFET Transmission Gate (2× sky130_fd_pr__pfet_01v8 w=0.84 l=0.15 bulk VDD, 2× sky130_fd_pr__nfet_01v8 w=0.42 l=0.15 bulk GND), đúng cực tính TG0 (D0↔Y: PMOS=S, NMOS=SB) và TG1 (D1↔Y: PMOS=SB, NMOS=S).
+cell_mux2_lvs.rpt L32–58: 4 devices vs 4 devices, 7 nets vs 7 nets, Netlists match uniquely., Cell pin lists are equivalent. (Y, VDD, S, SB, GND, D0, D1), Final result: Circuits match uniquely., 0 property error.
+Chuẩn hình học & kiểm tra trực quan [ĐO ĐƯỢC]: t35_cell_mux2_layout.jpg (572314 bytes) xác nhận đúng H_cell = 3.600 µm × W_cell = 4.900 µm, ray VDD/GND và N-well phủ suốt chiều rộng, tích hợp P-tap/N-tap, cầu metal2 cho SB tránh giao cắt metal1 của S, khoảng hở biên trái/phải đạt chuẩn abutment; bảng tọa độ 7 pin đã ghi đủ trong RR_T35.md §3 để tái dùng ở T37.
+Quản trị Git [ĐO ĐƯỢC]: đã gắn tag pass-T34, commit T35 tại d68054c (RR_T35.md).
+Sai lệch
+Không có sai lệch tiêu chí PASS.
+Ghi chú thẩm mỹ nhỏ (không chặn PASS): trên hình t35_cell_mux2_layout.jpg, nhãn chú thích Cầu Metal2 (Net SB) hơi chồng nhẹ chữ Pin: Y (M1) và Pin: GND (M1) hơi chồng chữ W_cell = 4.900 µm (chỉ là vị trí nhãn vẽ matplotlib, không ảnh hưởng layout .mag; có thể chỉnh nhẹ khi tổng hợp hình cho báo cáo P6).
+Điểm chưa xác minh
+Không có. (Tất cả leaf cell cơ sở cell_inv, cell_nand2, cell_nor2, cell_xor2, cell_mux2 đều đã PASS DRC & LVS!)
+Task tiếp theo
+Chuyển sang T36 — Thiết kế layout phân cấp cell_fa (Full Adder 1-bit: 2× cell_xor2 + 3× cell_nand2 = 44 MOSFET) trong Magic, đạt DRC 0 lỗi và Netgen LVS Circuits match uniquely.
+TASK CARD — T36
+Task ID: T36
+Bước: P3 — Layout phân cấp cell_fa (Full Adder 1-bit, 44 MOSFET) trong Magic (sky130A) + xác minh DRC & LVS.
+Mục tiêu: Tạo layout phân cấp cho cell_fa từ 2 instance layout/cell/cell_xor2.mag và 3 instance layout/cell/cell_nand2.mag đã PASS, tuân thủ tuyệt đối docs/layout_rules.md, vượt qua DRC 0 lỗi (drc(full)) và Netgen LVS khớp 100% với schematic T16.
+Đầu vào:
+Quy chuẩn hình học & phân tầng kim loại: docs/layout_rules.md (H_cell = 3.600 µm, via2 0.280 µm, via2.2 ≥ 0.120 µm, met3.1/met3.2 ≥ 0.300 µm, met3.6 ≥ 0.2400 µm²).
+Subcell đã PASS: layout/cell/cell_xor2.mag (12.000 × 3.600 µm) và layout/cell/cell_nand2.mag (3.000 × 3.600 µm).
+Netlist schematic LVS chuẩn từ T16: verification/lvs/cell_fa_sch.spice (pins: A, B, Cin, Sum, Cout, VDD, GND).
+Script xác minh: scripts/run_drc_lvs.sh.
+Tag Git cần gắn trước khi chạy T36: pass-T35 trên commit d68054c.
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T35 | PASS + Task Card T36; gắn tag Git pass-T35 trên commit d68054c.
+Đọc verification/lvs/cell_fa_sch.spice để xác nhận chính xác sơ đồ kết nối 5 subcell:
+Xxor1: p = A ⊕ B (cell_xor2)
+Xxor2: Sum = p ⊕ Cin (cell_xor2)
+Xnand1: n1 = NAND(A, B) (cell_nand2)
+Xnand2: n2 = NAND(p, Cin) (cell_nand2)
+Xnand3: Cout = NAND(n1, n2) (cell_nand2)
+Xây dựng script Tcl tái lập scripts/gen_cell_fa.tcl và chạy Magic batch sinh layout/cell/cell_fa.mag:
+Đặt 5 subcell phân cấp (getcell cell_xor2, getcell cell_nand2) theo bố cục abutment chuẩn H_cell = 3.600 µm (ưu tiên 1 hàng abutment 33.000 × 3.600 µm: Xxor1 | Xnand1 | Xxor2 | Xnand2 | Xnand3 để ray VDD/GND/N-well liền mạch và dễ xếp đồng bộ trong slice_alu1b, hoặc 2 hàng đối xứng chia sẻ ray nguồn nếu gọn hơn — ghi rõ kích thước W × H trong RR_T36.md).
+Đi dây liên kết 6 tín hiệu nội/ngoại (A, B, Cin, p, n1, n2) trên tầng metal3 (kết nối xuống port metal2/metal1 của các subcell qua via2/via1) để không va chạm mạng metal2 bên trong cell_xor2.
+Gắn nhãn và port make ở cấp cell_fa cho đủ 7 chân: A, B, Cin, Sum, Cout, VDD, GND (khớp 100% tên pin trong verification/lvs/cell_fa_sch.spice), đảm bảo khoảng hở biên an toàn cho abutment ở T37.
+Chạy ./scripts/run_drc_lvs.sh cell_fa, lưu toàn bộ log vào logs/T36_cell_fa.log, xác nhận:
+verification/drc/cell_fa_drc.rpt → TỔNG SỐ LỖI DRC: 0 (drc(full)).
+verification/lvs/cell_fa_lvs.rpt → Circuits match uniquely. (khớp 2× cell_xor2 + 3× cell_nand2 = 44 MOSFET, 0 property error, đủ 7 pin tương đương A, B, Cin, Sum, Cout, VDD, GND).
+Không còn sót bất kỳ file .ext nào trong workspace.
+Xuất ảnh trực quan reports/t36_cell_fa_layout.png thể hiện rõ 5 subcell, mạng dây metal3/via2 phân màu rõ từng net (A, B, Cin, p, n1, n2, Sum, Cout) và tọa độ 7 port (không chồng nhãn).
+Viết reports/RR_T36.md (kèm bảng tọa độ & lớp của 7 pin để tái dùng ở T37), cập nhật TASKS.md (T35 → [x], T36 → [R]), STATE.md, CHANGELOG.md và commit Git sạch.
+Đầu ra bắt buộc:
+layout/cell/cell_fa.mag và scripts/gen_cell_fa.tcl
+verification/drc/cell_fa_drc.rpt
+verification/lvs/cell_fa_lay.spice và verification/lvs/cell_fa_lvs.rpt
+reports/t36_cell_fa_layout.png
+logs/T36_cell_fa.log và reports/RR_T36.md
+Tiêu chí PASS:
+layout/cell/cell_fa.mag là layout phân cấp chứa đúng 2× cell_xor2 + 3× cell_nand2 đặt abutment đúng chuẩn docs/layout_rules.md, ray VDD/GND và N-well liền mạch.
+verification/drc/cell_fa_drc.rpt báo 0 lỗi DRC ở chế độ drc(full).
+verification/lvs/cell_fa_lvs.rpt báo Circuits match uniquely. (khớp 2× cell_xor2 + 3× cell_nand2 / 44 MOSFET, 0 property error, đủ 7 pin tương đương A, B, Cin, Sum, Cout, VDD, GND).
+reports/t36_cell_fa_layout.png tồn tại (> 0 B), rõ ràng; không còn sót file .ext tạm.
+Đã gắn tag pass-T35, cập nhật TASKS.md (T35 → [x], T36 → [R]), STATE.md, CHANGELOG.md, reports/RR_T36.md và commit Git sạch.
+Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
+[SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) (via2.1a, via2.2, met3.1, met3.2, met3.6).
+[Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html).

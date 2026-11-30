@@ -1,22 +1,22 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T35 (`[R]` READY_FOR_REVIEW — layout leaf cell cell_mux2 trong Magic, DRC 0 + Netgen LVS match)
-- Bước vừa xong: Bước 6 (Viết `reports/RR_T35.md`, lập bảng tọa độ pin, cập nhật `TASKS.md`, `STATE.md`, `CHANGELOG.md` và chuẩn bị commit Git)
-- Bước kế tiếp: Chờ Gemini review và phán quyết PASS cho T35, sau đó chuyển sang T36 (layout cell_fa)
+- Task hiện tại: T36 (`[R]` READY_FOR_REVIEW — layout phân cấp cell_fa trong Magic, DRC 0 + Netgen LVS match)
+- Bước vừa xong: Bước 6 (Viết `reports/RR_T36.md`, cập nhật `TASKS.md`, `STATE.md`, `CHANGELOG.md` và commit Git sạch)
+- Bước kế tiếp: Chờ Gemini review T36, chuẩn bị T37 (layout `slice_alu1b` + DRC + LVS)
 - File đang dở: không
-- Lệnh đang chạy/đã chạy dở: không (đã hoàn thành xác minh DRC 0 lỗi và LVS match uniquely, ghi ở `logs/T35_cell_mux2.log`, `verification/drc/cell_mux2_drc.rpt`, `verification/lvs/cell_mux2_lvs.rpt`)
+- Lệnh đang chạy/đã chạy dở: không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Gắn tag `pass-T34 1077f67f14f5c8076d3e955d3094abdcf8a93dd7`, cập nhật `INBOX.md`, `TASKS.md` (`T34 → [x]`, `T35 → [~]`), `STATE.md`
-- [x] Bước 2: Đọc `verification/lvs/cell_mux2_sch.spice` xác nhận cực tính gate của 2 TG (TG0: PMOS gate=S, NMOS gate=SB; TG1: PMOS gate=SB, NMOS gate=S); thiết kế Euler path, chia sẻ diffusion (pdiff: D0—[S]—Y—[SB]—D1; ndiff: D0—[SB]—Y—[S]—D1), cắt rời poly NMOS/PMOS (poly.2 ≥ 0.210 µm), nối chéo S & SB sạch DRC
-- [x] Bước 3: Xây dựng script Tcl `scripts/gen_cell_mux2.tcl` sinh layout `layout/cell/cell_mux2.mag` (H_cell = 3.600 µm, ray VDD/GND, N-well, P-tap, N-tap, 7 port D0, D1, S, SB, Y, VDD, GND)
-- [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_mux2` kiểm tra DRC 0 lỗi (drc(full)), Netgen LVS `Circuits match uniquely.` (khớp 4 MOSFET TG, 0 property error, đủ 7 pin tương đương) → `logs/T35_cell_mux2.log`
-- [x] Bước 5: Viết `scripts/plot_layout_cell_mux2.py` xuất ảnh trực quan layout `reports/t35_cell_mux2_layout.png` thể hiện rõ các lớp, 4 MOSFET TG, đường nối chéo S/SB, 7 pin và kích thước W_cell × 3.600 µm
-- [x] Bước 6: Viết `reports/RR_T35.md` (ghi rõ tọa độ & lớp 5 pin tín hiệu D0, D1, S, SB, Y để tái dùng ở T37), cập nhật `TASKS.md` (`T35 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch
+- [x] Bước 1: Gắn tag `pass-T35 8f812dbb86994d408364caeae77f2cf46db13f8e`, cập nhật `INBOX.md`, `TASKS.md` (`T35 → [x]`, `T36 → [~]`), `STATE.md`
+- [x] Bước 2: Đọc `verification/lvs/cell_fa_sch.spice` xác nhận sơ đồ kết nối 5 subcell (Xxor1: p=A⊕B, Xxor2: Sum=p⊕Cin, Xnand1: n1=NAND(A,B), Xnand2: n2=NAND(p,Cin), Xnand3: Cout=NAND(n1,n2)); phân tích floorplan abutment (1 hàng 33.000 × 3.600 µm: Xxor1 | Xnand1 | Xxor2 | Xnand2 | Xnand3), xác định tọa độ port của các subcell và hoạch định các track metal3/metal2/via2
+- [x] Bước 3: Xây dựng script Tcl `scripts/gen_cell_fa.tcl` sinh layout phân cấp `layout/cell/cell_fa.mag` (đặt 5 subcell, đi dây liên kết 6 net A, B, Cin, p, n1, n2 trên metal3 + via2 + metal2, gán nhãn 7 port A, B, Cin, Sum, Cout, VDD, GND) và tạo `scripts/run_t36.sh`
+- [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_fa` kiểm tra DRC 0 lỗi (drc(full)), Netgen LVS `Circuits match uniquely.` (khớp 2× cell_xor2 + 3× cell_nand2 = 44 MOSFET, 0 property error, đủ 7 pin tương đương) → `logs/T36_cell_fa.log`
+- [x] Bước 5: Viết `scripts/plot_layout_cell_fa.py` xuất ảnh trực quan layout `reports/t36_cell_fa_layout.png` thể hiện rõ 5 subcell, mạng dây metal3/via2 phân màu rõ từng net và tọa độ 7 port (không chồng nhãn)
+- [x] Bước 6: Viết `reports/RR_T36.md` (kèm bảng tọa độ & lớp của 7 pin để tái dùng ở T37), cập nhật `TASKS.md` (`T36 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch
 
 ## Cập nhật lần cuối
-Sun Nov 29 19:47:00 +07 2026
+Mon Nov 30 08:05:00 +07 2026
 Sun Nov 29 18:34:00 +07 2026
 
 ## Vấn đề đang chờ quyết định
