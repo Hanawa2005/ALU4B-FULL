@@ -2738,3 +2738,31 @@ sha256sum của 122 file thiết kế bất biến 100%.
 Nguồn tài liệu tham chiếu:
 Nội bộ dự án: reports/t60_report_data.md, DECISIONS.md, docs/layout_rules.md, reports/RR_T53.md, reports/RR_T72.md.
 ```
+
+
+## [Tue Dec  1 20:36:41 +07 2026] VERDICT | T61 | PASS
+```text
+VERDICT | T61 | PASS
+Bằng chứng đã kiểm
+Báo cáo kỹ thuật cuối kỳ [ĐO ĐƯỢC]: reports/FINAL_REPORT_ALU4.md (30220 bytes, 240 dòng) trình bày đầy đủ cả 7 chương từ Đặc tả & Kiến trúc (Ch. 1), Môi trường công cụ (Ch. 2), Schematic & Pre-Layout T10–T25 (Ch. 3), Layout phân cấp 5 cấp & DRC/LVS Sign-off T30–T41, T903 (Ch. 4), Phân tích Post-Layout PEX & Góc quy trình ff/tt/ss T50–T53 (Ch. 5), Kiểm chứng ngược RTL & So sánh tham khảo Yosys T70–T72 (Ch. 6), đến Kết luận & Tài liệu tham chiếu chính thức có URL chuẩn (Ch. 7).
+
+Kiểm định tự động nội dung & hình ảnh [ĐO ĐƯỢC]: logs/T61_report_check.log (VERIFY_T61_EXIT: 0) xác nhận scripts/verify_t61_report.py đã kiểm tra thành công:
+
+Đủ 7/7 chương (CHAPTERS_OK).
+
+Đủ 13/13 liên kết ảnh minh họa đều dùng đường dẫn tương đối hợp lệ từ reports/ và tồn tại thật (314850 B – 1476815 B, 2158×1781 – 5180×1440 px).
+
+18/18 chỉ số chốt chính (488, 244P + 244N, 5350.350, 4684.400, 822.590, 668.053, 19.3451, 26.1112, 1174, 879.633410, 2594, 1755.04, 2663.67, 24/24, 2048/2048, 460, 401.635, URL https://github.com/iic-jku/iic-osic-tools) khớp 100% với reports/t60_report_data.md.
+
+Tuyên bố trung thực về bản chất kiểm chứng ngược của RTL (T70–T71) và tính chất chỉ mang tính so sánh tham khảo của Yosys (T72).
+
+Tính bất biến thiết kế & báo cáo cũ [ĐO ĐƯỢC]: logs/T61_sha256_before.txt và logs/T61_sha256_after.txt xác nhận 165/165 file (122 file thiết kế trong layout/, schematic/, sim/, verification/ + 43 file báo cáo cũ) bất biến 100% (SHA256_DIFF_EXIT: 0).
+
+Quản trị Git [ĐO ĐƯỢC]: RR_T61.md §1 ghi nhận đã gắn tag pass-T60 trên commit 6c65113 và cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+
+Sai lệch
+Không có.
+
+Điểm chưa xác minh
+Không có.
+```

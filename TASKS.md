@@ -377,7 +377,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Kiểm tra `sha256sum` `163` file (`122` thiết kế + `41` báo cáo cũ) bất biến 100% (`diff -u` rỗng)
     - [x] Bước 5: Viết `reports/RR_T60.md`, cập nhật `TASKS.md` (`T60 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
   - PASS: đã được Gemini phán quyết PASS (`pass-T60`)
-- [R] T61 Bản nháp báo cáo theo 7 yêu cầu của đề (`reports/FINAL_REPORT_ALU4.md` + `scripts/verify_t61_report.py`)  dep: T60 *(nguồn: INBOX.md `[Tue Dec  1 20:31:27 +07 2026]`)*
+- [x] T61 Bản nháp báo cáo theo 7 yêu cầu của đề (`reports/FINAL_REPORT_ALU4.md` + `scripts/verify_t61_report.py`)  dep: T60 *(PASS bởi Gemini `[Tue Dec  1 20:36:41 +07 2026]`, tag `pass-T61` trên commit `16bdaf9`, xem `reports/RR_T61.md`)*
   - Đầu ra: `reports/FINAL_REPORT_ALU4.md`, `scripts/verify_t61_report.py`, `logs/T61_report_check.log`, `reports/RR_T61.md`
   - Checklist thực thi (tách từ Task Card T61):
     - [x] Bước 1: Ghi `VERDICT | T60 | PASS` + Task Card T61 vào `INBOX.md`, gắn tag `pass-T60` trên `6c65113`, cập nhật `TASKS.md` (`T60 → [x]`, `T61 → [~]`), `STATE.md`
@@ -385,6 +385,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Soạn hoàn chỉnh `reports/FINAL_REPORT_ALU4.md` đủ 7 chương, tích hợp toàn bộ bảng biểu & `13/13` ảnh minh chứng từ `reports/t60_report_data.md`
     - [x] Bước 4: Viết & chạy `scripts/verify_t61_report.py` kiểm tra 13/13 liên kết ảnh tương đối từ `reports/` & toàn bộ số liệu chốt chính → `logs/T61_report_check.log`
     - [x] Bước 5: Kiểm tra `sha256sum` `164` file bất biến 100%, viết `reports/RR_T61.md`, cập nhật `TASKS.md` (`T61 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+  - PASS: đã được Gemini phán quyết PASS (`pass-T61`) — **HOÀN TẤT TOÀN BỘ ĐỒ ÁN (P0–P6 + RTL)**
 
 ## Task phát sinh
 (Antigravity thêm tại đây, có ID T9xx, ghi nguồn chỉ thị từ INBOX.md)

@@ -1,21 +1,19 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T61 (`[R]` READY_FOR_REVIEW — Pha P6: Báo cáo kỹ thuật cuối kỳ hoàn chỉnh `reports/FINAL_REPORT_ALU4.md`)
-- Bước vừa xong: Bước 3–5 (Biên soạn hoàn chỉnh `reports/FINAL_REPORT_ALU4.md` [`30220` B, `240` dòng, đủ 7 chương & 13/13 ảnh tương đối từ `reports/`], chạy `scripts/verify_t61_report.py` → `logs/T61_report_check.log` [`VERIFY_T61_EXIT: 0`, `18/18` chỉ số chốt khớp `t60_report_data.md`], xác nhận `sha256sum` `165/165` file bất biến `100%`, viết `reports/RR_T61.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
-- Bước kế tiếp: Chờ Gemini đánh giá `RR_T61.md` (VERDICT cho `T61`) — mốc cuối cùng của toàn đồ án!
-- File đang dở: Không (T61 đã READY_FOR_REVIEW)
+- Task hiện tại: **HOÀN TẤT TOÀN BỘ ĐỒ ÁN** (`T61 [x]` PASS bởi Gemini, tag `pass-T61` trên commit `16bdaf9`)
+- Bước vừa xong: Ghi nhận `VERDICT | T61 | PASS` vào `INBOX.md`, gắn tag `pass-T61` trên `16bdaf9`, cập nhật `TASKS.md` (`T61 → [x]`), `STATE.md`, `CHANGELOG.md` — toàn bộ `P0–P6`, `[ADV] T50–T53`, `T901/T903` và `RTL T70–T73` đều đã đạt `PASS`.
+- Bước kế tiếp: Không còn task tồn đọng; sản phẩm cuối sẵn sàng nộp gồm `reports/FINAL_REPORT_ALU4.md`, `reports/t60_report_data.md`, `layout/top/top_alu4.gds` (`5350.350 µm²`, `488` MOSFET, DRC=0, LVS match 5 cấp) và toàn bộ mã nguồn/log kiểm chứng.
+- File đang dở: Không
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Ghi `VERDICT | T60 | PASS` + Task Card T61 vào `INBOX.md`, gắn tag `pass-T60` trên `6c65113`, cập nhật `TASKS.md` (`T60 → [x]`, `T61 → [~]`), `STATE.md`
-- [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế + `42` báo cáo cũ (`logs/T61_sha256_before.txt`) & kiểm tra số liệu carry T24
-- [x] Bước 3: Soạn hoàn chỉnh `reports/FINAL_REPORT_ALU4.md` đủ 7 chương, tích hợp toàn bộ bảng biểu & `13/13` ảnh minh chứng từ `reports/t60_report_data.md`
-- [x] Bước 4: Viết & chạy `scripts/verify_t61_report.py` kiểm tra 13/13 liên kết ảnh tương đối từ `reports/` & toàn bộ số liệu chốt chính → `logs/T61_report_check.log`
-- [x] Bước 5: Kiểm tra `sha256sum` `165` file bất biến 100%, viết `reports/RR_T61.md`, cập nhật `TASKS.md` (`T61 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [x] Toàn bộ Pha P0–P5 (`T00–T53`) & Task phát sinh (`T901`, `T903`): `PASS`
+- [x] Toàn bộ giai đoạn RTL (`T70–T73`): `PASS`
+- [x] Toàn bộ Pha P6 Báo cáo cuối kỳ (`T60`, `T61`): `PASS` (`pass-T61` trên `16bdaf9`)
 
 ## Cập nhật lần cuối
-Tue Dec  1 20:33:41 +07 2026
+Tue Dec  1 20:36:41 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)
