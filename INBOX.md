@@ -1739,3 +1739,68 @@ reports/t36_cell_fa_layout.png tồn tại (> 0 B), rõ ràng; không còn sót 
 Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
 [SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) (via2.1a, via2.2, met3.1, met3.2, met3.6).
 [Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html).
+
+
+---
+### [Tue Dec  1 17:25:17 +07 2026] Nguồn: USER (VERDICT T36 + Task Card T37 từ Gemini) → đã chuyển thành T37
+```
+VERDICT | T36 | PASS
+Bằng chứng đã kiểm
+Thực thi sinh layout & xác minh [ĐO ĐƯỢC]: logs/T36_cell_fa.log L392–411, L523–527 (GEN_EXIT: 0, VERIFY_EXIT: 0, [DRC] PASS: 0 lỗi DRC!, [LVS] PASS: Circuits match uniquely!, OVERALL VERDICT: PASS, CLEAN: No temporary .ext files found.).
+Kiểm tra DRC (drc(full)) [ĐO ĐƯỢC]: verification/drc/cell_fa_drc.rpt L8–10 (TỔNG SỐ LỖI DRC: 0, DRC RESULT: CLEAN (0 errors)).
+Trích xuất SPICE & đối chiếu Netgen LVS 3 cấp phân cấp [ĐO ĐƯỢC]:
+cell_fa_lay.spice L17–23 (1096 bytes): .subckt cell_fa GND VDD A B Cin Sum Cout gồm đúng 2× cell_xor2 + 3× cell_nand2 (44 MOSFET).
+cell_fa_lvs.rpt L32–99: cả 3 cấp (cell_nand2 4 MOSFET → cell_xor2 4× cell_nand2 → cell_fa 5 subcell, 10 nets, 7 pins Sum, Cout, VDD, GND, A, B, Cin) đều Netlists match uniquely., Cell pin lists are equivalent., Final result: Circuits match uniquely., 0 property error.
+Chuẩn hình học & kiểm tra trực quan [ĐO ĐƯỢC]: t36_cell_fa_layout.jpg (695903 bytes) xác nhận bố cục 1 hàng abutment gọn 33.000 × 3.600 µm, ray VDD/GND và N-well liền mạch suốt chiều rộng, 4 track metal3 sạch không cần metal4, bảng tọa độ 7 pin đã ghi rõ trong RR_T36.md §3 để tái dùng ở T37.
+Quản trị Git [ĐO ĐƯỢC]: đã gắn tag pass-T35, commit T36 tại 2183c77 (RR_T36.md).
+Sai lệch
+Không có sai lệch tiêu chí PASS.
+Ghi chú biên tập nhỏ (không chặn PASS): trong RR_T36.md §4 có ghi trích 1216 bytes cho cell_fa_lay.spice, trong khi log thực tế T36_cell_fa.log L402 và file cell_fa_lay.spice là 1096 bytes.
+Điểm chưa xác minh
+Không có. (Tất cả 6 cell thư viện cell_inv, cell_nand2, cell_nor2, cell_xor2, cell_mux2, cell_fa đều đã hoàn tất PASS DRC & LVS!)
+Task tiếp theo
+Chuyển sang T37 (mốc cuối cùng của Pha P3) — Thiết kế layout phân cấp slice_alu1b (1-bit ALU slice: 16 subcell = 118 MOSFET, 15 pins) trong Magic, đạt DRC 0 lỗi và Netgen LVS Circuits match uniquely.
+TASK CARD — T37
+Task ID: T37
+Bước: P3 — Layout phân cấp slice_alu1b (1-bit ALU slice: 16 subcell = 118 MOSFET) trong Magic (sky130A) + xác minh DRC & LVS.
+Mục tiêu: Tạo layout phân cấp sạch DRC (0 lỗi drc(full)) và LVS (Circuits match uniquely.) cho slice_alu1b từ 6 thư viện cell đã PASS (T31–T36), với bố cục đa hàng có kỷ luật và vị trí pin tối ưu sẵn sàng để xếp 4 bit-slice thành top_alu4 ở T38.
+Đầu vào:
+6 subcell đã PASS trong layout/cell/: cell_inv.mag (2.0 × 3.6 µm), cell_nand2.mag (3.0 × 3.6 µm), cell_nor2.mag (3.0 × 3.6 µm), cell_xor2.mag (12.0 × 3.6 µm), cell_mux2.mag (4.9 × 3.6 µm), cell_fa.mag (33.0 × 3.6 µm).
+Netlist schematic LVS chuẩn từ T17: verification/lvs/slice_alu1b_sch.spice (16 subcell con = 118 MOSFET; 15 pins: A, B, Cin, A_prev, A_next, S0, S1, S2, S0B, S1B, S2B, Result, Cout, VDD, GND).
+Quy chuẩn docs/layout_rules.md và script scripts/run_drc_lvs.sh.
+Tag Git cần gắn trước khi chạy T37: pass-T36 trên commit 2183c77.
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T36 | PASS + Task Card T37; gắn tag Git pass-T36 trên commit 2183c77.
+Đọc kỹ verification/lvs/slice_alu1b_sch.spice để chốt danh sách chính xác 16 subcell con và toàn bộ mạng kết nối nội bộ (b_eff, sum, y_and, y_or, y_xor, y_not, mux_logic, mux_xn, mux_sh, mux_lo, mux_hi, mux_out, buf1, Result, Cout) — đặc biệt kiểm tra đúng cực tính D0/D1 và S/SB trên cả 6 cell_mux2.
+Nếu dùng tầng metal4 (via3 + metal4) cho các đường trục dọc/ngang vượt qua cell_fa (vốn đã dùng metal3), trích xuất trước quy tắc DRC của via3 và met4 từ /foss/pdks/sky130A/libs.tech/magic/sky130A.tech (ghi vào log T37_slice_alu1b.log và bổ sung ngắn vào docs/layout_rules.md nếu sử dụng).
+Xây dựng script Tcl tái lập scripts/gen_slice_alu1b.tcl và chạy Magic batch sinh layout/slice/slice_alu1b.mag:
+Bố cục đa hàng gọn (đề xuất 3 hàng chuẩn H_row = 3.600 µm + hành lang routing rõ ràng giữa các hàng, chiều rộng đồng nhất W_slice ≈ 45–50 µm):
+Hàng Arithmetic: Xxor_b (12.0 µm) + Xfa (33.0 µm) = 45.0 µm.
+Hàng Logic: Xnand_and (3.0) + Xinv_and (2.0) + Xnor_or (3.0) + Xinv_or (2.0) + Xxor_log (12.0) + Xinv_not (2.0) = 24.0 µm.
+Hàng MUX 8:1 + Output Buffer: 6× cell_mux2 (29.4 µm) + 2× cell_inv (4.0 µm) = 33.4 µm.
+Lưới nguồn nội bộ slice: Nối thông tất cả ray VDD của các hàng về 1 lưới VDD duy nhất và tất cả ray GND của các hàng về 1 lưới GND duy nhất (qua thanh nguồn dọc metal2/metal3/metal4 ở biên trái/phải).
+Tối ưu vị trí 15 port cho T38 (top_alu4):
+Gắn nhãn + port make cho đủ 15 chân: A, B, Cin, A_prev, A_next, S0, S1, S2, S0B, S1B, S2B, Result, Cout, VDD, GND.
+Bố trí 6 chân chọn dùng chung (S0, S1, S2, S0B, S1B, S2B) rõ ràng, thoáng để khi xếp chồng 4 slice_alu1b theo trục Y ở T38 có thể kéo bus thẳng đứng sạch sẽ; đặt Cin và Cout thuận lợi để nối ripple carry ngắn giữa các bit-slice.
+Chạy ./scripts/run_drc_lvs.sh slice_alu1b (qua ./scripts/run_eda.sh ./scripts/run_t37.sh), lưu toàn bộ log vào logs/T37_slice_alu1b.log, xác nhận:
+verification/drc/slice_alu1b_drc.rpt → TỔNG SỐ LỖI DRC: 0 (drc(full)).
+verification/lvs/slice_alu1b_lvs.rpt → Circuits match uniquely. (khớp đủ 16 subcell / 118 MOSFET, 0 property error, đủ 15 pin tương đương).
+Không còn sót bất kỳ file .ext nào trong workspace.
+Xuất ảnh trực quan reports/t37_slice_alu1b_layout.png thể hiện rõ các hàng subcell, mạng dây liên kết, lưới nguồn VDD/GND, kích thước W_slice × H_slice và vị trí 15 port.
+Viết reports/RR_T37.md (kèm bảng tọa độ & lớp của đủ 15 pin để tái dùng trực tiếp ở T38), cập nhật TASKS.md (T36 → [x], T37 → [R]), STATE.md, CHANGELOG.md và commit Git sạch.
+Đầu ra bắt buộc:
+layout/slice/slice_alu1b.mag, scripts/gen_slice_alu1b.tcl, scripts/run_t37.sh
+verification/drc/slice_alu1b_drc.rpt
+verification/lvs/slice_alu1b_lay.spice và verification/lvs/slice_alu1b_lvs.rpt
+reports/t37_slice_alu1b_layout.png
+logs/T37_slice_alu1b.log và reports/RR_T37.md
+Tiêu chí PASS:
+layout/slice/slice_alu1b.mag là layout phân cấp chứa đúng 16 subcell (1× cell_fa, 2× cell_xor2, 1× cell_nand2, 1× cell_nor2, 5× cell_inv, 6× cell_mux2 = 118 MOSFET), lưới VDD/GND thông suốt các hàng.
+verification/drc/slice_alu1b_drc.rpt báo 0 lỗi DRC ở chế độ drc(full).
+verification/lvs/slice_alu1b_lvs.rpt báo Circuits match uniquely. với 0 property error và đủ 15 pin tương đương (A, B, Cin, A_prev, A_next, S0, S1, S2, S0B, S1B, S2B, Result, Cout, VDD, GND).
+reports/t37_slice_alu1b_layout.png tồn tại (> 0 B), rõ ràng; không còn sót file .ext tạm.
+Đã gắn tag pass-T36, cập nhật TASKS.md (T36 → [x], T37 → [R]), STATE.md, CHANGELOG.md, reports/RR_T37.md và commit Git sạch.
+Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
+[SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) (met2, via2, met3, via3, met4).
+[Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html).
+```

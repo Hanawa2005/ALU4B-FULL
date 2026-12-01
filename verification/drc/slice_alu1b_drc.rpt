@@ -1,0 +1,10 @@
+==============================================================================
+BÁO CÁO DRC: slice_alu1b
+File layout: layout/slice/slice_alu1b.mag
+Thời gian kiểm tra: Tue Dec  1 11:33:16 AM CET 2026
+PDK: /foss/pdks/sky130A
+DRC Style: drc(full)
+==============================================================================
+TỔNG SỐ LỖI DRC: 0
+
+DRC RESULT: CLEAN (0 errors)

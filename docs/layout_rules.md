@@ -90,6 +90,14 @@ Bảng số liệu tổng hợp được đối chiếu trực tiếp giữa `sk
 | **METAL3** | `met3.1` | `allm3`, `metal3` | Chiều rộng tối thiểu kim loại metal3 | 4682 | $\ge 0.300\ \mu\text{m}$ | 300 nm (60 grid) |
 | | `met3.2` | `allm3` $\leftrightarrow$ `allm3` | Khoảng cách tối thiểu giữa 2 đường metal3 | 4683 | $\ge 0.300\ \mu\text{m}$ | 300 nm (60 grid) |
 | | `met3.6` | `allm3` | Diện tích tối thiểu của một mảng metal3 | 4684 | $\ge 0.2400\ \mu\text{m}^2$| 240000 nm² |
+| **VIA3** | `via3.1` | `via3`, `v3` | Kích thước Via3 trong Magic (`v3/m3`) | 4702 | $= 0.320\ \mu\text{m}$ | 320 nm (64 grid) |
+| | `via3.2` | `via3` $\leftrightarrow$ `via3` | Khoảng cách tối thiểu giữa 2 via3 | 4703 | $\ge 0.080\ \mu\text{m}$ | 80 nm (16 grid) |
+| | `via3.5` | `metal3` bao quanh `via3` | Metal3 bao quanh via3 (theo 1 hướng) | 4704 | $\ge 0.030\ \mu\text{m}$ | 30 nm (6 grid) |
+| | `met4.3` | `metal4` bao quanh `via3` | Metal4 bao quanh via3 | 4706 | $\ge 0.005\ \mu\text{m}$ | 5 nm (1 grid) |
+| **METAL4** | `met4.1` | `allm4`, `metal4` | Chiều rộng tối thiểu kim loại metal4 | 4717 | $\ge 0.300\ \mu\text{m}$ | 300 nm (60 grid) |
+| | `met4.2` | `allm4` $\leftrightarrow$ `allm4` | Khoảng cách tối thiểu giữa 2 đường metal4 | 4718 | $\ge 0.300\ \mu\text{m}$ | 300 nm (60 grid) |
+| | `met4.4a`| `allm4` | Diện tích tối thiểu của một mảng metal4 | 4719 | $\ge 0.2400\ \mu\text{m}^2$| 240000 nm² |
+| | `met4.5b`| `allm4 > 3um` $\leftrightarrow$ `allm4` | Khoảng cách với bản rộng `metal4 > 3.005 µm` | 4725 | $\ge 0.400\ \mu\text{m}$ | 400 nm (80 grid) |
 
 ---
 
@@ -149,8 +157,10 @@ Bằng chứng thực nghiệm: bài kiểm tra hình học với cấu trúc n�
    - Chiều ưu tiên: **Dọc (Vertical)**.
    - Dùng đi dây liên kết giữa các leaf cell bên trong `slice_alu1b` (tầng T37).
 4. **`met3` (Metal3)**:
-   - Chiều ưu tiên: **Ngang (Horizontal)**.
-   - Dùng đi dây các bus điều khiển và dữ liệu toàn cục qua 4 bit-slice trong `top_alu4`: $S[2:0]$, $S0B..S2B$, $A[3:0]$, $B[3:0]$, $Result[3:0]$, chuỗi ripple-carry $c_1, c_2, c_3$ và lưới nguồn (power grid strap).
+   - Chiều ưu tiên: **Ngang** bên trong `cell_fa`, hoặc **Dọc** trong các hành lang kết nối giữa các hàng của `slice_alu1b` (trực giao với `met2` hành lang).
+5. **`met4` (Metal4)**:
+   - Chiều ưu tiên: **Dọc (Vertical)**.
+   - Dùng ở `slice_alu1b` (T37) để nối cầu vượt qua các đường `met3` ngang của `cell_fa` (`Xfa/A`, `Xfa/Sum`), và làm bus trục dọc cho các chân chọn chung $S[2:0], S0B..S2B$ ở `top_alu4` (T38).
 
 ---
 

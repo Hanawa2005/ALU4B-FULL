@@ -1,22 +1,22 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T36 (`[R]` READY_FOR_REVIEW — layout phân cấp cell_fa trong Magic, DRC 0 + Netgen LVS match)
-- Bước vừa xong: Bước 6 (Viết `reports/RR_T36.md`, cập nhật `TASKS.md`, `STATE.md`, `CHANGELOG.md` và commit Git sạch)
-- Bước kế tiếp: Chờ Gemini review T36, chuẩn bị T37 (layout `slice_alu1b` + DRC + LVS)
+- Task hiện tại: T37 (`[R]` READY_FOR_REVIEW — layout phân cấp `slice_alu1b` 16 subcell / 118 MOSFET trong Magic, DRC 0 lỗi + Netgen LVS `Circuits match uniquely.`)
+- Bước vừa xong: Bước 6 (Xuất ảnh `reports/t37_slice_alu1b_layout.png`, viết `reports/RR_T37.md`, cập nhật `TASKS.md`, `STATE.md`, `CHANGELOG.md` và commit Git sạch)
+- Bước kế tiếp: Dừng chờ Gemini nghiệm thu T37, chuẩn bị T38 (`top_alu4`)
 - File đang dở: không
 - Lệnh đang chạy/đã chạy dở: không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Gắn tag `pass-T35 8f812dbb86994d408364caeae77f2cf46db13f8e`, cập nhật `INBOX.md`, `TASKS.md` (`T35 → [x]`, `T36 → [~]`), `STATE.md`
-- [x] Bước 2: Đọc `verification/lvs/cell_fa_sch.spice` xác nhận sơ đồ kết nối 5 subcell (Xxor1: p=A⊕B, Xxor2: Sum=p⊕Cin, Xnand1: n1=NAND(A,B), Xnand2: n2=NAND(p,Cin), Xnand3: Cout=NAND(n1,n2)); phân tích floorplan abutment (1 hàng 33.000 × 3.600 µm: Xxor1 | Xnand1 | Xxor2 | Xnand2 | Xnand3), xác định tọa độ port của các subcell và hoạch định các track metal3/metal2/via2
-- [x] Bước 3: Xây dựng script Tcl `scripts/gen_cell_fa.tcl` sinh layout phân cấp `layout/cell/cell_fa.mag` (đặt 5 subcell, đi dây liên kết 6 net A, B, Cin, p, n1, n2 trên metal3 + via2 + metal2, gán nhãn 7 port A, B, Cin, Sum, Cout, VDD, GND) và tạo `scripts/run_t36.sh`
-- [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_fa` kiểm tra DRC 0 lỗi (drc(full)), Netgen LVS `Circuits match uniquely.` (khớp 2× cell_xor2 + 3× cell_nand2 = 44 MOSFET, 0 property error, đủ 7 pin tương đương) → `logs/T36_cell_fa.log`
-- [x] Bước 5: Viết `scripts/plot_layout_cell_fa.py` xuất ảnh trực quan layout `reports/t36_cell_fa_layout.png` thể hiện rõ 5 subcell, mạng dây metal3/via2 phân màu rõ từng net và tọa độ 7 port (không chồng nhãn)
-- [x] Bước 6: Viết `reports/RR_T36.md` (kèm bảng tọa độ & lớp của 7 pin để tái dùng ở T37), cập nhật `TASKS.md` (`T36 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch
+- [x] Bước 1: Cập nhật `INBOX.md`, xác nhận tag `pass-T36` tại `2183c77`, cập nhật `TASKS.md` (`T36 → [x]`, `T37 → [~]`), `STATE.md`
+- [x] Bước 2: Đọc `verification/lvs/slice_alu1b_sch.spice`, kiểm tra quy tắc `via3`/`met4` từ `sky130A.tech`, thiết kế floorplan 3 hàng + hành lang routing + lưới VDD/GND + vị trí 15 port
+- [x] Bước 3: Xây dựng `scripts/gen_slice_alu1b.tcl` và `scripts/run_t37.sh`, sinh `layout/slice/slice_alu1b.mag`
+- [x] Bước 4: Chạy `./scripts/run_eda.sh ./scripts/run_t37.sh` xác minh DRC 0 lỗi & LVS `Circuits match uniquely.` → `logs/T37_slice_alu1b.log`, dọn sạch `.ext`
+- [x] Bước 5: Xuất ảnh `reports/t37_slice_alu1b_layout.png` rõ ràng (3 hàng, mạng dây, VDD/GND, kích thước, 15 port)
+- [x] Bước 6: Viết `reports/RR_T37.md`, cập nhật `TASKS.md` (`T37 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch
 
 ## Cập nhật lần cuối
-Mon Nov 30 08:05:00 +07 2026
+Tue Dec  1 17:34:34 +07 2026
 Sun Nov 29 18:34:00 +07 2026
 
 ## Vấn đề đang chờ quyết định

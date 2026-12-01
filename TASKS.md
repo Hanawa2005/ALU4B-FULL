@@ -239,7 +239,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 5: Viết `scripts/plot_layout_cell_mux2.py` xuất ảnh trực quan layout `reports/t35_cell_mux2_layout.png` thể hiện rõ các lớp, 4 MOSFET TG, đường nối chéo S/SB, 7 pin và kích thước W_cell × 3.600 µm
     - [x] Bước 6: Viết `reports/RR_T35.md` (ghi rõ tọa độ & lớp 5 pin tín hiệu D0, D1, S, SB, Y để tái dùng ở T37), cập nhật `TASKS.md` (`T35 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch
   - PASS: đã được Gemini phán quyết PASS (`pass-T35`)
-- [R] T36 layout cell_fa    + DRC + LVS         dep: T16, T34 *(nguồn: INBOX.md `[Mon Nov 30 07:50:34 +07 2026]`)*
+- [x] T36 layout cell_fa    + DRC + LVS         dep: T16, T34 *(PASS bởi Gemini `[Tue Dec  1 17:25:17 +07 2026]`, tag `pass-T36` trên commit `2183c77`, xem `reports/RR_T36.md`)*
   - Đầu ra: `layout/cell/cell_fa.mag`, `scripts/gen_cell_fa.tcl`, `scripts/run_t36.sh`, `verification/drc/cell_fa_drc.rpt`, `verification/lvs/cell_fa_lay.spice`, `verification/lvs/cell_fa_lvs.rpt`, `reports/t36_cell_fa_layout.png`, `logs/T36_cell_fa.log`, `reports/RR_T36.md`
   - Checklist thực thi (tách từ Task Card T36):
     - [x] Bước 1: Gắn tag `pass-T35 8f812dbb86994d408364caeae77f2cf46db13f8e`, cập nhật `INBOX.md`, `TASKS.md` (`T35 → [x]`, `T36 → [~]`), `STATE.md`
@@ -248,7 +248,16 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Chạy `./scripts/run_drc_lvs.sh cell_fa` kiểm tra DRC 0 lỗi (drc(full)), Netgen LVS `Circuits match uniquely.` (khớp 2× cell_xor2 + 3× cell_nand2 = 44 MOSFET, 0 property error, đủ 7 pin tương đương) → `logs/T36_cell_fa.log`
     - [x] Bước 5: Viết `scripts/plot_layout_cell_fa.py` xuất ảnh trực quan layout `reports/t36_cell_fa_layout.png` thể hiện rõ 5 subcell, mạng dây metal3/via2 phân màu rõ từng net và tọa độ 7 port (không chồng nhãn)
     - [x] Bước 6: Viết `reports/RR_T36.md` (kèm bảng tọa độ & lớp của 7 pin để tái dùng ở T37), cập nhật `TASKS.md` (`T36 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch
-- [ ] T37 layout slice_alu1b + DRC + LVS        dep: T17, T31–T36
+  - PASS: đã được Gemini phán quyết PASS (`pass-T36`)
+- [R] T37 layout slice_alu1b + DRC + LVS        dep: T17, T31–T36 *(nguồn: INBOX.md `[Tue Dec  1 17:25:17 +07 2026]`)*
+  - Đầu ra: `layout/slice/slice_alu1b.mag`, `scripts/build_slice_alu1b.py`, `scripts/gen_slice_alu1b.tcl`, `scripts/run_t37.sh`, `scripts/plot_layout_slice_alu1b.py`, `verification/drc/slice_alu1b_drc.rpt`, `verification/lvs/slice_alu1b_lay.spice`, `verification/lvs/slice_alu1b_lvs.rpt`, `reports/t37_slice_alu1b_layout.png`, `logs/T37_slice_alu1b.log`, `reports/RR_T37.md`
+  - Checklist thực thi (tách từ Task Card T37):
+    - [x] Bước 1: Cập nhật `INBOX.md` (`VERDICT | T36 | PASS` + Task Card T37), xác nhận `pass-T36` trên `2183c77`, cập nhật `TASKS.md` (`T36 → [x]`, `T37 → [~]`), `STATE.md`
+    - [x] Bước 2: Đọc `verification/lvs/slice_alu1b_sch.spice` chốt 16 subcell (118 MOSFET) & mạng kết nối (đặc biệt D0/D1, S/SB của 6 `cell_mux2`); kiểm tra quy tắc DRC `via3`/`met4` từ `sky130A.tech` và bổ sung `docs/layout_rules.md`; thiết kế floorplan 3 hàng + 3 hành lang + lưới VDD/GND + 15 port tối ưu cho T38
+    - [x] Bước 3: Xây dựng `scripts/build_slice_alu1b.py`, `scripts/gen_slice_alu1b.tcl` và `scripts/run_t37.sh` sinh `layout/slice/slice_alu1b.mag` (`49.000 × 20.000 µm`, 16 subcell, lưới VDD/GND thông suốt, 15 port)
+    - [x] Bước 4: Chạy `./scripts/run_eda.sh ./scripts/run_t37.sh` (`./scripts/run_drc_lvs.sh slice_alu1b`) → `logs/T37_slice_alu1b.log` xác nhận DRC 0 lỗi (`drc(full)`), Netgen LVS `Circuits match uniquely.` (16 subcell / 118 MOSFET, 0 property error, 15 pin tương đương), không sót file `.ext`
+    - [x] Bước 5: Xuất ảnh trực quan `reports/t37_slice_alu1b_layout.png` (`396470` B) thể hiện rõ 3 hàng subcell, mạng dây `metal1..metal4`, lưới nguồn VDD/GND, kích thước `49.000 × 20.000 µm` và vị trí 15 port
+    - [x] Bước 6: Viết `reports/RR_T37.md` (kèm bảng tọa độ & lớp 15 pin cho T38), cập nhật `TASKS.md` (`T37 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch
   - Mỗi layout PASS khi: DRC 0 lỗi; LVS match; báo cáo nằm trong verification/drc|lvs; netlist layout & schematic lưu cạnh nhau
 
 ## P4 – Xác minh top
