@@ -319,7 +319,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Kiểm chứng logic 100%, tính đơn điệu `tpd(ff) < tpd(tt) < tpd(ss)`, `p_stat_avg(ss) < p_stat_avg(tt) < p_stat_avg(ff)`, và `tpd_post > tpd_pre` trên cả 3 góc
     - [x] Bước 5: Viết `reports/RR_T52.md` (ma trận 6 trường hợp Pre/Post × ff/tt/ss), cập nhật `TASKS.md` (`T52 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
   - PASS: đã được Gemini phán quyết PASS (`pass-T52`)
-- [R] T53 Bảng so sánh pre vs post, tt vs ss vs ff; nhận xét có dẫn bằng chứng  dep: T51, T52 *(nguồn: INBOX.md `[Tue Dec  1 19:37:28 +07 2026]`)*
+- [x] T53 Bảng so sánh pre vs post, tt vs ss vs ff; nhận xét có dẫn bằng chứng  dep: T51, T52 *(PASS bởi Gemini `[Tue Dec  1 19:53:06 +07 2026]`, tag `pass-T53` trên `a4c57a8`, xem `reports/RR_T53.md`)*
   - Đầu ra: `scripts/analyze_t53_comparison.py`, `reports/t53_comparison_metrics.csv`, `reports/t53_delay_pdp_corners.png`, `reports/t53_carry_stage_breakdown.png`, `reports/RR_T53.md`
   - Checklist thực thi (tách từ Task Card T53):
     - [x] Bước 1: Ghi `VERDICT | T52 | PASS` + Task Card T53 vào `INBOX.md`, gắn tag `pass-T52` trên `703ce34`, cập nhật `TASKS.md` (`T52 → [x]`, `T53 → [~]`), `STATE.md`
@@ -327,6 +327,20 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Chạy xuất `reports/t53_comparison_metrics.csv`, `reports/t53_delay_pdp_corners.png` (2×2), `reports/t53_carry_stage_breakdown.png`, kiểm tra trực quan 2 ảnh không chồng chữ
     - [x] Bước 4: Viết `reports/RR_T53.md` (bảng đối chiếu Pre vs Post, phân rã % chặng carry, phân tích `[ĐO ĐƯỢC]`/`[SUY LUẬN]` + 3 đề xuất tối ưu)
     - [x] Bước 5: Cập nhật `TASKS.md` (`T53 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch (hoàn tất P5, giữ P6 ở `[ ]`)
+  - PASS: đã được Gemini phán quyết PASS (`pass-T53`) — **Hoàn tất Pha P5**
+
+## RTL – Kiểm chứng ngược (sau T53, trước P6)
+- [R] T70 Xây dựng mô hình RTL tham chiếu (`alu4_rtl.v`) & kiểm chứng vét cạn 2048 vector (`iverilog` + `vvp` + đối chiếu Python `verify_t23_regression.py`)  dep: T53 *(nguồn: INBOX.md `[Tue Dec  1 19:53:06 +07 2026]`)*
+  - Đầu ra: `rtl/src/alu4_rtl.v`, `rtl/tb/tb_alu4_exhaustive.v`, `scripts/rtl_verify_exhaustive.py`, `rtl/results/t70_rtl_exhaustive.csv`, `rtl/results/t70_summary.md`, `logs/T70_rtl_exhaustive.log`, `reports/RR_T70.md`
+  - Checklist thực thi (tách từ Task Card T70):
+    - [x] Bước 1: Ghi `VERDICT | T53 | PASS` + bổ sung RTL + Task Card T70 vào `INBOX.md`; gắn tag `pass-T53` trên `a4c57a8`; cập nhật `AGENTS.md` §6, `TASKS.md`, `STATE.md`; tạo `rtl/{src,tb,results,synth}`
+    - [x] Bước 2: Ghi `sha256sum` trước chạy của `layout/`, `schematic/`, `sim/`, `verification/`; kiểm tra phiên bản thực của `iverilog`, `vvp`, `verilator`, `yosys` trong container → `logs/T70_rtl_exhaustive.log`
+    - [x] Bước 3: Đọc header `.subckt top_alu4` từ `verification/lvs/top_alu4_sch.spice`; viết `rtl/src/alu4_rtl.v` và `rtl/tb/tb_alu4_exhaustive.v` (2048 tổ hợp + trường hợp biên)
+    - [x] Bước 4: Biên dịch & chạy `iverilog -Wall` + `vvp` xuất `rtl/results/t70_rtl_exhaustive.csv`; viết & chạy `scripts/rtl_verify_exhaustive.py` đối chiếu 2048/2048 vector qua `verify_t23_regression.py`, xuất `rtl/results/t70_summary.md` → `logs/T70_rtl_exhaustive.log`
+    - [x] Bước 5: Xác nhận `sha256sum` 4 thư mục `layout/schematic/sim/verification` bất biến 100%; viết `reports/RR_T70.md`, cập nhật `TASKS.md` (`T70 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [ ] T71 Kiểm chứng RTL nâng cao (`verilator` lint / tổng hợp thử Yosys hoặc đối chiếu cấu trúc)  dep: T70
+- [ ] T72 Mở rộng RTL (tuỳ chọn)  dep: T71
+- [ ] T73 Tổng hợp kết quả RTL phục vụ báo cáo P6  dep: T71
 
 ## P6 – Báo cáo
 - [ ] T60 Gói dữ liệu báo cáo: bảng số liệu, ảnh waveform, ảnh layout, ảnh DRC/LVS, liệt kê file nguồn  dep: T41 (+T53 nếu làm ADV)

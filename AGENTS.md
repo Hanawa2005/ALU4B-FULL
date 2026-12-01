@@ -49,7 +49,8 @@ alu4/
 │   └── corners/     [ADV] tt ss ff
 ├── layout/          cell/ slice/ top/   (*.mag)
 ├── verification/    drc/ lvs/ pex/
-├── scripts/         script chạy lại được (sim, drc, lvs, pex)
+├── rtl/             src/ tb/ results/ synth/  (mô hình tham chiếu RTL, kiểm chứng ngược)
+├── scripts/         script chạy lại được (sim, drc, lvs, pex, rtl)
 ├── logs/            log thô, mỗi file kèm tên task + giờ
 ├── reports/         RR_<ID>.md, bảng số liệu, ảnh waveform, báo cáo cuối
 ├── _quarantine/     file nghi ngờ, chờ quyết định

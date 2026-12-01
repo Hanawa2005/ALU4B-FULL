@@ -1,0 +1,90 @@
+=== [1/4] BASELINE SHA256SUM (layout/, schematic/, sim/, verification/) ===
+TOTAL_PROTECTED_FILES: 122
+=== [2/4] RTL EDA TOOL VERSIONS IN CONTAINER ===
+--- iverilog -V ---
+Icarus Verilog version 14.0 (devel) (s20251012-145-g9b0d46b4-dirty)
+
+Copyright (c) 2000-2026 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+Unable to get version from "/foss/tools/iverilog/lib/ivl/ivlpp -V"
+Unable to get version from "/foss/tools/iverilog/lib/ivl/ivl -V -C"/tmp/ivrlh2d6fc2d5" -C"/foss/tools/iverilog/lib/ivl/vvp.conf""
+--- vvp -V ---
+Icarus Verilog runtime version 14.0 (devel) (s20251012-145-g9b0d46b4-dirty)
+
+Copyright (c) 2001-2026 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along
+  with this program; if not, write to the Free Software Foundation, Inc.,
+  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+
+--- verilator --version ---
+Verilator 5.046 2026-02-28 rev v5.046
+--- yosys -V ---
+Yosys 0.64 (git sha1 6d2c445ae, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3)
+=== [3/4] COMPILE & RUN ICARUS VERILOG ===
+IVERILOG_EXIT: 0
+=== EXHAUSTIVE SWEEP HOAN TAT: 2048 vectors ghi ra rtl/results/t70_rtl_exhaustive.csv ===
+=== KIEM TRA RIENG CAC TRUONG HOP BIEN ===
+CORNER | ADD 0+0            | S=000 A=0000( 0) B=0000( 0) -> Cout=0 Result=0000( 0)
+CORNER | ADD 15+1           | S=000 A=1111(15) B=0001( 1) -> Cout=1 Result=0000( 0)
+CORNER | ADD 15+15          | S=000 A=1111(15) B=1111(15) -> Cout=1 Result=1110(14)
+CORNER | SUB 0-0            | S=001 A=0000( 0) B=0000( 0) -> Cout=1 Result=0000( 0)
+CORNER | SUB 0-1            | S=001 A=0000( 0) B=0001( 1) -> Cout=0 Result=1111(15)
+CORNER | SUB 5-5            | S=001 A=0101( 5) B=0101( 5) -> Cout=1 Result=0000( 0)
+CORNER | SUB 15-0           | S=001 A=1111(15) B=0000( 0) -> Cout=1 Result=1111(15)
+CORNER | NOT 10 (B=0)       | S=101 A=1010(10) B=0000( 0) -> Cout=0 Result=0101( 5)
+CORNER | NOT 10 (B=15)      | S=101 A=1010(10) B=1111(15) -> Cout=0 Result=0101( 5)
+CORNER | SHL 8              | S=110 A=1000( 8) B=1111(15) -> Cout=0 Result=0000( 0)
+CORNER | SHL 15             | S=110 A=1111(15) B=1111(15) -> Cout=0 Result=1110(14)
+CORNER | SHR 1              | S=111 A=0001( 1) B=1111(15) -> Cout=0 Result=0000( 0)
+CORNER | SHR 15             | S=111 A=1111(15) B=1111(15) -> Cout=0 Result=0111( 7)
+rtl/tb/tb_alu4_exhaustive.v:110: $finish called at 2061000 (1ps)
+VVP_EXIT: 0
+=== [4/4] PYTHON EXHAUSTIVE GOLDEN VERIFICATION ===
+==============================================================================
+T70 EXHAUSTIVE RTL VERIFICATION VS GOLDEN PYTHON MODEL (verify_t23_regression)
+CSV source: rtl/results/t70_rtl_exhaustive.csv
+Total rows: 2048 | Unique (S,A,B): 2048 | Matched: 2048/2048
+==============================================================================
+  S |   Op | Pass/Total | Cout=1 cnt
+----------------------------------------
+000 |  ADD |  256/256   |        120
+001 |  SUB |  256/256   |        136
+010 |  AND |  256/256   |          0
+011 |   OR |  256/256   |          0
+100 |  XOR |  256/256   |          0
+101 |  NOT |  256/256   |          0
+110 |  SHL |  256/256   |          0
+111 |  SHR |  256/256   |          0
+
+BOUNDARY CASES CHECK:
+  [PASS] ADD 0+0          | S=000 A=0000( 0) B=0000( 0) -> RTL: C=0 R=0000( 0) | Golden: C=0 R=0000( 0)
+  [PASS] ADD 15+1         | S=000 A=1111(15) B=0001( 1) -> RTL: C=1 R=0000( 0) | Golden: C=1 R=0000( 0)
+  [PASS] ADD 15+15        | S=000 A=1111(15) B=1111(15) -> RTL: C=1 R=1110(14) | Golden: C=1 R=1110(14)
+  [PASS] SUB 0-0          | S=001 A=0000( 0) B=0000( 0) -> RTL: C=1 R=0000( 0) | Golden: C=1 R=0000( 0)
+  [PASS] SUB 0-1          | S=001 A=0000( 0) B=0001( 1) -> RTL: C=0 R=1111(15) | Golden: C=0 R=1111(15)
+  [PASS] SUB 5-5          | S=001 A=0101( 5) B=0101( 5) -> RTL: C=1 R=0000( 0) | Golden: C=1 R=0000( 0)
+  [PASS] SUB 15-0         | S=001 A=1111(15) B=0000( 0) -> RTL: C=1 R=1111(15) | Golden: C=1 R=1111(15)
+  [PASS] NOT 10 (B=0)     | S=101 A=1010(10) B=0000( 0) -> RTL: C=0 R=0101( 5) | Golden: C=0 R=0101( 5)
+  [PASS] NOT 10 (B=15)    | S=101 A=1010(10) B=1111(15) -> RTL: C=0 R=0101( 5) | Golden: C=0 R=0101( 5)
+  [PASS] SHL 8            | S=110 A=1000( 8) B=1111(15) -> RTL: C=0 R=0000( 0) | Golden: C=0 R=0000( 0)
+  [PASS] SHL 15           | S=110 A=1111(15) B=1111(15) -> RTL: C=0 R=1110(14) | Golden: C=0 R=1110(14)
+  [PASS] SHR 1            | S=111 A=0001( 1) B=1111(15) -> RTL: C=0 R=0000( 0) | Golden: C=0 R=0000( 0)
+  [PASS] SHR 15           | S=111 A=1111(15) B=1111(15) -> RTL: C=0 R=0111( 7) | Golden: C=0 R=0111( 7)
+
+Wrote rtl/results/t70_summary.md
+VERDICT: 2048/2048 VECTORS (10240/10240 BITS) MATCH 100% (EXIT_CODE: 0)
+VERIFY_PY_EXIT: 0
+=== POST-RUN SHA256SUM INVARIANCE CHECK ===
+SHA256_DIFF_EXIT: 0

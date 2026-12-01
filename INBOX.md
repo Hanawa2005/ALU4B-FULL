@@ -2364,3 +2364,57 @@ Nguồn tài liệu tham chiếu:
 
 Nội bộ dự án: logs/T24_ngspice.log, logs/T25_ngspice_crit.log, logs/T50_pex.log, logs/T51_pex_critical_path.log, logs/T52_{pre,pex}_{ss,ff}.log, reports/RR_T50.md, reports/RR_T51.md, reports/RR_T52.md.
 ```
+
+## [Tue Dec  1 19:53:06 +07 2026] VERDICT | T53 | PASS + Bổ sung RTL (T70..T73) + TASK CARD — T70
+```text
+VERDICT | T53 | PASS
+(Ghi nhận hoàn tất T53 và bổ sung giai đoạn RTL T70..T73 vào sau T53, trước T60 theo chỉ thị T70.)
+
+TASK CARD — T70
+Task ID: T70
+Bước: RTL (Kiểm chứng ngược — mô hình tham chiếu hành vi cho mạch transistor đã thiết kế, thực hiện sau T53, trước T60).
+Mục tiêu:
+Xác minh phiên bản thực tế của iverilog, vvp, verilator, yosys trong container scripts/run_eda.sh.
+Xây dựng mô hình RTL Verilog chuẩn cho ALU 4-bit (rtl/src/alu4_rtl.v) khớp tên cổng logic với netlist top_alu4, thực hiện kiểm chứng vét cạn 2048/2048 vector (8 opcodes × 16 A × 16 B) trên Icarus Verilog (iverilog + vvp) và đối chiếu 100% với mô hình tham chiếu Python dùng lại logic độc lập của scripts/verify_t23_regression.py, đồng thời kiểm tra riêng các trường hợp biên.
+Đầu vào:
+DECISIONS.md (đặc tả 8 phép toán và Cout).
+verification/lvs/top_alu4_sch.spice và sim/pre_layout/top_alu4.spice (để đọc chính xác tên cổng của top_alu4, không đoán).
+scripts/verify_t23_regression.py (tái sử dụng hàm tính chuẩn vàng độc lập từ T23).
+AGENTS.md §6, TASKS.md, STATE.md, INBOX.md.
+Tag Git cần gắn trước khi chạy T70: pass-T53 lên commit hoàn thành T53 (kiểm tra bằng git log -n 3 --oneline).
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T53 | PASS + ghi nhận bổ sung giai đoạn RTL (T70..T73) vào sau T53, trước T60 + TASK CARD — T70. Gắn tag Git pass-T53 lên commit T53. Cập nhật AGENTS.md §6 bổ sung thư mục rtl/ (rtl/src, rtl/tb, rtl/results, rtl/synth), cập nhật TASKS.md (đánh dấu T53 → [x], chèn T70 [~], T71 [ ], T72 [ ] (tuỳ chọn), T73 [ ] trước T60 [ ]), và cập nhật STATE.md.
+Tạo cấu trúc thư mục rtl/src, rtl/tb, rtl/results, rtl/synth.
+Ghi nhận sha256sum trước khi chạy của toàn bộ file trong layout/, schematic/, sim/, verification/ (lưu danh sách checksum hoặc ghi nhận so sánh vào log).
+Kiểm tra phiên bản công cụ thực tế trong Docker (./scripts/run_eda.sh chạy iverilog -V, verilator --version, yosys -V) và ghi đầy đủ vào logs/T70_rtl_exhaustive.log.
+Đọc header .subckt top_alu4 từ verification/lvs/top_alu4_sch.spice để xác nhận chính xác tên chân (A0..A3, B0..B3, S0..S2, Result0..Result3, Cout, trừ VDD/GND là nguồn cấp transistor). Viết rtl/src/alu4_rtl.v (tên cổng bám sát tên chân của top_alu4; chú thích rõ đây là mô hình tham chiếu hành vi ngược cho mạch full-custom đã thiết kế):
+Thực hiện phép cộng/trừ bằng mở rộng 5-bit unsigned rõ ràng:
+3'b000 (ADD): {Cout, Result} = {1'b0, A} + {1'b0, B};
+3'b001 (SUB): {Cout, Result} = {1'b0, A} + {1'b0, ~B} + 5'd1; (Cout = 1 khi không mượn)
+3'b010 (AND): Result = A & B; Cout = 1'b0;
+3'b011 (OR): Result = A | B; Cout = 1'b0;
+3'b100 (XOR): Result = A ^ B; Cout = 1'b0;
+3'b101 (NOT): Result = ~A; Cout = 1'b0; (độc lập với B)
+3'b110 (SHL): Result = {A[2:0], 1'b0}; Cout = 1'b0;
+3'b111 (SHR): Result = {1'b0, A[3:1]}; Cout = 1'b0;
+Viết testbench rtl/tb/tb_alu4_exhaustive.v quét đủ 2048 tổ hợp (S = 0..7, A = 0..15, B = 0..15), ghi toàn bộ bảng kết quả ra rtl/results/t70_rtl_exhaustive.csv (các cột: S,op,A,B,Result,Cout), đồng thời in kiểm tra riêng các trường hợp biên (ADD 0+0, ADD 15+1, ADD 15+15, SUB 0-0, SUB 0-1, SUB 5-5, SUB 15-0, NOT với B=0 vs B=15, SHL 8/15, SHR 1/15).
+Biên dịch & chạy mô phỏng trong Docker: iverilog -Wall -o rtl/results/tb_alu4_exhaustive.vvp rtl/src/alu4_rtl.v rtl/tb/tb_alu4_exhaustive.v và vvp rtl/results/tb_alu4_exhaustive.vvp (ghi log vào logs/T70_rtl_exhaustive.log).
+Viết script Python scripts/rtl_verify_exhaustive.py nhập hàm tính vàng độc lập từ scripts/verify_t23_regression.py, đối chiếu từng dòng trong rtl/results/t70_rtl_exhaustive.csv (2048/2048 vector), xuất tóm tắt kiểm tra theo 8 phép toán và bảng các trường hợp biên ra rtl/results/t70_summary.md + ghi vào logs/T70_rtl_exhaustive.log.
+Kiểm tra sha256sum sau khi chạy của toàn bộ layout/, schematic/, sim/, verification/ khớp 100% trước khi chạy (git status không có thay đổi nào ở 4 thư mục này).
+Viết reports/RR_T70.md, cập nhật TASKS.md (T70 → [R]), STATE.md, CHANGELOG.md, commit sạch và dừng chờ review.
+Điều kiện dừng: Nếu gặp lỗi biên dịch/mô phỏng/đối chiếu và sửa quá 2 lần vẫn thất bại, DỪNG NGAY và báo cáo nguyên nhân + log lỗi để trao đổi trước khi tiếp tục.
+Đầu ra bắt buộc:
+rtl/src/alu4_rtl.v
+rtl/tb/tb_alu4_exhaustive.v
+scripts/rtl_verify_exhaustive.py
+rtl/results/t70_rtl_exhaustive.csv
+rtl/results/t70_summary.md
+logs/T70_rtl_exhaustive.log
+reports/RR_T70.md
+Cập nhật AGENTS.md §6, INBOX.md, TASKS.md, STATE.md, CHANGELOG.md + tag pass-T53.
+Tiêu chí PASS:
+logs/T70_rtl_exhaustive.log ghi rõ phiên bản thật của iverilog/vvp/verilator/yosys trong container; biên dịch iverilog -Wall không lỗi, exit code 0.
+scripts/rtl_verify_exhaustive.py xác nhận 2048/2048 vector khớp 100% với mô hình tham chiếu Python từ scripts/verify_t23_regression.py (exit code 0), kèm bảng xác nhận riêng các trường hợp biên (ADD/SUB/NOT/SHL/SHR).
+sha256sum của toàn bộ file hiện có trong layout/, schematic/, sim/, verification/ bất biến 100% trước/sau; mọi file mới chỉ nằm trong rtl/, scripts/rtl_*, logs/, reports/ (+ cập nhật tài liệu quản trị).
+Đã gắn tag pass-T53, cập nhật AGENTS.md §6, INBOX.md, TASKS.md (T53 → [x], T70 → [R]), STATE.md, CHANGELOG.md, reports/RR_T70.md, commit sạch (không tự phán quyết PASS).
+```
