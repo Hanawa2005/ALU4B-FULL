@@ -2,281 +2,137 @@
 """
 scripts/plot_layout_cell_xor2.py
 
-Script vẽ layout trực quan cho cell_xor2 từ layout/cell/cell_xor2.mag
-và các subcell layout/cell/cell_nand2.mag.
-Xuất ảnh: reports/t34_cell_xor2_layout.png
+Vẽ layout phân cấp chuẩn hóa cho cell_xor2 -> reports/t903/cell_xor2_layout.png.
+Chuyển sang nền sáng đồng bộ; đặt nhãn Track và Port ngoài biên/vùng thoáng không bị thanh/via che.
 """
 
 import os
-import matplotlib
-matplotlib.use('Agg')
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from matplotlib.lines import Line2D
+from scripts.plot_common import (
+    collect_cell_metadata, format_title, apply_light_theme,
+    render_layers, draw_callout, draw_dim_bars, build_standard_legend, PIN_COLORS,
+)
 
-XOR_MAG = "layout/cell/cell_xor2.mag"
-NAND_MAG = "layout/cell/cell_nand2.mag"
-OUT_PNG = "reports/t34_cell_xor2_layout.png"
+MAG_FILE = "layout/cell/cell_xor2.mag"
+LAY_SPICE = "verification/lvs/cell_xor2_lay.spice"
+DRC_RPT = "verification/drc/cell_xor2_drc.rpt"
+LVS_RPT = "verification/lvs/cell_xor2_lvs.rpt"
+OUT_PNG = "reports/t903/cell_xor2_layout.png"
 
-SCALE = 0.005  # 1 Magic unit = 0.005 um
-
-def parse_mag(filepath):
-    layers = {}
-    current_layer = None
-    labels = []
-    subcells = []
-    
-    with open(filepath, 'r') as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            if line.startswith("<<") and line.endswith(">>"):
-                current_layer = line[2:-2].strip()
-                if current_layer not in layers:
-                    layers[current_layer] = []
-            elif line.startswith("rect") and current_layer and current_layer not in ["checkpaint", "end"]:
-                parts = line.split()
-                if len(parts) >= 5:
-                    x1 = int(parts[1]) * SCALE
-                    y1 = int(parts[2]) * SCALE
-                    x2 = int(parts[3]) * SCALE
-                    y2 = int(parts[4]) * SCALE
-                    layers[current_layer].append((x1, y1, x2 - x1, y2 - y1))
-            elif line.startswith("use "):
-                parts = line.split()
-                cell_name = parts[1]
-                inst_name = parts[2]
-                subcells.append({"cell": cell_name, "inst": inst_name, "x": 0.0, "y": 0.0})
-            elif line.startswith("transform ") and subcells:
-                parts = line.split()
-                # transform r00 r01 tx r10 r11 ty
-                tx = int(parts[3]) * SCALE
-                ty = int(parts[6]) * SCALE
-                subcells[-1]["x"] = tx
-                subcells[-1]["y"] = ty
-            elif line.startswith("rlabel"):
-                parts = line.split()
-                if len(parts) >= 7:
-                    layer_name = parts[1]
-                    x1 = int(parts[2]) * SCALE
-                    y1 = int(parts[3]) * SCALE
-                    x2 = int(parts[4]) * SCALE
-                    y2 = int(parts[5]) * SCALE
-                    text = parts[7] if len(parts) > 7 else parts[6]
-                    labels.append((x1, y1, x2, y2, text, layer_name))
-    return layers, labels, subcells
 
 def plot_layout():
     os.makedirs(os.path.dirname(OUT_PNG), exist_ok=True)
-    
-    xor_layers, xor_labels, subcells = parse_mag(XOR_MAG)
-    nand_layers, nand_labels, _ = parse_mag(NAND_MAG)
-    
-    fig, ax = plt.subplots(figsize=(20, 9), dpi=300)
-    ax.set_facecolor('#1e1e1e')
-    
-    # 1. Vẽ các lớp nền của 4 subcell cell_nand2
-    for inst in subcells:
-        dx = inst["x"]
-        dy = inst["y"]
-        
-        # N-well
-        for (x, y, w, h) in nand_layers.get("nwell", []):
-            rect = patches.Rectangle((x + dx, y + dy), w, h,
-                                     facecolor='#3a4d39', edgecolor='#557a55',
-                                     alpha=0.4, linewidth=0.5, zorder=1)
-            ax.add_patch(rect)
-            
-        # P-tap & N-tap
-        for (x, y, w, h) in nand_layers.get("ptap", []):
-            rect = patches.Rectangle((x + dx, y + dy), w, h,
-                                     facecolor='#6b4423', edgecolor='none',
-                                     alpha=0.5, zorder=2)
-            ax.add_patch(rect)
-        for (x, y, w, h) in nand_layers.get("ntap", []):
-            rect = patches.Rectangle((x + dx, y + dy), w, h,
-                                     facecolor='#8c6239', edgecolor='none',
-                                     alpha=0.5, zorder=2)
-            ax.add_patch(rect)
-            
-        # P-diff & N-diff
-        for (x, y, w, h) in nand_layers.get("pdiff", []):
-            rect = patches.Rectangle((x + dx, y + dy), w, h,
-                                     facecolor='#b33939', edgecolor='#d9534f',
-                                     alpha=0.5, linewidth=0.5, zorder=3)
-            ax.add_patch(rect)
-        for (x, y, w, h) in nand_layers.get("ndiff", []):
-            rect = patches.Rectangle((x + dx, y + dy), w, h,
-                                     facecolor='#2b6cb0', edgecolor='#4299e1',
-                                     alpha=0.5, linewidth=0.5, zorder=3)
-            ax.add_patch(rect)
-            
-        # Poly
-        for (x, y, w, h) in nand_layers.get("poly", []):
-            rect = patches.Rectangle((x + dx, y + dy), w, h,
-                                     facecolor='#d69e2e', edgecolor='#ecc94b',
-                                     alpha=0.6, linewidth=0.5, zorder=4)
-            ax.add_patch(rect)
-            
-        # Subcell Contacts (li1, mcon, etc.)
-        for (x, y, w, h) in nand_layers.get("locali", []):
-            rect = patches.Rectangle((x + dx, y + dy), w, h,
-                                     facecolor='#805ad5', edgecolor='#9f7aea',
-                                     alpha=0.4, linewidth=0.5, zorder=5)
-            ax.add_patch(rect)
-            
-        # Subcell Metal1
-        for (x, y, w, h) in nand_layers.get("metal1", []):
-            rect = patches.Rectangle((x + dx, y + dy), w, h,
-                                     facecolor='#3182ce', edgecolor='#63b3ed',
-                                     alpha=0.4, linewidth=0.5, zorder=6)
-            ax.add_patch(rect)
-            
-        # Ranh giới subcell
-        cell_rect = patches.Rectangle((dx, dy), 3.000, 3.600,
-                                      facecolor='none', edgecolor='#a0aec0',
-                                      linestyle='--', linewidth=1.2, zorder=15)
-        ax.add_patch(cell_rect)
-        
-        # Nhãn tên subcell instance
-        ax.text(dx + 1.500, 0.05, f"{inst['inst']} (3.0µm)", color='#e2e8f0',
-                fontsize=9, fontweight='bold', ha='center', va='bottom', zorder=25,
-                bbox=dict(facecolor='#2d3748', edgecolor='#718096', boxstyle='round,pad=0.2', alpha=0.85))
+    meta = collect_cell_metadata("cell_xor2", MAG_FILE, LAY_SPICE, DRC_RPT, LVS_RPT)
+    mag = meta["mag"]
+    xmin, ymin, xmax, ymax = mag["bbox"]
 
-    # 2. Vẽ các lớp cấp top của cell_xor2
-    # Ray nguồn VDD & GND
-    for (x, y, w, h) in xor_layers.get("metal1", []):
-        if y >= 3.100 or (y + h) <= 0.500:
-            rect = patches.Rectangle((x, y), w, h,
-                                     facecolor='#2b6cb0', edgecolor='#63b3ed',
-                                     alpha=0.65, linewidth=0.8, zorder=7)
-            ax.add_patch(rect)
-        else:
-            # Metal1 stubs nội bộ
-            rect = patches.Rectangle((x, y), w, h,
-                                     facecolor='#4299e1', edgecolor='#90cdf4',
-                                     alpha=0.85, linewidth=0.8, zorder=8)
-            ax.add_patch(rect)
-            
-    # Via1
-    for (x, y, w, h) in xor_layers.get("via1", []):
-        rect = patches.Rectangle((x, y), w, h,
-                                 facecolor='#ffffff', edgecolor='#000000',
-                                 linewidth=0.8, zorder=12)
-        ax.add_patch(rect)
-        # Chữ X nhỏ thể hiện contact
-        ax.plot([x, x + w], [y, y + h], color='#2d3748', linewidth=0.6, zorder=13)
-        ax.plot([x, x + w], [y + h, y], color='#2d3748', linewidth=0.6, zorder=13)
-        
-    # Metal2 tracks
-    for (x, y, w, h) in xor_layers.get("metal2", []):
-        # Chọn màu sắc phân biệt theo track Y
-        cy = y + h / 2.0
+    fig, ax = plt.subplots(figsize=(18.5, 7.6), dpi=220)
+    apply_light_theme(ax, fig)
+
+    # Giảm alpha lớp dưới một chút để 5 track Metal2 nổi bật sạch sẽ
+    present = render_layers(ax, mag["all_rects"], draw_contact_x=False,
+                            alpha_overrides={"metal1": 0.42, "metal2": 0.15})
+
+    # Tô màu phân biệt 5 track Metal2 ở top cell_xor2
+    track_styles = {
+        "B":  ("#dd6b20", "#fce5cd", "Track 1 (M2): Net B = NAND input"),
+        "n1": ("#274e13", "#d9ead3", "Track 2 (M2): Net n1 = NAND(A,B)"),
+        "n2": ("#741b47", "#ead1dc", "Track 3 (M2): Net n2 = NAND(A,n1)"),
+        "A":  ("#0c343d", "#d0e0e3", "Track 4 (M2 trái): Net A"),
+        "n3": ("#783f04", "#fff2cc", "Track 5 (M2 phải): Net n3 = NAND(B,n1)"),
+    }
+    for x, y, w, h in mag["top"]["layers"].get("metal2", []):
+        cy = y + 0.5 * h
+        cx = x + 0.5 * w
         if cy > 2.5:
-            # Track B (Y ~ 2.78 um)
-            track_color = '#dd6b20'  # Cam đậm
-            edge_color = '#ed8936'
-            net_name = "Net B (Track 1)"
+            key = "B"
         elif cy > 2.0:
-            # Track net1 (Y ~ 2.30 um)
-            track_color = '#38a169'  # Xanh lá
-            edge_color = '#48bb78'
-            net_name = "Net n1 (Track 2)"
+            key = "n1"
         elif cy > 1.5:
-            # Track net2 (Y ~ 1.82 um)
-            track_color = '#d53f8c'  # Hồng tím
-            edge_color = '#ed64a6'
-            net_name = "Net n2 (Track 3)"
-        elif x < 6.5:
-            # Track A (Y ~ 0.86 um, X < 6.5)
-            track_color = '#319795'  # Xanh mòng két (teal)
-            edge_color = '#4fd1c5'
-            net_name = "Net A (Track 4)"
+            key = "n2"
+        elif cx < 6.5:
+            key = "A"
         else:
-            # Track net3 (Y ~ 0.86 um, X > 6.5)
-            track_color = '#d69e2e'  # Vàng đất
-            edge_color = '#ecc94b'
-            net_name = "Net n3 (Track 5)"
-            
-        rect = patches.Rectangle((x, y), w, h,
-                                 facecolor=track_color, edgecolor=edge_color,
-                                 alpha=0.90, linewidth=1.0, zorder=10)
-        ax.add_patch(rect)
+            key = "n3"
+        ec, fc, _ = track_styles[key]
+        ax.add_patch(patches.Rectangle((x, y), w, h, facecolor=fc, edgecolor=ec, lw=1.2, alpha=0.88, zorder=10))
 
-    # 3. Vẽ nhãn Port chính
-    port_boxes = [
-        {"name": "GND", "x": 6.000, "y": 0.240, "color": "#000000", "bg": "#48bb78"},
-        {"name": "VDD", "x": 6.000, "y": 3.360, "color": "#000000", "bg": "#f56565"},
-        {"name": "A",   "x": 4.100, "y": 0.860, "color": "#ffffff", "bg": "#319795"},
-        {"name": "B",   "x": 4.065, "y": 2.780, "color": "#ffffff", "bg": "#dd6b20"},
-        {"name": "Y",   "x": 10.872, "y": 1.305, "color": "#ffffff", "bg": "#805ad5"},
+    # Vẽ khung 4 subcell cell_nand2 + nhãn gọn ở dải Y = 3.76 (ngoài cell)
+    subcell_roles = ["X1: n1=NAND(A,B)", "X2: n2=NAND(A,n1)", "X3: n3=NAND(B,n1)", "X4: Y=NAND(n2,n3)"]
+    for idx, sc in enumerate(sorted(mag["subcells"], key=lambda s: s["dx"])):
+        dx, dy = sc["dx"], sc["dy"]
+        ax.add_patch(patches.Rectangle((dx, dy), 3.000, 3.600, fill=False, edgecolor="#555555", lw=1.1, ls=":", zorder=14))
+        lbl = subcell_roles[idx] if idx < len(subcell_roles) else sc["inst"]
+        ax.text(dx + 1.500, ymax + 0.14, lbl, ha="center", va="bottom", fontsize=8.0, fontweight="bold",
+                color="#1c4587", bbox=dict(boxstyle="round,pad=0.18", fc="#eef4fa", ec="#6fa8dc", lw=0.8), zorder=20)
+
+    # Khung tổng thể cell_xor2
+    ax.add_patch(patches.Rectangle((xmin, ymin), xmax - xmin, ymax - ymin,
+                                   fill=False, edgecolor="#1c4587", lw=2.0, zorder=15))
+
+    # Đặt nhãn 5 Track hoàn toàn ngoài biên trái / phải -> KHÔNG BỊ THANH/VIA CHE
+    draw_callout(ax, "Track 1: Net B", xy=(0.95, 2.78), xytext=(-1.15, 2.85),
+                 color="#dd6b20", fc="#fce5cd", fontsize=8.5)
+    draw_callout(ax, "Track 2: Net n1", xy=(1.75, 2.30), xytext=(-1.15, 2.05),
+                 color="#274e13", fc="#d9ead3", fontsize=8.5)
+    draw_callout(ax, "Track 4: Net A", xy=(2.48, 0.86), xytext=(-1.15, 0.86),
+                 color="#0c343d", fc="#d0e0e3", fontsize=8.5)
+
+    draw_callout(ax, "Track 3: Net n2", xy=(11.72, 1.82), xytext=(xmax + 1.15, 2.35),
+                 color="#741b47", fc="#ead1dc", fontsize=8.5)
+    draw_callout(ax, "Track 5: Net n3", xy=(10.18, 0.86), xytext=(xmax + 1.15, 0.42),
+                 color="#783f04", fc="#fff2cc", fontsize=8.5)
+
+    # Đặt nhãn 5 Port hoàn toàn ngoài biên trên / dưới / phải
+    port_pos = {
+        "B":   (3.400, 4.52, 0.0, "#fce5cd"),
+        "VDD": (6.150, 4.52, 0.0, "#f4cccc"),
+        "A":   (4.100, -0.52, 0.0, "#d0e0e3"),
+        "GND": (8.500, -0.52, 0.0, "#cfe2f3"),
+        "Y":   (xmax + 1.15, 1.32, 0.0, "#ffffff"),
+    }
+    for lab in mag["labels"]:
+        name = lab["name"]
+        cx, cy = lab["xc"], lab["yc"]
+        col = PIN_COLORS.get(name, "#1155cc")
+        ax.plot(cx, cy, marker="o", markersize=4.5, color="#000000", markerfacecolor="#ffff00", zorder=24)
+        tx, ty, rad, fc = port_pos.get(name, (xmax + 1.15, cy, 0.0, "#ffffff"))
+        draw_callout(ax, f"Port: {name} ({lab['layer']}) ({cx:.2f}, {cy:.2f})",
+                     xy=(cx, cy), xytext=(tx, ty), color=col, fc=fc, fontsize=8.8, rad=rad)
+
+    draw_dim_bars(ax, xmin, ymin, xmax, ymax, y_wbar=-1.08, x_hbar=-2.25,
+                  fontsize=9.8, h_text_offset=-0.12, w_text_offset=-0.12)
+
+    ax.set_xlim(xmin - 2.95, xmax + 2.35)
+    ax.set_ylim(ymin - 1.55, ymax + 1.35)
+    ax.set_aspect("equal")
+    ax.set_xlabel("Tọa độ X (µm)", fontsize=10, fontweight="bold")
+    ax.set_ylabel("Tọa độ Y (µm)", fontsize=10, fontweight="bold")
+    ax.set_title(format_title(meta, "4× NAND2 Abutment"), fontsize=12.0, fontweight="bold", pad=12)
+
+    present_leg = present - {"metal2"}
+    extra = [
+        patches.Patch(facecolor="#fce5cd", edgecolor="#dd6b20", label="M2 Track 1: Net B"),
+        patches.Patch(facecolor="#d9ead3", edgecolor="#274e13", label="M2 Track 2: Net n1"),
+        patches.Patch(facecolor="#ead1dc", edgecolor="#741b47", label="M2 Track 3: Net n2"),
+        patches.Patch(facecolor="#d0e0e3", edgecolor="#0c343d", label="M2 Track 4: Net A"),
+        patches.Patch(facecolor="#fff2cc", edgecolor="#783f04", label="M2 Track 5: Net n3"),
+        Line2D([0], [0], marker="o", color="#ffffff", markerfacecolor="#ffff00",
+               markeredgecolor="#000000", markersize=7, label="5 External Ports"),
     ]
-    
-    for p in port_boxes:
-        ax.text(p["x"], p["y"], f" Port {p['name']} ",
-                color=p["color"], fontsize=11, fontweight='bold',
-                ha='center', va='center', zorder=30,
-                bbox=dict(facecolor=p["bg"], edgecolor='#ffffff',
-                          boxstyle='round,pad=0.3', alpha=0.95))
-
-    # Nhãn track chú thích
-    ax.text(0.200, 2.780, "Track 1: Net B (metal2)", color='#ed8936', fontsize=9, fontweight='bold', va='center', zorder=20)
-    ax.text(0.200, 2.300, "Track 2: Net n1 (metal2)", color='#48bb78', fontsize=9, fontweight='bold', va='center', zorder=20)
-    ax.text(0.200, 1.820, "Track 3: Net n2 (metal2)", color='#ed64a6', fontsize=9, fontweight='bold', va='center', zorder=20)
-    ax.text(0.200, 0.860, "Track 4: Net A (metal2)", color='#4fd1c5', fontsize=9, fontweight='bold', va='center', zorder=20)
-    ax.text(11.800, 0.860, "Track 5: Net n3 (metal2)", color='#ecc94b', fontsize=9, fontweight='bold', ha='right', va='center', zorder=20)
-
-    # Khung biên cell 12.000 x 3.600 um
-    boundary = patches.Rectangle((0, 0), 12.000, 3.600,
-                                 facecolor='none', edgecolor='#e2e8f0',
-                                 linewidth=2.0, zorder=20)
-    ax.add_patch(boundary)
-    
-    # Thiết lập trục tọa độ
-    ax.set_xlim(-0.5, 12.5)
-    ax.set_ylim(-0.4, 4.0)
-    ax.set_aspect('equal')
-    
-    ax.set_xticks([0, 1.5, 3.0, 4.5, 6.0, 7.5, 9.0, 10.5, 12.0])
-    ax.set_yticks([0, 0.48, 1.07, 1.45, 1.70, 2.54, 3.12, 3.60])
-    ax.grid(True, which='both', color='#4a5568', linestyle=':', linewidth=0.5, alpha=0.6)
-    
-    ax.tick_params(colors='#e2e8f0', labelsize=9)
-    for spine in ax.spines.values():
-        spine.set_color('#718096')
-        
-    ax.set_xlabel('Tọa độ X (µm) — Chiều rộng W_cell = 12.000 µm (4× cell_nand2 abutment)',
-                  color='#e2e8f0', fontsize=11, fontweight='bold', labelpad=8)
-    ax.set_ylabel('Tọa độ Y (µm) — Chiều cao H_cell = 3.600 µm',
-                  color='#e2e8f0', fontsize=11, fontweight='bold', labelpad=8)
-    
-    ax.set_title('LAYOUT PHÂN CẤP CELL_XOR2 (SKY130A, 1.8V)\n'
-                 '4× cell_nand2 Abutment | 16 MOSFETs | 5 Ports (A, B, Y, VDD, GND) | DRC: 0 Lỗi | LVS: Match Uniquely',
-                 color='#ffffff', fontsize=13, fontweight='bold', pad=12)
-
-    # Chú giải Legend
-    legend_elements = [
-        patches.Patch(facecolor='#3a4d39', edgecolor='#557a55', label='N-well (Y=[1.45, 3.60])'),
-        patches.Patch(facecolor='#b33939', edgecolor='#d9534f', label='PMOS Diff (W=0.84µm)'),
-        patches.Patch(facecolor='#2b6cb0', edgecolor='#4299e1', label='NMOS Diff (W=0.42µm)'),
-        patches.Patch(facecolor='#d69e2e', edgecolor='#ecc94b', label='Poly Gate (L=0.15µm)'),
-        patches.Patch(facecolor='#4299e1', edgecolor='#90cdf4', label='Metal1 Feeders/Rails'),
-        patches.Patch(facecolor='#ffffff', edgecolor='#000000', label='Via1 (0.26×0.26µm)'),
-        patches.Patch(facecolor='#dd6b20', label='Metal2 Net B (Trk 1)'),
-        patches.Patch(facecolor='#38a169', label='Metal2 Net n1 (Trk 2)'),
-        patches.Patch(facecolor='#d53f8c', label='Metal2 Net n2 (Trk 3)'),
-        patches.Patch(facecolor='#319795', label='Metal2 Net A (Trk 4)'),
-        patches.Patch(facecolor='#d69e2e', label='Metal2 Net n3 (Trk 5)'),
-    ]
-    ax.legend(handles=legend_elements, loc='upper center', bbox_to_anchor=(0.5, -0.15),
-              ncol=6, facecolor='#2d3748', edgecolor='#718096', fontsize=8, labelcolor='#ffffff')
+    build_standard_legend(ax, present_leg, extra_entries=extra, loc="upper center",
+                          bbox_to_anchor=(0.5, -0.14), ncol=5, fontsize=8.3)
 
     plt.tight_layout()
-    plt.savefig(OUT_PNG, dpi=300, facecolor='#1e1e1e', edgecolor='none')
-    plt.close()
-    
-    print(f"[OK] Đã xuất ảnh layout trực quan: {OUT_PNG} ({os.path.getsize(OUT_PNG)} bytes)")
+    plt.savefig(OUT_PNG, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {OUT_PNG} ({os.path.getsize(OUT_PNG)} bytes)")
+
 
 if __name__ == "__main__":
     plot_layout()

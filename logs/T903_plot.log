@@ -1,0 +1,24 @@
+=== T903 RENDER 7 LAYOUT IMAGES (FINAL): Tue Dec  1 12:23:29 PM CET 2026 ===
+--> Running scripts/plot_layout_cell_inv.py
+Saved reports/t903/cell_inv_layout.png (314850 bytes)
+--> Running scripts/plot_layout_cell_nand2.py
+Saved reports/t903/cell_nand2_layout.png (386970 bytes)
+--> Running scripts/plot_layout_cell_nor2.py
+Saved reports/t903/cell_nor2_layout.png (384044 bytes)
+--> Running scripts/plot_layout_cell_xor2.py
+Saved reports/t903/cell_xor2_layout.png (442898 bytes)
+--> Running scripts/plot_layout_cell_mux2.py
+Saved reports/t903/cell_mux2_layout.png (469998 bytes)
+--> Running scripts/plot_layout_cell_fa.py
+Saved reports/t903/cell_fa_layout.png (514410 bytes)
+--> Running scripts/plot_layout_slice_alu1b.py
+Saved reports/t903/slice_alu1b_layout.png (698906 bytes)
+--> Pixel dimensions and sizes:
+reports/t903/cell_fa_layout.png: 514410 bytes, 5180x1440 px
+reports/t903/cell_inv_layout.png: 314850 bytes, 2158x1781 px
+reports/t903/cell_mux2_layout.png: 469998 bytes, 3187x1869 px
+reports/t903/cell_nand2_layout.png: 386970 bytes, 2792x1781 px
+reports/t903/cell_nor2_layout.png: 384044 bytes, 2792x1781 px
+reports/t903/cell_xor2_layout.png: 442898 bytes, 3504x1762 px
+reports/t903/slice_alu1b_layout.png: 698906 bytes, 4027x2023 px
+=== DONE T903 RENDER: Tue Dec  1 12:23:50 PM CET 2026 ===

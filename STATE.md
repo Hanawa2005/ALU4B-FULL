@@ -1,22 +1,21 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T37 (`[R]` READY_FOR_REVIEW — layout phân cấp `slice_alu1b` 16 subcell / 118 MOSFET trong Magic, DRC 0 lỗi + Netgen LVS `Circuits match uniquely.`)
-- Bước vừa xong: Bước 6 (Xuất ảnh `reports/t37_slice_alu1b_layout.png`, viết `reports/RR_T37.md`, cập nhật `TASKS.md`, `STATE.md`, `CHANGELOG.md` và commit Git sạch)
-- Bước kế tiếp: Dừng chờ Gemini nghiệm thu T37, chuẩn bị T38 (`top_alu4`)
+- Task hiện tại: T903 (`[R]` READY_FOR_REVIEW — vẽ lại 7 ảnh layout trong `reports/t903/` chuẩn nền sáng + đọc động thông số từ file thật)
+- Bước vừa xong: Bước 5 (Đối chiếu `sha256sum` bất biến `diff -u` rỗng, viết `reports/RR_T903.md`, cập nhật `TASKS.md`, `STATE.md`, `CHANGELOG.md`, commit `"T903: ve lai anh layout"`)
+- Bước kế tiếp: Dừng chờ Gemini nghiệm thu T903 trước khi bắt đầu Pha P4 (`T38 top_alu4`)
 - File đang dở: không
 - Lệnh đang chạy/đã chạy dở: không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Cập nhật `INBOX.md`, xác nhận tag `pass-T36` tại `2183c77`, cập nhật `TASKS.md` (`T36 → [x]`, `T37 → [~]`), `STATE.md`
-- [x] Bước 2: Đọc `verification/lvs/slice_alu1b_sch.spice`, kiểm tra quy tắc `via3`/`met4` từ `sky130A.tech`, thiết kế floorplan 3 hàng + hành lang routing + lưới VDD/GND + vị trí 15 port
-- [x] Bước 3: Xây dựng `scripts/gen_slice_alu1b.tcl` và `scripts/run_t37.sh`, sinh `layout/slice/slice_alu1b.mag`
-- [x] Bước 4: Chạy `./scripts/run_eda.sh ./scripts/run_t37.sh` xác minh DRC 0 lỗi & LVS `Circuits match uniquely.` → `logs/T37_slice_alu1b.log`, dọn sạch `.ext`
-- [x] Bước 5: Xuất ảnh `reports/t37_slice_alu1b_layout.png` rõ ràng (3 hàng, mạng dây, VDD/GND, kích thước, 15 port)
-- [x] Bước 6: Viết `reports/RR_T37.md`, cập nhật `TASKS.md` (`T37 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch
+- [x] Bước 1: Ghi `VERDICT | T37 | PASS` + Task Card T903 vào `INBOX.md`, gắn tag `pass-T37` trên `52a276c`, cập nhật `TASKS.md`, `STATE.md`, lưu `logs/T903_sha256_before.txt`
+- [x] Bước 2: Xây dựng `scripts/plot_common.py` (nền sáng, bảng màu/chú giải thống nhất, hàm đặt nhãn ngoài biên, đọc động dữ liệu thật từ `.mag`, `_lay.spice`, `_drc.rpt`, `_lvs.rpt`)
+- [x] Bước 3: Cập nhật 7 script vẽ xuất `reports/t903/<cell>_layout.png` (sửa 5 nhóm lỗi đè chữ, không chạm `reports/t3x_*.png` hay `layout/`/`verification/`)
+- [x] Bước 4: Chạy `./scripts/run_eda.sh` sinh đủ 7 ảnh → `logs/T903_plot.log`, tự kiểm trực quan từng ảnh (2 vòng chỉnh sửa)
+- [x] Bước 5: Kiểm chứng `diff -u` sha256sum rỗng 100%, `git diff --stat` đúng phạm vi, viết `reports/RR_T903.md`, cập nhật `TASKS.md` (`T903 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T903: ve lai anh layout"`
 
 ## Cập nhật lần cuối
-Tue Dec  1 17:34:34 +07 2026
+Tue Dec  1 18:24:15 +07 2026
 Sun Nov 29 18:34:00 +07 2026
 
 ## Vấn đề đang chờ quyết định

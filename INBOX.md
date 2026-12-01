@@ -1804,3 +1804,136 @@ Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
 [SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) (met2, via2, met3, via3, met4).
 [Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html).
 ```
+
+
+---
+### [Tue Dec  1 18:18:13 +07 2026] Nguồn: USER (VERDICT T37 + Task Card T903 từ Gemini) → đã chuyển thành T903
+```
+VERDICT | T37 | PASS
+Bằng chứng đã kiểm
+Thực thi sinh layout & xác minh [ĐO ĐƯỢC]: logs/T37_slice_alu1b.log L3145–3165, L3420–3424 (GEN_EXIT: 0, VERIFY_EXIT: 0, [DRC] PASS: 0 lỗi DRC!, [LVS] PASS: Circuits match uniquely!, OVERALL VERDICT: PASS, CLEAN: No temporary .ext files found.).
+
+Trích xuất quy tắc via3/met4 [ĐO ĐƯỢC]: logs/T37_slice_alu1b.log L7–44 (trích nguyên văn từ /foss/pdks/sky130A/libs.tech/magic/sky130A.tech, đã cập nhật vào docs/layout_rules.md).
+
+Kiểm tra DRC (drc(full)) [ĐO ĐƯỢC]: verification/drc/slice_alu1b_drc.rpt L8–10 (TỔNG SỐ LỖI DRC: 0, DRC RESULT: CLEAN (0 errors)).
+
+Trích xuất SPICE & đối chiếu Netgen LVS 4 cấp phân cấp [ĐO ĐƯỢC]:
+
+slice_alu1b_lay.spice L44–61 (3187 bytes): .subckt slice_alu1b GND VDD A B Cin Cout A_prev A_next Result S0 S0B S1 S1B S2 S2B chứa đúng 16 subcell (1× cell_fa, 2× cell_xor2, 1× cell_nand2, 1× cell_nor2, 5× cell_inv, 6× cell_mux2 = 118 MOSFET).
+
+slice_alu1b_lvs.rpt L32–204: khớp toàn bộ 4 cấp phân cấp (cell_nand2, cell_xor2, cell_nor2, cell_inv, cell_mux2, cell_fa, slice_alu1b), 16 devices vs 16 devices, 30 nets vs 30 nets, Netlists match uniquely., Cell pin lists are equivalent. (đủ 15 pins), Final result: Circuits match uniquely., 0 property error.
+
+Chuẩn hình học & kiểm tra trực quan [ĐO ĐƯỢC]: reports/t37_slice_alu1b_layout.png (396470 bytes, ảnh đính kèm image_ec007c.jpg) xác nhận bố cục 3 hàng + 3 hành lang gọn 49.000 × 20.000 µm, lưới nguồn VDD/GND thông suốt hai biên, 6 port S0..S2B trên metal4 thoáng theo cột dọc sẵn sàng cho T38; bảng tọa độ 15 port đã ghi đầy đủ trong RR_T37.md §3.
+
+Sai lệch
+Không có sai lệch tiêu chí PASS.
+
+Ghi chú nhỏ (không chặn PASS): trong RR_T37.md, dòng Commit git: ghi Sẽ cập nhật sau commit — khi bắt đầu T903, gắn tag pass-T37 lên đúng commit của T37 và đánh dấu T37 → [x]. Các lỗi trình bày/đè chữ trên ảnh sẽ được xử lý trọn vẹn trong T903.
+
+Điểm chưa xác minh
+Không có. Toàn bộ Pha P3 (Layout cell & slice_alu1b — T30–T37) đã hoàn tất 100% PASS!
+
+Task tiếp theo
+Thực hiện Task phát sinh T903 (vẽ lại 7 ảnh layout trong reports/t903/ chuẩn phong cách nền sáng + đọc động dữ liệu DRC/LVS/MOSFET/pin từ file thật, khóa cứng không chạm file thiết kế) trước khi sang Pha P4 (T38 top_alu4).
+
+TASK CARD — T903 (Task phát sinh)
+Task ID: T903
+
+Bước: Task phát sinh sau P3 — Vẽ lại 7 ảnh layout (cell_inv, cell_nand2, cell_nor2, cell_xor2, cell_mux2, cell_fa, slice_alu1b) sạch lỗi đè chữ và đọc động toàn bộ thông số từ file thật.
+
+Mục tiêu: Chuẩn hóa bộ 7 ảnh layout trong reports/t903/ (nền sáng, đồng nhất bảng màu/chú giải, không chữ đè chữ hoặc che hình học quan trọng, tiêu đề đọc tự động từ báo cáo DRC/LVS/SPICE/MAG) mà tuyệt đối không thay đổi bất kỳ file thiết kế hay báo cáo xác minh nào.
+
+Đầu vào:
+
+7 file layout .mag đã PASS (layout/cell/{cell_inv,cell_nand2,cell_nor2,cell_xor2,cell_mux2,cell_fa}.mag và layout/slice/slice_alu1b.mag).
+
+Các file xác minh tương ứng: verification/drc/<cell>_drc.rpt, verification/lvs/<cell>_lvs.rpt, verification/lvs/<cell>_lay.spice.
+
+Script đếm thiết bị tham chiếu từ T18: scripts/count_devices.py.
+
+Commit T37 hiện tại cần gắn tag pass-T37.
+
+Hành động yêu cầu:
+
+Ghi nhận & khóa trạng thái trước khi làm:
+
+Ghi nguyên văn VERDICT | T37 | PASS và toàn bộ Task Card T903 vào INBOX.md; gắn tag Git pass-T37 trên commit của T37; thêm T903 vào mục Task phát sinh của TASKS.md (T37 → [x], T903 → [~]); cập nhật STATE.md.
+
+Chạy và lưu bản chụp sha256sum TRƯỚC của toàn bộ layout/**/*.mag và verification/**/* vào logs/T903_sha256_before.txt.
+
+Tuân thủ PHẠM VI CỨNG:
+
+CHỈ được tạo/sửa: scripts/plot_common.py, scripts/plot_*.py, ảnh mới reports/t903/<cell>_layout.png, logs/T903_*.log/txt, reports/RR_T903.md và các file quản trị (INBOX.md, TASKS.md, STATE.md, CHANGELOG.md).
+
+CẤM chạm vào layout/, schematic/, sim/, verification/; KHÔNG chạy bất kỳ lệnh ghi file nào của Magic (save, writeall) hay ghi đè ảnh cũ reports/t3x_*.png.
+
+Xây dựng module dùng chung scripts/plot_common.py:
+
+Chuẩn hóa nền sáng, bảng màu lớp và chú giải thống nhất cho cả 7 ảnh.
+
+Hàm đặt nhãn/mũi tên ngoài biên cell (chống chồng chữ, không che hình học quan trọng).
+
+Hàm đọc dữ liệu tự động từ file thật (TUYỆT ĐỐI KHÔNG gõ cứng PASS, 0 lỗi, match, kích thước hay số MOSFET):
+
+Kích thước W × H và danh sách port: đọc trực tiếp từ .mag.
+
+Số MOSFET (đếm đệ quy cả cell phân cấp, có thể tái dùng logic scripts/count_devices.py) và số subcell: đọc từ verification/lvs/<cell>_lay.spice.
+
+Số lỗi DRC: đọc từ verification/drc/<cell>_drc.rpt.
+
+Kết quả LVS & số pin: đọc từ verification/lvs/<cell>_lvs.rpt.
+
+Bất kỳ mục nào không đọc được phải in nguyên văn "CHƯA XÁC MINH".
+
+Sửa triệt để 5 nhóm lỗi quan sát trên 7 ảnh cũ và xuất vào reports/t903/<cell>_layout.png:
+
+cell_inv, cell_nand2, cell_nor2: đưa hộp chú thích PMOS/NMOS và nhãn Pin: VDD/GND/Y/A/B ra ngoài biên cell nối bằng mũi tên, không che vùng khuếch tán hay pad.
+
+cell_xor2: chuyển sang nền sáng đồng bộ 6 ảnh còn lại, không để thanh/via che nhãn Track.
+
+cell_mux2: tách sạch Pin: GND (M1) khỏi W_cell = 4.900 µm; không để hộp Cầu Metal2 che nhãn Pin: Y (M1).
+
+cell_fa: mỗi net chỉ gắn nhãn 1 lần (không in lặp chồng nhau); chú giải không ghi trùng Track 4 / Track 1 (ghi rõ đoạn trái/phải hoặc đánh số đoạn riêng); có thể dùng tỉ lệ ngang rộng hoặc chia 2 khung để đọc rõ.
+
+slice_alu1b: chuyển nhãn Row/Channel ra ngoài biên không bị đường nguồn dọc đè; dời hộp tọa độ A_prev/A_next ra vùng trống không đè dây metal3.
+
+Chạy sinh cả 7 ảnh trong Docker qua ./scripts/run_eda.sh, ghi log dài vào logs/T903_plot.log (tối đa 2 vòng chỉnh sửa nếu tự kiểm thấy còn đè chữ, sau đó dừng và báo kiểm tra).
+
+Kiểm chứng bất biến & đóng gói:
+
+Chạy sha256sum SAU của toàn bộ layout/**/*.mag và verification/**/* → logs/T903_sha256_after.txt, chạy diff -u logs/T903_sha256_before.txt logs/T903_sha256_after.txt (phải rỗng 100%, exit code 0).
+
+Chạy git status và git diff --stat xác nhận không có thay đổi nào ngoài scripts/, reports/, logs/ và file quản trị (INBOX.md, TASKS.md, STATE.md, CHANGELOG.md); không còn file .ext tạm.
+
+Viết reports/RR_T903.md ngắn gọn dạng bảng: (i) danh sách 7 ảnh + dung lượng (bytes) + kích thước pixel, (ii) bảng "số liệu trên tiêu đề ↔ file nguồn & cách đọc" cho cả 7 ảnh, (iii) kết quả đối chiếu sha256sum trước/sau + git diff --stat.
+
+Cập nhật TASKS.md (T903 → [R]), STATE.md, CHANGELOG.md và commit với thông điệp: "T903: ve lai anh layout".
+
+Dừng lại sau khi commit T903 (không tự phán quyết PASS, chưa làm T38).
+
+Đầu ra bắt buộc:
+
+scripts/plot_common.py và các script vẽ cập nhật trong scripts/
+
+7 ảnh mới trong reports/t903/: cell_inv_layout.png, cell_nand2_layout.png, cell_nor2_layout.png, cell_xor2_layout.png, cell_mux2_layout.png, cell_fa_layout.png, slice_alu1b_layout.png
+
+logs/T903_plot.log, logs/T903_sha256_before.txt, logs/T903_sha256_after.txt
+
+reports/RR_T903.md
+
+Tiêu chí PASS:
+
+Cả 7 ảnh mới trong reports/t903/ tồn tại (> 0 B), đồng nhất nền sáng/bảng màu/chú giải, không có chữ đè chữ hay che hình học quan trọng (được xác nhận trực quan bởi Supervisor).
+
+Mọi số liệu trên tiêu đề 7 ảnh (kích thước, MOSFET, pin, DRC, LVS) được đọc tự động từ file thật qua scripts/plot_common.py (không hardcode), có bảng đối chiếu nguồn trong reports/RR_T903.md.
+
+diff giữa sha256sum trước và sau của toàn bộ layout/**/*.mag và verification/**/* bằng rỗng (0 file thiết kế/xác minh bị đổi), ảnh cũ reports/t3x_*.png còn nguyên vẹn, git diff --stat đúng phạm vi.
+
+Đã gắn tag pass-T37, cập nhật TASKS.md (T37 → [x], T903 → [R]), STATE.md, CHANGELOG.md, reports/RR_T903.md và commit sạch "T903: ve lai anh layout".
+
+Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
+
+docs/layout_rules.md (bảng lớp SKY130A & chuẩn hình học nội bộ dự án).
+
+scripts/count_devices.py (mẫu đếm đệ quy thiết bị phân cấp từ netlist SPICE đã xác minh ở T18).
+```

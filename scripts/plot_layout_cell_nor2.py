@@ -2,192 +2,88 @@
 """
 scripts/plot_layout_cell_nor2.py
 
-Script vẽ layout trực quan cho cell_nor2 từ file layout/cell/cell_nor2.mag.
-Xuất ảnh: reports/t33_cell_nor2_layout.png
+Vẽ layout trực quan chuẩn hóa cho cell_nor2 -> reports/t903/cell_nor2_layout.png.
+Toàn bộ thông số kích thước, MOSFET, DRC, LVS đọc động qua scripts/plot_common.py.
 """
 
 import os
-import matplotlib
-matplotlib.use('Agg')
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from matplotlib.lines import Line2D
+from scripts.plot_common import (
+    collect_cell_metadata, format_title, apply_light_theme,
+    render_layers, draw_callout, draw_dim_bars, build_standard_legend, PIN_COLORS,
+)
 
 MAG_FILE = "layout/cell/cell_nor2.mag"
-OUT_PNG = "reports/t33_cell_nor2_layout.png"
+LAY_SPICE = "verification/lvs/cell_nor2_lay.spice"
+DRC_RPT = "verification/drc/cell_nor2_drc.rpt"
+LVS_RPT = "verification/lvs/cell_nor2_lvs.rpt"
+OUT_PNG = "reports/t903/cell_nor2_layout.png"
 
-# Hệ số quy đổi Magic internal units -> microns (1 unit = 0.005 um)
-SCALE = 0.005
-
-def parse_mag(filepath):
-    layers = {}
-    current_layer = None
-    labels = []
-    
-    with open(filepath, 'r') as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            if line.startswith("<<") and line.endswith(">>"):
-                current_layer = line[2:-2].strip()
-                if current_layer not in layers:
-                    layers[current_layer] = []
-            elif line.startswith("rect") and current_layer and current_layer != "checkpaint" and current_layer != "end":
-                parts = line.split()
-                if len(parts) >= 5:
-                    x1 = int(parts[1]) * SCALE
-                    y1 = int(parts[2]) * SCALE
-                    x2 = int(parts[3]) * SCALE
-                    y2 = int(parts[4]) * SCALE
-                    layers[current_layer].append((x1, y1, x2 - x1, y2 - y1))
-            elif line.startswith("rlabel"):
-                parts = line.split()
-                if len(parts) >= 7:
-                    layer_name = parts[1]
-                    x1 = int(parts[2]) * SCALE
-                    y1 = int(parts[3]) * SCALE
-                    x2 = int(parts[4]) * SCALE
-                    y2 = int(parts[5]) * SCALE
-                    text = parts[7] if len(parts) > 7 else parts[6]
-                    labels.append((x1, y1, x2, y2, text, layer_name))
-    return layers, labels
 
 def plot_layout():
-    layers, labels = parse_mag(MAG_FILE)
-    
-    fig, ax = plt.subplots(figsize=(12, 14), dpi=300)
-    
-    # 1. N-well
-    if 'nwell' in layers:
-        for x, y, w, h in layers['nwell']:
-            ax.add_patch(patches.Rectangle((x, y), w, h, facecolor='#ffe599', edgecolor='#d6b656', alpha=0.4, lw=1.5, zorder=1, label='N-well'))
-            
-    # 2. Substrate / Well tap diffusion
-    if 'psubdiff' in layers:
-        for x, y, w, h in layers['psubdiff']:
-            ax.add_patch(patches.Rectangle((x, y), w, h, facecolor='#b6d7a8', edgecolor='#6aa84f', alpha=0.6, lw=1, zorder=2, label='P-tap'))
-    if 'nsubdiff' in layers:
-        for x, y, w, h in layers['nsubdiff']:
-            ax.add_patch(patches.Rectangle((x, y), w, h, facecolor='#a4c2f4', edgecolor='#3c78d8', alpha=0.6, lw=1, zorder=2, label='N-tap'))
-            
-    # 3. Active diffusion (ndiff, pdiff)
-    if 'ndiff' in layers:
-        for x, y, w, h in layers['ndiff']:
-            ax.add_patch(patches.Rectangle((x, y), w, h, facecolor='#93c47d', edgecolor='#38761d', alpha=0.6, lw=1, zorder=3, label='N-diff'))
-    if 'pdiff' in layers:
-        for x, y, w, h in layers['pdiff']:
-            ax.add_patch(patches.Rectangle((x, y), w, h, facecolor='#ea9999', edgecolor='#cc0000', alpha=0.6, lw=1, zorder=3, label='P-diff'))
-            
-    # 4. Channel gate regions (nmos, pmos)
-    if 'nmos' in layers:
-        for x, y, w, h in layers['nmos']:
-            ax.add_patch(patches.Rectangle((x, y), w, h, facecolor='#e69138', edgecolor='#b45f06', hatch='//', alpha=0.7, lw=1.5, zorder=4, label='NMOS gate'))
-    if 'pmos' in layers:
-        for x, y, w, h in layers['pmos']:
-            ax.add_patch(patches.Rectangle((x, y), w, h, facecolor='#c27ba0', edgecolor='#741b47', hatch='//', alpha=0.7, lw=1.5, zorder=4, label='PMOS gate'))
-            
-    # 5. Polysilicon
-    if 'poly' in layers:
-        for x, y, w, h in layers['poly']:
-            ax.add_patch(patches.Rectangle((x, y), w, h, facecolor='#e06666', edgecolor='#990000', alpha=0.7, lw=1, zorder=5, label='Poly'))
-            
-    # 6. Local interconnect (locali)
-    if 'locali' in layers:
-        for x, y, w, h in layers['locali']:
-            ax.add_patch(patches.Rectangle((x, y), w, h, facecolor='#76a5af', edgecolor='#134f5c', alpha=0.7, lw=1, zorder=6, label='Local Interconnect (li1)'))
-            
-    # 7. Contacts (ndiffc, pdiffc, polycont, psubdiffcont, nsubdiffcont, viali)
-    contact_layers = ['ndiffc', 'pdiffc', 'polycont', 'psubdiffcont', 'nsubdiffcont', 'viali']
-    for cl in contact_layers:
-        if cl in layers:
-            for x, y, w, h in layers[cl]:
-                ax.add_patch(patches.Rectangle((x, y), w, h, facecolor='#434343', edgecolor='black', lw=1, zorder=7))
-                ax.plot([x, x + w], [y, y + h], color='#d9d9d9', lw=1, zorder=8)
-                ax.plot([x, x + w], [y + h, y], color='#d9d9d9', lw=1, zorder=8)
-                
-    # 8. Metal1
-    if 'metal1' in layers:
-        for x, y, w, h in layers['metal1']:
-            ax.add_patch(patches.Rectangle((x, y), w, h, facecolor='#6fa8dc', edgecolor='#0b5394', alpha=0.55, lw=1.5, zorder=9, label='Metal1'))
-            
-    # Khung tế bào chuẩn (Cell boundary)
-    cell_w, cell_h = 3.000, 3.600
-    ax.add_patch(patches.Rectangle((0, 0), cell_w, cell_h, fill=False, edgecolor='#1c4587', lw=2.5, ls='--', zorder=15))
-    
-    # Gắn nhãn các Pin
-    pin_colors = {'GND': '#0b5394', 'VDD': '#cc0000', 'A': '#274e13', 'B': '#e69138', 'Y': '#741b47'}
-    for x1, y1, x2, y2, text, l_name in labels:
-        cx = (x1 + x2) / 2
-        cy = (y1 + y2) / 2
-        color = pin_colors.get(text, '#1155cc')
-        y_offset = 0.15 if cy < 3.0 else -0.25
-        if text == 'Y':
-            y_offset = -0.30
-        ax.annotate(f"Pin: {text}", xy=(cx, cy), xytext=(cx, cy + y_offset),
-                    ha='center', fontsize=12, fontweight='bold', color=color,
-                    bbox=dict(boxstyle="round,pad=0.3", fc="#ffffff", ec=color, lw=1.5, alpha=0.9),
-                    arrowprops=dict(arrowstyle="->", connectionstyle="arc3,rad=.1", color=color, lw=1.5),
-                    zorder=20)
-                    
-    # Kích thước và thông số chú thích hình học
-    ax.annotate(r"$H_{cell} = 3.600\ \mu\mathrm{m}$", xy=(-0.05, 1.800), xytext=(-0.45, 1.800),
-                ha='center', va='center', rotation=90, fontsize=12, fontweight='bold', color='#1c4587',
-                arrowprops=dict(arrowstyle="<->", color='#1c4587', lw=2), zorder=20)
-    ax.annotate(r"$W_{cell} = 3.000\ \mu\mathrm{m}$", xy=(1.500, -0.05), xytext=(1.500, -0.30),
-                ha='center', va='center', fontsize=12, fontweight='bold', color='#1c4587',
-                arrowprops=dict(arrowstyle="<->", color='#1c4587', lw=2), zorder=20)
-                
-    # Chú thích linh kiện & Euler path
-    ax.annotate(r"2$\times$ PMOS nối tiếp" + "\n" + r"$W_p=0.840\ \mu\mathrm{m},\ L_p=0.150\ \mu\mathrm{m}$" + "\n" + r"VDD—Gate A—net1—Gate B—Y",
-                xy=(1.650, 2.300), xytext=(1.650, 2.750), ha='center',
-                fontsize=9.5, fontweight='bold', color='#741b47',
-                bbox=dict(boxstyle="square,pad=0.2", fc="#f4cccc", ec='#741b47', lw=1.2),
-                arrowprops=dict(arrowstyle="->", color='#741b47', lw=1.2), zorder=20)
-
-    ax.annotate(r"2$\times$ NMOS song song" + "\n" + r"$W_n=0.420\ \mu\mathrm{m},\ L_n=0.150\ \mu\mathrm{m}$" + "\n" + r"GND—Gate A—Y—Gate B—GND",
-                xy=(1.650, 0.860), xytext=(1.650, 0.500), ha='center',
-                fontsize=9.5, fontweight='bold', color='#274e13',
-                bbox=dict(boxstyle="square,pad=0.2", fc="#d9ead3", ec='#274e13', lw=1.2),
-                arrowprops=dict(arrowstyle="->", color='#274e13', lw=1.2), zorder=20)
-                
-    ax.annotate(r"VDD Rail (Metal1)" + "\n" + r"$Y=[3.120, 3.600]\ \mu\mathrm{m}$", xy=(0.5, 3.36), xytext=(0.5, 3.75),
-                ha='center', fontsize=9, fontweight='bold', color='#cc0000',
-                bbox=dict(boxstyle="square,pad=0.2", fc="#fce5cd", ec='#cc0000', lw=1),
-                arrowprops=dict(arrowstyle="->", color='#cc0000', lw=1), zorder=20)
-
-    ax.annotate(r"GND Rail (Metal1)" + "\n" + r"$Y=[0.000, 0.480]\ \mu\mathrm{m}$", xy=(0.5, 0.24), xytext=(0.5, -0.55),
-                ha='center', fontsize=9, fontweight='bold', color='#0b5394',
-                bbox=dict(boxstyle="square,pad=0.2", fc="#cfe2f3", ec='#0b5394', lw=1),
-                arrowprops=dict(arrowstyle="->", color='#0b5394', lw=1), zorder=20)
-
-    # Cấu hình trục
-    ax.set_xlim(-0.6, 3.5)
-    ax.set_ylim(-0.7, 4.0)
-    ax.set_aspect('equal')
-    ax.set_xlabel(r"Tọa độ X ($\mu\mathrm{m}$)", fontsize=11, fontweight='bold')
-    ax.set_ylabel(r"Tọa độ Y ($\mu\mathrm{m}$)", fontsize=11, fontweight='bold')
-    ax.set_title("Layout Chuẩn Tế Bào cell_nor2 (SKY130A)\nDRC: 0 Lỗi (drc(full)) | LVS: Match Uniquely (5 Pins)", fontsize=14, fontweight='bold', pad=15)
-    ax.grid(True, which='both', color='#e0e0e0', linestyle=':', lw=0.8)
-    
-    legend_elements = [
-        patches.Patch(facecolor='#ffe599', edgecolor='#d6b656', label='N-well'),
-        patches.Patch(facecolor='#ea9999', edgecolor='#cc0000', label='P-diffusion (PMOS active)'),
-        patches.Patch(facecolor='#93c47d', edgecolor='#38761d', label='N-diffusion (NMOS active)'),
-        patches.Patch(facecolor='#a4c2f4', edgecolor='#3c78d8', label='N-tap (Well tap VDD)'),
-        patches.Patch(facecolor='#b6d7a8', edgecolor='#6aa84f', label='P-tap (Substrate tap GND)'),
-        patches.Patch(facecolor='#e06666', edgecolor='#990000', label='Polysilicon (Gate A/B)'),
-        patches.Patch(facecolor='#76a5af', edgecolor='#134f5c', label='Local Interconnect (li1)'),
-        patches.Patch(facecolor='#6fa8dc', edgecolor='#0b5394', label='Metal1 (Rails & Pins A/B/Y)'),
-        Line2D([0], [0], marker='s', color='#434343', label='Contacts (licon/mcon)', markerfacecolor='#434343', markersize=8)
-    ]
-    ax.legend(handles=legend_elements, loc='upper right', bbox_to_anchor=(1.35, 1.0), fontsize=9, frameon=True, shadow=True)
-    
     os.makedirs(os.path.dirname(OUT_PNG), exist_ok=True)
-    plt.tight_layout()
-    plt.savefig(OUT_PNG, dpi=300, bbox_inches='tight')
-    plt.close()
-    print(f"PASS: Đã xuất ảnh layout: {OUT_PNG} ({os.path.getsize(OUT_PNG)} bytes)")
+    meta = collect_cell_metadata("cell_nor2", MAG_FILE, LAY_SPICE, DRC_RPT, LVS_RPT)
+    mag = meta["mag"]
+    xmin, ymin, xmax, ymax = mag["bbox"]
 
-if __name__ == '__main__':
+    fig, ax = plt.subplots(figsize=(12.5, 8.2), dpi=220)
+    apply_light_theme(ax, fig)
+
+    present = render_layers(ax, mag["all_rects"], draw_contact_x=True)
+
+    ax.add_patch(patches.Rectangle((xmin, ymin), xmax - xmin, ymax - ymin,
+                                   fill=False, edgecolor="#1c4587", lw=2.0, ls="--", zorder=16))
+
+    # Gắn nhãn 5 Port hoàn toàn ngoài biên cell
+    pin_pos = {
+        "VDD": ((xmax + xmin) / 2.0, 4.08, 0.0, "#fce5cd"),
+        "GND": ((xmax + xmin) / 2.0, -0.48, 0.0, "#cfe2f3"),
+        "A":   (-0.92, 1.35, 0.0, "#ffffff"),
+        "B":   (xmax + 0.92, 1.78, 0.0, "#ffffff"),
+        "Y":   (xmax + 0.92, 0.95, 0.0, "#ffffff"),
+    }
+    for lab in mag["labels"]:
+        name = lab["name"]
+        cx, cy = lab["xc"], lab["yc"]
+        col = PIN_COLORS.get(name, "#1155cc")
+        ax.plot(cx, cy, marker="o", markersize=4.5, color="#000000", markerfacecolor="#ffff00", zorder=24)
+        tx, ty, rad, fc = pin_pos.get(name, (xmax + 0.92, cy, 0.0, "#ffffff"))
+        draw_callout(ax, f"Pin: {name} ({lab['layer']})\n({cx:.2f}, {cy:.2f})",
+                     xy=(cx, cy), xytext=(tx, ty), color=col, fc=fc, fontsize=8.6, rad=rad)
+
+    # Chú thích PMOS nối tiếp / NMOS song song ngoài biên phải (không chạm biên cell X=3.0)
+    draw_callout(ax, "2× PMOS nối tiếp (VDD—A—p1—B—Y)\nWp = 0.840 µm, Lp = 0.150 µm",
+                 xy=(2.20, 2.120), xytext=(xmax + 1.75, 2.85),
+                 color="#741b47", fc="#f4cccc", fontsize=8.3, rad=0.05)
+    draw_callout(ax, "2× NMOS song song (GND—A—Y—B—GND)\nWn = 0.420 µm, Ln = 0.150 µm",
+                 xy=(1.80, 0.860), xytext=(xmax + 1.75, 0.08),
+                 color="#274e13", fc="#d9ead3", fontsize=8.3, rad=-0.05)
+
+    draw_dim_bars(ax, xmin, ymin, xmax, ymax, y_wbar=-1.00, x_hbar=-1.75,
+                  fontsize=9.8, h_text_offset=-0.10, w_text_offset=-0.12)
+
+    ax.set_xlim(xmin - 2.25, xmax + 3.25)
+    ax.set_ylim(ymin - 1.50, ymax + 0.95)
+    ax.set_aspect("equal")
+    ax.set_xlabel("Tọa độ X (µm)", fontsize=10, fontweight="bold")
+    ax.set_ylabel("Tọa độ Y (µm)", fontsize=10, fontweight="bold")
+    ax.set_title(format_title(meta, "2-Input NOR"), fontsize=11.5, fontweight="bold", pad=12)
+
+    extra = [Line2D([0], [0], marker="o", color="#ffffff", markerfacecolor="#ffff00",
+                    markeredgecolor="#000000", markersize=7, label="Tâm Port ngoài")]
+    build_standard_legend(ax, present, extra_entries=extra, loc="center left",
+                          bbox_to_anchor=(1.02, 0.5), ncol=1, fontsize=8.5)
+
+    plt.tight_layout()
+    plt.savefig(OUT_PNG, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {OUT_PNG} ({os.path.getsize(OUT_PNG)} bytes)")
+
+
+if __name__ == "__main__":
     plot_layout()

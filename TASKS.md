@@ -249,7 +249,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 5: Viết `scripts/plot_layout_cell_fa.py` xuất ảnh trực quan layout `reports/t36_cell_fa_layout.png` thể hiện rõ 5 subcell, mạng dây metal3/via2 phân màu rõ từng net và tọa độ 7 port (không chồng nhãn)
     - [x] Bước 6: Viết `reports/RR_T36.md` (kèm bảng tọa độ & lớp của 7 pin để tái dùng ở T37), cập nhật `TASKS.md` (`T36 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch
   - PASS: đã được Gemini phán quyết PASS (`pass-T36`)
-- [R] T37 layout slice_alu1b + DRC + LVS        dep: T17, T31–T36 *(nguồn: INBOX.md `[Tue Dec  1 17:25:17 +07 2026]`)*
+- [x] T37 layout slice_alu1b + DRC + LVS        dep: T17, T31–T36 *(PASS bởi Gemini `[Tue Dec  1 18:18:13 +07 2026]`, tag `pass-T37` trên commit `52a276c`, xem `reports/RR_T37.md`)*
   - Đầu ra: `layout/slice/slice_alu1b.mag`, `scripts/build_slice_alu1b.py`, `scripts/gen_slice_alu1b.tcl`, `scripts/run_t37.sh`, `scripts/plot_layout_slice_alu1b.py`, `verification/drc/slice_alu1b_drc.rpt`, `verification/lvs/slice_alu1b_lay.spice`, `verification/lvs/slice_alu1b_lvs.rpt`, `reports/t37_slice_alu1b_layout.png`, `logs/T37_slice_alu1b.log`, `reports/RR_T37.md`
   - Checklist thực thi (tách từ Task Card T37):
     - [x] Bước 1: Cập nhật `INBOX.md` (`VERDICT | T36 | PASS` + Task Card T37), xác nhận `pass-T36` trên `2183c77`, cập nhật `TASKS.md` (`T36 → [x]`, `T37 → [~]`), `STATE.md`
@@ -258,6 +258,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Chạy `./scripts/run_eda.sh ./scripts/run_t37.sh` (`./scripts/run_drc_lvs.sh slice_alu1b`) → `logs/T37_slice_alu1b.log` xác nhận DRC 0 lỗi (`drc(full)`), Netgen LVS `Circuits match uniquely.` (16 subcell / 118 MOSFET, 0 property error, 15 pin tương đương), không sót file `.ext`
     - [x] Bước 5: Xuất ảnh trực quan `reports/t37_slice_alu1b_layout.png` (`396470` B) thể hiện rõ 3 hàng subcell, mạng dây `metal1..metal4`, lưới nguồn VDD/GND, kích thước `49.000 × 20.000 µm` và vị trí 15 port
     - [x] Bước 6: Viết `reports/RR_T37.md` (kèm bảng tọa độ & lớp 15 pin cho T38), cập nhật `TASKS.md` (`T37 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch
+  - PASS: đã được Gemini phán quyết PASS (`pass-T37`)
   - Mỗi layout PASS khi: DRC 0 lỗi; LVS match; báo cáo nằm trong verification/drc|lvs; netlist layout & schematic lưu cạnh nhau
 
 ## P4 – Xác minh top
@@ -288,3 +289,11 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
   - [x] Bước 3: Kiểm tra mọi tham chiếu đường dẫn trong các file `.md` vẫn đúng sau khi chuyển (đã sửa `docs/02_ANTIGRAVITY_BOOTSTRAP_PROMPT.md` trong `docs/00_HUONG_DAN_QUY_TRINH.md`)
   - [x] Bước 4: Cập nhật `INBOX.md`, `TASKS.md`, `STATE.md`, `CHANGELOG.md` (chưa `git commit`); ghi "T901 hoàn thành theo xác nhận của người dùng"
   - Ràng buộc: Chưa làm `T00` cho đến khi người dùng gửi Task Card.
+- [R] T903 Vẽ lại 7 ảnh layout trong `reports/t903/` chuẩn nền sáng + đọc động thông số *(nguồn: INBOX.md `[Tue Dec  1 18:18:13 +07 2026]`)*
+  - Đầu ra: `scripts/plot_common.py`, `scripts/plot_layout_*.py`, 7 ảnh `reports/t903/<cell>_layout.png`, `logs/T903_plot.log`, `logs/T903_sha256_before.txt`, `logs/T903_sha256_after.txt`, `reports/RR_T903.md`
+  - Checklist thực thi (tách từ Task Card T903):
+    - [x] Bước 1: Ghi `VERDICT | T37 | PASS` + Task Card T903 vào `INBOX.md`, gắn tag `pass-T37` trên `52a276c`, cập nhật `TASKS.md` (`T37 → [x]`, `T903 → [~]`), `STATE.md`, lưu `logs/T903_sha256_before.txt`
+    - [x] Bước 2: Xây dựng `scripts/plot_common.py` (nền sáng + bảng màu/chú giải thống nhất, đặt nhãn ngoài biên chống đè chữ, đọc động kích thước/port từ `.mag`, MOSFET/subcell đệ quy từ `_lay.spice`, DRC từ `_drc.rpt`, LVS/pin từ `_lvs.rpt`, thiếu ghi `CHƯA XÁC MINH`)
+    - [x] Bước 3: Cập nhật 7 script vẽ xuất `reports/t903/{cell_inv,cell_nand2,cell_nor2,cell_xor2,cell_mux2,cell_fa,slice_alu1b}_layout.png`, sửa triệt để 5 nhóm lỗi đè chữ trên ảnh cũ, giữ nguyên `reports/t3x_*.png`
+    - [x] Bước 4: Chạy sinh cả 7 ảnh trong Docker qua `./scripts/run_eda.sh` → `logs/T903_plot.log` và tự kiểm trực quan từng ảnh (2 vòng chỉnh sửa sạch 100%)
+    - [x] Bước 5: Chụp `logs/T903_sha256_after.txt` & đối chiếu `diff -u` (= rỗng), kiểm tra `git status`/`git diff --stat` đúng phạm vi (0 `.ext`), viết `reports/RR_T903.md`, cập nhật `TASKS.md` (`T903 → [R]`), `STATE.md`, `CHANGELOG.md`, commit `"T903: ve lai anh layout"` và dừng chờ kiểm tra
