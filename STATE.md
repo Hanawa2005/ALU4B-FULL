@@ -1,22 +1,22 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T903 (`[R]` READY_FOR_REVIEW — vẽ lại 7 ảnh layout trong `reports/t903/` chuẩn nền sáng + đọc động thông số từ file thật)
-- Bước vừa xong: Bước 5 (Đối chiếu `sha256sum` bất biến `diff -u` rỗng, viết `reports/RR_T903.md`, cập nhật `TASKS.md`, `STATE.md`, `CHANGELOG.md`, commit `"T903: ve lai anh layout"`)
-- Bước kế tiếp: Dừng chờ Gemini nghiệm thu T903 trước khi bắt đầu Pha P4 (`T38 top_alu4`)
-- File đang dở: không
-- Lệnh đang chạy/đã chạy dở: không
+- Task hiện tại: T38 (`[R]` READY_FOR_REVIEW — layout phân cấp `top_alu4` ghép 4× `slice_alu1b` + 6 leaf cell = 488 MOSFET, 18 pins)
+- Bước vừa xong: Bước 4–6 (Chạy `./scripts/run_drc_lvs.sh top_alu4` đạt DRC 0 lỗi `drc(full)` & LVS `Circuits match uniquely.`, xuất `reports/t38_top_alu4_layout.png`, viết `reports/RR_T38.md`, dọn sạch `.ext`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
+- Bước kế tiếp: Chờ Gemini đánh giá `RR_T38.md` (VERDICT cho `T38`) trước khi thực hiện T40/T41
+- File đang dở: Không (T38 đã READY_FOR_REVIEW)
+- Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Ghi `VERDICT | T37 | PASS` + Task Card T903 vào `INBOX.md`, gắn tag `pass-T37` trên `52a276c`, cập nhật `TASKS.md`, `STATE.md`, lưu `logs/T903_sha256_before.txt`
-- [x] Bước 2: Xây dựng `scripts/plot_common.py` (nền sáng, bảng màu/chú giải thống nhất, hàm đặt nhãn ngoài biên, đọc động dữ liệu thật từ `.mag`, `_lay.spice`, `_drc.rpt`, `_lvs.rpt`)
-- [x] Bước 3: Cập nhật 7 script vẽ xuất `reports/t903/<cell>_layout.png` (sửa 5 nhóm lỗi đè chữ, không chạm `reports/t3x_*.png` hay `layout/`/`verification/`)
-- [x] Bước 4: Chạy `./scripts/run_eda.sh` sinh đủ 7 ảnh → `logs/T903_plot.log`, tự kiểm trực quan từng ảnh (2 vòng chỉnh sửa)
-- [x] Bước 5: Kiểm chứng `diff -u` sha256sum rỗng 100%, `git diff --stat` đúng phạm vi, viết `reports/RR_T903.md`, cập nhật `TASKS.md` (`T903 → [R]`), `STATE.md`, `CHANGELOG.md` và commit `"T903: ve lai anh layout"`
+- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T903` trên `25e567c`, cập nhật `TASKS.md` (`T903 → [x]`, `T38 → [~]`), `STATE.md`
+- [x] Bước 2: Đọc `verification/lvs/top_alu4_sch.spice`, kiểm tra quy tắc `via4`/`met5` (nếu dùng) và thiết kế floorplan 4 slice + 1 hàng top
+- [x] Bước 3: Xây dựng `scripts/build_top_alu4.py` / `scripts/gen_top_alu4.tcl` và sinh `layout/top/top_alu4.mag`
+- [x] Bước 4: Chạy thử `./scripts/run_drc_lvs.sh top_alu4` kiểm chứng DRC & LVS sẵn sàng cho T40/T41 → `logs/T38_top_alu4.log`, dọn `.ext`
+- [x] Bước 5: Viết `scripts/plot_layout_top_alu4.py` gọi `scripts/plot_common.py` xuất `reports/t38_top_alu4_layout.png`
+- [x] Bước 6: Viết `reports/RR_T38.md`, cập nhật `TASKS.md` (`T38 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Cập nhật lần cuối
-Tue Dec  1 18:24:15 +07 2026
-Sun Nov 29 18:34:00 +07 2026
+Tue Dec  1 18:44:00 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

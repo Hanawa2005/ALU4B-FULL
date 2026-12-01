@@ -262,7 +262,15 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
   - Mỗi layout PASS khi: DRC 0 lỗi; LVS match; báo cáo nằm trong verification/drc|lvs; netlist layout & schematic lưu cạnh nhau
 
 ## P4 – Xác minh top
-- [ ] T38 layout top_alu4 (ghép 4 slice, đi dây carry/điều khiển)  dep: T37
+- [R] T38 layout top_alu4 (ghép 4 slice, đi dây carry/điều khiển)  dep: T37 *(nguồn: INBOX.md `[Tue Dec  1 18:31:19 +07 2026]`)*
+  - Đầu ra: `layout/top/top_alu4.mag`, `scripts/build_top_alu4.py`, `scripts/gen_top_alu4.tcl`, `scripts/plot_layout_top_alu4.py`, `reports/t38_top_alu4_layout.png`, `logs/T38_top_alu4.log`, `reports/RR_T38.md`
+  - Checklist thực thi (tách từ Task Card T38):
+    - [x] Bước 1: Cập nhật `INBOX.md` (`VERDICT | T903 | PASS` + Task Card T38), gắn tag `pass-T903` trên `25e567c`, cập nhật `TASKS.md` (`T903 → [x]`, `T38 → [~]`), `STATE.md`
+    - [x] Bước 2: Đọc `verification/lvs/top_alu4_sch.spice` chốt 10 subcell cấp top (4× `slice_alu1b`, 4× `cell_inv`, 1× `cell_nor2`, 1× `cell_nand2` = 488 MOSFET, 18 pins) và sơ đồ đấu nối (`S0..S2B`, `Cin`/`c1..c4`, `A_prev`/`A_next`, gating `Cout`); thiết kế floorplan 4 slice + 1 hàng top trong `metal1..metal4`
+    - [x] Bước 3: Xây dựng `scripts/build_top_alu4.py` / `scripts/gen_top_alu4.tcl` và chạy Magic batch sinh `layout/top/top_alu4.mag` (lưới VDD/GND thông suốt, 6 bus `metal4` dọc, chuỗi carry, dịch bit SHL/SHR, 18 pins)
+    - [x] Bước 4: Chạy thử `./scripts/run_drc_lvs.sh top_alu4` qua `./scripts/run_eda.sh` kiểm chứng cấu trúc phân cấp, DRC sạch và LVS match → lưu `logs/T38_top_alu4.log`, dọn sạch file `.ext` tạm
+    - [x] Bước 5: Viết `scripts/plot_layout_top_alu4.py` dùng `scripts/plot_common.py` xuất `reports/t38_top_alu4_layout.png` (kiểm tra trực quan không đè chữ)
+    - [x] Bước 6: Viết `reports/RR_T38.md` (W_top × H_top, diện tích, bảng 18 port), cập nhật `TASKS.md` (`T38 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (chưa đánh dấu T40/T41)
 - [ ] T40 DRC top: 0 lỗi  dep: T38
 - [ ] T41 LVS top: match (tên chân, số thiết bị khớp schematic T18)  dep: T38
 
@@ -289,7 +297,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
   - [x] Bước 3: Kiểm tra mọi tham chiếu đường dẫn trong các file `.md` vẫn đúng sau khi chuyển (đã sửa `docs/02_ANTIGRAVITY_BOOTSTRAP_PROMPT.md` trong `docs/00_HUONG_DAN_QUY_TRINH.md`)
   - [x] Bước 4: Cập nhật `INBOX.md`, `TASKS.md`, `STATE.md`, `CHANGELOG.md` (chưa `git commit`); ghi "T901 hoàn thành theo xác nhận của người dùng"
   - Ràng buộc: Chưa làm `T00` cho đến khi người dùng gửi Task Card.
-- [R] T903 Vẽ lại 7 ảnh layout trong `reports/t903/` chuẩn nền sáng + đọc động thông số *(nguồn: INBOX.md `[Tue Dec  1 18:18:13 +07 2026]`)*
+- [x] T903 Vẽ lại 7 ảnh layout trong `reports/t903/` chuẩn nền sáng + đọc động thông số *(PASS bởi Gemini `[Tue Dec  1 18:31:19 +07 2026]`, tag `pass-T903` trên commit `25e567c`, xem `reports/RR_T903.md`)*
   - Đầu ra: `scripts/plot_common.py`, `scripts/plot_layout_*.py`, 7 ảnh `reports/t903/<cell>_layout.png`, `logs/T903_plot.log`, `logs/T903_sha256_before.txt`, `logs/T903_sha256_after.txt`, `reports/RR_T903.md`
   - Checklist thực thi (tách từ Task Card T903):
     - [x] Bước 1: Ghi `VERDICT | T37 | PASS` + Task Card T903 vào `INBOX.md`, gắn tag `pass-T37` trên `52a276c`, cập nhật `TASKS.md` (`T37 → [x]`, `T903 → [~]`), `STATE.md`, lưu `logs/T903_sha256_before.txt`
@@ -297,3 +305,4 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Cập nhật 7 script vẽ xuất `reports/t903/{cell_inv,cell_nand2,cell_nor2,cell_xor2,cell_mux2,cell_fa,slice_alu1b}_layout.png`, sửa triệt để 5 nhóm lỗi đè chữ trên ảnh cũ, giữ nguyên `reports/t3x_*.png`
     - [x] Bước 4: Chạy sinh cả 7 ảnh trong Docker qua `./scripts/run_eda.sh` → `logs/T903_plot.log` và tự kiểm trực quan từng ảnh (2 vòng chỉnh sửa sạch 100%)
     - [x] Bước 5: Chụp `logs/T903_sha256_after.txt` & đối chiếu `diff -u` (= rỗng), kiểm tra `git status`/`git diff --stat` đúng phạm vi (0 `.ext`), viết `reports/RR_T903.md`, cập nhật `TASKS.md` (`T903 → [R]`), `STATE.md`, `CHANGELOG.md`, commit `"T903: ve lai anh layout"` và dừng chờ kiểm tra
+  - PASS: đã được Gemini phán quyết PASS (`pass-T903`)

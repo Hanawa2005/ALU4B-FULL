@@ -1937,3 +1937,61 @@ docs/layout_rules.md (bảng lớp SKY130A & chuẩn hình học nội bộ dự
 
 scripts/count_devices.py (mẫu đếm đệ quy thiết bị phân cấp từ netlist SPICE đã xác minh ở T18).
 ```
+
+
+---
+### [Tue Dec  1 18:31:19 +07 2026] Nguồn: USER (VERDICT T903 + Task Card T38 từ Gemini) → đã chuyển thành T38
+```
+VERDICT | T903 | PASS
+Bằng chứng đã kiểm
+7 ảnh mới chuẩn hóa trong reports/t903/ [ĐO ĐƯỢC]: đã kiểm tra trực quan toàn bộ 7 ảnh đính kèm (cell_inv_layout.jpg 2158×1781, cell_nand2_layout.jpg 2792×1781, cell_nor2_layout.jpg 2792×1781, cell_xor2_layout.jpg 3504×1762, cell_mux2_layout.jpg 3187×1869, cell_fa_layout.jpg 5180×1440, slice_alu1b_layout.jpg 4027×2023, dung lượng 314850–698906 bytes theo RR_T903.md §1) — đồng nhất 100% nền sáng, bảng màu và chú giải; toàn bộ 5 nhóm lỗi chữ đè hình/đè chữ đã được xử lý triệt để.
+Đọc tự động tiêu đề từ file thật (không hardcode) [ĐO ĐƯỢC]: RR_T903.md §2 đối chiếu đủ 4 nguồn (.mag, _lay.spice, _drc.rpt, _lvs.rpt) qua scripts/plot_common.py cho cả 7 cell; kích thước slice_alu1b đọc thực từ .mag là 49.000 × 18.950 µm, đúng 118 MOSFETs (59P+59N), 15 Ports, DRC: 0 lỗi (drc(full)), LVS: Match uniquely.
+Khóa phạm vi cứng & bất biến thiết kế [ĐO ĐƯỢC]: RR_T903.md §3 xác nhận diff -u logs/T903_sha256_before.txt logs/T903_sha256_after.txt rỗng 100% (44 file trong layout/ và verification/, SHA256_DIFF_EXIT=0), 0 file .ext tạm, git diff --stat chỉ thay đổi trong scripts/, reports/, logs/ và file quản trị; tag pass-T37 đã gắn trên 52a276c1aebfed16bc9171d018fa2818817fb982.
+Sai lệch
+Không có.
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Chuyển sang Pha P4 (Layout & Xác minh Top-level top_alu4), bắt đầu với T38 — Thiết kế layout phân cấp top_alu4 (ghép 4× slice_alu1b + 3× cell_inv tạo S0B/S1B/S2B + mạch gating Cout gồm 1× cell_nor2 + 1× cell_nand2 + 1× cell_inv = 488 MOSFET, 18 pins).
+TASK CARD — T38
+Task ID: T38
+Bước: P4 — Layout phân cấp top_alu4 (ghép 4 bit-slice, khối inverter S[2:0], khối gating Cout, đi dây carry/dịch bit/điều khiển & lưới nguồn) trong Magic (sky130A).
+Mục tiêu: Xây dựng layout hoàn chỉnh layout/top/top_alu4.mag ghép từ 4× slice_alu1b và 6 leaf cell điều khiển/gating (488 MOSFET, 18 pins khớp 100% schematic T18), đảm bảo lưới nguồn VDD/GND thông suốt, sạch cấu trúc phân cấp và sẵn sàng bước vào xác minh chính thức T40 (DRC top) và T41 (LVS top).
+Đầu vào:
+Subcell đã PASS: layout/slice/slice_alu1b.mag (49.000 × 18.950 µm, 15 pins — bảng tọa độ tại reports/RR_T37.md §3) và các leaf cell trong layout/cell/ (cell_inv.mag, cell_nand2.mag, cell_nor2.mag).
+Netlist schematic LVS chuẩn từ T18: verification/lvs/top_alu4_sch.spice (488 MOSFET = 244P + 244N; 18 pins: A0..A3, B0..B3, S0..S2, Result0..Result3, Cout, VDD, GND).
+Quy chuẩn docs/layout_rules.md, module vẽ ảnh chuẩn scripts/plot_common.py, script kiểm tra scripts/run_drc_lvs.sh.
+Commit T903 hiện tại cần gắn tag pass-T903.
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T903 | PASS + Task Card T38; gắn tag Git pass-T903 trên commit T903; cập nhật TASKS.md (T903 → [x], T38 → [~]), STATE.md.
+Đọc kỹ verification/lvs/top_alu4_sch.spice để chốt chính xác toàn bộ đấu nối mức top:
+3× cell_inv dùng chung: S0 → S0B, S1 → S1B, S2 → S2B.
+4× slice_alu1b (Bit 0..3):
+Cin: Bit 0 nối S0 (ADD: 0, SUB: 1); Bit 1 nối c1 = Cout0; Bit 2 nối c2 = Cout1; Bit 3 nối c3 = Cout2.
+A_prev (SHL): Bit 0 nối GND, Bit 1 nối A0, Bit 2 nối A1, Bit 3 nối A2.
+A_next (SHR): Bit 0 nối A1, Bit 1 nối A2, Bit 2 nối A3, Bit 3 nối GND.
+S0..S2, S0B..S2B: nối chung cho cả 4 slice.
+Mạch gating Cout (Cout = 0 khi không phải ADD/SUB, tức S2=0, S1=0): en_arith = NOR(S2, S1) (cell_nor2) → cout_n = NAND(c4, en_arith) (cell_nand2) → Cout = INV(cout_n) (cell_inv).
+Nếu cần dùng thêm tầng metal5 (via4 + met5) cho bus toàn cục, trích xuất trước quy tắc DRC via4/met5 từ /foss/pdks/sky130A/libs.tech/magic/sky130A.tech và ghi vào logs/T38_top_alu4.log + bổ sung docs/layout_rules.md.
+Xây dựng script tái lập scripts/build_top_alu4.py / scripts/gen_top_alu4.tcl và chạy Magic batch sinh layout/top/top_alu4.mag:
+Xếp chồng có kỷ luật 4× slice_alu1b theo trục Y (Bit 0 → Bit 3, có hành lang routing giữa các slice nếu cần) + 1 hàng khối top (3× cell_inv + 1× cell_nor2 + 1× cell_nand2 + 1× cell_inv).
+Kéo 6 bus dọc S0, S0B, S1, S1B, S2, S2B thẳng đứng trên metal4 theo đúng 6 cột đã căn sẵn trong slice_alu1b (X = 3.775, 5.775, 18.475, 20.475, 28.275, 30.275 µm).
+Nối thông lưới nguồn VDD/GND dọc hai biên trái/phải xuyên suốt cả 4 slice và hàng khối top.
+Đi dây gọn chuỗi ripple carry (c1, c2, c3, c4), dây dịch bit (A_prev/A_next), dây vào/ra (A0..3, B0..3, Result0..3, Cout) và gắn nhãn + port make cho đủ 18 pins khớp 100% tên trong verification/lvs/top_alu4_sch.spice.
+Chạy thử ./scripts/run_drc_lvs.sh top_alu4 trong quá trình phát triển để bảo đảm layout/top/top_alu4.mag hoàn chỉnh (không lỗi thiếu subcell, không chập nguồn, sẵn sàng cho T40/T41 ký xác nhận chính thức), lưu log sinh layout vào logs/T38_top_alu4.log, dọn sạch mọi file .ext tạm.
+Viết scripts/plot_layout_top_alu4.py gọi scripts/plot_common.py (nền sáng, nhãn ngoài biên không đè chữ, tiêu đề đọc tự động từ file thật) xuất reports/t38_top_alu4_layout.png.
+Viết reports/RR_T38.md (kèm kích thước tổng W_top × H_top, diện tích µm², bảng tọa độ & lớp đủ 18 port), cập nhật TASKS.md (T38 → [R]), STATE.md, CHANGELOG.md và commit Git sạch. (Chưa đánh dấu T40/T41 — chờ phán quyết T38.)
+Đầu ra bắt buộc:
+layout/top/top_alu4.mag, scripts/gen_top_alu4.tcl (và scripts/build_top_alu4.py nếu dùng)
+scripts/plot_layout_top_alu4.py và reports/t38_top_alu4_layout.png
+logs/T38_top_alu4.log và reports/RR_T38.md
+Tiêu chí PASS:
+layout/top/top_alu4.mag sinh thành công (GEN_EXIT: 0), là layout phân cấp chứa đúng 4× slice_alu1b + 4× cell_inv + 1× cell_nor2 + 1× cell_nand2 (488 MOSFET khi mở rộng), đủ 18 port khớp tên với top_alu4_sch.spice.
+Lưới VDD/GND thông suốt cả 4 slice và cụm logic top; các dây carry, dịch bit SHL/SHR và 6 bus điều khiển S0..S2B đấu nối đầy đủ.
+reports/t38_top_alu4_layout.png tồn tại (> 0 B), vẽ bằng scripts/plot_common.py (nền sáng, không đè chữ, đọc động thông số), hiển thị rõ 4 bit-slice, hàng khối top, bus điều khiển, chuỗi carry và 18 port.
+Không còn sót file .ext tạm trong workspace.
+Đã gắn tag pass-T903, cập nhật TASKS.md (T903 → [x], T38 → [R]), STATE.md, CHANGELOG.md, reports/RR_T38.md và commit Git sạch.
+Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
+[SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) (met3, via3, met4, via4, met5).
+[Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html).
+```
