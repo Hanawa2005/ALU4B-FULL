@@ -1,0 +1,23 @@
+=== [T60] BUILD REPORT DATA PACKAGE ===
+Tue Dec  1 20:25:54 +07 2026
+IMAGE_OK | reports/t903/cell_inv_layout.png               |   314850 B | 2158x1781 px
+IMAGE_OK | reports/t903/cell_nand2_layout.png             |   386970 B | 2792x1781 px
+IMAGE_OK | reports/t903/cell_nor2_layout.png              |   384044 B | 2792x1781 px
+IMAGE_OK | reports/t903/cell_xor2_layout.png              |   442898 B | 3504x1762 px
+IMAGE_OK | reports/t903/cell_mux2_layout.png              |   469998 B | 3187x1869 px
+IMAGE_OK | reports/t903/cell_fa_layout.png                |   514410 B | 5180x1440 px
+IMAGE_OK | reports/t903/slice_alu1b_layout.png            |   698906 B | 4027x2023 px
+IMAGE_OK | reports/t38_top_alu4_layout.png                |  1476815 B | 2810x4146 px
+IMAGE_OK | reports/t24_critical_path_waveform.png         |   511816 B | 2800x2200 px
+IMAGE_OK | reports/t25_power_waveform.png                 |   428384 B | 3000x2000 px
+IMAGE_OK | reports/t51_pex_critical_path_waveform.png     |   447263 B | 2787x1870 px
+IMAGE_OK | reports/t53_delay_pdp_corners.png              |   334743 B | 2952x1994 px
+IMAGE_OK | reports/t53_carry_stage_breakdown.png          |   322401 B | 3042x1356 px
+CUSTOM_TOP_OK | 53.000x100.950=5350.350 um^2 (core 49.000x95.600=4684.400 um^2) | 488T (244P+244N) | GDS=82166 B
+REGRESSION_OK | Pre=24/24 (120/120 bits) | PEX=24/24 (120/120 bits)
+POWER_T25_OK | p_avg_crit=19.3451 uW | p_avg_reg=26.1112 uW | e_total_reg=12.5208 pJ
+PEX_T50_T53_OK | C=1174 (879.633 fF), R=2594 (avg 532.06 ohm) | 6 cases loaded
+==============================================================================
+T60_PACKAGE_COMPLETE: reports/t60_report_data.md (31422 bytes)
+EXIT_CODE: 0
+BUILD_T60_EXIT: 0

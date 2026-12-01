@@ -1,21 +1,21 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T73 (`[R]` READY_FOR_REVIEW — Đóng gói kết quả kiểm chứng ngược RTL T70–T72 phục vụ gói dữ liệu báo cáo T60)
-- Bước vừa xong: Bước 3–5 (Viết & chạy `scripts/rtl_build_report_section.py` đọc động 100% dữ liệu T70–T72 → xuất `rtl/results/t73_rtl_report_data.md` [`17198` B, `EXIT_CODE: 0`] và `logs/T73_rtl_package.log`, cập nhật mô tả T60 trong `TASKS.md` nhúng `t73_rtl_report_data.md`, xác nhận `sha256sum` `162/162` file [`122` thiết kế + `40` báo cáo cũ] bất biến 100% [`SHA256_DIFF_EXIT: 0`], viết `reports/RR_T73.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
-- Bước kế tiếp: Chờ Gemini đánh giá `RR_T73.md` (VERDICT cho `T73`) để hoàn tất giai đoạn RTL và chuyển sang Pha P6 (`T60` → `T61`)
-- File đang dở: Không (T73 đã READY_FOR_REVIEW)
+- Task hiện tại: T60 (`[R]` READY_FOR_REVIEW — Pha P6: Gói dữ liệu & hình ảnh báo cáo thống nhất `reports/t60_report_data.md`)
+- Bước vừa xong: Bước 3–5 (Viết & chạy `scripts/build_t60_data_package.py` trong `./scripts/run_eda.sh`, kiểm tra đủ `13/13` ảnh PNG báo cáo `> 0 B`, trích xuất & khớp chéo 100% đủ 7 nhóm dữ liệu từ T00–T53 và T70–T73 [`t73_rtl_report_data.md`, chuẩn hóa URL `https://github.com/iic-jku/iic-osic-tools`] → xuất `reports/t60_report_data.md` [`31422` B, `239` dòng] & `logs/T60_package_check.log` [`EXIT_CODE: 0`], xác nhận `sha256sum` `163/163` file bất biến 100%, viết `reports/RR_T60.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
+- Bước kế tiếp: Chờ Gemini đánh giá `RR_T60.md` (VERDICT cho `T60`) trước khi sang `T61` (Soạn báo cáo cuối kỳ theo 7 yêu cầu của đề)
+- File đang dở: Không (T60 đã READY_FOR_REVIEW)
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Ghi `VERDICT | T72 | PASS` + Task Card T73 vào `INBOX.md`, gắn tag `pass-T72` trên `22f46e1`, cập nhật `TASKS.md` (`T72 → [x]`, `T73 → [~]`), `STATE.md`
-- [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế + `40` file báo cáo cũ (`logs/T73_sha256_before.txt`)
-- [x] Bước 3: Viết & chạy `scripts/rtl_build_report_section.py` → xuất `rtl/results/t73_rtl_report_data.md` & `logs/T73_rtl_package.log`
-- [x] Bước 4: Kiểm tra `sha256sum` 162 file (`122` thiết kế + `40` báo cáo cũ) bất biến 100% (`diff -u` rỗng)
-- [x] Bước 5: Viết `reports/RR_T73.md`, cập nhật `TASKS.md` (`T73 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [x] Bước 1: Ghi `VERDICT | T73 | PASS` + Task Card T60 vào `INBOX.md`, gắn tag `pass-T73` trên `2a790ad`, cập nhật `TASKS.md` (`T73 → [x]`, `T60 → [~]`), `STATE.md`
+- [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế + `41` báo cáo cũ (`logs/T60_sha256_before.txt`)
+- [x] Bước 3: Viết & chạy `scripts/build_t60_data_package.py` xác minh 13/13 ảnh + trích xuất khớp chéo 7 nhóm dữ liệu → `reports/t60_report_data.md` & `logs/T60_package_check.log`
+- [x] Bước 4: Kiểm tra `sha256sum` `163` file (`122` thiết kế + `41` báo cáo cũ) bất biến 100% (`diff -u` rỗng)
+- [x] Bước 5: Viết `reports/RR_T60.md`, cập nhật `TASKS.md` (`T60 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Cập nhật lần cuối
-Tue Dec  1 20:19:12 +07 2026
+Tue Dec  1 20:26:09 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

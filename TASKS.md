@@ -357,7 +357,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Tạo `rtl/tb/tb_alu4_gls_exhaustive.v`, biên dịch `iverilog -Wall` + chạy `vvp` 2048 vector → `rtl/results/t72_gls_exhaustive.csv`; chạy `scripts/rtl_verify_gls.py` đối chiếu 2048/2048 vector & xuất `rtl/results/t72_synth_vs_custom.md`
     - [x] Bước 5: Kiểm tra `sha256sum` `122` file bất biến 100%, viết `reports/RR_T72.md`, cập nhật `TASKS.md` (`T72 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
   - PASS: đã được Gemini phán quyết PASS (`pass-T72`)
-- [R] T73 Tổng hợp kết quả RTL phục vụ báo cáo P6 (`rtl/results/t73_rtl_report_data.md`, tích hợp vào gói T60)  dep: T71, T72 *(nguồn: INBOX.md `[Tue Dec  1 20:17:25 +07 2026]`)*
+- [x] T73 Tổng hợp kết quả RTL phục vụ báo cáo P6 (`rtl/results/t73_rtl_report_data.md`, tích hợp vào gói T60)  dep: T71, T72 *(PASS bởi Gemini `[Tue Dec  1 20:22:12 +07 2026]`, tag `pass-T73` trên commit `2a790ad`, xem `reports/RR_T73.md`)*
   - Đầu ra: `scripts/rtl_build_report_section.py`, `rtl/results/t73_rtl_report_data.md`, `logs/T73_rtl_package.log`, `reports/RR_T73.md`
   - Checklist thực thi (tách từ Task Card T73):
     - [x] Bước 1: Ghi `VERDICT | T72 | PASS` + Task Card T73 vào `INBOX.md`, gắn tag `pass-T72` trên `22f46e1`, cập nhật `TASKS.md` (`T72 → [x]`, `T73 → [~]`), `STATE.md`
@@ -365,9 +365,17 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Viết & chạy `scripts/rtl_build_report_section.py` đọc động toàn bộ số liệu T70–T72 từ file nguồn thật → xuất `rtl/results/t73_rtl_report_data.md` & `logs/T73_rtl_package.log`; cập nhật mô tả T60 trong `TASKS.md`
     - [x] Bước 4: Kiểm tra `sha256sum` 162 file (`122` thiết kế + `40` báo cáo cũ) bất biến 100% (`diff -u` rỗng)
     - [x] Bước 5: Viết `reports/RR_T73.md`, cập nhật `TASKS.md` (`T73 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+  - PASS: đã được Gemini phán quyết PASS (`pass-T73`) — **Hoàn tất giai đoạn RTL**
 
 ## P6 – Báo cáo
-- [ ] T60 Gói dữ liệu báo cáo: bảng số liệu, ảnh waveform, ảnh layout, ảnh DRC/LVS, liệt kê file nguồn (và nhúng nguyên vẹn phần RTL từ `rtl/results/t73_rtl_report_data.md`)  dep: T41, T53, T73
+- [R] T60 Gói dữ liệu báo cáo: bảng số liệu, ảnh waveform, ảnh layout, ảnh DRC/LVS, liệt kê file nguồn (và nhúng nguyên vẹn phần RTL từ `rtl/results/t73_rtl_report_data.md`)  dep: T41, T53, T73 *(nguồn: INBOX.md `[Tue Dec  1 20:22:12 +07 2026]`)*
+  - Đầu ra: `scripts/build_t60_data_package.py`, `reports/t60_report_data.md`, `logs/T60_package_check.log`, `reports/RR_T60.md`
+  - Checklist thực thi (tách từ Task Card T60):
+    - [x] Bước 1: Ghi `VERDICT | T73 | PASS` + Task Card T60 vào `INBOX.md`, gắn tag `pass-T73` trên `2a790ad`, cập nhật `TASKS.md` (`T73 → [x]`, `T60 → [~]`), `STATE.md`
+    - [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế + `41` báo cáo cũ (`logs/T60_sha256_before.txt`)
+    - [x] Bước 3: Viết & chạy `scripts/build_t60_data_package.py` kiểm tra 13/13 ảnh báo cáo + trích xuất & khớp chéo 7 nhóm dữ liệu từ nguồn gốc → `reports/t60_report_data.md` & `logs/T60_package_check.log`
+    - [x] Bước 4: Kiểm tra `sha256sum` `163` file (`122` thiết kế + `41` báo cáo cũ) bất biến 100% (`diff -u` rỗng)
+    - [x] Bước 5: Viết `reports/RR_T60.md`, cập nhật `TASKS.md` (`T60 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 - [ ] T61 Bản nháp báo cáo theo 7 yêu cầu của đề (mỗi yêu cầu một mục, kèm bằng chứng)  dep: T60
 
 ## Task phát sinh

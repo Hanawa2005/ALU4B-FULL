@@ -2608,3 +2608,70 @@ rtl/results/t73_rtl_report_data.md ghi rõ ràng, trung thực bản chất ki�
 sha256sum của toàn bộ 122 file thiết kế (layout/, schematic/, sim/, verification/) và các báo cáo cũ (RR_T00..RR_T72, RR_T903, t53_*) bất biến 100%.
 Đã gắn tag pass-T72, cập nhật INBOX.md, TASKS.md (T72 → [x], T73 → [R]), STATE.md, CHANGELOG.md, reports/RR_T73.md, commit sạch (không tự phán quyết PASS).
 ```
+
+
+## [Tue Dec  1 20:22:12 +07 2026] VERDICT | T73 | PASS + TASK CARD — T60
+```text
+VERDICT | T73 | PASS
+Bằng chứng đã kiểm
+Trình đóng gói tự động & log thực thi [ĐO ĐƯỢC]: logs/T73_rtl_package.log (EXIT_CODE: 0, BUILD_EXIT: 0) xác nhận scripts/rtl_build_report_section.py đã đọc tự động số liệu từ các kết quả thật T70–T72 và xuất rtl/results/t73_rtl_report_data.md (17198 bytes, 104 dòng).
+
+Nội dung gói dữ liệu RTL chuẩn hóa [ĐO ĐƯỢC]: rtl/results/t73_rtl_report_data.md đầy đủ 6 mục, khớp 100% với các log đã kiểm (T70: 2048/2048 + 13/13 biên; T71: 24/24 vector / 120/120 bit 3 chiều; T72: Yosys 66 cells / 460 MOSFET / 401.635200 µm² pre-P&R + GLS 2048/2048), đồng thời nêu rõ vai trò kiểm chứng ngược của RTL và tính chất so sánh tham khảo của Yosys.
+
+Tính bất biến thiết kế & báo cáo cũ [ĐO ĐƯỢC]: logs/T73_sha256_before.txt và logs/T73_sha256_after.txt xác nhận 162/162 file (122 file thiết kế trong layout/, schematic/, sim/, verification/ + 40 file báo cáo cũ RR_*.md, t53_*) bất biến 100% (SHA256_DIFF_EXIT: 0).
+
+Quản trị Git [ĐO ĐƯỢC]: RR_T73.md §1 ghi nhận đã gắn tag pass-T72 trên commit 22f46e1 và cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+
+Sai lệch
+Không có sai lệch tiêu chí PASS.
+
+Ghi chú nhỏ (sẽ chỉnh khi nhúng vào T60): trong rtl/results/t73_rtl_report_data.md §6 mục 1 có ghi URL https://github.com/iic-osic-tools/iic-osic-tools; URL chính thức của repository là https://github.com/iic-jku/iic-osic-tools.
+
+Điểm chưa xác minh
+Không có. (Hoàn tất toàn bộ giai đoạn RTL T70–T73!)
+
+Task tiếp theo
+Chuyển sang Pha P6 (Báo cáo cuối kỳ) với T60 — Đóng gói toàn bộ dữ liệu, bảng biểu, hình ảnh đã xác minh từ T00–T53 cùng phần kiểm chứng ngược RTL (T70–T73) vào gói dữ liệu báo cáo thống nhất reports/t60_report_data.md.
+
+TASK CARD — T60
+Task ID: T60
+Bước: P6 — Đóng gói dữ liệu & hình ảnh báo cáo (Report Data Package) từ toàn bộ kết quả đã xác minh P0–P5 (T00–T53) và giai đoạn RTL (T70–T73).
+Mục tiêu: Tổng hợp một gói dữ liệu báo cáo duy nhất, nhất quán 100% với các log/báo cáo gốc (reports/t60_report_data.md), kiểm tra tồn tại & độ phân giải toàn bộ 13 hình ảnh minh chứng sẽ đưa vào báo cáo T61, nhằm đảm bảo không có bất kỳ sai số, trích nhầm, hoặc thiếu bằng chứng nào khi soạn báo cáo cuối kỳ.
+Đầu vào:
+Hồ sơ kiến trúc & quy chuẩn: DECISIONS.md, docs/layout_rules.md, TASKS.md.
+Toàn bộ Run Reports & logs đã PASS: RR_T00..RR_T53, RR_T903, RR_T70..RR_T73, cùng các log gốc (T00_env_check.log, T18, T23..T25, T31..T38, T40..T41, T50..T53, T70..T72).
+Gói dữ liệu RTL chuẩn hóa: rtl/results/t73_rtl_report_data.md.
+Toàn bộ 13 ảnh báo cáo hiện có: reports/t903/*.png (7 ảnh layout cell/slice), reports/t38_top_alu4_layout.png, reports/t24_critical_path_waveform.png, reports/t25_power_waveform.png, reports/t51_pex_critical_path_waveform.png, reports/t53_delay_pdp_corners.png, reports/t53_carry_stage_breakdown.png.
+Tag Git cần gắn trước khi chạy T60: pass-T73 lên commit hoàn thành T73 (kiểm tra bằng git log -n 3 --oneline).
+Hành động yêu cầu:
+Ghi VERDICT | T73 | PASS và TASK CARD — T60 vào INBOX.md; gắn tag Git pass-T73 lên commit T73; cập nhật TASKS.md (T73 → [x], T60 → [~]) và STATE.md.
+Chụp sha256sum trước khi chạy của 122 file thiết kế (layout/, schematic/, sim/, verification/) để chứng minh bất biến.
+Tạo và chạy script scripts/build_t60_data_package.py thực hiện tự động (không hardcode số đo):
+Xác minh tồn tại, dung lượng (> 0 bytes) và độ phân giải (pixel) của toàn bộ 13 ảnh báo cáo nêu trên.
+Trích xuất & kiểm tra khớp chéo 7 nhóm dữ liệu từ nguồn gốc vào reports/t60_report_data.md:
+Bảng môi trường & công cụ (Docker image sha256, sky130A, xschem, ngspice-46, Magic 8.3.636, Netgen 1.5.318, Icarus Verilog 14.0, Verilator 5.046, Yosys 0.64).
+Bảng đặc tả ALU 4-bit (8 opcode 000..111, sizing L=0.15 µm, Wn=0.42 µm, Wp=0.84 µm, VDD=1.8 V, CL=10 fF).
+Bảng diện tích, số MOSFET (PMOS/NMOS), số pin, DRC & LVS của toàn bộ 8 khối (6 cell + slice_alu1b + top_alu4, tổng 488T = 244P + 244N, top_alu4 = 53.000 × 100.950 µm = 5350.350 µm², core 4684.400 µm²).
+Bảng hồi quy chức năng Pre-layout (T23: 24/24 vector, 120/120 bit) & Post-layout PEX (T51: 24/24 vector, 120/120 bit, mức 0 < 2.0 µV, mức 1 = 1.8000 V).
+Bảng công suất tổng hợp Pre-layout (T25: p_avg_crit, p_avg_reg, e_total_reg, năng lượng từng phép toán ADD..SHR, pdp_crit, pdp_reg).
+Bảng đối chiếu Pre vs Post PEX (T50: 1174 C = 879.63 fF, 2594 R; T51..T53: ma trận 6 trường hợp Pre/Post × ff/tt/ss từ reports/t53_comparison_metrics.csv và phân rã chặng carry).
+Tích hợp đầy đủ phần kiểm chứng ngược RTL & so sánh tham khảo Yosys từ rtl/results/t73_rtl_report_data.md (chỉnh URL IIC-OSIC-TOOLS thành https://github.com/iic-jku/iic-osic-tools).
+Xuất danh mục 13 ảnh (đường dẫn, kích thước B, pixel) và danh mục tài liệu tham chiếu chính thức có URL, lưu log chạy vào logs/T60_package_check.log.
+Kiểm tra sha256sum sau khi chạy của 122 file thiết kế bất biến 100%; không chạm các báo cáo cũ (RR_T00..RR_T73, RR_T903, t53_*).
+Viết reports/RR_T60.md, cập nhật TASKS.md (T60 → [R]), STATE.md, CHANGELOG.md, commit sạch và dừng chờ review.
+Điều kiện dừng: Nếu script kiểm tra/đóng gói gặp lỗi và sửa quá 2 lần vẫn thất bại, DỪNG NGAY và báo cáo nguyên nhân + log lỗi.
+Đã biết / Chưa xác minh cho các lệnh dùng:
+Đã biết [ĐO ĐƯỢC từ T00–T73]: Toàn bộ log gốc, CSV (t53_comparison_metrics.csv, t71_rtl_vs_ngspice.csv), t73_rtl_report_data.md, và 13 file ảnh PNG đều đã được sinh và nghiệm thu trong các task trước.
+Chưa xác minh: Không có công cụ mới nào; chỉ kiểm tra python3 (+ Pillow/PIL nếu đọc kích thước pixel ảnh).
+Đầu ra bắt buộc:
+scripts/build_t60_data_package.py
+reports/t60_report_data.md
+logs/T60_package_check.log
+reports/RR_T60.md
+Tag Git pass-T73 trên commit T73; cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Tiêu chí PASS:
+scripts/build_t60_data_package.py chạy thoát mã 0, xác minh đủ 13/13 file ảnh báo cáo (> 0 B, kèm pixel) và khớp 100% số liệu với các log/báo cáo gốc.
+reports/t60_report_data.md đầy đủ cả 7 nhóm dữ liệu (bao gồm phần RTL kiểm chứng ngược & Yosys tham khảo) + danh mục 13 ảnh + danh mục tài liệu tham chiếu có URL chuẩn, sẵn sàng cho T61.
+sha256sum của 122 file thiết kế bất biến 100%; không sửa báo cáo cũ.
+Đã gắn tag pass-T73, cập nhật INBOX.md, TASKS.md (T73 → [x], T60 → [R]), STATE.md, CHANGELOG.md, reports/RR_T60.md, commit sạch (không tự phán quyết PASS).
+```
