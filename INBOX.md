@@ -2476,3 +2476,74 @@ Bảng đối chiếu rtl/results/t71_rtl_vs_ngspice.md và logs/T71_rtl_vs_ngsp
 sha256sum của toàn bộ 122 file trong layout/, schematic/, sim/, verification/ bất biến 100% trước/sau; không sửa file nào ngoài rtl/, scripts/rtl_*, logs/, reports/ (+ tài liệu quản trị).
 Đã gắn tag pass-T70, cập nhật INBOX.md, TASKS.md (T70 → [x], T71 → [R]), STATE.md, CHANGELOG.md, reports/RR_T71.md, commit sạch (không tự phán quyết PASS).
 ```
+
+
+## [Tue Dec  1 20:08:21 +07 2026] VERDICT | T71 | PASS + TASK CARD — T72
+```text
+VERDICT | T71 | PASS
+Bằng chứng đã kiểm
+Biên dịch & chạy RTL trên 24 vector T23 [ĐO ĐƯỢC]: logs/T71_rtl_vs_ngspice.log xác nhận python3 scripts/rtl_run_t23_vectors.py chạy thành công (IVERILOG_EXIT: 0 với -Wall, VVP_EXIT: 0, SCRIPT_EXIT: 0), xuất rtl/tb/tb_alu4_t23_vectors.v và chạy đủ 24 vector V00..V23.
+Đối chiếu 3 chiều RTL ↔ Pre-Layout Ngspice (T23) ↔ Post-Layout PEX (T51) [ĐO ĐƯỢC]: rtl/results/t71_rtl_vs_ngspice.md (24 dòng chi tiết) và logs/T71_rtl_vs_ngspice.log xác nhận:
+RTL (alu4_rtl.v) vs Pre-Layout Ngspice (logs/T23_ngspice.log): 24/24 vector (120/120 bit = 100.00%) khớp (mức 0: 0.14–3.58 µV, mức 1: 1.8000 V, ngưỡng 0.9 V).
+RTL (alu4_rtl.v) vs Post-Layout PEX (logs/T51_pex_regression.log): 24/24 vector (120/120 bit = 100.00%) khớp (mức 0: 1.05–1.98 µV, mức 1: 1.8000 V).
+Tính bất biến thiết kế & quản trị Git [ĐO ĐƯỢC]: SHA256_DIFF_EXIT: 0 trên toàn bộ 122/122 file thuộc layout/, schematic/, sim/, verification/; RR_T71.md §1 ghi nhận đã gắn tag pass-T70 trên commit 5181c4b và cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Sai lệch
+Không có.
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Theo xác nhận của bạn ("Hãy làm T72"), chuyển sang T72 [tuỳ chọn] — Tổng hợp tham khảo alu4_rtl.v bằng Yosys (0.64) + sky130_fd_sc_hd, mô phỏng gate-level đối chiếu 100% với RTL, và so sánh số cell/diện tích/transistor với thiết kế full-custom top_alu4 (chỉ mang tính so sánh tham khảo).
+TASK CARD — T72
+Task ID: T72
+Bước: RTL [Tuỳ chọn] — Tổng hợp tham khảo bằng Yosys (sky130_fd_sc_hd), mô phỏng Gate-Level (GLS) đối chiếu RTL, và so sánh tham khảo với thiết kế Full-Custom top_alu4.
+Mục tiêu:
+Kiểm kê thư viện standard cell sky130_fd_sc_hd có sẵn trong /foss/pdks/sky130A/ bên trong container.
+Tổng hợp rtl/src/alu4_rtl.v sang netlist gate-level rtl/synth/alu4_synth_sky130.v bằng Yosys 0.64 + thư viện sky130_fd_sc_hd (góc tt, 1.8 V, 25 °C).
+Mô phỏng Gate-Level Simulation (GLS) bằng iverilog + vvp trên đủ 2048/2048 vector (hoặc dùng lại vector vét cạn từ T70) và đối chiếu 100% với RTL/mô hình vàng Python.
+Lập bảng so sánh tham khảo giữa bản tổng hợp chuẩn cell tự động (Yosys + sky130_fd_sc_hd) và thiết kế full-custom thủ công (top_alu4: 488 MOSFET, 5350.350 µm² tổng / 4684.400 µm² core). Ghi rõ đây chỉ là số liệu so sánh tham khảo, không thay thế kết quả thiết kế full-custom.
+Đầu vào:
+rtl/src/alu4_rtl.v (từ T70).
+rtl/results/t70_rtl_exhaustive.csv và scripts/verify_t23_regression.py (chuẩn đối chiếu 2048 vector).
+Số liệu full-custom đã khóa từ T38/T41: 488 MOSFET (244P + 244N), diện tích top_alu4 = 53.000 × 100.950 = 5350.350 µm² (core 49.000 × 95.600 = 4684.400 µm²).
+Tag Git cần gắn trước khi chạy T72: pass-T71 lên commit hoàn thành T71 (kiểm tra bằng git log -n 3 --oneline).
+Hành động yêu cầu:
+Ghi VERDICT | T71 | PASS và TASK CARD — T72 vào INBOX.md; gắn tag Git pass-T71 lên commit T71; cập nhật TASKS.md (T71 → [x], T72 → [~]) và STATE.md.
+Chụp sha256sum trước khi chạy của toàn bộ 122 file trong layout/, schematic/, sim/, verification/.
+Kiểm kê thư viện sky130_fd_sc_hd trong Docker (ghi vào logs/T72_yosys_gls.log):
+Tìm chính xác đường dẫn file .lib (*tt_025C_1v80.lib), file Verilog mô hình cell (sky130_fd_sc_hd.v, primitives.v), và file .cdl / .spice của sky130_fd_sc_hd (nếu có để đếm transistor chính xác). Nếu không có file .lib hợp lệ thì dừng ngay và báo cáo.
+Tạo script Yosys rtl/synth/synth_alu4.ys và chạy trong Docker (./scripts/run_eda.sh yosys -s rtl/synth/synth_alu4.ys):
+read_verilog rtl/src/alu4_rtl.v
+read_liberty -lib <path_to_tt_lib>
+synth -top alu4_rtl
+dfflibmap -liberty <path_to_tt_lib> (nếu cần giữ chuẩn luồng)
+abc -liberty <path_to_tt_lib>
+clean
+stat -liberty <path_to_tt_lib>
+write_verilog -noattr rtl/synth/alu4_synth_sky130.v
+Ghi toàn bộ báo cáo stat (số cell từng loại, tổng số cell, tổng diện tích cell Chip area) vào logs/T72_yosys_gls.log.
+Mô phỏng Gate-Level (GLS) vét cạn 2048 vector:
+Tạo testbench rtl/tb/tb_alu4_gls_exhaustive.v (tái sử dụng cấu trúc tb_alu4_exhaustive.v gọi module alu4_rtl từ rtl/synth/alu4_synth_sky130.v).
+Biên dịch với iverilog -Wall kèm primitives.v & sky130_fd_sc_hd.v (nếu cần define -DFUNCTIONAL -DUNIT_DELAY=#1 hoặc bỏ USE_POWER_PINS, kiểm tra trực tiếp từ header file PDK đã tìm thấy ở bước 3), chạy vvp xuất rtl/results/t72_gls_exhaustive.csv.
+Viết scripts/rtl_verify_gls.py đối chiếu 2048/2048 vector giữa t72_gls_exhaustive.csv và t70_rtl_exhaustive.csv (cũng như golden_model_alu4), và tính tổng số cell / diện tích cell / số transistor (đọc trực tiếp từ .spice/.cdl của sky130_fd_sc_hd nếu có trong PDK; nếu cell nào không tra được số transistor từ file PDK thì ghi rõ CHƯA XÁC MINH, không đoán). Xuất bảng so sánh tham khảo ra rtl/results/t72_synth_vs_custom.md.
+Kiểm tra sha256sum sau khi chạy của 122 file thiết kế khớp 100% trước khi chạy (diff -u rỗng).
+Viết reports/RR_T72.md (nhấn mạnh rõ số liệu Yosys chỉ mang tính so sánh tham khảo), cập nhật TASKS.md (T72 → [R]), STATE.md, CHANGELOG.md, commit sạch và dừng chờ review.
+Điều kiện dừng: Nếu gặp lỗi tổng hợp/GLS và sửa quá 2 lần vẫn thất bại, DỪNG NGAY và báo cáo nguyên nhân + log lỗi để trao đổi.
+Đã biết / Chưa xác minh cho các lệnh dùng:
+Đã biết [ĐO ĐƯỢC từ T70 & TỪ TÀI LIỆU]: Yosys 0.64 và Icarus Verilog 14.0 có sẵn trong container; luồng lệnh read_verilog, read_liberty -lib, synth, abc -liberty, stat -liberty, write_verilog -noattr theo tài liệu Technology Mapping - ChipVerify và Yosys Logic Synthesis.
+Chưa xác minh: (1) Đường dẫn chính xác của sky130_fd_sc_hd__tt_025C_1v80.lib, primitives.v, sky130_fd_sc_hd.v, và .cdl/.spice dưới /foss/pdks/sky130A/; (2) macro biên dịch (-DFUNCTIONAL, -DUNIT_DELAY, USE_POWER_PINS) cần thiết cho sky130_fd_sc_hd.v trong iverilog 14.0 — Antigravity phải kiểm tra trực tiếp trong container và ghi vào logs/T72_yosys_gls.log.
+Đầu ra bắt buộc:
+rtl/synth/synth_alu4.ys
+rtl/synth/alu4_synth_sky130.v
+rtl/tb/tb_alu4_gls_exhaustive.v
+scripts/rtl_verify_gls.py
+rtl/results/t72_gls_exhaustive.csv
+rtl/results/t72_synth_vs_custom.md
+logs/T72_yosys_gls.log
+reports/RR_T72.md
+Tag Git pass-T71 trên commit T71; cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Tiêu chí PASS:
+Yosys tổng hợp thành công alu4_rtl sang thư viện sky130_fd_sc_hd (YOSYS_EXIT: 0), sinh rtl/synth/alu4_synth_sky130.v (> 0 bytes) không còn cell logic trừu tượng chưa map, có báo cáo stat -liberty đầy đủ.
+Mô phỏng Gate-Level (iverilog + vvp) đạt 2048/2048 vector khớp 100% với RTL T70 và mô hình vàng Python (exit code 0).
+rtl/results/t72_synth_vs_custom.md lập bảng so sánh tham khảo rõ ràng với top_alu4 full-custom (488 MOSFET, 5350.350 µm²), ghi rõ nguồn file đếm transistor/diện tích và lưu ý chỉ mang tính tham khảo.
+sha256sum của toàn bộ 122 file thiết kế bất biến 100%; đã gắn tag pass-T71, cập nhật INBOX.md, TASKS.md (T71 → [x], T72 → [R]), STATE.md, CHANGELOG.md, reports/RR_T72.md, commit sạch (không tự phán quyết PASS).
+```

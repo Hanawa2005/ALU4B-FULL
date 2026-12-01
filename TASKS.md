@@ -339,7 +339,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Biên dịch & chạy `iverilog -Wall` + `vvp` xuất `rtl/results/t70_rtl_exhaustive.csv`; viết & chạy `scripts/rtl_verify_exhaustive.py` đối chiếu 2048/2048 vector qua `verify_t23_regression.py`, xuất `rtl/results/t70_summary.md` → `logs/T70_rtl_exhaustive.log`
     - [x] Bước 5: Xác nhận `sha256sum` 4 thư mục `layout/schematic/sim/verification` bất biến 100%; viết `reports/RR_T70.md`, cập nhật `TASKS.md` (`T70 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
   - PASS: đã được Gemini phán quyết PASS (`pass-T70`)
-- [R] T71 Chạy RTL trên 24 vector của T23 và đối chiếu 3 chiều RTL vs Pre-Layout Ngspice (T23) vs Post-Layout PEX (T51)  dep: T70 *(nguồn: INBOX.md `[Tue Dec  1 20:00:05 +07 2026]`)*
+- [x] T71 Chạy RTL trên 24 vector của T23 và đối chiếu 3 chiều RTL vs Pre-Layout Ngspice (T23) vs Post-Layout PEX (T51)  dep: T70 *(PASS bởi Gemini `[Tue Dec  1 20:08:21 +07 2026]`, tag `pass-T71` trên commit `bc19a7b`, xem `reports/RR_T71.md`)*
   - Đầu ra: `rtl/tb/tb_alu4_t23_vectors.v`, `scripts/rtl_run_t23_vectors.py`, `rtl/results/t71_rtl_vs_ngspice.csv`, `rtl/results/t71_rtl_vs_ngspice.md`, `logs/T71_rtl_vs_ngspice.log`, `reports/RR_T71.md`
   - Checklist thực thi (tách từ Task Card T71):
     - [x] Bước 1: Ghi `VERDICT | T70 | PASS` + Task Card T71 vào `INBOX.md`, gắn tag `pass-T70` trên `5181c4b`, cập nhật `TASKS.md` (`T70 → [x]`, `T71 → [~]`), `STATE.md`
@@ -347,7 +347,15 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Viết `scripts/rtl_run_t23_vectors.py` tự động sinh `rtl/tb/tb_alu4_t23_vectors.v` (24 vector T23), biên dịch/chạy `iverilog -Wall` + `vvp`, parse kết quả RTL + `T23_ngspice.log` + `T51_pex_regression.log` (ngưỡng 0.9 V) xuất `rtl/results/t71_rtl_vs_ngspice.{csv,md}` → `logs/T71_rtl_vs_ngspice.log`
     - [x] Bước 4: Kiểm tra `24/24` vector (`120/120` bit) khớp 100%, `sha256sum` `122` file bất biến 100% (`diff -u` rỗng)
     - [x] Bước 5: Viết `reports/RR_T71.md`, cập nhật `TASKS.md` (`T71 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
-- [ ] T72 Mở rộng RTL (tuỳ chọn)  dep: T71
+  - PASS: đã được Gemini phán quyết PASS (`pass-T71`)
+- [R] T72 Tổng hợp tham khảo `alu4_rtl.v` bằng Yosys (`sky130_fd_sc_hd`), mô phỏng Gate-Level (GLS) & so sánh tham khảo với Full-Custom `top_alu4`  dep: T71 *(nguồn: INBOX.md `[Tue Dec  1 20:08:21 +07 2026]`)*
+  - Đầu ra: `rtl/synth/synth_alu4.ys`, `rtl/synth/alu4_synth_sky130.v`, `rtl/tb/tb_alu4_gls_exhaustive.v`, `scripts/rtl_verify_gls.py`, `rtl/results/t72_gls_exhaustive.csv`, `rtl/results/t72_synth_vs_custom.md`, `logs/T72_yosys_gls.log`, `reports/RR_T72.md`
+  - Checklist thực thi (tách từ Task Card T72):
+    - [x] Bước 1: Ghi `VERDICT | T71 | PASS` + Task Card T72 vào `INBOX.md`, gắn tag `pass-T71` trên `bc19a7b`, cập nhật `TASKS.md` (`T71 → [x]`, `T72 → [~]`), `STATE.md`
+    - [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế (`logs/T72_sha256_before.txt`) & kiểm kê thư viện `sky130_fd_sc_hd` trong container (`.lib`, `.v`, `primitives.v`, `.cdl`/`.spice`, macro `iverilog`) → `logs/T72_yosys_gls.log`
+    - [x] Bước 3: Tạo `rtl/synth/synth_alu4.ys` và chạy Yosys 0.64 (`sky130_fd_sc_hd` `tt 1.8V 25°C`) xuất `rtl/synth/alu4_synth_sky130.v` + `stat -liberty` → `logs/T72_yosys_gls.log`
+    - [x] Bước 4: Tạo `rtl/tb/tb_alu4_gls_exhaustive.v`, biên dịch `iverilog -Wall` + chạy `vvp` 2048 vector → `rtl/results/t72_gls_exhaustive.csv`; chạy `scripts/rtl_verify_gls.py` đối chiếu 2048/2048 vector & xuất `rtl/results/t72_synth_vs_custom.md`
+    - [x] Bước 5: Kiểm tra `sha256sum` `122` file bất biến 100%, viết `reports/RR_T72.md`, cập nhật `TASKS.md` (`T72 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 - [ ] T73 Tổng hợp kết quả RTL phục vụ báo cáo P6  dep: T71
 
 ## P6 – Báo cáo

@@ -1,0 +1,10 @@
+# rtl/synth/synth_alu4.ys
+# Tong hop tham khao alu4_rtl.v bang Yosys 0.64 + sky130_fd_sc_hd (tt, 1.8V, 25C)
+read_verilog rtl/src/alu4_rtl.v
+read_liberty -lib /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+synth -top alu4_rtl
+dfflibmap -liberty /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+clean
+stat -liberty /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr rtl/synth/alu4_synth_sky130.v
