@@ -1,21 +1,21 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T52 (`[R]` READY_FOR_REVIEW — Phân tích góc quy trình `ff`/`tt`/`ss` cho cả Pre-Layout và Post-Layout PEX tại `1.8 V`, `27 °C`, `CL = 10 fF`)
-- Bước vừa xong: Bước 2–5 (Tạo & chạy cả 4 góc `T52_pre_ss`, `T52_pre_ff`, `T52_pex_ss`, `T52_pex_ff` thoát mã `0`, kiểm chứng logic 100% & mọi bất đẳng thức vật lý, viết `reports/RR_T52.md` tổng hợp ma trận 6 trường hợp, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
-- Bước kế tiếp: Chờ Gemini đánh giá `RR_T52.md` (VERDICT cho `T52`) trước khi sang `T53`
-- File đang dở: Không (T52 đã READY_FOR_REVIEW)
+- Task hiện tại: T53 (`[R]` READY_FOR_REVIEW — Tổng hợp so sánh Pre-Layout vs Post-Layout PEX & `ff`/`tt`/`ss`, biểu đồ & phân tích kỹ thuật, mốc cuối Pha P5)
+- Bước vừa xong: Bước 2–5 (Viết `scripts/analyze_t53_comparison.py` đọc 100% động từ 7 log gốc, xuất `reports/t53_comparison_metrics.csv`, `reports/t53_delay_pdp_corners.png`, `reports/t53_carry_stage_breakdown.png`, kiểm tra trực quan không đè chữ, viết `reports/RR_T53.md` đầy đủ phân tích & 3 đề xuất tối ưu, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
+- Bước kế tiếp: Chờ Gemini đánh giá `RR_T53.md` (VERDICT cho `T53`, chốt hoàn tất Pha P5) trước khi sang Pha P6 (`T60`)
+- File đang dở: Không (T53 đã READY_FOR_REVIEW)
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T51` trên `d5c0385`, cập nhật `TASKS.md` (`T51 → [x]`, `T52 → [~]`), `STATE.md`
-- [x] Bước 2: Tạo 4 testbench góc quy trình `tb_alu4_pre_crit_{ss,ff}.spice` và `tb_alu4_pex_crit_{ss,ff}.spice`
-- [x] Bước 3: Chạy 4 mô phỏng `timeout 600 ./scripts/run_eda.sh ngspice -b ...` → `logs/T52_{pre,pex}_{ss,ff}.log`
-- [x] Bước 4: Kiểm chứng logic 100% & bất đẳng thức vật lý trên ma trận 6 trường hợp (`Pre/Post × ff/tt/ss`)
-- [x] Bước 5: Viết `reports/RR_T52.md`, cập nhật `TASKS.md` (`T52 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T52` trên `703ce34`, cập nhật `TASKS.md` (`T52 → [x]`, `T53 → [~]`), `STATE.md`
+- [x] Bước 2: Viết `scripts/analyze_t53_comparison.py` đọc 100% động từ 7 log (`T24`, `T25`, `T51`, `T52`)
+- [x] Bước 3: Xuất `t53_comparison_metrics.csv`, `t53_delay_pdp_corners.png`, `t53_carry_stage_breakdown.png` và kiểm tra trực quan
+- [x] Bước 4: Viết `reports/RR_T53.md` (bảng đối chiếu, phân rã chặng carry, phân tích `[ĐO ĐƯỢC]`/`[SUY LUẬN]` + 3 đề xuất)
+- [x] Bước 5: Cập nhật `TASKS.md` (`T53 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Cập nhật lần cuối
-Tue Dec  1 19:33:25 +07 2026
+Tue Dec  1 19:39:10 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

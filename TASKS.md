@@ -310,7 +310,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Viết `scripts/plot_t51_pex_waveform.py` xuất `reports/t51_pex_critical_path_waveform.png` (nền sáng, rõ nét, chồng đường Pre vs Post hoặc chú thích đầy đủ mốc T51)
     - [x] Bước 5: Viết `reports/RR_T51.md`, cập nhật `TASKS.md` (`T51 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
   - PASS: đã được Gemini phán quyết PASS (`pass-T51`)
-- [R] T52 Corner tt/ss/ff cho delay (pre và/hoặc post)  dep: T24 *(nguồn: INBOX.md `[Tue Dec  1 19:26:21 +07 2026]`)*
+- [x] T52 Corner tt/ss/ff cho delay (pre và/hoặc post)  dep: T24 *(PASS bởi Gemini `[Tue Dec  1 19:37:28 +07 2026]`, tag `pass-T52` trên `703ce34`, xem `reports/RR_T52.md`)*
   - Đầu ra: `sim/pre_layout/tb_alu4_pre_crit_{ss,ff}.spice`, `sim/post_layout/tb_alu4_pex_crit_{ss,ff}.spice`, `logs/T52_pre_{ss,ff}.log`, `logs/T52_pex_{ss,ff}.log`, `reports/RR_T52.md`
   - Checklist thực thi (tách từ Task Card T52):
     - [x] Bước 1: Ghi `VERDICT | T51 | PASS` + Task Card T52 vào `INBOX.md`, gắn tag `pass-T51` trên `d5c0385`, cập nhật `TASKS.md` (`T51 → [x]`, `T52 → [~]`), `STATE.md`, xác nhận section `.lib ss` và `.lib ff`
@@ -318,7 +318,15 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Chạy 4 mô phỏng `timeout 600 ./scripts/run_eda.sh ngspice -b ...` lưu 4 log `logs/T52_pre_ss.log`, `logs/T52_pre_ff.log`, `logs/T52_pex_ss.log`, `logs/T52_pex_ff.log`
     - [x] Bước 4: Kiểm chứng logic 100%, tính đơn điệu `tpd(ff) < tpd(tt) < tpd(ss)`, `p_stat_avg(ss) < p_stat_avg(tt) < p_stat_avg(ff)`, và `tpd_post > tpd_pre` trên cả 3 góc
     - [x] Bước 5: Viết `reports/RR_T52.md` (ma trận 6 trường hợp Pre/Post × ff/tt/ss), cập nhật `TASKS.md` (`T52 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
-- [ ] T53 Bảng so sánh pre vs post, tt vs ss vs ff; nhận xét có dẫn bằng chứng  dep: T51, T52
+  - PASS: đã được Gemini phán quyết PASS (`pass-T52`)
+- [R] T53 Bảng so sánh pre vs post, tt vs ss vs ff; nhận xét có dẫn bằng chứng  dep: T51, T52 *(nguồn: INBOX.md `[Tue Dec  1 19:37:28 +07 2026]`)*
+  - Đầu ra: `scripts/analyze_t53_comparison.py`, `reports/t53_comparison_metrics.csv`, `reports/t53_delay_pdp_corners.png`, `reports/t53_carry_stage_breakdown.png`, `reports/RR_T53.md`
+  - Checklist thực thi (tách từ Task Card T53):
+    - [x] Bước 1: Ghi `VERDICT | T52 | PASS` + Task Card T53 vào `INBOX.md`, gắn tag `pass-T52` trên `703ce34`, cập nhật `TASKS.md` (`T52 → [x]`, `T53 → [~]`), `STATE.md`
+    - [x] Bước 2: Viết `scripts/analyze_t53_comparison.py` đọc 100% động từ 7 file log (`T24`, `T25`, `T51`, `T52_pre_{ss,ff}`, `T52_pex_{ss,ff}`)
+    - [x] Bước 3: Chạy xuất `reports/t53_comparison_metrics.csv`, `reports/t53_delay_pdp_corners.png` (2×2), `reports/t53_carry_stage_breakdown.png`, kiểm tra trực quan 2 ảnh không chồng chữ
+    - [x] Bước 4: Viết `reports/RR_T53.md` (bảng đối chiếu Pre vs Post, phân rã % chặng carry, phân tích `[ĐO ĐƯỢC]`/`[SUY LUẬN]` + 3 đề xuất tối ưu)
+    - [x] Bước 5: Cập nhật `TASKS.md` (`T53 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch (hoàn tất P5, giữ P6 ở `[ ]`)
 
 ## P6 – Báo cáo
 - [ ] T60 Gói dữ liệu báo cáo: bảng số liệu, ảnh waveform, ảnh layout, ảnh DRC/LVS, liệt kê file nguồn  dep: T41 (+T53 nếu làm ADV)

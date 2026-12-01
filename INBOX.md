@@ -2267,3 +2267,100 @@ Nguồn tài liệu tham chiếu:
 [TỪ TÀI LIỆU] [SkyWater SKY130 Device Details](https://skywater-pdk.readthedocs.io/en/main/rules/device-details.html)
 Nội bộ dự án: reports/RR_T24.md, reports/RR_T25.md, reports/RR_T51.md.
 ```
+
+## [Tue Dec  1 19:37:28 +07 2026] VERDICT | T52 | PASS + TASK CARD — T53
+```text
+VERDICT | T52 | PASS
+Bằng chứng đã kiểm
+Thực thi 4 góc quy trình mới (Pre/Post × ss/ff, VDD = 1.8 V, 27 °C, CL = 10 fF) [ĐO ĐƯỢC]: đối chiếu trực tiếp cả 4 file log logs/T52_pre_ss.log, logs/T52_pre_ff.log, logs/T52_pex_ss.log, logs/T52_pex_ff.log (mỗi file 6020 data rows, ngspice-46 done, exit code 0, không lỗi hội tụ/NaN):
+
+Logic tại 19n (1111, Cout=0), 39n (0000, Cout=1), 59n (1111, Cout=0) đúng 100% ở cả 4 góc (1.80000 V ở mức 1, 8.35 nV – 30.67 µV ở mức 0).
+
+Pre-Layout tpd_r3 / tpd_cout: ff = 586.117 / 483.308 ps, tt = 822.590 / 668.053 ps, ss = 1260.34 / 1008.32 ps (ss/ff = 2.150×).
+
+Post-Layout PEX tpd_r3 / tpd_cout: ff = 1263.54 / 1003.35 ps, tt = 1755.04 / 1370.93 ps, ss = 2663.67 / 2045.23 ps (ss/ff = 2.108×).
+
+Công suất tĩnh TB (p_stat_avg): Pre 13.089 nW (ss) < 95.396 nW (tt) < 2390.250 nW (ff); Post PEX 9.884 nW (ss) < 92.494 nW (tt) < 2387.770 nW (ff).
+
+Công suất TB & PDP đường găng (p_avg_crit / pdp_crit): Pre 21.52 µW / 12.62 fJ (ff), 19.35 µW / 15.91 fJ (tt), 19.48 µW / 24.55 fJ (ss); Post PEX 37.65 µW / 47.58 fJ (ff), 35.21 µW / 61.80 fJ (tt), 35.35 µW / 94.15 fJ (ss).
+
+Kiểm chứng bất đẳng thức vật lý [ĐO ĐƯỢC]: thỏa mãn chặt trên toàn bộ 6 trường hợp (tpd ff < tt < ss, p_stat_avg ss < tt < ff, và hệ số suy giảm ký sinh tpd_post / tpd_pre ổn định ở 2.156× (ff), 2.134× (tt), 2.113× (ss)).
+
+Quản trị Git [ĐO ĐƯỢC]: RR_T52.md §1 ghi nhận đã gắn tag pass-T51 trên commit d5c0385 và cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+
+Sai lệch
+Không có.
+
+Điểm chưa xác minh
+Không có.
+
+Task tiếp theo
+Chuyển sang T53 (mốc cuối cùng của Pha P5) — Tổng hợp bảng so sánh Pre-Layout vs Post-Layout & ff/tt/ss, xuất biểu đồ trực quan đọc tự động từ log thật, và viết phân tích kỹ thuật có bằng chứng.
+
+TASK CARD — T53
+Task ID: T53
+
+Bước: P5 [ADV] — Tổng hợp so sánh Pre-Layout vs Post-Layout PEX & góc quy trình (ff/tt/ss), vẽ biểu đồ đối chiếu và phân tích kỹ thuật có bằng chứng.
+
+Mục tiêu: Tự động hóa trích xuất dữ liệu từ toàn bộ 7 file log gốc (T24, T25, T51, T52) để xuất bảng dữ liệu chuẩn (CSV), 2 biểu đồ so sánh chất lượng báo cáo (nền sáng, không chồng chữ, đọc 100% từ log thật — không gõ cứng số), và bản phân tích kỹ thuật có bằng chứng phục vụ trực tiếp cho báo cáo P6.
+
+Đầu vào:
+
+7 file log gốc đã PASS: logs/T24_ngspice.log, logs/T25_ngspice_crit.log, logs/T51_pex_critical_path.log, logs/T52_pre_ss.log, logs/T52_pre_ff.log, logs/T52_pex_ss.log, logs/T52_pex_ff.log.
+
+Số liệu trích xuất ký sinh từ logs/T50_pex.log (1174 tụ = 879.63 fF, 2594 điện trở R).
+
+Tag Git cần gắn trước khi chạy T53: pass-T52 lên commit hoàn thành T52 (kiểm tra bằng git log -n 3 --oneline).
+
+Hành động yêu cầu:
+
+Ghi VERDICT | T52 | PASS và TASK CARD — T53 vào INBOX.md; gắn tag Git pass-T52 lên commit của T52; cập nhật TASKS.md (T52 → [x], T53 → [~]) và STATE.md.
+
+Viết script scripts/analyze_t53_comparison.py đọc trực tiếp từ 7 file log gốc (tuyệt đối không hardcode số đo), xuất:
+
+reports/t53_comparison_metrics.csv: đầy đủ 6 dòng (Pre_ff, Pre_tt, Pre_ss, Post_ff, Post_tt, Post_ss) với các cột: tphl_r3, tplh_r3, tpd_r3, tpd_cout, tf_r3, tr_r3, tdelay_b0_c1, tdelay_c1_c2, tdelay_c2_c3, tdelay_c3_cout, tdelay_c3_r3, p_stat_avg, p_avg_crit, e_sw_avg, p_peak_crit, pdp_crit, và fmax_comb_mhz = 1e6 / tpd_r3_ps (ghi rõ là tần số tổ hợp lý thuyết 1 / tpd_r3, chưa gồm overhead thanh ghi).
+
+reports/t53_delay_pdp_corners.png: biểu đồ 2×2 nền sáng, rõ nét, không đè chữ, so sánh Pre-Layout vs Post-Layout PEX qua 3 góc ff / tt / ss cho: (a) tpd_r3 & tpd_cout (ps), (b) p_avg_crit (µW), (c) pdp_crit (fJ), và (d) p_stat_avg (nW, trục Y thang log để thể hiện rõ dải ~10 nW → ~2.39 µW).
+
+reports/t53_carry_stage_breakdown.png: biểu đồ phân rã từng chặng đường găng (B0→c1, c1→c2, c2→c3, c3→R3 và đối chiếu nhánh c3→Cout) giữa Pre vs Post tại ff / tt / ss, làm nổi bật chặng chiếm tỉ trọng trễ lớn nhất (c3→R3 và B0→c1).
+
+Kiểm tra trực quan cả 2 file ảnh PNG (không chồng chữ, chú giải sạch, giá trị nhãn khớp 100% với reports/t53_comparison_metrics.csv và log gốc).
+
+Viết reports/RR_T53.md gồm:
+
+Bảng đối chiếu Pre vs Post & tỷ lệ tăng/giảm qua 3 góc (ff / tt / ss).
+
+Bảng phân rã % đóng góp từng chặng đường găng (B0→c1, c1→c2, c2→c3, c3→R3).
+
+Phân tích kỹ thuật dựa trên bằng chứng (gắn nhãn rõ [ĐO ĐƯỢC] và [SUY LUẬN]): (i) vì sao ký sinh R+C làm tăng trễ ~2.11–2.16× và năng lượng động ~1.82× nhưng làm giảm i_peak ~20%, (ii) vì sao góc ff làm tăng rò tĩnh ~183–242× so với ss, (iii) nhận diện nút cổ chai đường găng (c3→R3 qua FA Sum + cây MUX2 + buffer 2 tầng và B0→c1 qua XOR2 đảo B0 + FA0), và (iv) 3 đề xuất tối ưu cụ thể cho thế hệ thiết kế tiếp theo (không sửa layout hiện tại).
+
+Cập nhật TASKS.md (T53 → [R]), STATE.md, CHANGELOG.md, commit sạch và dừng chờ review.
+
+Đầu ra bắt buộc:
+
+scripts/analyze_t53_comparison.py
+
+reports/t53_comparison_metrics.csv
+
+reports/t53_delay_pdp_corners.png
+
+reports/t53_carry_stage_breakdown.png
+
+reports/RR_T53.md
+
+Tag Git pass-T52 trên commit T52; cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+
+Tiêu chí PASS:
+
+scripts/analyze_t53_comparison.py chạy thoát mã 0, đọc tự động 100% số liệu từ 7 file log thật (không hardcode), sinh reports/t53_comparison_metrics.csv khớp chính xác mọi số đo của T24/T25/T51/T52.
+
+Cả 2 ảnh reports/t53_delay_pdp_corners.png và reports/t53_carry_stage_breakdown.png (> 0 B) sắc nét, nền sáng, không chồng chữ, số liệu trên hình khớp 100% với CSV và log gốc.
+
+reports/RR_T53.md có đầy đủ bảng đối chiếu, bảng phân rã chặng carry, và phân tích kỹ thuật chặt chẽ dựa trên bằng chứng (không suy đoán vô căn cứ, không đụng vào file layout/ hay sim/).
+
+Đã gắn tag pass-T52, cập nhật đầy đủ INBOX.md, TASKS.md (T52 → [x], T53 → [R]), STATE.md, CHANGELOG.md, reports/RR_T53.md, commit sạch (không tự phán quyết PASS).
+
+Nguồn tài liệu tham chiếu:
+
+Nội bộ dự án: logs/T24_ngspice.log, logs/T25_ngspice_crit.log, logs/T50_pex.log, logs/T51_pex_critical_path.log, logs/T52_{pre,pex}_{ss,ff}.log, reports/RR_T50.md, reports/RR_T51.md, reports/RR_T52.md.
+```
