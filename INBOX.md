@@ -2205,3 +2205,65 @@ Nguồn tài liệu tham chiếu:
 [TỪ TÀI LIỆU] [Ngspice simple-meas-tran.sp Reference](https://github.com/imr/ngspice/blob/master/examples/measure/simple-meas-tran.sp)
 Nội bộ dự án: reports/RR_T23.md, reports/RR_T24.md, reports/RR_T25.md, reports/RR_T50.md, scripts/verify_t23_regression.py.
 ```
+
+## [Tue Dec  1 19:26:21 +07 2026] VERDICT | T51 | PASS + TASK CARD — T52
+```text
+VERDICT | T51 | PASS
+Bằng chứng đã kiểm
+Hồi quy chức năng Post-Layout PEX (8 phép toán, 24 vector, 120 bit) [ĐO ĐƯỢC]: logs/T51_pex_regression.log (ngspice-46 done, 9753 data rows) và RR_T51.md §3 (VERIFY_EXIT: 0) xác nhận 24/24 vector (120/120 bit = 100.00%) khớp mô hình vàng; mọi mức logic 1 đạt 1.80000 V, mọi mức logic 0 đạt 1.05–1.98 µV, và Cout giữ mức 0 trên toàn bộ vector không phải ADD/SUB (v06..v23).
+Trễ đường găng & chuỗi carry Post-Layout PEX (tt, 1.8 V, 27 °C, CL = 10 fF) [ĐO ĐƯỢC]: logs/T51_pex_critical_path.log (ngspice-46 done, 6020 data rows) xác nhận:
+Result3: tphl_r3 = 1716.76 ps, tplh_r3 = 1793.32 ps, tpd_r3 = 1755.04 ps (2.134× so với Pre-Layout 822.590 ps), tf_r3 = 135.095 ps, tr_r3 = 204.466 ps.
+Cout: tplh_cout = 1344.02 ps, tphl_cout = 1397.85 ps, tpd_cout = 1370.93 ps (2.052× so với Pre-Layout 668.053 ps), tr_cout = 193.231 ps, tf_cout = 125.104 ps.
+Chuỗi lan truyền carry đơn điệu chặt: t_b0 (20.0500 ns) < t_c1 (20.5280 ns) < t_c2 (20.7744 ns) < t_c3 (21.0234 ns) < t_cout (21.3940 ns) < t_r3 (21.7668 ns).
+Công suất & PDP đường găng Post-Layout PEX [ĐO ĐƯỢC]: logs/T51_pex_critical_path.log xác nhận p_stat_avg = 92.4939 nW, p_avg_crit = 35.2140 µW (1.820× Pre-Layout), e_rise = 631.328 fJ, e_fall = 773.449 fJ, e_sw_avg = 702.388 fJ, i_peak_crit = 408.126 µA, p_peak_crit = 734.627 µW, pdp_crit = 61.8021 fJ (3.884× Pre-Layout 15.9131 fJ).
+Đồ thị dạng sóng so sánh Pre vs Post [ĐO ĐƯỢC]: reports/t51_pex_critical_path_waveform.png (447263 bytes) hiển thị sạch, rõ nét, không chồng chữ, số liệu trên hình khớp 100% với logs/T51_pex_critical_path.log và logs/T24_ngspice.log.
+Quản trị Git [ĐO ĐƯỢC]: RR_T51.md §1 ghi nhận đã gắn tag pass-T50 trên commit a4f7a4c và cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Sai lệch
+Không có sai lệch tiêu chí PASS.
+Ghi chú biên tập nhỏ (không chặn PASS): trong RR_T51.md §3 ghi mức logic 0 là < 1.7 µV, thực tế trong logs/T51_pex_regression.log có 4 điểm nằm trong khoảng 1.82–1.98 µV (lớn nhất r3_v21 = 1.98454 µV) — vẫn < 2.0 µV và hoàn toàn chuẩn mức logic 0. Lưu ý sửa lại mốc < 2.0 µV khi tổng hợp báo cáo P6.
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Chuyển sang T52 — Phân tích góc quy trình (Process Corners ff / tt / ss) cho cả Pre-Layout và Post-Layout PEX tại điều kiện chuẩn (VDD = 1.8 V, 27 °C, CL = 10 fF).
+TASK CARD — T52
+Task ID: T52
+Bước: P5 [ADV] — Phân tích góc quy trình (Process Corners: ff, tt, ss) trên đường găng carry-chain & công suất/PDP cho cả Pre-Layout và Post-Layout PEX.
+Mục tiêu: Đo đầy đủ trễ đường găng (Result3, Cout, chuỗi carry c1..c3) và công suất/năng lượng/PDP tại hai góc biên ss (Slow-Slow) và ff (Fast-Fast) cho cả Pre-Layout (sim/pre_layout/top_alu4.spice) và Post-Layout PEX (sim/post_layout/top_alu4_pex.spice), giữ cố định VDD = 1.8 V, T = 27 °C, CL = 10 fF để cô lập ảnh hưởng của biến thiên quy trình và so sánh trực tiếp với góc tt đã đo ở T24/T25/T51.
+Đầu vào:
+Netlist Pre-Layout sim/pre_layout/top_alu4.spice và testbench gốc sim/pre_layout/tb_alu4_critical_path.spice (T24) / tb_alu4_power_crit.spice (T25).
+Netlist Post-Layout PEX sim/post_layout/top_alu4_pex.spice và testbench sim/post_layout/tb_alu4_pex_critical_path.spice (T51).
+Thư viện PDK /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice (xác nhận trực tiếp các section .lib ... ss và .lib ... ff).
+Tag Git cần gắn trước khi chạy T52: pass-T51 lên commit hoàn thành T51 (kiểm tra bằng git log -n 3 --oneline).
+Hành động yêu cầu:
+Ghi VERDICT | T51 | PASS và TASK CARD — T52 vào INBOX.md; gắn tag Git pass-T51 lên commit của T51; cập nhật TASKS.md (T51 → [x], T52 → [~]) và STATE.md.
+Tạo 4 testbench góc quy trình (giữ nguyên vector đường găng ADD, A = 1111, B: 0000 → 0001 → 0000, VDD = 1.8 V, 27 °C, CL = 10 fF, tr = tf = 100 ps, .tran 10p 60n, đủ các lệnh .meas kiểm tra logic tại 19n/39n/59n, trễ Result3/Cout, và công suất/năng lượng/PDP như T51):
+sim/pre_layout/tb_alu4_pre_crit_ss.spice (.lib ... sky130.lib.spice ss)
+sim/pre_layout/tb_alu4_pre_crit_ff.spice (.lib ... sky130.lib.spice ff)
+sim/post_layout/tb_alu4_pex_crit_ss.spice (.lib ... sky130.lib.spice ss)
+sim/post_layout/tb_alu4_pex_crit_ff.spice (.lib ... sky130.lib.spice ff)
+Chạy lần lượt 4 mô phỏng trong Docker (timeout 600 ./scripts/run_eda.sh ngspice -b ...) và lưu 4 log riêng biệt:
+logs/T52_pre_ss.log
+logs/T52_pre_ff.log
+logs/T52_pex_ss.log
+logs/T52_pex_ff.log
+Kiểm chứng tính hợp lý vật lý trên cả Pre-Layout và Post-Layout:
+Logic tại 19n (1111, Cout=0), 39n (0000, Cout=1), 59n (1111, Cout=0) đúng 100% ở cả 4 góc.
+Thứ tự trễ đơn điệu: tpd(ff) < tpd(tt) < tpd(ss) cho cả Result3 và Cout.
+Thứ tự dòng rò tĩnh: p_stat_avg(ss) < p_stat_avg(tt) < p_stat_avg(ff).
+Cùng góc quy trình: tpd_post > tpd_pre ở cả ff, tt, ss.
+Viết reports/RR_T52.md tổng hợp bảng ma trận đầy đủ 6 trường hợp (Pre/Post × ff/tt/ss, dẫn nguồn từ logs/T24, T25, T51, và 4 log T52), cập nhật TASKS.md (T52 → [R]), STATE.md, CHANGELOG.md, commit sạch và dừng chờ review.
+Đầu ra bắt buộc:
+4 testbench: sim/pre_layout/tb_alu4_pre_crit_{ss,ff}.spice và sim/post_layout/tb_alu4_pex_crit_{ss,ff}.spice
+4 log: logs/T52_pre_ss.log, logs/T52_pre_ff.log, logs/T52_pex_ss.log, logs/T52_pex_ff.log
+reports/RR_T52.md
+Tag Git pass-T51 trên commit T51; cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Tiêu chí PASS:
+Cả 4 mô phỏng T52_pre_ss, T52_pre_ff, T52_pex_ss, T52_pex_ff thoát mã 0, không lỗi hội tụ/NaN, ngõ ra tại 19n/39n/59n đúng 100% logic.
+Đủ các chỉ số .meas (tphl_r3, tplh_r3, tpd_r3, tf_r3, tr_r3, tplh_cout, tphl_cout, tpd_cout, p_stat_avg, p_avg_crit, e_sw_avg, p_peak_crit, pdp_crit) cho cả 4 góc mới.
+Thỏa mãn đầy đủ bất đẳng thức vật lý: tpd(ff) < tpd(tt) < tpd(ss), p_stat_avg(ss) < p_stat_avg(tt) < p_stat_avg(ff), và tpd_post > tpd_pre trên mọi góc.
+Đã gắn tag pass-T51, cập nhật đầy đủ INBOX.md, TASKS.md (T51 → [x], T52 → [R]), STATE.md, CHANGELOG.md, reports/RR_T52.md, commit sạch (không tự phán quyết PASS).
+Nguồn tài liệu tham chiếu:
+[TỪ TÀI LIỆU] [Ngspice v46 User's Manual — .lib & .meas](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)
+[TỪ TÀI LIỆU] [SkyWater SKY130 Device Details](https://skywater-pdk.readthedocs.io/en/main/rules/device-details.html)
+Nội bộ dự án: reports/RR_T24.md, reports/RR_T25.md, reports/RR_T51.md.
+```

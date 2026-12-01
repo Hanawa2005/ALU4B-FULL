@@ -1,0 +1,74 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * t52: testbench duong gang + cong suat/pdp pre-layout @ corner ff (vdd=1.8v, 27c, cl=10ff)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+ Reference value :  0.00000e+00 Reference value :  3.62800e-10 Reference value :  9.02800e-10 Reference value :  1.31280e-09 Reference value :  1.72280e-09 Reference value :  2.22280e-09 Reference value :  2.79280e-09 Reference value :  3.37280e-09 Reference value :  3.98280e-09 Reference value :  4.54280e-09 Reference value :  5.09280e-09 Reference value :  5.57280e-09 Reference value :  6.08280e-09 Reference value :  6.63280e-09 Reference value :  7.23280e-09 Reference value :  7.72280e-09 Reference value :  8.18280e-09 Reference value :  8.69280e-09 Reference value :  9.16280e-09 Reference value :  9.61280e-09 Reference value :  9.96280e-09 Reference value :  1.04028e-08 Reference value :  1.08328e-08 Reference value :  1.13528e-08 Reference value :  1.18528e-08 Reference value :  1.23928e-08 Reference value :  1.28728e-08 Reference value :  1.33628e-08 Reference value :  1.38328e-08 Reference value :  1.43428e-08 Reference value :  1.48028e-08 Reference value :  1.52828e-08 Reference value :  1.57828e-08 Reference value :  1.63628e-08 Reference value :  1.68528e-08 Reference value :  1.73528e-08 Reference value :  1.78428e-08 Reference value :  1.84228e-08 Reference value :  1.90228e-08 Reference value :  1.96028e-08 Reference value :  2.00750e-08 Reference value :  2.04050e-08 Reference value :  2.07150e-08 Reference value :  2.11450e-08 Reference value :  2.16250e-08 Reference value :  2.18450e-08 Reference value :  2.21250e-08 Reference value :  2.24550e-08 Reference value :  2.28250e-08 Reference value :  2.32550e-08 Reference value :  2.36750e-08 Reference value :  2.42050e-08 Reference value :  2.46850e-08 Reference value :  2.51850e-08 Reference value :  2.56650e-08 Reference value :  2.61050e-08 Reference value :  2.65150e-08 Reference value :  2.69750e-08 Reference value :  2.75050e-08 Reference value :  2.79550e-08 Reference value :  2.84250e-08 Reference value :  2.88250e-08 Reference value :  2.92750e-08 Reference value :  2.97050e-08 Reference value :  3.00750e-08 Reference value :  3.04450e-08 Reference value :  3.08150e-08 Reference value :  3.12650e-08 Reference value :  3.16950e-08 Reference value :  3.21250e-08 Reference value :  3.26750e-08 Reference value :  3.30950e-08 Reference value :  3.34850e-08 Reference value :  3.38950e-08 Reference value :  3.43550e-08 Reference value :  3.47850e-08 Reference value :  3.51650e-08 Reference value :  3.55450e-08 Reference value :  3.59450e-08 Reference value :  3.63350e-08 Reference value :  3.68150e-08 Reference value :  3.72050e-08 Reference value :  3.75350e-08 Reference value :  3.79250e-08 Reference value :  3.83150e-08 Reference value :  3.87850e-08 Reference value :  3.91750e-08 Reference value :  3.95750e-08 Reference value :  3.99950e-08 Reference value :  4.02750e-08 Reference value :  4.05750e-08 Reference value :  4.08850e-08 Reference value :  4.12450e-08 Reference value :  4.16250e-08 Reference value :  4.19750e-08 Reference value :  4.23550e-08 Reference value :  4.26950e-08 Reference value :  4.30850e-08 Reference value :  4.34350e-08 Reference value :  4.38350e-08 Reference value :  4.42150e-08 Reference value :  4.45750e-08 Reference value :  4.51350e-08 Reference value :  4.55550e-08 Reference value :  4.60550e-08 Reference value :  4.64450e-08 Reference value :  4.68150e-08 Reference value :  4.72150e-08 Reference value :  4.76350e-08 Reference value :  4.80050e-08 Reference value :  4.84350e-08 Reference value :  4.88350e-08 Reference value :  4.92950e-08 Reference value :  4.96650e-08 Reference value :  5.00550e-08 Reference value :  5.04350e-08 Reference value :  5.08550e-08 Reference value :  5.12150e-08 Reference value :  5.16350e-08 Reference value :  5.20250e-08 Reference value :  5.24450e-08 Reference value :  5.28450e-08 Reference value :  5.32150e-08 Reference value :  5.36350e-08 Reference value :  5.40450e-08 Reference value :  5.44550e-08 Reference value :  5.48450e-08 Reference value :  5.52950e-08 Reference value :  5.57650e-08 Reference value :  5.62450e-08 Reference value :  5.67250e-08 Reference value :  5.71750e-08 Reference value :  5.76250e-08 Reference value :  5.80250e-08 Reference value :  5.83550e-08 Reference value :  5.87650e-08 Reference value :  5.91750e-08 Reference value :  5.95450e-08 Reference value :  5.99850e-08
+No. of Data Rows : 6020
+
+  Measurements for Transient Analysis
+
+r0_19n              =  1.80000e+00
+r1_19n              =  1.80000e+00
+r2_19n              =  1.80000e+00
+r3_19n              =  1.80000e+00
+cout_19n            =  2.54677e-05
+r0_39n              =  2.54677e-05
+r1_39n              =  2.54677e-05
+r2_39n              =  2.54677e-05
+r3_39n              =  2.54677e-05
+cout_39n            =  1.80000e+00
+r0_59n              =  1.80000e+00
+r1_59n              =  1.80000e+00
+r2_59n              =  1.80000e+00
+r3_59n              =  1.80000e+00
+cout_59n            =  2.54669e-05
+tphl_r3             =  5.82044e-10 targ=  2.06320e-08 trig=  2.00500e-08
+tplh_r3             =  5.90190e-10 targ=  4.07402e-08 trig=  4.01500e-08
+tpd_r3              =  5.86117e-10
+tplh_cout           =  4.80968e-10 targ=  2.05310e-08 trig=  2.00500e-08
+tphl_cout           =  4.85647e-10 targ=  4.06356e-08 trig=  4.01500e-08
+tpd_cout            =  4.83308e-10
+tf_r3               =  8.12732e-11 targ=  2.06764e-08 trig=  2.05952e-08
+tr_r3               =  1.13073e-10 targ=  4.08111e-08 trig=  4.06980e-08
+tr_cout             =  1.13547e-10 targ=  2.06019e-08 trig=  2.04884e-08
+tf_cout             =  8.09177e-11 targ=  4.06802e-08 trig=  4.05992e-08
+t_b0                =   2.00500e-08
+t_c1                =   2.02034e-08
+t_c2                =   2.02866e-08
+t_c3                =   2.03702e-08
+t_cout              =   2.05310e-08
+t_r3                =   2.06320e-08
+tdelay_b0_c1        =  1.53445e-10 targ=  2.02034e-08 trig=  2.00500e-08
+tdelay_b0_c2        =  2.36568e-10 targ=  2.02866e-08 trig=  2.00500e-08
+tdelay_b0_c3        =  3.20234e-10 targ=  2.03702e-08 trig=  2.00500e-08
+tdelay_c1_c2        =  8.31227e-11
+tdelay_c2_c3        =  8.36664e-11
+tdelay_c3_cout      =  1.60734e-10
+tdelay_c3_r3        =  2.61810e-10
+i_stat_0            =  -1.24373e-06 from=  1.00000e-08 to=  1.90028e-08
+p_stat_0            =  2.23872e-06
+i_stat_1            =  -1.41211e-06 from=  3.00000e-08 to=  3.90050e-08
+p_stat_1            =  2.54179e-06
+p_stat_avg          =  2.39025e-06
+i_avg_crit          =  -1.19576e-05 from=  1.90000e-08 to=  5.90050e-08
+p_avg_crit          =  2.15238e-05
+q_rise              =   -1.97946e-13 from=  1.95000e-08 to=  2.50000e-08
+e_rise              =  3.56302e-13
+q_fall              =   -2.41091e-13 from=  3.95000e-08 to=  4.50000e-08
+e_fall              =  4.33963e-13
+e_sw_avg            =  3.95133e-13
+i_min_crit          =  -6.68182e-04 at=  4.05350e-08
+i_peak_crit         =  6.68182e-04
+p_peak_crit         =  1.20273e-03
+pdp_crit            =  1.26154e-14
+e_cycle_crit        =  8.60950e-13
+
+ngspice-46 done

@@ -301,7 +301,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Tạo & chạy `sim/post_layout/tb_alu4_pex_op.spice` (`.op` tại `VDD=1.8V`, `tt`, `27°C`, `ADD 0+0`) qua `timeout 300 ./scripts/run_eda.sh ngspice -b ...` → `logs/T50_pex.log`
     - [x] Bước 5: Xác nhận `sha256sum` `.mag` bất biến 100%, không sửa `layout/`, `0` `.ext`/`.res.ext`; viết `reports/RR_T50.md`, cập nhật `TASKS.md` (`T50 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
   - PASS: đã được Gemini phán quyết PASS (`pass-T50`)
-- [R] T51 Chạy lại testbench T23 và đo delay T24 trên netlist post-layout  dep: T50 *(nguồn: INBOX.md `[Tue Dec  1 19:13:33 +07 2026]`)*
+- [x] T51 Chạy lại testbench T23 và đo delay T24 trên netlist post-layout  dep: T50 *(PASS bởi Gemini `[Tue Dec  1 19:26:21 +07 2026]`, tag `pass-T51` trên `d5c0385`, xem `reports/RR_T51.md`)*
   - Đầu ra: `sim/post_layout/tb_alu4_pex_regression.spice`, `sim/post_layout/tb_alu4_pex_critical_path.spice`, `logs/T51_pex_regression.log`, `logs/T51_pex_critical_path.log`, `scripts/plot_t51_pex_waveform.py`, `reports/t51_pex_critical_path_waveform.png`, `reports/RR_T51.md`
   - Checklist thực thi (tách từ Task Card T51):
     - [x] Bước 1: Ghi `VERDICT | T50 | PASS` + Task Card T51 vào `INBOX.md`, gắn tag `pass-T50` trên `a4f7a4c`, cập nhật `TASKS.md` (`T50 → [x]`, `T51 → [~]`), `STATE.md`
@@ -309,7 +309,15 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Tạo `sim/post_layout/tb_alu4_pex_critical_path.spice` kế thừa T24/T25 (`ADD 1111 + 0000→0001→0000`, `tt`, `1.8V`, `27°C`, `CL=10fF`), đo đủ `.meas tran` delay (`Result3`, `Cout`) và công suất/năng lượng/PDP, xuất `wrdata`, chạy `timeout 600` → `logs/T51_pex_critical_path.log`
     - [x] Bước 4: Viết `scripts/plot_t51_pex_waveform.py` xuất `reports/t51_pex_critical_path_waveform.png` (nền sáng, rõ nét, chồng đường Pre vs Post hoặc chú thích đầy đủ mốc T51)
     - [x] Bước 5: Viết `reports/RR_T51.md`, cập nhật `TASKS.md` (`T51 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
-- [ ] T52 Corner tt/ss/ff cho delay (pre và/hoặc post)  dep: T24
+  - PASS: đã được Gemini phán quyết PASS (`pass-T51`)
+- [R] T52 Corner tt/ss/ff cho delay (pre và/hoặc post)  dep: T24 *(nguồn: INBOX.md `[Tue Dec  1 19:26:21 +07 2026]`)*
+  - Đầu ra: `sim/pre_layout/tb_alu4_pre_crit_{ss,ff}.spice`, `sim/post_layout/tb_alu4_pex_crit_{ss,ff}.spice`, `logs/T52_pre_{ss,ff}.log`, `logs/T52_pex_{ss,ff}.log`, `reports/RR_T52.md`
+  - Checklist thực thi (tách từ Task Card T52):
+    - [x] Bước 1: Ghi `VERDICT | T51 | PASS` + Task Card T52 vào `INBOX.md`, gắn tag `pass-T51` trên `d5c0385`, cập nhật `TASKS.md` (`T51 → [x]`, `T52 → [~]`), `STATE.md`, xác nhận section `.lib ss` và `.lib ff`
+    - [x] Bước 2: Tạo 4 testbench góc quy trình `sim/pre_layout/tb_alu4_pre_crit_{ss,ff}.spice` và `sim/post_layout/tb_alu4_pex_crit_{ss,ff}.spice` (`ADD 1111 + 0000→0001→0000`, `1.8V`, `27°C`, `CL=10fF`, đủ `.meas` logic/delay/carry/power/PDP)
+    - [x] Bước 3: Chạy 4 mô phỏng `timeout 600 ./scripts/run_eda.sh ngspice -b ...` lưu 4 log `logs/T52_pre_ss.log`, `logs/T52_pre_ff.log`, `logs/T52_pex_ss.log`, `logs/T52_pex_ff.log`
+    - [x] Bước 4: Kiểm chứng logic 100%, tính đơn điệu `tpd(ff) < tpd(tt) < tpd(ss)`, `p_stat_avg(ss) < p_stat_avg(tt) < p_stat_avg(ff)`, và `tpd_post > tpd_pre` trên cả 3 góc
+    - [x] Bước 5: Viết `reports/RR_T52.md` (ma trận 6 trường hợp Pre/Post × ff/tt/ss), cập nhật `TASKS.md` (`T52 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 - [ ] T53 Bảng so sánh pre vs post, tt vs ss vs ff; nhận xét có dẫn bằng chứng  dep: T51, T52
 
 ## P6 – Báo cáo

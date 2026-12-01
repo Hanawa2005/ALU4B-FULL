@@ -1,21 +1,21 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T51 (`[R]` READY_FOR_REVIEW — Mô phỏng Post-Layout PEX R+C trên Ngspice: hồi quy 24/24 + delay & công suất/PDP đường găng tại `tt`)
-- Bước vừa xong: Bước 2–5 (Chạy `tb_alu4_pex_regression.spice` đạt 24/24 vector / 120/120 bit PASS qua `verify_t23_regression.py`, chạy `tb_alu4_pex_critical_path.spice` đo `tpd_r3=1755.04 ps`, `tpd_cout=1370.93 ps`, `p_avg_crit=35.2140 µW`, `pdp_crit=61.8021 fJ`, vẽ `reports/t51_pex_critical_path_waveform.png` chồng Pre vs Post, viết `reports/RR_T51.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
-- Bước kế tiếp: Chờ Gemini đánh giá `RR_T51.md` (VERDICT cho `T51`) trước khi sang `T52`
-- File đang dở: Không (T51 đã READY_FOR_REVIEW)
+- Task hiện tại: T52 (`[R]` READY_FOR_REVIEW — Phân tích góc quy trình `ff`/`tt`/`ss` cho cả Pre-Layout và Post-Layout PEX tại `1.8 V`, `27 °C`, `CL = 10 fF`)
+- Bước vừa xong: Bước 2–5 (Tạo & chạy cả 4 góc `T52_pre_ss`, `T52_pre_ff`, `T52_pex_ss`, `T52_pex_ff` thoát mã `0`, kiểm chứng logic 100% & mọi bất đẳng thức vật lý, viết `reports/RR_T52.md` tổng hợp ma trận 6 trường hợp, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
+- Bước kế tiếp: Chờ Gemini đánh giá `RR_T52.md` (VERDICT cho `T52`) trước khi sang `T53`
+- File đang dở: Không (T52 đã READY_FOR_REVIEW)
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T50` trên `a4f7a4c`, cập nhật `TASKS.md` (`T50 → [x]`, `T51 → [~]`), `STATE.md`
-- [x] Bước 2: Tạo & chạy `tb_alu4_pex_regression.spice` (24 vector như T23) → `logs/T51_pex_regression.log` & `verify_t23_regression.py` (`24/24` PASS)
-- [x] Bước 3: Tạo & chạy `tb_alu4_pex_critical_path.spice` (Delay T24 + Power/PDP T25) → `logs/T51_pex_critical_path.log`
-- [x] Bước 4: Viết `scripts/plot_t51_pex_waveform.py` xuất `reports/t51_pex_critical_path_waveform.png` (`447263` B)
-- [x] Bước 5: Viết `reports/RR_T51.md`, cập nhật `TASKS.md` (`T51 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T51` trên `d5c0385`, cập nhật `TASKS.md` (`T51 → [x]`, `T52 → [~]`), `STATE.md`
+- [x] Bước 2: Tạo 4 testbench góc quy trình `tb_alu4_pre_crit_{ss,ff}.spice` và `tb_alu4_pex_crit_{ss,ff}.spice`
+- [x] Bước 3: Chạy 4 mô phỏng `timeout 600 ./scripts/run_eda.sh ngspice -b ...` → `logs/T52_{pre,pex}_{ss,ff}.log`
+- [x] Bước 4: Kiểm chứng logic 100% & bất đẳng thức vật lý trên ma trận 6 trường hợp (`Pre/Post × ff/tt/ss`)
+- [x] Bước 5: Viết `reports/RR_T52.md`, cập nhật `TASKS.md` (`T52 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Cập nhật lần cuối
-Tue Dec  1 19:19:35 +07 2026
+Tue Dec  1 19:33:25 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)
