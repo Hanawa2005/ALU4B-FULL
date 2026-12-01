@@ -1,21 +1,21 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T40 (`[R]` READY_FOR_REVIEW — Xác minh chính thức DRC toàn chip `top_alu4` + xuất GDSII `layout/top/top_alu4.gds`)
-- Bước vừa xong: Bước 3–5 (Chạy `./scripts/run_drc_lvs.sh top_alu4 --drc-only` và Magic batch độc lập `drc(full)` + `drc euclidean on` đạt 0 lỗi DRC, xuất sạch `layout/top/top_alu4.gds` 82166 B không offgrid/CIF, kiểm chứng `sha256sum` `top_alu4.mag` bất biến, viết `reports/RR_T40.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
-- Bước kế tiếp: Chờ Gemini đánh giá `RR_T40.md` (VERDICT cho `T40`) trước khi chuyển sang `T41`
-- File đang dở: Không (T40 đã READY_FOR_REVIEW)
+- Task hiện tại: T41 (`[R]` READY_FOR_REVIEW — Sign-off LVS chính thức toàn chip `top_alu4`: 5 cấp phân cấp, 488 MOSFET, 18 pins)
+- Bước vừa xong: Bước 3–5 (Chạy `./scripts/run_drc_lvs.sh top_alu4 --lvs-only` đạt `Circuits match uniquely.` trên đủ 5 cấp & 18 pins, đối chiếu `count_devices.py` đúng `244P + 244N = 488 MOSFET` cả `_lay.spice` & `_sch.spice`, `sha256sum` bất biến 100%, `0` `.ext`, viết `reports/RR_T41.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
+- Bước kế tiếp: Chờ Gemini đánh giá `RR_T41.md` (VERDICT cho `T41`, hoàn tất Pha P4) trước khi sang P5/P6
+- File đang dở: Không (T41 đã READY_FOR_REVIEW)
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T38` trên `6e23dfa`, cập nhật `TASKS.md` (`T38 → [x]`, `T40 → [~]`), `STATE.md`
-- [x] Bước 2: Ghi `sha256sum` của `layout/top/top_alu4.mag` trước kiểm tra (`cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362`)
-- [x] Bước 3: Chạy `./scripts/run_drc_lvs.sh top_alu4 --drc-only` + Magic batch `drc euclidean on` + `gds write layout/top/top_alu4.gds` → `logs/T40_drc_top.log`
-- [x] Bước 4: Xác nhận `top_alu4_drc.rpt` CLEAN, `.gds` > 0 B không offgrid/CIF, `sha256sum` `.mag` bất biến, 0 `.ext`
-- [x] Bước 5: Viết `reports/RR_T40.md`, cập nhật `TASKS.md` (`T40 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T40` trên `0a749e2`, cập nhật `TASKS.md` (`T40 → [x]`, `T41 → [~]`), `STATE.md`
+- [x] Bước 2: Ghi `sha256sum` trước kiểm tra (`top_alu4.mag` = `cc425d4...`, `top_alu4_sch.spice` = `00f979d...`)
+- [x] Bước 3: Chạy `./scripts/run_eda.sh ./scripts/run_drc_lvs.sh top_alu4 --lvs-only` → `logs/T41_lvs_top.log`
+- [x] Bước 4: Đối chiếu đếm MOSFET phẳng (`244P+244N=488`) trên `_lay.spice` & `_sch.spice` bằng `scripts/count_devices.py`
+- [x] Bước 5: Kiểm tra `sha256sum` bất biến, `0` `.ext`, viết `reports/RR_T41.md`, cập nhật `TASKS.md` (`T41 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Cập nhật lần cuối
-Tue Dec  1 18:50:38 +07 2026
+Tue Dec  1 18:55:30 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

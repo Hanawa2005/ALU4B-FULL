@@ -2038,3 +2038,52 @@ Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
 [Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Magic User Guide](https://opencircuitdesign.com/magic/userguide.html) (drc style drc(full), drc count total, gds write).
 [SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html).
 ```
+
+## [Tue Dec  1 18:54:41 +07 2026] VERDICT | T40 | PASS + TASK CARD — T41
+```text
+VERDICT | T40 | PASS
+Bằng chứng đã kiểm
+Kiểm tra DRC qua script chính thức [ĐO ĐƯỢC]: verification/drc/top_alu4_drc.rpt L1–10 (375 bytes) và logs/T40_drc_top.log (RUN_DRC_EXIT: 0) xác nhận ./scripts/run_eda.sh ./scripts/run_drc_lvs.sh top_alu4 --drc-only đạt TỔNG SỐ LỖI DRC: 0 (DRC RESULT: CLEAN (0 errors)), OVERALL VERDICT: PASS.
+Kiểm tra DRC Magic batch độc lập (drc(full) + drc euclidean on) [ĐO ĐƯỢC]: logs/T40_drc_top.log (Magic 8.3 rev 636, sky130A 1.0.575-2-g7b70722) xác nhận The current style is "drc(full)"., DRC measurements are Euclidean., Total DRC errors found: 0, No errors found., MAGIC_BATCH_EXIT: 0.
+Xuất GDSII phân cấp & tính toàn vẹn file [ĐO ĐƯỢC]: logs/T40_drc_top.log xác nhận gds write layout/top/top_alu4.gds xuất đủ cả 8 cell (cell_nand2, cell_xor2, cell_fa, cell_inv, cell_nor2, cell_mux2, slice_alu1b, top_alu4) với 0 lỗi offgrid/CIF; layout/top/top_alu4.gds đạt 82166 bytes (sha256: 922315f1d07669ee1a061d9aff324af7cf8e1b700d6bbca97d4d1d9dfc795ba1).
+Tính bất biến layout & vệ sinh workspace [ĐO ĐƯỢC]: sha256sum của layout/top/top_alu4.mag trước và sau khi chạy đều giữ nguyên cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362 (31076 bytes); EXT_FILES_REMAINING: 0.
+Quản trị Git [ĐO ĐƯỢC]: RR_T40.md §1 ghi nhận đã gắn tag pass-T38 lên commit 6e23dfa và cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Sai lệch
+Không có sai lệch tiêu chí PASS.
+Ghi chú nhỏ (không chặn PASS): trong RR_T40.md §3 có dẫn số dòng L68–L89 cho logs/T40_drc_top.log (thực tế file log gửi lên dài 87 dòng, nội dung trích khớp nguyên văn).
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Chuyển sang T41 (mốc cuối cùng của Pha P4) — Sign-off LVS chính thức toàn chip top_alu4 đối chiếu với netlist schematic chuẩn từ T18 (verification/lvs/top_alu4_sch.spice).
+TASK CARD — T41
+Task ID: T41
+Bước: P4 — Xác minh LVS chính thức toàn chip (top_alu4: 5 cấp phân cấp, 488 MOSFET, 18 pins) trong Magic + Netgen đối chiếu với schematic chuẩn T18.
+Mục tiêu: Hoàn tất sign-off LVS độc lập cho layout/top/top_alu4.mag so với verification/lvs/top_alu4_sch.spice, xác nhận Circuits match uniquely. trên toàn bộ 5 cấp phân cấp, khớp đủ 18 pins và đúng 488 MOSFET (244P + 244N), đồng thời chứng minh file thiết kế .mag và .spice schematic bất biến.
+Đầu vào:
+layout/top/top_alu4.mag (sha256sum: cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362).
+verification/lvs/top_alu4_sch.spice (netlist schematic LVS chuẩn từ T18).
+scripts/run_drc_lvs.sh và scripts/count_devices.py.
+Tag Git cần gắn trước khi chạy T41: pass-T40 lên commit hoàn thành T40 (xác định bằng git log -n 3 --oneline).
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T40 | PASS + TASK CARD — T41; gắn tag Git pass-T40 lên commit của T40; cập nhật TASKS.md (T40 → [x], T41 → [~]) và STATE.md.
+Ghi nhận sha256sum trước khi chạy của layout/top/top_alu4.mag và verification/lvs/top_alu4_sch.spice.
+Chạy LVS chính thức trong Docker: ./scripts/run_eda.sh ./scripts/run_drc_lvs.sh top_alu4 --lvs-only, lưu toàn bộ log vào logs/T41_lvs_top.log, sinh/cập nhật verification/lvs/top_alu4_lay.spice và verification/lvs/top_alu4_lvs.rpt.
+Chạy đối chiếu đếm MOSFET phẳng (244P + 244N = 488) trên cả verification/lvs/top_alu4_lay.spice và verification/lvs/top_alu4_sch.spice bằng scripts/count_devices.py (hoặc lệnh kiểm đếm tái lập được) và ghi kết quả vào logs/T41_lvs_top.log.
+Kiểm tra hậu điều kiện: xác nhận sha256sum của layout/top/top_alu4.mag và verification/lvs/top_alu4_sch.spice bất biến 100%, không chỉnh sửa bất kỳ file .mag/.sch nào, và find . -name "*.ext" | wc -l bằng 0.
+Viết reports/RR_T41.md (trích nguyên văn kết luận Netgen LVS 5 cấp, danh sách 18 pin, số subcell/net, kết quả đếm 488 MOSFET, bảng sha256sum trước/sau), cập nhật TASKS.md (T41 → [R]), STATE.md, CHANGELOG.md, commit sạch và dừng chờ review (không tự phán quyết PASS).
+Đầu ra bắt buộc:
+verification/lvs/top_alu4_lay.spice
+verification/lvs/top_alu4_lvs.rpt
+logs/T41_lvs_top.log
+reports/RR_T41.md
+Tag Git pass-T40 trên commit T40; cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Tiêu chí PASS:
+verification/lvs/top_alu4_lvs.rpt và logs/T41_lvs_top.log xác nhận exit code 0, Netlists match uniquely., Cell pin lists are equivalent., Final result: Circuits match uniquely. ở đủ 5 cấp phân cấp (cell_nand2/cell_inv/cell_nor2/cell_mux2 → cell_xor2 → cell_fa → slice_alu1b → top_alu4), đủ 18 pins (A0..A3, B0..B3, S0..S2, Result0..Result3, Cout, VDD, GND), 0 property errors.
+Kết quả đếm thiết bị phẳng xác nhận cả top_alu4_lay.spice và top_alu4_sch.spice đều có đúng 488 MOSFET (244P + 244N).
+sha256sum của layout/top/top_alu4.mag (cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362) và verification/lvs/top_alu4_sch.spice bất biến 100%; còn 0 file .ext tạm.
+Đã gắn tag pass-T40, cập nhật đầy đủ INBOX.md, TASKS.md (T40 → [x], T41 → [R]), STATE.md, CHANGELOG.md, reports/RR_T41.md, commit sạch.
+Nguồn tài liệu tham chiếu:
+[TỪ TÀI LIỆU] [Netgen 1.5 Reference Manual](https://opencircuitdesign.com/netgen/reference.html)
+[TỪ TÀI LIỆU] [Magic 8.3 Invocation Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) và [Magic 8.3 How-To Guide](https://opencircuitdesign.com/magic/howto.html)
+Nội bộ dự án: scripts/run_drc_lvs.sh, scripts/count_devices.py, verification/lvs/top_alu4_sch.spice, reports/RR_T18.md, reports/RR_T38.md.
+```

@@ -1,0 +1,104 @@
+=== SHA256 BEFORE ===
+cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362  layout/top/top_alu4.mag
+00f979d2932cc02992fc2e84f01321d2d886a0cebeaf98e21c7615044f9a9d4d  verification/lvs/top_alu4_sch.spice
+=== [1/2] ./scripts/run_eda.sh ./scripts/run_drc_lvs.sh top_alu4 --lvs-only ===
+==============================================================================
+BẮT ĐẦU XÁC MINH LAYOUT: top_alu4
+Thời gian: Tue Dec  1 12:55:22 PM CET 2026
+File layout: layout/top/top_alu4.mag
+File schematic LVS: verification/lvs/top_alu4_sch.spice
+==============================================================================
+--> [2/2] Đang trích xuất SPICE và so sánh LVS (Netgen)...
+    Đã trích xuất layout SPICE: verification/lvs/top_alu4_lay.spice (4144 bytes)
+    [LVS] PASS: Circuits match uniquely! Báo cáo: verification/lvs/top_alu4_lvs.rpt
+==============================================================================
+KẾT QUẢ TỔNG HỢP: top_alu4
+  - DRC (SKIPPED): 0 errors  -> verification/drc/top_alu4_drc.rpt
+  - LVS (PASS): Circuits match uniquely = YES  -> verification/lvs/top_alu4_lvs.rpt
+==============================================================================
+OVERALL VERDICT: PASS
+LVS_EXIT: 0
+=== [2/2] python3 scripts/count_devices.py verification/lvs/top_alu4_lay.spice verification/lvs/top_alu4_sch.spice ===
+======================================================================
+NETLIST: verification/lvs/top_alu4_lay.spice (Pre-layout (top_is_subckt 1))
+======================================================================
+Top-level cell: top_alu4
+Truc tiep trong top_alu4:
+  - Xcell_nor2_0: cell_nor2
+  - Xcell_inv_0 : cell_inv
+  - Xcell_nand2_0: cell_nand2
+  - Xcell_inv_1 : cell_inv
+  - Xcell_inv_2 : cell_inv
+  - Xcell_inv_3 : cell_inv
+  - Xslice_alu1b_0: slice_alu1b
+  - Xslice_alu1b_1: slice_alu1b
+  - Xslice_alu1b_2: slice_alu1b
+  - Xslice_alu1b_3: slice_alu1b
+
+Tong so instance tung loai subcircuit (sau trai phang phan cap):
+  - cell_fa         :    4 instances
+  - cell_inv        :   24 instances
+  - cell_mux2       :   24 instances
+  - cell_nand2      :   81 instances
+  - cell_nor2       :    5 instances
+  - cell_xor2       :   16 instances
+  - slice_alu1b     :    4 instances
+
+Tong so linh kien MOSFET (trai phang):
+  - sky130_fd_pr__pfet_01v8 (PMOS):  244
+  - sky130_fd_pr__nfet_01v8 (NMOS):  244
+  - TONG SO MOSFET               :  488
+======================================================================
+
+======================================================================
+NETLIST: verification/lvs/top_alu4_sch.spice (LVS (lvs_netlist 1))
+======================================================================
+Top-level cell: top_alu4
+Truc tiep trong top_alu4:
+  - Xinv_s0     : cell_inv
+  - Xinv_s1     : cell_inv
+  - Xinv_s2     : cell_inv
+  - Xslice0     : slice_alu1b
+  - Xslice1     : slice_alu1b
+  - Xslice2     : slice_alu1b
+  - Xslice3     : slice_alu1b
+  - Xnor_en     : cell_nor2
+  - Xnand_cout  : cell_nand2
+  - Xinv_cout   : cell_inv
+
+Tong so instance tung loai subcircuit (sau trai phang phan cap):
+  - cell_fa         :    4 instances
+  - cell_inv        :   24 instances
+  - cell_mux2       :   24 instances
+  - cell_nand2      :   81 instances
+  - cell_nor2       :    5 instances
+  - cell_xor2       :   16 instances
+  - slice_alu1b     :    4 instances
+
+Tong so linh kien MOSFET (trai phang):
+  - sky130_fd_pr__pfet_01v8 (PMOS):  244
+  - sky130_fd_pr__nfet_01v8 (NMOS):  244
+  - TONG SO MOSFET               :  488
+======================================================================
+
+######################################################################
+XAC MINH DOI CHIEU SO LIEU:
+1. Pre-layout PMOS = 244 (ky vong 244): PASS
+2. Pre-layout NMOS = 244 (ky vong 244): PASS
+3. Pre-layout TONG = 488 (ky vong 488): PASS
+4. LVS PMOS        = 244 (ky vong 244): PASS
+5. LVS NMOS        = 244 (ky vong 244): PASS
+6. LVS TONG        = 488 (ky vong 488): PASS
+7. Khop 100% giua Pre-layout va LVS: PASS
+######################################################################
+KET QUA: TAT CA DIEU KIEN KIEM DEM DEU DAT (EXIT_CODE: 0)
+COUNT_EXIT: 0
+=== SHA256 AFTER & .EXT CHECK ===
+cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362  layout/top/top_alu4.mag
+00f979d2932cc02992fc2e84f01321d2d886a0cebeaf98e21c7615044f9a9d4d  verification/lvs/top_alu4_sch.spice
+a216fcb2d25b50f2df2e7544158f5a3192210af42b43c487faabfbe809e8cd80  verification/lvs/top_alu4_lay.spice
+7ce36106bb7cc427d8538fab73ba4e443e690d0e52a43066725fa0a7c735d2f4  verification/lvs/top_alu4_lvs.rpt
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa  4144 Dec  1 18:55 verification/lvs/top_alu4_lay.spice
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 16674 Dec  1 18:55 verification/lvs/top_alu4_lvs.rpt
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa  4494 Nov 29 13:04 verification/lvs/top_alu4_sch.spice
+EXT_FILES_REMAINING: 0

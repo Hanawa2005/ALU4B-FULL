@@ -272,7 +272,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 5: Viết `scripts/plot_layout_top_alu4.py` dùng `scripts/plot_common.py` xuất `reports/t38_top_alu4_layout.png` (kiểm tra trực quan không đè chữ)
     - [x] Bước 6: Viết `reports/RR_T38.md` (W_top × H_top, diện tích, bảng 18 port), cập nhật `TASKS.md` (`T38 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (chưa đánh dấu T40/T41)
   - PASS: đã được Gemini phán quyết PASS (`pass-T38`)
-- [R] T40 DRC top: 0 lỗi  dep: T38 *(nguồn: INBOX.md `[Tue Dec  1 18:49:32 +07 2026]`)*
+- [x] T40 DRC top: 0 lỗi  dep: T38 *(PASS bởi Gemini `[Tue Dec  1 18:54:41 +07 2026]`, tag `pass-T40` trên `0a749e2`, xem `reports/RR_T40.md`)*
   - Đầu ra: `verification/drc/top_alu4_drc.rpt`, `layout/top/top_alu4.gds`, `logs/T40_drc_top.log`, `reports/RR_T40.md`
   - Checklist thực thi (tách từ Task Card T40):
     - [x] Bước 1: Cập nhật `INBOX.md` (`VERDICT | T38 | PASS` + Task Card T40), gắn tag `pass-T38` trên `6e23dfa`, cập nhật `TASKS.md` (`T38 → [x]`, `T40 → [~]`), `STATE.md`
@@ -280,7 +280,15 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Chạy `./scripts/run_drc_lvs.sh top_alu4 --drc-only` và chạy Magic batch độc lập (`drc style drc(full)`, `drc euclidean on`, `drc check`, `drc catchup`, `drc count total`, `drc why`, `gds write layout/top/top_alu4.gds`) → lưu toàn bộ vào `logs/T40_drc_top.log`
     - [x] Bước 4: Xác nhận `verification/drc/top_alu4_drc.rpt` báo `TỔNG SỐ LỖI DRC: 0` (`DRC RESULT: CLEAN (0 errors)`), `layout/top/top_alu4.gds` > 0 B sạch offgrid/CIF, `sha256sum` `.mag` không đổi, 0 file `.ext` tạm
     - [x] Bước 5: Viết `reports/RR_T40.md` (trích nguyên văn toàn bộ `top_alu4_drc.rpt`, kích thước & `sha256sum` của `.mag` và `.gds`), cập nhật `TASKS.md` (`T40 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch (chưa làm T41)
-- [ ] T41 LVS top: match (tên chân, số thiết bị khớp schematic T18)  dep: T38
+  - PASS: đã được Gemini phán quyết PASS (`pass-T40`)
+- [R] T41 LVS top: match (tên chân, số thiết bị khớp schematic T18)  dep: T38 *(nguồn: INBOX.md `[Tue Dec  1 18:54:41 +07 2026]`)*
+  - Đầu ra: `verification/lvs/top_alu4_lay.spice`, `verification/lvs/top_alu4_lvs.rpt`, `logs/T41_lvs_top.log`, `reports/RR_T41.md`
+  - Checklist thực thi (tách từ Task Card T41):
+    - [x] Bước 1: Cập nhật `INBOX.md` (`VERDICT | T40 | PASS` + Task Card T41), gắn tag `pass-T40` trên `0a749e2`, cập nhật `TASKS.md` (`T40 → [x]`, `T41 → [~]`), `STATE.md`
+    - [x] Bước 2: Ghi nhận `sha256sum` trước khi chạy của `layout/top/top_alu4.mag` và `verification/lvs/top_alu4_sch.spice`
+    - [x] Bước 3: Chạy `./scripts/run_eda.sh ./scripts/run_drc_lvs.sh top_alu4 --lvs-only`, lưu toàn bộ vào `logs/T41_lvs_top.log`, sinh/cập nhật `verification/lvs/top_alu4_lay.spice` & `verification/lvs/top_alu4_lvs.rpt`
+    - [x] Bước 4: Đối chiếu đếm MOSFET phẳng (`244P + 244N = 488`) trên cả `top_alu4_lay.spice` và `top_alu4_sch.spice` qua `scripts/count_devices.py` → ghi vào `logs/T41_lvs_top.log`
+    - [x] Bước 5: Kiểm tra `sha256sum` của `.mag` & `_sch.spice` bất biến 100%, `0` file `.ext` tạm; viết `reports/RR_T41.md`, cập nhật `TASKS.md` (`T41 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## P5 – [ADV] Post-layout
 - [ ] T50 PEX trích xuất ký sinh từ layout top (ghi rõ lệnh, tham số, nguồn tài liệu)  dep: T41
