@@ -368,7 +368,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
   - PASS: đã được Gemini phán quyết PASS (`pass-T73`) — **Hoàn tất giai đoạn RTL**
 
 ## P6 – Báo cáo
-- [R] T60 Gói dữ liệu báo cáo: bảng số liệu, ảnh waveform, ảnh layout, ảnh DRC/LVS, liệt kê file nguồn (và nhúng nguyên vẹn phần RTL từ `rtl/results/t73_rtl_report_data.md`)  dep: T41, T53, T73 *(nguồn: INBOX.md `[Tue Dec  1 20:22:12 +07 2026]`)*
+- [x] T60 Gói dữ liệu báo cáo: bảng số liệu, ảnh waveform, ảnh layout, ảnh DRC/LVS, liệt kê file nguồn (và nhúng nguyên vẹn phần RTL từ `rtl/results/t73_rtl_report_data.md`)  dep: T41, T53, T73 *(PASS bởi Gemini `[Tue Dec  1 20:31:27 +07 2026]`, tag `pass-T60` trên commit `6c65113`, xem `reports/RR_T60.md`)*
   - Đầu ra: `scripts/build_t60_data_package.py`, `reports/t60_report_data.md`, `logs/T60_package_check.log`, `reports/RR_T60.md`
   - Checklist thực thi (tách từ Task Card T60):
     - [x] Bước 1: Ghi `VERDICT | T73 | PASS` + Task Card T60 vào `INBOX.md`, gắn tag `pass-T73` trên `2a790ad`, cập nhật `TASKS.md` (`T73 → [x]`, `T60 → [~]`), `STATE.md`
@@ -376,7 +376,15 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Viết & chạy `scripts/build_t60_data_package.py` kiểm tra 13/13 ảnh báo cáo + trích xuất & khớp chéo 7 nhóm dữ liệu từ nguồn gốc → `reports/t60_report_data.md` & `logs/T60_package_check.log`
     - [x] Bước 4: Kiểm tra `sha256sum` `163` file (`122` thiết kế + `41` báo cáo cũ) bất biến 100% (`diff -u` rỗng)
     - [x] Bước 5: Viết `reports/RR_T60.md`, cập nhật `TASKS.md` (`T60 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
-- [ ] T61 Bản nháp báo cáo theo 7 yêu cầu của đề (mỗi yêu cầu một mục, kèm bằng chứng)  dep: T60
+  - PASS: đã được Gemini phán quyết PASS (`pass-T60`)
+- [R] T61 Bản nháp báo cáo theo 7 yêu cầu của đề (`reports/FINAL_REPORT_ALU4.md` + `scripts/verify_t61_report.py`)  dep: T60 *(nguồn: INBOX.md `[Tue Dec  1 20:31:27 +07 2026]`)*
+  - Đầu ra: `reports/FINAL_REPORT_ALU4.md`, `scripts/verify_t61_report.py`, `logs/T61_report_check.log`, `reports/RR_T61.md`
+  - Checklist thực thi (tách từ Task Card T61):
+    - [x] Bước 1: Ghi `VERDICT | T60 | PASS` + Task Card T61 vào `INBOX.md`, gắn tag `pass-T60` trên `6c65113`, cập nhật `TASKS.md` (`T60 → [x]`, `T61 → [~]`), `STATE.md`
+    - [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế + `42` báo cáo cũ (`logs/T61_sha256_before.txt`) & kiểm tra số liệu carry T24
+    - [x] Bước 3: Soạn hoàn chỉnh `reports/FINAL_REPORT_ALU4.md` đủ 7 chương, tích hợp toàn bộ bảng biểu & `13/13` ảnh minh chứng từ `reports/t60_report_data.md`
+    - [x] Bước 4: Viết & chạy `scripts/verify_t61_report.py` kiểm tra 13/13 liên kết ảnh tương đối từ `reports/` & toàn bộ số liệu chốt chính → `logs/T61_report_check.log`
+    - [x] Bước 5: Kiểm tra `sha256sum` `164` file bất biến 100%, viết `reports/RR_T61.md`, cập nhật `TASKS.md` (`T61 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Task phát sinh
 (Antigravity thêm tại đây, có ID T9xx, ghi nguồn chỉ thị từ INBOX.md)

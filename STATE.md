@@ -1,21 +1,21 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T60 (`[R]` READY_FOR_REVIEW — Pha P6: Gói dữ liệu & hình ảnh báo cáo thống nhất `reports/t60_report_data.md`)
-- Bước vừa xong: Bước 3–5 (Viết & chạy `scripts/build_t60_data_package.py` trong `./scripts/run_eda.sh`, kiểm tra đủ `13/13` ảnh PNG báo cáo `> 0 B`, trích xuất & khớp chéo 100% đủ 7 nhóm dữ liệu từ T00–T53 và T70–T73 [`t73_rtl_report_data.md`, chuẩn hóa URL `https://github.com/iic-jku/iic-osic-tools`] → xuất `reports/t60_report_data.md` [`31422` B, `239` dòng] & `logs/T60_package_check.log` [`EXIT_CODE: 0`], xác nhận `sha256sum` `163/163` file bất biến 100%, viết `reports/RR_T60.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
-- Bước kế tiếp: Chờ Gemini đánh giá `RR_T60.md` (VERDICT cho `T60`) trước khi sang `T61` (Soạn báo cáo cuối kỳ theo 7 yêu cầu của đề)
-- File đang dở: Không (T60 đã READY_FOR_REVIEW)
+- Task hiện tại: T61 (`[R]` READY_FOR_REVIEW — Pha P6: Báo cáo kỹ thuật cuối kỳ hoàn chỉnh `reports/FINAL_REPORT_ALU4.md`)
+- Bước vừa xong: Bước 3–5 (Biên soạn hoàn chỉnh `reports/FINAL_REPORT_ALU4.md` [`30220` B, `240` dòng, đủ 7 chương & 13/13 ảnh tương đối từ `reports/`], chạy `scripts/verify_t61_report.py` → `logs/T61_report_check.log` [`VERIFY_T61_EXIT: 0`, `18/18` chỉ số chốt khớp `t60_report_data.md`], xác nhận `sha256sum` `165/165` file bất biến `100%`, viết `reports/RR_T61.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
+- Bước kế tiếp: Chờ Gemini đánh giá `RR_T61.md` (VERDICT cho `T61`) — mốc cuối cùng của toàn đồ án!
+- File đang dở: Không (T61 đã READY_FOR_REVIEW)
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Ghi `VERDICT | T73 | PASS` + Task Card T60 vào `INBOX.md`, gắn tag `pass-T73` trên `2a790ad`, cập nhật `TASKS.md` (`T73 → [x]`, `T60 → [~]`), `STATE.md`
-- [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế + `41` báo cáo cũ (`logs/T60_sha256_before.txt`)
-- [x] Bước 3: Viết & chạy `scripts/build_t60_data_package.py` xác minh 13/13 ảnh + trích xuất khớp chéo 7 nhóm dữ liệu → `reports/t60_report_data.md` & `logs/T60_package_check.log`
-- [x] Bước 4: Kiểm tra `sha256sum` `163` file (`122` thiết kế + `41` báo cáo cũ) bất biến 100% (`diff -u` rỗng)
-- [x] Bước 5: Viết `reports/RR_T60.md`, cập nhật `TASKS.md` (`T60 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [x] Bước 1: Ghi `VERDICT | T60 | PASS` + Task Card T61 vào `INBOX.md`, gắn tag `pass-T60` trên `6c65113`, cập nhật `TASKS.md` (`T60 → [x]`, `T61 → [~]`), `STATE.md`
+- [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế + `42` báo cáo cũ (`logs/T61_sha256_before.txt`) & kiểm tra số liệu carry T24
+- [x] Bước 3: Soạn hoàn chỉnh `reports/FINAL_REPORT_ALU4.md` đủ 7 chương, tích hợp toàn bộ bảng biểu & `13/13` ảnh minh chứng từ `reports/t60_report_data.md`
+- [x] Bước 4: Viết & chạy `scripts/verify_t61_report.py` kiểm tra 13/13 liên kết ảnh tương đối từ `reports/` & toàn bộ số liệu chốt chính → `logs/T61_report_check.log`
+- [x] Bước 5: Kiểm tra `sha256sum` `165` file bất biến 100%, viết `reports/RR_T61.md`, cập nhật `TASKS.md` (`T61 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Cập nhật lần cuối
-Tue Dec  1 20:26:09 +07 2026
+Tue Dec  1 20:33:41 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

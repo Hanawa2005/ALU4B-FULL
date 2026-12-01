@@ -1,0 +1,42 @@
+=== [T61] VERIFY FINAL_REPORT_ALU4.md ===
+Tue Dec  1 20:33:41 +07 2026
+==============================================================================
+T61 FINAL REPORT VERIFICATION: reports/FINAL_REPORT_ALU4.md
+File size: 30220 bytes | Lines: 240
+==============================================================================
+CHAPTERS_OK: 7/7 chuong co mat day du
+IMG_LINK_OK | t24_critical_path_waveform.png           -> reports/t24_critical_path_waveform.png         |   511816 B | 2800x2200 px
+IMG_LINK_OK | t25_power_waveform.png                   -> reports/t25_power_waveform.png                 |   428384 B | 3000x2000 px
+IMG_LINK_OK | t903/cell_inv_layout.png                 -> reports/t903/cell_inv_layout.png               |   314850 B | 2158x1781 px
+IMG_LINK_OK | t903/cell_nand2_layout.png               -> reports/t903/cell_nand2_layout.png             |   386970 B | 2792x1781 px
+IMG_LINK_OK | t903/cell_nor2_layout.png                -> reports/t903/cell_nor2_layout.png              |   384044 B | 2792x1781 px
+IMG_LINK_OK | t903/cell_mux2_layout.png                -> reports/t903/cell_mux2_layout.png              |   469998 B | 3187x1869 px
+IMG_LINK_OK | t903/cell_xor2_layout.png                -> reports/t903/cell_xor2_layout.png              |   442898 B | 3504x1762 px
+IMG_LINK_OK | t903/cell_fa_layout.png                  -> reports/t903/cell_fa_layout.png                |   514410 B | 5180x1440 px
+IMG_LINK_OK | t903/slice_alu1b_layout.png              -> reports/t903/slice_alu1b_layout.png            |   698906 B | 4027x2023 px
+IMG_LINK_OK | t38_top_alu4_layout.png                  -> reports/t38_top_alu4_layout.png                |  1476815 B | 2810x4146 px
+IMG_LINK_OK | t51_pex_critical_path_waveform.png       -> reports/t51_pex_critical_path_waveform.png     |   447263 B | 2787x1870 px
+IMG_LINK_OK | t53_delay_pdp_corners.png                -> reports/t53_delay_pdp_corners.png              |   334743 B | 2952x1994 px
+IMG_LINK_OK | t53_carry_stage_breakdown.png            -> reports/t53_carry_stage_breakdown.png          |   322401 B | 3042x1356 px
+IMAGES_ALL_OK: 13/13 anh minh hoa ton tai & hop le
+METRIC_OK | 488                                          | Tong MOSFET top_alu4
+METRIC_OK | 244P + 244N                                  | Can bang 244P + 244N
+METRIC_OK | 5350.350                                     | Dien tich tong top_alu4 (um^2)
+METRIC_OK | 4684.400                                     | Dien tich vung loi core (um^2)
+METRIC_OK | 822.590                                      | Pre-layout tpd_r3 (ps)
+METRIC_OK | 668.053                                      | Pre-layout tpd_cout (ps)
+METRIC_OK | 19.3451                                      | Pre-layout p_avg_crit (uW)
+METRIC_OK | 26.1112                                      | Pre-layout p_avg_reg (uW)
+METRIC_OK | 1174                                         | So tu ky sinh PEX C*
+METRIC_OK | 879.633410                                   | Tong tu ky sinh PEX (fF)
+METRIC_OK | 2594                                         | So dien tro ky sinh PEX R*
+METRIC_OK | 1755.04                                      | Post-layout PEX tt tpd_r3 (ps)
+METRIC_OK | 2663.67                                      | Post-layout PEX ss tpd_r3 (ps)
+METRIC_OK | 24/24                                        | Hoi quy 24/24 vector
+METRIC_OK | 2048/2048                                    | Vet can 2048/2048 vector
+METRIC_OK | 460                                          | Tong MOSFET Yosys tham khao
+METRIC_OK | 401.635                                      | Dien tich cell pre-P&R Yosys (um^2)
+METRIC_OK | https://github.com/iic-jku/iic-osic-tools    | URL chuan IIC-OSIC-TOOLS
+METHODOLOGY_STATEMENT_OK: Ghi ro RTL kiem chung nguoc & Yosys chi mang tinh tham khao
+VERDICT: T61 FINAL REPORT VERIFICATION PASSED (EXIT_CODE: 0)
+VERIFY_T61_EXIT: 0

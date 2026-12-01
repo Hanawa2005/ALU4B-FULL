@@ -2675,3 +2675,66 @@ reports/t60_report_data.md đầy đủ cả 7 nhóm dữ liệu (bao gồm ph�
 sha256sum của 122 file thiết kế bất biến 100%; không sửa báo cáo cũ.
 Đã gắn tag pass-T73, cập nhật INBOX.md, TASKS.md (T73 → [x], T60 → [R]), STATE.md, CHANGELOG.md, reports/RR_T60.md, commit sạch (không tự phán quyết PASS).
 ```
+
+
+## [Tue Dec  1 20:31:27 +07 2026] VERDICT | T60 | PASS + TASK CARD — T61
+```text
+VERDICT | T60 | PASS
+Bằng chứng đã kiểm
+Script kiểm định & đóng gói dữ liệu [ĐO ĐƯỢC]: logs/T60_package_check.log (EXIT_CODE: 0, BUILD_T60_EXIT: 0) xác nhận scripts/build_t60_data_package.py đã kiểm tra thành công toàn bộ 13/13 file ảnh báo cáo (> 0 bytes, từ 314850 B đến 1476815 B, header PNG IHDR hợp lệ từ 2158×1781 px đến 5180×1440 px) và khớp chéo tự động 100% số liệu từ các nguồn gốc T00–T53, T903 và T70–T73.
+
+Nội dung gói dữ liệu báo cáo [ĐO ĐƯỢC]: reports/t60_report_data.md (31422 bytes, 239 dòng) đầy đủ cả 9 mục: Môi trường/Công cụ, Đặc tả ALU 4-bit, Thống kê 8 khối Layout/DRC/LVS + GDSII (5350.350 µm², 488T), Hồi quy Pre/Post (24/24 = 120/120 bit), Công suất Pre-Layout (T25), PEX RCX (1174 C = 879.63 fF, 2594 R) & Ma trận 6 góc Pre/Post × ff/tt/ss + phân rã 4 chặng carry, Phần RTL kiểm chứng ngược & so sánh tham khảo Yosys (T70–T72, đã chuẩn hóa URL https://github.com/iic-jku/iic-osic-tools), Danh mục 13 hình ảnh và Danh mục tài liệu tham chiếu chính thức.
+
+Tính bất biến thiết kế & báo cáo cũ [ĐO ĐƯỢC]: logs/T60_sha256_before.txt và logs/T60_sha256_after.txt xác nhận 163/163 file (122 file thiết kế trong layout/, schematic/, sim/, verification/ + 41 file báo cáo cũ RR_*.md, t53_*) bất biến 100% (SHA256_DIFF_EXIT: 0).
+
+Quản trị Git [ĐO ĐƯỢC]: RR_T60.md §1 ghi nhận đã gắn tag pass-T73 trên commit 2a790ad và cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+
+Sai lệch
+Không có.
+
+Điểm chưa xác minh
+Không có.
+
+Task tiếp theo
+Chuyển sang T61 (mốc cuối cùng của đồ án) — Biên soạn báo cáo cuối kỳ hoàn chỉnh reports/FINAL_REPORT_ALU4.md dựa 100% trên gói dữ liệu đã kiểm chứng reports/t60_report_data.md.
+
+TASK CARD — T61
+Task ID: T61
+Bước: P6 — Biên soạn báo cáo kỹ thuật cuối kỳ hoàn chỉnh cho đồ án "Design and Analysis of 4-bit ALU".
+Mục tiêu: Hoàn thiện tài liệu báo cáo kỹ thuật cuối kỳ reports/FINAL_REPORT_ALU4.md trình bày đầy đủ, mạch lạc và trung thực toàn bộ quy trình thiết kế Full-Custom ALU 4-bit trên sky130A (P0–P5), phân tích chuyên sâu Pre-Layout vs Post-Layout PEX & các góc quy trình ff/tt/ss, cùng phụ lục kiểm chứng ngược RTL & so sánh tham khảo Yosys (T70–T72), tích hợp đầy đủ 13 hình ảnh minh chứng và bảng biểu từ reports/t60_report_data.md.
+Đầu vào:
+Gói dữ liệu báo cáo chuẩn hóa đã PASS: reports/t60_report_data.md.
+Hồ sơ kiến trúc, quy chuẩn & phân tích: DECISIONS.md, docs/layout_rules.md, reports/RR_T53.md, reports/RR_T72.md.
+13 file ảnh minh chứng trong reports/ và reports/t903/.
+Tag Git cần gắn trước khi chạy T61: pass-T60 lên commit hoàn thành T60 (kiểm tra bằng git log -n 3 --oneline).
+Hành động yêu cầu:
+Ghi VERDICT | T60 | PASS và TASK CARD — T61 vào INBOX.md; gắn tag Git pass-T60 lên commit T60; cập nhật TASKS.md (T60 → [x], T61 → [~]) và STATE.md.
+Chụp sha256sum trước khi chạy của 122 file thiết kế (layout/, schematic/, sim/, verification/).
+Soạn báo cáo cuối kỳ hoàn chỉnh reports/FINAL_REPORT_ALU4.md (tiếng Việt, văn phong kỹ thuật chuẩn xác, mọi con số phải lấy đúng từ reports/t60_report_data.md và dẫn rõ file nguồn), gồm đầy đủ các chương:
+Chương 1 — Tổng quan, Đặc tả & Kiến trúc hệ thống: Mục tiêu đồ án, bảng 8 phép toán (S[2:0]), quy ước Cout, sizing transistor (L=0.15 µm, Wn=0.42 µm, Wp=0.84 µm), điều kiện mô phỏng (VDD=1.8 V, CL=10 fF, tr=tf=100 ps), và sơ đồ phân cấp 5 cấp (cell → slice_alu1b → top_alu4).
+Chương 2 — Môi trường công cụ & Luồng thiết kế: Bảng phiên bản công cụ thực tế (IIC-OSIC-TOOLS 2026.04, sky130A, Xschem, Ngspice-46, Magic 8.3.636, Netgen 1.5.318, Icarus Verilog 14.0, Yosys 0.64) và luồng xác minh khép kín.
+Chương 3 — Thiết kế Schematic & Mô phỏng Pre-Layout (T10–T25): Kết cấu 488 MOSFET (244P + 244N), kết quả hồi quy 8 phép toán (24/24 vector = 120/120 bit), trễ đường găng (tpd_r3 = 822.590 ps, tpd_cout = 668.053 ps, chứng minh đơn điệu carry-chain, kèm ảnh t24_critical_path_waveform.png), công suất & PDP Pre-Layout (p_avg_crit = 19.3451 µW, p_avg_reg = 26.1112 µW, năng lượng từng phép toán, kèm ảnh t25_power_waveform.png).
+Chương 4 — Thiết kế Layout phân cấp & Sign-off DRC/LVS (T30–T41, T903): Quy chuẩn H_cell = 3.600 µm, bảng thông số 8 khối layout (5350.350 µm² tổng / 4684.400 µm² core, 0 lỗi drc(full), Netgen LVS 5 cấp Circuits match uniquely., xuất top_alu4.gds), chèn đủ 8 ảnh layout (7 ảnh t903/*.png + t38_top_alu4_layout.png).
+Chương 5 — Phân tích Post-Layout PEX & Góc quy trình (T50–T53): Trích xuất RCX (1174 C = 879.63 fF, 2594 R), hồi quy PEX (24/24), đối chiếu dạng sóng (t51_pex_critical_path_waveform.png), ma trận 6 trường hợp Pre/Post × ff/tt/ss, phân rã 4 chặng đường găng (t53_delay_pdp_corners.png, t53_carry_stage_breakdown.png), và phân tích vật lý + 3 đề xuất tối ưu.
+Chương 6 — Kiểm chứng ngược RTL & So sánh tham khảo Yosys (T70–T72): Nêu trung thực vai trò kiểm chứng ngược của alu4_rtl.v (vét cạn 2048/2048 + 13/13 biên, đối chiếu 3 chiều 24/24 với Ngspice Pre & PEX) và tính chất chỉ mang tính so sánh tham khảo của Yosys + sky130_fd_sc_hd (66 stdcells, 460 MOSFET, 401.635 µm² pre-P&R, GLS 2048/2048).
+Chương 7 — Kết luận & Tài liệu tham chiếu chính thức: Tổng kết các kết quả đạt được và liệt kê đầy đủ danh mục tài liệu tham chiếu có URL chuẩn.
+Viết script kiểm định scripts/verify_t61_report.py chạy tự động để kiểm tra:
+Mọi liên kết ảnh (13/13 ảnh) trong reports/FINAL_REPORT_ALU4.md đều dùng đường dẫn tương đối hợp lệ tính từ reports/ và file tồn tại thật (> 0 B).
+Kiểm tra các số liệu chốt chính (488, 5350.350, 822.590, 1755.04, 2663.67, 24/24, 2048/2048, 460, 401.635) xuất hiện nhất quán trong báo cáo; lưu log kiểm định vào logs/T61_report_check.log.
+Kiểm tra sha256sum sau khi chạy của 122 file thiết kế bất biến 100% (diff -u rỗng).
+Viết reports/RR_T61.md, cập nhật TASKS.md (T61 → [R]), STATE.md, CHANGELOG.md, commit sạch và dừng chờ review.
+Điều kiện dừng: Nếu script kiểm định phát hiện thiếu ảnh hoặc lỗi và sửa quá 2 lần vẫn không đạt, DỪNG NGAY và báo cáo.
+Đầu ra bắt buộc:
+reports/FINAL_REPORT_ALU4.md
+scripts/verify_t61_report.py
+logs/T61_report_check.log
+reports/RR_T61.md
+Tag Git pass-T60 trên commit T60; cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Tiêu chí PASS:
+reports/FINAL_REPORT_ALU4.md đầy đủ cả 7 chương, trung thực tuyệt đối (nêu rõ RTL kiểm chứng ngược & Yosys tham khảo), mọi số liệu khớp 100% với reports/t60_report_data.md.
+scripts/verify_t61_report.py chạy thoát mã 0, xác nhận 13/13 liên kết ảnh minh họa tồn tại và hiển thị đúng đường dẫn từ reports/.
+sha256sum của 122 file thiết kế bất biến 100%.
+Đã gắn tag pass-T60, cập nhật INBOX.md, TASKS.md (T60 → [x], T61 → [R]), STATE.md, CHANGELOG.md, reports/RR_T61.md, commit sạch (không tự phán quyết PASS).
+Nguồn tài liệu tham chiếu:
+Nội bộ dự án: reports/t60_report_data.md, DECISIONS.md, docs/layout_rules.md, reports/RR_T53.md, reports/RR_T72.md.
+```
