@@ -1,0 +1,145 @@
+=== SHA256 BEFORE ===
+cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362  layout/top/top_alu4.mag
+=== [1/3] ./scripts/extract_pex.sh ===
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.575-2-g7b70722
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 0.000,  0.000), ( 0.000,  0.000)
+lambda:     0.00 x 0.00    (  0.00,  0.00 ), (  0.00,  0.00 )
+internal:      0 x 0       (     0,  0    ), (     0,  0    )
+Warning: cell <top_alu4> from file layout/top/top_alu4.mag is not writeable
+Cell top_alu4 read from path layout/top
+Warning: cell <slice_alu1b> from file layout/slice/slice_alu1b.mag is not writeable
+Cell slice_alu1b read from path layout/slice
+Warning:  Parent cell lists instance of "slice_alu1b" at bad file path layout/top/slice/slice_alu1b.mag.
+The cell exists in the search paths at layout/slice/slice_alu1b.mag.
+The discovered version will be used.
+Cells cell_inv.mag in layout/top/cell and layout/slice/cell have matching git repository commits and can be considered equivalent.
+Cells cell_nand2.mag in layout/top/cell and layout/slice/cell have matching git repository commits and can be considered equivalent.
+Cells cell_nor2.mag in layout/top/cell and layout/slice/cell have matching git repository commits and can be considered equivalent.
+Warning:  Parent cell lists instance of "cell_xor2" at bad file path layout/slice/cell/cell_xor2.mag.
+The cell exists in the search paths at layout/cell/cell_xor2.mag.
+The discovered version will be used.
+Cell cell_xor2 read from path layout/cell
+Cells cell_nand2.mag in layout/top/cell and layout/cell have matching git repository commits and can be considered equivalent.
+Cell cell_nand2 read from path layout/cell
+Warning:  Parent cell lists instance of "cell_nand2" at bad file path layout/top/cell/cell_nand2.mag.
+The cell exists in the search paths at layout/cell/cell_nand2.mag.
+The discovered version will be used.
+Warning:  Parent cell lists instance of "cell_nor2" at bad file path layout/top/cell/cell_nor2.mag.
+The cell exists in the search paths at layout/cell/cell_nor2.mag.
+The discovered version will be used.
+Warning: cell <cell_nor2> from file layout/cell/cell_nor2.mag is not writeable
+Cell cell_nor2 read from path layout/cell
+Warning: cell <cell_mux2> from file layout/cell/cell_mux2.mag is not writeable
+Cell cell_mux2 read from path layout/cell
+Warning:  Parent cell lists instance of "cell_mux2" at bad file path layout/slice/cell/cell_mux2.mag.
+The cell exists in the search paths at layout/cell/cell_mux2.mag.
+The discovered version will be used.
+Warning: cell <cell_inv> from file layout/cell/cell_inv.mag is not writeable
+Cell cell_inv read from path layout/cell
+Warning:  Parent cell lists instance of "cell_inv" at bad file path layout/top/cell/cell_inv.mag.
+The cell exists in the search paths at layout/cell/cell_inv.mag.
+The discovered version will be used.
+Warning: cell <cell_fa> from file layout/cell/cell_fa.mag is not writeable
+Cell cell_fa read from path layout/cell
+Warning:  Parent cell lists instance of "cell_fa" at bad file path layout/slice/cell/cell_fa.mag.
+The cell exists in the search paths at layout/cell/cell_fa.mag.
+The discovered version will be used.
+Extracting top_alu4 into extfiles_pex/top_alu4.ext:
+Processing top_alu4
+Processing cell top_alu4 for resistance extraction.
+Total Nets: 233
+Nets extracted: 18 (0.077253)
+Nets output: 5 (0.021459)
+exttospice finished.
+=== PEX EXTRACTION HOAN TAT: sim/post_layout/top_alu4_pex.spice ===
+-rw-r--r-- 1 designer designers 208529 Dec  1 13:04 sim/post_layout/top_alu4_pex.spice
+EXTRACT_EXIT: 0
+=== [2/3] INVENTORY OF sim/post_layout/top_alu4_pex.spice ===
+* NGSPICE file created from top_alu4.ext - technology: sky130A
+
+.subckt top_alu4 GND VDD A0 B0 A1 B1 A2 B2 A3 B3 Result0 Result1 Result2 Result3 Cout
++ S0 S1 S2
+X0 slice_alu1b_2.cell_mux2_1.D1 slice_alu1b_0.S0B slice_alu1b_2.cell_mux2_4.D0 VDD.t32 sky130_fd_pr__pfet_01v8 ad=0.6048 pd=3.12 as=0.777 ps=2.69 w=0.84 l=0.15
+X1 a_8496_5370# slice_alu1b_0.Cout GND.t117 GND.t116 sky130_fd_pr__nfet_01v8 ad=0.0693 pd=0.75 as=0.1386 ps=1.5 w=0.42 l=0.15
+PMOS (sky130_fd_pr__pfet_01v8): 244
+NMOS (sky130_fd_pr__nfet_01v8): 244
+TOTAL_MOSFET: 488
+PARASITIC_CAP_COUNT (C*): 1174
+PARASITIC_CAP_TOTAL_fF: 879.633410 (min=0.102150 fF, max=232.270000 fF)
+PARASITIC_RES_COUNT (R*): 2594
+PARASITIC_RES_MIN_OHM: 0.002189
+PARASITIC_RES_MAX_OHM: 89602.900000
+PARASITIC_RES_AVG_OHM: 532.061878
+  PIN_CHECK GND     : 839 element connections
+  PIN_CHECK VDD     : 419 element connections
+  PIN_CHECK A0      : 37 element connections
+  PIN_CHECK B0      : 23 element connections
+  PIN_CHECK A1      : 44 element connections
+  PIN_CHECK B1      : 25 element connections
+  PIN_CHECK A2      : 44 element connections
+  PIN_CHECK B2      : 25 element connections
+  PIN_CHECK A3      : 39 element connections
+  PIN_CHECK B3      : 25 element connections
+  PIN_CHECK Result0 : 6 element connections
+  PIN_CHECK Result1 : 6 element connections
+  PIN_CHECK Result2 : 6 element connections
+  PIN_CHECK Result3 : 6 element connections
+  PIN_CHECK Cout    : 5 element connections
+  PIN_CHECK S0      : 109 element connections
+  PIN_CHECK S1      : 56 element connections
+  PIN_CHECK S2      : 35 element connections
+=== [3/3] timeout 300 ./scripts/run_eda.sh ngspice -b sim/post_layout/tb_alu4_pex_op.spice ===
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * t50 sanity-check .op testbench for post-layout rcx netlist (vdd=1.8v, tt, 27c, add 0+0)
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using KLU as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+=== T50 SANITY-CHECK .OP (ADD 0+0 @ tt, 1.8V, 27C) ===
+v(vdd) = 1.800000e+00
+v(result0) = 1.400469e-06
+v(result1) = 1.400469e-06
+v(result2) = 1.400469e-06
+v(result3) = 1.400468e-06
+v(cout) = 1.400468e-06
+i(vdd) = -3.73727e-08
+ngspice-46 done
+NGSPICE_OP_EXIT: 0
+=== SHA256 AFTER & CLEANLINESS ===
+cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362  layout/top/top_alu4.mag
+a9fb1f82400f1893b4b9ae00136e60d16883a303d9f03dc71347890cb8bdd8be  sim/post_layout/top_alu4_pex.spice
+total 216
+drwxr-xr-x 2 hanyuihanawa hanyuihanawa   4096 Dec  1 19:04 .
+drwxr-xr-x 6 hanyuihanawa hanyuihanawa   4096 Nov 28 20:22 ..
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa      0 Nov 28 20:22 .gitkeep
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa    876 Dec  1 19:04 tb_alu4_pex_op.spice
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 208529 Dec  1 19:04 top_alu4_pex.spice
+EXT_REMAINING: 0

@@ -2087,3 +2087,67 @@ Nguồn tài liệu tham chiếu:
 [TỪ TÀI LIỆU] [Magic 8.3 Invocation Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) và [Magic 8.3 How-To Guide](https://opencircuitdesign.com/magic/howto.html)
 Nội bộ dự án: scripts/run_drc_lvs.sh, scripts/count_devices.py, verification/lvs/top_alu4_sch.spice, reports/RR_T18.md, reports/RR_T38.md.
 ```
+
+## [Tue Dec  1 19:01:07 +07 2026] VERDICT | T41 | PASS + TASK CARD — T50
+```text
+VERDICT | T41 | PASS
+Bằng chứng đã kiểm
+Thực thi LVS chính thức & exit codes [ĐO ĐƯỢC]: logs/T41_lvs_top.log xác nhận ./scripts/run_eda.sh ./scripts/run_drc_lvs.sh top_alu4 --lvs-only hoàn tất với LVS_EXIT: 0, [LVS] PASS: Circuits match uniquely!, OVERALL VERDICT: PASS.
+Đối chiếu Netgen LVS 5 cấp phân cấp [ĐO ĐƯỢC]: verification/lvs/top_alu4_lvs.rpt (243 dòng, 16674 bytes) xác nhận 0 property error và Netlists match uniquely. + Cell pin lists are equivalent. trên toàn bộ 8 cell thuộc 5 cấp:
+Cấp 1: cell_nand2 (L32–52, 4T, 6 nets, 5 pins), cell_nor2 (L75–95, 4T, 6 nets, 5 pins), cell_inv (L97–116, 2T, 4 nets, 4 pins), cell_mux2 (L118–142, 4T, 7 nets, 7 pins).
+Cấp 2: cell_xor2 (L54–73, 4× cell_nand2, 8 nets, 5 pins).
+Cấp 3: cell_fa (L144–166, 2× cell_xor2 + 3× cell_nand2, 10 nets, 7 pins).
+Cấp 4: slice_alu1b (L168–202, 16 subcells, 30 nets, 15 pins).
+Cấp 5: top_alu4 (L204–241, 10 subcells, 27 nets, đủ 18 pins A0..A3, B0..B3, Result0..Result3, Cout, S0..S2, VDD, GND), Final result: Circuits match uniquely..
+Netlist trích xuất & kiểm đếm thiết bị phẳng [ĐO ĐƯỢC]: verification/lvs/top_alu4_lay.spice (81 dòng, 4144 bytes) giữ đúng kích thước MOSFET (w=0.84 l=0.15 PMOS, w=0.42 l=0.15 NMOS) và đủ 18 pin trên .subckt top_alu4 (L63–64). python3 scripts/count_devices.py verification/lvs/top_alu4_lay.spice verification/lvs/top_alu4_sch.spice trong logs/T41_lvs_top.log (COUNT_EXIT: 0) xác nhận cả hai netlist khớp 100%: 244 PMOS + 244 NMOS = 488 MOSFET và đúng từng loại subcell (4× slice_alu1b, 4× cell_fa, 16× cell_xor2, 24× cell_mux2, 24× cell_inv, 81× cell_nand2, 5× cell_nor2).
+Tính bất biến & vệ sinh workspace [ĐO ĐƯỢC]: logs/T41_lvs_top.log xác nhận sha256sum của layout/top/top_alu4.mag (cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362) và verification/lvs/top_alu4_sch.spice (00f979d2932cc02992fc2e84f01321d2d886a0cebeaf98e21c7615044f9a9d4d) bất biến 100% trước/sau; EXT_FILES_REMAINING: 0.
+Quản trị Git [ĐO ĐƯỢC]: RR_T41.md §1 ghi nhận đã gắn tag pass-T40 lên commit 0a749e2 và cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Sai lệch
+Không có. (Hoàn tất toàn bộ Pha P4: Top Layout + DRC + LVS sign-off!)
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Chuyển sang Pha P5 ([ADV] Post-Layout & Corners), bắt đầu với T50 — Trích xuất netlist ký sinh đầy đủ R+C (RCX/PEX) từ layout/top/top_alu4.mag bằng Magic 8.3.636 và kiểm tra tính hợp lệ cú pháp trong Ngspice.
+TASK CARD — T50
+Task ID: T50
+Bước: P5 [ADV] — Trích xuất ký sinh PEX/RCX (R + C) từ layout/top/top_alu4.mag bằng Magic (sky130A) và kiểm tra sanity-check trên Ngspice.
+Mục tiêu: Tạo netlist post-layout chứa đầy đủ điện dung và điện trở ký sinh (sim/post_layout/top_alu4_pex.spice) từ layout/top/top_alu4.mag theo đúng quy trình RCX chuẩn của Magic ≥ 8.3.597 (không làm thay đổi bất kỳ file .mag nào), thống kê chính xác số lượng MOSFET, tụ ký sinh C, điện trở ký sinh R, danh sách và thứ tự 18 pin của .subckt top_alu4, và kiểm tra nạp thành công trong ngspice-46.
+Đầu vào:
+layout/top/top_alu4.mag (sha256sum: cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362) và các subcell đã PASS trong layout/slice/, layout/cell/.
+Container Docker scripts/run_eda.sh (Magic 8.3 revision 636, ngspice-46, sky130A).
+Tag Git cần gắn trước khi chạy T50: pass-T41 lên commit hoàn thành T41 (kiểm tra bằng git log -n 3 --oneline).
+Hành động yêu cầu:
+Ghi VERDICT | T41 | PASS và TASK CARD — T50 vào INBOX.md; gắn tag Git pass-T41 lên commit của T41; cập nhật TASKS.md (T41 → [x], T50 → [~]) và STATE.md.
+Ghi nhận sha256sum trước khi chạy của layout/top/top_alu4.mag.
+Tạo script trích xuất tái lập scripts/extract_pex.sh chạy Magic batch trong Docker theo đúng quy trình RCX chính thức của [Magic 8.3 How-To](https://opencircuitdesign.com/magic/howto.html) (Magic ≥ 8.3.597, tuyệt đối không chạy save/writeall):
+drc off, locking disable, crashbackups stop, box 0 0 0 0
+addpath layout/cell, addpath layout/slice, addpath layout/top
+load top_alu4, select top cell
+Trải phẳng trong bộ nhớ để trích xuất RCX: flatten myflat, load myflat, cellname delete top_alu4, cellname rename myflat top_alu4, select top cell
+Thiết lập thư mục tạm tách biệt (ví dụ extfiles_pex) và chạy: extract path extfiles_pex, extract do unique, extract do resistance, extresist threshold 10000, extract all
+Xuất SPICE ngspice: ext2spice lvs, ext2spice cthresh 0.1, ext2spice extresist on, ext2spice -p extfiles_pex -o sim/post_layout/top_alu4_pex.spice, quit -noprompt
+Xóa sạch thư mục tạm extfiles_pex/ sau khi xuất xong (không để sót .ext/.res.ext).
+(Ghi chú: nếu extresist threshold 10000 (10 Ω mặc định) cho số lượng điện trở R hợp lý thì giữ nguyên chuẩn mặc định; ghi nhận rõ thông số đã dùng trong log và RR_T50.md.)
+Kiểm kê nội dung sim/post_layout/top_alu4_pex.spice và ghi vào logs/T50_pex.log:
+Trích nguyên văn dòng khai báo .subckt top_alu4 ... (để T51 đấu dây đúng thứ tự 18 pin).
+Đếm chính xác số sky130_fd_pr__pfet_01v8, sky130_fd_pr__nfet_01v8, tổng MOSFET (phải đúng 244P + 244N = 488), số phần tử tụ ký sinh (C*) + tổng điện dung ký sinh, số phần tử điện trở ký sinh (R*) + giá trị min/max/trung bình (nếu có).
+Chạy một testbench sanity-check .op nhanh (sim/post_layout/tb_alu4_pex_op.spice, VDD = 1.8 V, corner tt, 27 °C, ngõ vào ở trạng thái xác định ADD 0+0) bằng timeout 300 ./scripts/run_eda.sh ngspice -b sim/post_layout/tb_alu4_pex_op.spice để xác nhận top_alu4_pex.spice nạp không lỗi cú pháp/model/node lơ lửng và hội tụ DC .op; lưu toàn bộ log vào logs/T50_pex.log.
+Kiểm tra hậu điều kiện: sha256sum của layout/top/top_alu4.mag bất biến 100%, không có file .mag nào bị sửa (git status), và còn 0 file .ext / .res.ext tạm.
+Viết reports/RR_T50.md, cập nhật TASKS.md (T50 → [R]), STATE.md, CHANGELOG.md, commit sạch và dừng chờ review.
+Đầu ra bắt buộc:
+scripts/extract_pex.sh
+sim/post_layout/top_alu4_pex.spice
+sim/post_layout/tb_alu4_pex_op.spice
+logs/T50_pex.log
+reports/RR_T50.md
+Tag Git pass-T41 trên commit T41; cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Tiêu chí PASS:
+sim/post_layout/top_alu4_pex.spice sinh thành công (> 0 bytes), có khai báo .subckt top_alu4 với đủ đúng 18 pins, đúng 488 MOSFET (244P + 244N), có tụ ký sinh C* > 0 (với cthresh 0.1) và ghi rõ thống kê C/R ký sinh.
+Sanity-check Ngspice .op trên sim/post_layout/top_alu4_pex.spice thoát với exit code 0, không lỗi cú pháp/thiếu model/hội tụ.
+sha256sum của layout/top/top_alu4.mag (cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362) bất biến 100%; không sửa bất kỳ file nào trong layout/; còn 0 file .ext/.res.ext tạm.
+Đã gắn tag pass-T41, cập nhật đầy đủ INBOX.md, TASKS.md (T41 → [x], T50 → [R]), STATE.md, CHANGELOG.md, reports/RR_T50.md, commit sạch (không tự phán quyết PASS).
+Nguồn tài liệu tham chiếu:
+[TỪ TÀI LIỆU] [Magic 8.3 How-To — Parasitic & RCX Extraction (Magic ≥ 8.3.597)](https://opencircuitdesign.com/magic/howto.html)
+[TỪ TÀI LIỆU] [Magic 8.3 Command Reference — ext2spice](https://opencircuitdesign.com/magic/commandref/ext2spice.html) và [extract](https://opencircuitdesign.com/magic/commandref/ext.html)
+[TỪ TÀI LIỆU] [Ngspice v46 User's Manual](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)
+```

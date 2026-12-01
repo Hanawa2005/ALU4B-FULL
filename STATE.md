@@ -1,21 +1,21 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T41 (`[R]` READY_FOR_REVIEW — Sign-off LVS chính thức toàn chip `top_alu4`: 5 cấp phân cấp, 488 MOSFET, 18 pins)
-- Bước vừa xong: Bước 3–5 (Chạy `./scripts/run_drc_lvs.sh top_alu4 --lvs-only` đạt `Circuits match uniquely.` trên đủ 5 cấp & 18 pins, đối chiếu `count_devices.py` đúng `244P + 244N = 488 MOSFET` cả `_lay.spice` & `_sch.spice`, `sha256sum` bất biến 100%, `0` `.ext`, viết `reports/RR_T41.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
-- Bước kế tiếp: Chờ Gemini đánh giá `RR_T41.md` (VERDICT cho `T41`, hoàn tất Pha P4) trước khi sang P5/P6
-- File đang dở: Không (T41 đã READY_FOR_REVIEW)
+- Task hiện tại: T50 (`[R]` READY_FOR_REVIEW — Trích xuất ký sinh RCX/PEX R+C từ `layout/top/top_alu4.mag` và sanity-check `.op` trên Ngspice)
+- Bước vừa xong: Bước 2–5 (Viết `scripts/extract_pex.sh` với `extresist simplify off`, xuất `sim/post_layout/top_alu4_pex.spice` 208529 B gồm `488 MOSFET + 1174 C* (879.633 fF) + 2594 R*`, đủ 18/18 chân kết nối; chạy `.op` `tb_alu4_pex_op.spice` thoát mã `0`, `sha256sum` `.mag` bất biến, `0` `.ext`/`.res.ext`; viết `reports/RR_T50.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
+- Bước kế tiếp: Chờ Gemini đánh giá `RR_T50.md` (VERDICT cho `T50`) trước khi chuyển sang `T51`
+- File đang dở: Không (T50 đã READY_FOR_REVIEW)
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T40` trên `0a749e2`, cập nhật `TASKS.md` (`T40 → [x]`, `T41 → [~]`), `STATE.md`
-- [x] Bước 2: Ghi `sha256sum` trước kiểm tra (`top_alu4.mag` = `cc425d4...`, `top_alu4_sch.spice` = `00f979d...`)
-- [x] Bước 3: Chạy `./scripts/run_eda.sh ./scripts/run_drc_lvs.sh top_alu4 --lvs-only` → `logs/T41_lvs_top.log`
-- [x] Bước 4: Đối chiếu đếm MOSFET phẳng (`244P+244N=488`) trên `_lay.spice` & `_sch.spice` bằng `scripts/count_devices.py`
-- [x] Bước 5: Kiểm tra `sha256sum` bất biến, `0` `.ext`, viết `reports/RR_T41.md`, cập nhật `TASKS.md` (`T41 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T41` trên `5ccb061`, cập nhật `TASKS.md` (`T41 → [x]`, `T50 → [~]`), `STATE.md`
+- [x] Bước 2: Ghi `sha256sum` `top_alu4.mag`, tạo `scripts/extract_pex.sh` và trích xuất `sim/post_layout/top_alu4_pex.spice` (dọn `extfiles_pex/`)
+- [x] Bước 3: Kiểm kê `top_alu4_pex.spice` (`.subckt top_alu4` 18 pins, `244P+244N=488`, `1174 C*`, `2594 R*`) → `logs/T50_pex.log`
+- [x] Bước 4: Viết & chạy `sim/post_layout/tb_alu4_pex_op.spice` (`.op`, `VDD=1.8V`, `tt`, `27°C`, `ADD 0+0`) → `logs/T50_pex.log`
+- [x] Bước 5: Kiểm tra `sha256sum` `.mag` bất biến, `0` `.ext`/`.res.ext`, viết `reports/RR_T50.md`, cập nhật `TASKS.md` (`T50 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Cập nhật lần cuối
-Tue Dec  1 18:55:30 +07 2026
+Tue Dec  1 19:05:57 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

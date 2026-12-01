@@ -281,7 +281,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Xác nhận `verification/drc/top_alu4_drc.rpt` báo `TỔNG SỐ LỖI DRC: 0` (`DRC RESULT: CLEAN (0 errors)`), `layout/top/top_alu4.gds` > 0 B sạch offgrid/CIF, `sha256sum` `.mag` không đổi, 0 file `.ext` tạm
     - [x] Bước 5: Viết `reports/RR_T40.md` (trích nguyên văn toàn bộ `top_alu4_drc.rpt`, kích thước & `sha256sum` của `.mag` và `.gds`), cập nhật `TASKS.md` (`T40 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch (chưa làm T41)
   - PASS: đã được Gemini phán quyết PASS (`pass-T40`)
-- [R] T41 LVS top: match (tên chân, số thiết bị khớp schematic T18)  dep: T38 *(nguồn: INBOX.md `[Tue Dec  1 18:54:41 +07 2026]`)*
+- [x] T41 LVS top: match (tên chân, số thiết bị khớp schematic T18)  dep: T38 *(PASS bởi Gemini `[Tue Dec  1 19:01:07 +07 2026]`, tag `pass-T41` trên `5ccb061`, xem `reports/RR_T41.md`)*
   - Đầu ra: `verification/lvs/top_alu4_lay.spice`, `verification/lvs/top_alu4_lvs.rpt`, `logs/T41_lvs_top.log`, `reports/RR_T41.md`
   - Checklist thực thi (tách từ Task Card T41):
     - [x] Bước 1: Cập nhật `INBOX.md` (`VERDICT | T40 | PASS` + Task Card T41), gắn tag `pass-T40` trên `0a749e2`, cập nhật `TASKS.md` (`T40 → [x]`, `T41 → [~]`), `STATE.md`
@@ -289,9 +289,17 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Chạy `./scripts/run_eda.sh ./scripts/run_drc_lvs.sh top_alu4 --lvs-only`, lưu toàn bộ vào `logs/T41_lvs_top.log`, sinh/cập nhật `verification/lvs/top_alu4_lay.spice` & `verification/lvs/top_alu4_lvs.rpt`
     - [x] Bước 4: Đối chiếu đếm MOSFET phẳng (`244P + 244N = 488`) trên cả `top_alu4_lay.spice` và `top_alu4_sch.spice` qua `scripts/count_devices.py` → ghi vào `logs/T41_lvs_top.log`
     - [x] Bước 5: Kiểm tra `sha256sum` của `.mag` & `_sch.spice` bất biến 100%, `0` file `.ext` tạm; viết `reports/RR_T41.md`, cập nhật `TASKS.md` (`T41 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+  - PASS: đã được Gemini phán quyết PASS (`pass-T41`) — **Hoàn tất Pha P4**
 
 ## P5 – [ADV] Post-layout
-- [ ] T50 PEX trích xuất ký sinh từ layout top (ghi rõ lệnh, tham số, nguồn tài liệu)  dep: T41
+- [R] T50 PEX trích xuất ký sinh từ layout top (ghi rõ lệnh, tham số, nguồn tài liệu)  dep: T41 *(nguồn: INBOX.md `[Tue Dec  1 19:01:07 +07 2026]`)*
+  - Đầu ra: `scripts/extract_pex.sh`, `sim/post_layout/top_alu4_pex.spice`, `sim/post_layout/tb_alu4_pex_op.spice`, `logs/T50_pex.log`, `reports/RR_T50.md`
+  - Checklist thực thi (tách từ Task Card T50):
+    - [x] Bước 1: Ghi `VERDICT | T41 | PASS` + Task Card T50 vào `INBOX.md`, gắn tag `pass-T41` trên `5ccb061`, cập nhật `TASKS.md` (`T41 → [x]`, `T50 → [~]`), `STATE.md`
+    - [x] Bước 2: Ghi `sha256sum` của `layout/top/top_alu4.mag`; tạo `scripts/extract_pex.sh` chạy Magic RCX (flatten trong bộ nhớ, `extract do unique`, `extract do resistance`, `extresist simplify off`, `extresist threshold 10000`, `extract all`, `ext2spice cthresh 0.1`, `ext2spice extresist on`) xuất `sim/post_layout/top_alu4_pex.spice` và xóa sạch thư mục tạm `extfiles_pex/`
+    - [x] Bước 3: Kiểm kê nội dung `top_alu4_pex.spice` (dòng `.subckt top_alu4` 18 pins, `244P + 244N = 488 MOSFET`, số tụ `C*` + tổng C, số trở `R*` + min/max/avg R) → `logs/T50_pex.log`
+    - [x] Bước 4: Tạo & chạy `sim/post_layout/tb_alu4_pex_op.spice` (`.op` tại `VDD=1.8V`, `tt`, `27°C`, `ADD 0+0`) qua `timeout 300 ./scripts/run_eda.sh ngspice -b ...` → `logs/T50_pex.log`
+    - [x] Bước 5: Xác nhận `sha256sum` `.mag` bất biến 100%, không sửa `layout/`, `0` `.ext`/`.res.ext`; viết `reports/RR_T50.md`, cập nhật `TASKS.md` (`T50 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 - [ ] T51 Chạy lại testbench T23 và đo delay T24 trên netlist post-layout  dep: T50
 - [ ] T52 Corner tt/ss/ff cho delay (pre và/hoặc post)  dep: T24
 - [ ] T53 Bảng so sánh pre vs post, tt vs ss vs ff; nhận xét có dẫn bằng chứng  dep: T51, T52
