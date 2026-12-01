@@ -1,21 +1,21 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T70 (`[R]` READY_FOR_REVIEW — RTL kiểm chứng ngược: `alu4_rtl.v` & kiểm chứng vét cạn `2048/2048` vector bằng `iverilog`/`vvp` + Python golden model)
-- Bước vừa xong: Bước 2–5 (Ghi nhận phiên bản `iverilog 14.0`, `vvp 14.0`, `verilator 5.046`, `yosys 0.64`; viết `rtl/src/alu4_rtl.v` & `rtl/tb/tb_alu4_exhaustive.v`; biên dịch `-Wall` & chạy `vvp` xuất `rtl/results/t70_rtl_exhaustive.csv`; chạy `scripts/rtl_verify_exhaustive.py` đối chiếu `2048/2048` vector = `10240/10240` bit + `13/13` biên PASS → `rtl/results/t70_summary.md`; `sha256sum` 122 file bất biến 100%; viết `reports/RR_T70.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
-- Bước kế tiếp: Chờ Gemini đánh giá `RR_T70.md` (VERDICT cho `T70`) trước khi sang `T71`
-- File đang dở: Không (T70 đã READY_FOR_REVIEW)
+- Task hiện tại: T71 (`[R]` READY_FOR_REVIEW — Đối chiếu 3 chiều RTL `alu4_rtl.v` vs Pre-Layout Ngspice T23 vs Post-Layout PEX T51 trên 24 vector T23)
+- Bước vừa xong: Bước 3–5 (Viết & chạy `scripts/rtl_run_t23_vectors.py` sinh `rtl/tb/tb_alu4_t23_vectors.v`, biên dịch `iverilog -Wall` & chạy `vvp` sạch mã `0`, đối chiếu `24/24` vector = `120/120` bit khớp 100% giữa RTL vs Pre-Ngspice T23 vs PEX-Ngspice T51 → `rtl/results/t71_rtl_vs_ngspice.{csv,md}`, `sha256sum` `122` file bất biến 100%, viết `reports/RR_T71.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
+- Bước kế tiếp: Chờ Gemini đánh giá `RR_T71.md` (VERDICT cho `T71`) trước khi sang `T72`/`T73`
+- File đang dở: Không (T71 đã READY_FOR_REVIEW)
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Ghi `VERDICT | T53 | PASS` + Task Card T70 vào `INBOX.md`, gắn tag `pass-T53` trên `a4c57a8`, cập nhật `AGENTS.md` §6, `TASKS.md`, `STATE.md`, tạo `rtl/`
-- [x] Bước 2: Ghi `sha256sum` baseline `layout/`, `schematic/`, `sim/`, `verification/` (`122` file) và kiểm tra phiên bản `iverilog`/`vvp`/`verilator`/`yosys` → `logs/T70_rtl_exhaustive.log`
-- [x] Bước 3: Viết `rtl/src/alu4_rtl.v` & `rtl/tb/tb_alu4_exhaustive.v`
-- [x] Bước 4: Biên dịch `iverilog -Wall`, chạy `vvp`, chạy `scripts/rtl_verify_exhaustive.py` đối chiếu `2048/2048` vector → `t70_summary.md` & `logs/T70_rtl_exhaustive.log`
-- [x] Bước 5: Xác nhận `sha256sum` bất biến 100%, viết `reports/RR_T70.md`, cập nhật `TASKS.md` (`T70 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [x] Bước 1: Ghi `VERDICT | T70 | PASS` + Task Card T71 vào `INBOX.md`, gắn tag `pass-T70` trên `5181c4b`, cập nhật `TASKS.md` (`T70 → [x]`, `T71 → [~]`), `STATE.md`
+- [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế (`logs/T71_sha256_before.txt`) & kiểm tra định dạng `T23_ngspice.log`
+- [x] Bước 3: Viết `scripts/rtl_run_t23_vectors.py` sinh `rtl/tb/tb_alu4_t23_vectors.v`, chạy `iverilog -Wall` + `vvp`, đối chiếu RTL vs Pre-Ngspice (T23) vs PEX-Ngspice (T51)
+- [x] Bước 4: Xác nhận `24/24` vector (`120/120` bit) khớp 100% và `sha256sum` `122` file bất biến 100%
+- [x] Bước 5: Viết `reports/RR_T71.md`, cập nhật `TASKS.md` (`T71 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Cập nhật lần cuối
-Tue Dec  1 19:55:10 +07 2026
+Tue Dec  1 20:01:32 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

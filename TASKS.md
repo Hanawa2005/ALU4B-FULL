@@ -330,7 +330,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
   - PASS: đã được Gemini phán quyết PASS (`pass-T53`) — **Hoàn tất Pha P5**
 
 ## RTL – Kiểm chứng ngược (sau T53, trước P6)
-- [R] T70 Xây dựng mô hình RTL tham chiếu (`alu4_rtl.v`) & kiểm chứng vét cạn 2048 vector (`iverilog` + `vvp` + đối chiếu Python `verify_t23_regression.py`)  dep: T53 *(nguồn: INBOX.md `[Tue Dec  1 19:53:06 +07 2026]`)*
+- [x] T70 Xây dựng mô hình RTL tham chiếu (`alu4_rtl.v`) & kiểm chứng vét cạn 2048 vector (`iverilog` + `vvp` + đối chiếu Python `verify_t23_regression.py`)  dep: T53 *(PASS bởi Gemini `[Tue Dec  1 20:00:05 +07 2026]`, tag `pass-T70` trên `5181c4b`, xem `reports/RR_T70.md`)*
   - Đầu ra: `rtl/src/alu4_rtl.v`, `rtl/tb/tb_alu4_exhaustive.v`, `scripts/rtl_verify_exhaustive.py`, `rtl/results/t70_rtl_exhaustive.csv`, `rtl/results/t70_summary.md`, `logs/T70_rtl_exhaustive.log`, `reports/RR_T70.md`
   - Checklist thực thi (tách từ Task Card T70):
     - [x] Bước 1: Ghi `VERDICT | T53 | PASS` + bổ sung RTL + Task Card T70 vào `INBOX.md`; gắn tag `pass-T53` trên `a4c57a8`; cập nhật `AGENTS.md` §6, `TASKS.md`, `STATE.md`; tạo `rtl/{src,tb,results,synth}`
@@ -338,7 +338,15 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Đọc header `.subckt top_alu4` từ `verification/lvs/top_alu4_sch.spice`; viết `rtl/src/alu4_rtl.v` và `rtl/tb/tb_alu4_exhaustive.v` (2048 tổ hợp + trường hợp biên)
     - [x] Bước 4: Biên dịch & chạy `iverilog -Wall` + `vvp` xuất `rtl/results/t70_rtl_exhaustive.csv`; viết & chạy `scripts/rtl_verify_exhaustive.py` đối chiếu 2048/2048 vector qua `verify_t23_regression.py`, xuất `rtl/results/t70_summary.md` → `logs/T70_rtl_exhaustive.log`
     - [x] Bước 5: Xác nhận `sha256sum` 4 thư mục `layout/schematic/sim/verification` bất biến 100%; viết `reports/RR_T70.md`, cập nhật `TASKS.md` (`T70 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
-- [ ] T71 Kiểm chứng RTL nâng cao (`verilator` lint / tổng hợp thử Yosys hoặc đối chiếu cấu trúc)  dep: T70
+  - PASS: đã được Gemini phán quyết PASS (`pass-T70`)
+- [R] T71 Chạy RTL trên 24 vector của T23 và đối chiếu 3 chiều RTL vs Pre-Layout Ngspice (T23) vs Post-Layout PEX (T51)  dep: T70 *(nguồn: INBOX.md `[Tue Dec  1 20:00:05 +07 2026]`)*
+  - Đầu ra: `rtl/tb/tb_alu4_t23_vectors.v`, `scripts/rtl_run_t23_vectors.py`, `rtl/results/t71_rtl_vs_ngspice.csv`, `rtl/results/t71_rtl_vs_ngspice.md`, `logs/T71_rtl_vs_ngspice.log`, `reports/RR_T71.md`
+  - Checklist thực thi (tách từ Task Card T71):
+    - [x] Bước 1: Ghi `VERDICT | T70 | PASS` + Task Card T71 vào `INBOX.md`, gắn tag `pass-T70` trên `5181c4b`, cập nhật `TASKS.md` (`T70 → [x]`, `T71 → [~]`), `STATE.md`
+    - [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế (`logs/T71_sha256_before.txt`), kiểm tra định dạng `.meas` trong `logs/T23_ngspice.log` & `reports/t23_regression_table.md`
+    - [x] Bước 3: Viết `scripts/rtl_run_t23_vectors.py` tự động sinh `rtl/tb/tb_alu4_t23_vectors.v` (24 vector T23), biên dịch/chạy `iverilog -Wall` + `vvp`, parse kết quả RTL + `T23_ngspice.log` + `T51_pex_regression.log` (ngưỡng 0.9 V) xuất `rtl/results/t71_rtl_vs_ngspice.{csv,md}` → `logs/T71_rtl_vs_ngspice.log`
+    - [x] Bước 4: Kiểm tra `24/24` vector (`120/120` bit) khớp 100%, `sha256sum` `122` file bất biến 100% (`diff -u` rỗng)
+    - [x] Bước 5: Viết `reports/RR_T71.md`, cập nhật `TASKS.md` (`T71 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 - [ ] T72 Mở rộng RTL (tuỳ chọn)  dep: T71
 - [ ] T73 Tổng hợp kết quả RTL phục vụ báo cáo P6  dep: T71
 

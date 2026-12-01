@@ -2418,3 +2418,61 @@ scripts/rtl_verify_exhaustive.py xác nhận 2048/2048 vector khớp 100% với 
 sha256sum của toàn bộ file hiện có trong layout/, schematic/, sim/, verification/ bất biến 100% trước/sau; mọi file mới chỉ nằm trong rtl/, scripts/rtl_*, logs/, reports/ (+ cập nhật tài liệu quản trị).
 Đã gắn tag pass-T53, cập nhật AGENTS.md §6, INBOX.md, TASKS.md (T53 → [x], T70 → [R]), STATE.md, CHANGELOG.md, reports/RR_T70.md, commit sạch (không tự phán quyết PASS).
 ```
+
+## [Tue Dec  1 20:00:05 +07 2026] VERDICT | T70 | PASS + TASK CARD — T71
+```text
+VERDICT | T70 | PASS
+Bằng chứng đã kiểm
+Phiên bản công cụ RTL thực tế trong container scripts/run_eda.sh [ĐO ĐƯỢC]: logs/T70_rtl_exhaustive.log xác nhận:
+iverilog / vvp: Icarus Verilog version 14.0 (devel) (s20251012-145-g9b0d46b4-dirty)
+verilator: Verilator 5.046 2026-02-28 rev v5.046
+yosys: Yosys 0.64 (git sha1 6d2c445ae, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3)
+Mã nguồn RTL kiểm chứng ngược [ĐO ĐƯỢC]: rtl/src/alu4_rtl.v (76 dòng) ánh xạ đúng tên chân logic từ top_alu4 (A[3:0], B[3:0], S[2:0], Result[3:0], Cout), dùng mở rộng 5-bit unsigned {1'b0, A} + {1'b0, B} (ADD) và {1'b0, A} + {1'b0, ~B} + 5'd1 (SUB), và gate Cout = 1'b0 cho 6 phép còn lại.
+Biên dịch, mô phỏng vét cạn & đối chiếu Python [ĐO ĐƯỢC]: logs/T70_rtl_exhaustive.log (IVERILOG_EXIT: 0 với -Wall, VVP_EXIT: 0, VERIFY_PY_EXIT: 0) và rtl/results/t70_summary.md xác nhận 2048/2048 tổ hợp (10240/10240 bit = 100.00%) khớp hoàn toàn với golden_model_alu4 từ scripts/verify_t23_regression.py, trong đó:
+ADD: 256/256 (120 vector Cout=1); SUB: 256/256 (136 vector Cout=1); AND/OR/XOR/NOT/SHL/SHR: mỗi phép 256/256 (0 vector Cout=1).
+13/13 trường hợp biên (ADD 0+0, 15+1, 15+15; SUB 0-0, 0-1, 5-5, 15-0; NOT 10 (B=0/15); SHL 8/15; SHR 1/15) đều PASS.
+Tính bất biến thiết kế & quản trị Git [ĐO ĐƯỢC]: SHA256_DIFF_EXIT: 0 trên toàn bộ 122/122 file thuộc layout/, schematic/, sim/, verification/; RR_T70.md §1 ghi nhận đã gắn tag pass-T53 trên commit a4c57a8 và cập nhật AGENTS.md §6, INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Sai lệch
+Không có.
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Chuyển sang T71 — Chạy mô phỏng RTL alu4_rtl.v trên đúng 24 vector của T23 và lập bảng đối chiếu trực tiếp giữa RTL, Pre-Layout Ngspice (T23), và Post-Layout PEX Ngspice (T51).
+TASK CARD — T71
+Task ID: T71
+Bước: RTL (Kiểm chứng ngược — đối chiếu alu4_rtl.v với kết quả mô phỏng transistor Pre-Layout T23 và Post-Layout PEX T51).
+Mục tiêu: Chạy rtl/src/alu4_rtl.v trên đúng 24 vector của T23 (đọc tự động từ reports/t23_regression_table.md hoặc danh sách vector gốc T23) và đối chiếu từng vector (v00..v23, tổng 120 bit ngõ ra) với kết quả đo Ngspice từ logs/T23_ngspice.log (và kèm cột đối chiếu logs/T51_pex_regression.log nếu thuận tiện), chứng minh 24/24 vector khớp 100% giữa mô hình hành vi RTL và mạch transistor thực tế.
+Đầu vào:
+rtl/src/alu4_rtl.v (từ T70).
+reports/t23_regression_table.md và logs/T23_ngspice.log (nguồn Ngspice Pre-Layout chuẩn T23).
+reports/t51_pex_regression_table.md và logs/T51_pex_regression.log (nguồn Ngspice Post-Layout PEX chuẩn T51 — tham chiếu bổ sung).
+scripts/verify_t23_regression.py (chuẩn kiểm định vector).
+Tag Git cần gắn trước khi chạy T71: pass-T70 lên commit hoàn thành T70 (kiểm tra bằng git log -n 3 --oneline).
+Hành động yêu cầu:
+Ghi VERDICT | T70 | PASS và TASK CARD — T71 vào INBOX.md; gắn tag Git pass-T70 lên commit T70; cập nhật TASKS.md (T70 → [x], T71 → [~]) và STATE.md.
+Chụp sha256sum trước khi chạy của toàn bộ 122 file trong layout/, schematic/, sim/, verification/ (dùng để kiểm chứng bất biến sau khi chạy).
+Viết script scripts/rtl_run_t23_vectors.py (hoặc sinh testbench từ danh sách vector đọc tự động từ reports/t23_regression_table.md / scripts/verify_t23_regression.py) để:
+Tạo testbench rtl/tb/tb_alu4_t23_vectors.v chứa đúng 24 vector (v00..v23) theo đúng thứ tự của T23.
+Biên dịch và chạy trong Docker qua iverilog -Wall -o rtl/results/tb_alu4_t23_vectors.vvp rtl/src/alu4_rtl.v rtl/tb/tb_alu4_t23_vectors.v và vvp rtl/results/tb_alu4_t23_vectors.vvp, lưu log vào logs/T71_rtl_vs_ngspice.log.
+Parse trực tiếp giá trị đo Result[3:0] và Cout (điện áp tại t_meas, ngưỡng 0.9 V) từ logs/T23_ngspice.log (và reports/t23_regression_table.md, kèm logs/T51_pex_regression.log để đối chiếu 3 chiều RTL vs Pre-Ngspice vs PEX-Ngspice).
+Xuất bảng đối chiếu đầy đủ 24 dòng (v00..v23) ra rtl/results/t71_rtl_vs_ngspice.csv và rtl/results/t71_rtl_vs_ngspice.md, kiểm định 24/24 vector (120/120 bit) khớp 100%.
+Kiểm tra sha256sum sau khi chạy của layout/, schematic/, sim/, verification/ khớp 100% trước khi chạy (diff -u rỗng).
+Viết reports/RR_T71.md (chú thích rõ RTL là mô hình tham chiếu hành vi ngược dùng để đối chiếu mạch transistor đã thiết kế), cập nhật TASKS.md (T71 → [R]), STATE.md, CHANGELOG.md, commit sạch và dừng chờ review.
+Điều kiện dừng: Nếu gặp lỗi biên dịch/mô phỏng/đối chiếu và sửa quá 2 lần vẫn thất bại, DỪNG NGAY và báo cáo nguyên nhân + log lỗi để trao đổi.
+Đã biết / Chưa xác minh cho các lệnh dùng:
+Đã biết [ĐO ĐƯỢC từ T70]: Trong container 2026.04, iverilog và vvp là phiên bản Icarus Verilog 14.0 (devel) (s20251012-145-g9b0d46b4-dirty), biên dịch sạch với cờ -Wall theo [iverilog(1)](https://manpages.ubuntu.com/manpages/tenacious/man1/iverilog.1.html).
+Chưa xác minh: Không có lệnh mới nào chưa kiểm; chỉ cần xác nhận tên các phép đo r0_v00..cout_v23 trong logs/T23_ngspice.log khớp đúng cú pháp parser của scripts/verify_t23_regression.py.
+Đầu ra bắt buộc:
+rtl/tb/tb_alu4_t23_vectors.v
+scripts/rtl_run_t23_vectors.py
+rtl/results/t71_rtl_vs_ngspice.csv
+rtl/results/t71_rtl_vs_ngspice.md
+logs/T71_rtl_vs_ngspice.log
+reports/RR_T71.md
+Tag Git pass-T70 trên commit T70; cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Tiêu chí PASS:
+iverilog -Wall và vvp chạy sạch với exit code 0.
+Bảng đối chiếu rtl/results/t71_rtl_vs_ngspice.md và logs/T71_rtl_vs_ngspice.log xác nhận 24/24 vector (120/120 bit) khớp 100% giữa RTL (alu4_rtl.v), Ngspice Pre-Layout (logs/T23_ngspice.log / reports/t23_regression_table.md) (và cả T51 nếu đưa vào cột bổ sung), exit code 0.
+sha256sum của toàn bộ 122 file trong layout/, schematic/, sim/, verification/ bất biến 100% trước/sau; không sửa file nào ngoài rtl/, scripts/rtl_*, logs/, reports/ (+ tài liệu quản trị).
+Đã gắn tag pass-T70, cập nhật INBOX.md, TASKS.md (T70 → [x], T71 → [R]), STATE.md, CHANGELOG.md, reports/RR_T71.md, commit sạch (không tự phán quyết PASS).
+```
