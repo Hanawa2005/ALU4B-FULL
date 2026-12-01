@@ -1,21 +1,21 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T50 (`[R]` READY_FOR_REVIEW — Trích xuất ký sinh RCX/PEX R+C từ `layout/top/top_alu4.mag` và sanity-check `.op` trên Ngspice)
-- Bước vừa xong: Bước 2–5 (Viết `scripts/extract_pex.sh` với `extresist simplify off`, xuất `sim/post_layout/top_alu4_pex.spice` 208529 B gồm `488 MOSFET + 1174 C* (879.633 fF) + 2594 R*`, đủ 18/18 chân kết nối; chạy `.op` `tb_alu4_pex_op.spice` thoát mã `0`, `sha256sum` `.mag` bất biến, `0` `.ext`/`.res.ext`; viết `reports/RR_T50.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
-- Bước kế tiếp: Chờ Gemini đánh giá `RR_T50.md` (VERDICT cho `T50`) trước khi chuyển sang `T51`
-- File đang dở: Không (T50 đã READY_FOR_REVIEW)
+- Task hiện tại: T51 (`[R]` READY_FOR_REVIEW — Mô phỏng Post-Layout PEX R+C trên Ngspice: hồi quy 24/24 + delay & công suất/PDP đường găng tại `tt`)
+- Bước vừa xong: Bước 2–5 (Chạy `tb_alu4_pex_regression.spice` đạt 24/24 vector / 120/120 bit PASS qua `verify_t23_regression.py`, chạy `tb_alu4_pex_critical_path.spice` đo `tpd_r3=1755.04 ps`, `tpd_cout=1370.93 ps`, `p_avg_crit=35.2140 µW`, `pdp_crit=61.8021 fJ`, vẽ `reports/t51_pex_critical_path_waveform.png` chồng Pre vs Post, viết `reports/RR_T51.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
+- Bước kế tiếp: Chờ Gemini đánh giá `RR_T51.md` (VERDICT cho `T51`) trước khi sang `T52`
+- File đang dở: Không (T51 đã READY_FOR_REVIEW)
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T41` trên `5ccb061`, cập nhật `TASKS.md` (`T41 → [x]`, `T50 → [~]`), `STATE.md`
-- [x] Bước 2: Ghi `sha256sum` `top_alu4.mag`, tạo `scripts/extract_pex.sh` và trích xuất `sim/post_layout/top_alu4_pex.spice` (dọn `extfiles_pex/`)
-- [x] Bước 3: Kiểm kê `top_alu4_pex.spice` (`.subckt top_alu4` 18 pins, `244P+244N=488`, `1174 C*`, `2594 R*`) → `logs/T50_pex.log`
-- [x] Bước 4: Viết & chạy `sim/post_layout/tb_alu4_pex_op.spice` (`.op`, `VDD=1.8V`, `tt`, `27°C`, `ADD 0+0`) → `logs/T50_pex.log`
-- [x] Bước 5: Kiểm tra `sha256sum` `.mag` bất biến, `0` `.ext`/`.res.ext`, viết `reports/RR_T50.md`, cập nhật `TASKS.md` (`T50 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T50` trên `a4f7a4c`, cập nhật `TASKS.md` (`T50 → [x]`, `T51 → [~]`), `STATE.md`
+- [x] Bước 2: Tạo & chạy `tb_alu4_pex_regression.spice` (24 vector như T23) → `logs/T51_pex_regression.log` & `verify_t23_regression.py` (`24/24` PASS)
+- [x] Bước 3: Tạo & chạy `tb_alu4_pex_critical_path.spice` (Delay T24 + Power/PDP T25) → `logs/T51_pex_critical_path.log`
+- [x] Bước 4: Viết `scripts/plot_t51_pex_waveform.py` xuất `reports/t51_pex_critical_path_waveform.png` (`447263` B)
+- [x] Bước 5: Viết `reports/RR_T51.md`, cập nhật `TASKS.md` (`T51 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Cập nhật lần cuối
-Tue Dec  1 19:05:57 +07 2026
+Tue Dec  1 19:19:35 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

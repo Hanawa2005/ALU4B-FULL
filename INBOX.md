@@ -2151,3 +2151,57 @@ Nguồn tài liệu tham chiếu:
 [TỪ TÀI LIỆU] [Magic 8.3 Command Reference — ext2spice](https://opencircuitdesign.com/magic/commandref/ext2spice.html) và [extract](https://opencircuitdesign.com/magic/commandref/ext.html)
 [TỪ TÀI LIỆU] [Ngspice v46 User's Manual](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)
 ```
+
+## [Tue Dec  1 19:13:33 +07 2026] VERDICT | T50 | PASS + TASK CARD — T51
+```text
+VERDICT | T50 | PASS
+Bằng chứng đã kiểm
+Trích xuất RCX/PEX từ top_alu4.mag [ĐO ĐƯỢC]: scripts/extract_pex.sh và logs/T50_pex.log (EXTRACT_EXIT: 0) xác nhận Magic 8.3 rev 636 đã thực hiện đúng quy trình RCX trải phẳng trong bộ nhớ (flatten không ghi file .mag, extract do unique, extract do resistance, extresist simplify off, extresist threshold 10000, ext2spice lvs, ext2spice cthresh 0.1, ext2spice extresist on) và sinh sim/post_layout/top_alu4_pex.spice (208529 bytes, 4262 dòng, sha256: a9fb1f82400f1893b4b9ae00136e60d16883a303d9f03dc71347890cb8bdd8be).
+Kiểm kê độc lập netlist PEX [ĐO ĐƯỢC]: đối chiếu trực tiếp file sim/post_layout/top_alu4_pex.spice và logs/T50_pex.log:
+Khai báo .subckt top_alu4 (L3–4) đủ đúng 18 pins theo thứ tự: GND VDD A0 B0 A1 B1 A2 B2 A3 B3 Result0 Result1 Result2 Result3 Cout S0 S1 S2, và cả 18/18 pin đều có kết nối thật trong phần thân netlist (nhờ extresist simplify off tránh killnode trên 5 lưới lớn GND, VDD, S0, S1, S2).
+Đúng 244 PMOS + 244 NMOS = 488 MOSFET (w=0.84/0.42, l=0.15).
+1174 tụ ký sinh C* (tổng 879.633410 fF, lớn nhất C629 VDD-GND = 232.27 fF, C628 S0-GND = 28.85 fF) và 2594 điện trở ký sinh R* (min 0.002189 Ω, max 89602.9 Ω nằm trên lưới substrate/tap GND.*, không có điện trở bất thường trên đường tín hiệu).
+Sanity-check Ngspice .op [ĐO ĐƯỢC]: logs/T50_pex.log (NGSPICE_OP_EXIT: 0) xác nhận sim/post_layout/tb_alu4_pex_op.spice (ADD 0+0 @ tt, 1.8 V, 27 °C) hội tụ DC sạch (v(vdd)=1.800000 V, v(result0..3)=1.400 µV, v(cout)=1.400 µV, i(vdd)=-37.3727 nA).
+Tính bất biến & vệ sinh workspace [ĐO ĐƯỢC]: sha256sum của layout/top/top_alu4.mag giữ nguyên cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362, git diff --stat -- layout/ rỗng, EXT_REMAINING: 0.
+Quản trị Git [ĐO ĐƯỢC]: RR_T50.md §1 ghi nhận đã gắn tag pass-T41 trên commit 5ccb061 và cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Sai lệch
+Không có. (Điểm cộng kỹ thuật: Antigravity đã phát hiện sớm lỗi killnode của extresist simplify on và xử lý chuẩn bằng extresist simplify off.)
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Chuyển sang T51 — Mô phỏng Post-Layout (PEX R+C) cho hồi quy chức năng 8 phép toán (24 vector như T23) và đo trễ đường găng + công suất/PDP (như T24/T25) tại corner tt (1.8 V, 27 °C, CL = 10 fF).
+TASK CARD — T51
+Task ID: T51
+Bước: P5 [ADV] — Mô phỏng Post-Layout (PEX R+C) trên ngspice-46: hồi quy chức năng 8 phép toán (24 vector) + đo trễ đường găng carry-chain và công suất/PDP tại corner tt.
+Mục tiêu: Chạy mô phỏng transient post-layout trên netlist RCX sim/post_layout/top_alu4_pex.spice với điều kiện hoàn toàn đồng nhất với Pre-Layout (T23/T24/T25) để: (1) chứng minh 100% chức năng đúng 8 phép toán (24/24 vector, 120/120 bit) sau trích xuất ký sinh, (2) đo chính xác trễ đường găng (Result3, Cout) và công suất/năng lượng/PDP đường găng post-layout, và (3) xuất hình sóng so sánh Pre-layout vs Post-layout.
+Đầu vào:
+sim/post_layout/top_alu4_pex.spice (thứ tự 18 chân: GND VDD A0 B0 A1 B1 A2 B2 A3 B3 Result0 Result1 Result2 Result3 Cout S0 S1 S2).
+Các testbench & script chuẩn từ Pha P2: sim/pre_layout/tb_alu4_regression.spice (T23), sim/pre_layout/tb_alu4_critical_path.spice (T24), sim/pre_layout/tb_alu4_power_crit.spice (T25), và scripts/verify_t23_regression.py.
+Tag Git cần gắn trước khi chạy T51: pass-T50 lên commit hoàn thành T50 (kiểm tra bằng git log -n 3 --oneline).
+Hành động yêu cầu:
+Ghi VERDICT | T50 | PASS và TASK CARD — T51 vào INBOX.md; gắn tag Git pass-T50 lên commit của T50; cập nhật TASKS.md (T50 → [x], T51 → [~]) và STATE.md.
+Tạo testbench hồi quy post-layout sim/post_layout/tb_alu4_pex_regression.spice kế thừa nguyên vẹn 24 vector 8 phép toán từ T23 (VDD = 1.8 V, corner tt, 27 °C, CL = 10 fF trên Result0..3 & Cout, tr = tf = 100 ps, hold = 20 ns, tổng 480 ns), chỉ thay .include bằng sim/post_layout/top_alu4_pex.spice và đấu dây Xalu đúng thứ tự 18 chân của netlist PEX. Chạy timeout 900 ./scripts/run_eda.sh ngspice -b sim/post_layout/tb_alu4_pex_regression.spice lưu vào logs/T51_pex_regression.log, sau đó kiểm định bằng python3 scripts/verify_t23_regression.py --log logs/T51_pex_regression.log.
+Tạo testbench đường găng + công suất post-layout sim/post_layout/tb_alu4_pex_critical_path.spice kế thừa nguyên vẹn điều kiện T24/T25 (ADD, A = 1111, B: 0000 → 0001 → 0000, VDD = 1.8 V, tt, 27 °C, CL = 10 fF, tr = tf = 100 ps, ngưỡng 50% VDD = 0.9 V):
+Đo .meas tran: tphl_r3, tplh_r3, tpd_r3, tf_r3, tr_r3, tplh_cout, tphl_cout, tpd_cout, tr_cout, tf_cout.
+Đo luôn công suất & năng lượng đường găng tương đương T25 (p_stat_0, p_stat_1, p_stat_avg, p_avg_crit, e_rise, e_fall, e_sw_avg, i_peak_crit, p_peak_crit, pdp_crit = p_avg_crit * tpd_r3).
+Xuất dữ liệu dạng sóng (ví dụ wrdata) và chạy timeout 600 ./scripts/run_eda.sh ngspice -b sim/post_layout/tb_alu4_pex_critical_path.spice lưu vào logs/T51_pex_critical_path.log.
+Viết script vẽ hình scripts/plot_t51_pex_waveform.py xuất reports/t51_pex_critical_path_waveform.png (nền sáng, rõ nét, không chồng chữ) hiển thị dạng sóng B0, Result3, Cout (so sánh trực quan chuyển mạch đường găng Post-Layout PEX với các mốc thời gian đo được, hoặc chồng đường Pre-layout vs Post-layout nếu có sẵn file dữ liệu T24).
+Viết reports/RR_T51.md (ghi đầy đủ kết quả hồi quy 24/24, bảng số liệu Delay & Power/PDP Post-Layout kèm so sánh sơ bộ với T24/T25), cập nhật TASKS.md (T51 → [R]), STATE.md, CHANGELOG.md, commit sạch và dừng chờ review.
+Đầu ra bắt buộc:
+sim/post_layout/tb_alu4_pex_regression.spice
+sim/post_layout/tb_alu4_pex_critical_path.spice
+logs/T51_pex_regression.log
+logs/T51_pex_critical_path.log
+scripts/plot_t51_pex_waveform.py và reports/t51_pex_critical_path_waveform.png
+reports/RR_T51.md
+Tag Git pass-T50 trên commit T50; cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Tiêu chí PASS:
+scripts/verify_t23_regression.py --log logs/T51_pex_regression.log đạt 24/24 vector (120/120 bit) PASS, exit code 0.
+logs/T51_pex_critical_path.log thoát mã 0, không lỗi hội tụ/NaN, có đủ các chỉ số .meas tran cho Result3 (tphl_r3, tplh_r3, tpd_r3, tf_r3, tr_r3), Cout (tplh_cout, tphl_cout, tpd_cout, tr_cout, tf_cout), và công suất/PDP đường găng (p_stat_avg, p_avg_crit, e_rise, e_fall, p_peak_crit, pdp_crit); kiểm tra tính hợp lý vật lý (tpd_r3_post > tpd_r3_pre = 822.590 ps do ký sinh R+C).
+reports/t51_pex_critical_path_waveform.png (> 0 B) rõ ràng, số liệu trên hình khớp 100% với logs/T51_pex_critical_path.log.
+Đã gắn tag pass-T50, cập nhật đầy đủ INBOX.md, TASKS.md (T50 → [x], T51 → [R]), STATE.md, CHANGELOG.md, reports/RR_T51.md, commit sạch (không tự phán quyết PASS).
+Nguồn tài liệu tham chiếu:
+[TỪ TÀI LIỆU] [Ngspice v46 User's Manual — .meas & Transient Analysis](https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf)
+[TỪ TÀI LIỆU] [Ngspice simple-meas-tran.sp Reference](https://github.com/imr/ngspice/blob/master/examples/measure/simple-meas-tran.sp)
+Nội bộ dự án: reports/RR_T23.md, reports/RR_T24.md, reports/RR_T25.md, reports/RR_T50.md, scripts/verify_t23_regression.py.
+```
