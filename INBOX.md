@@ -1995,3 +1995,46 @@ Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
 [SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html) (met3, via3, met4, via4, met5).
 [Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Netgen-1.5 Reference](https://opencircuitdesign.com/netgen/reference.html).
 ```
+
+## [Tue Dec  1 18:49:32 +07 2026] VERDICT | T38 | PASS + TASK CARD — T40
+```text
+VERDICT | T38 | PASS
+Bằng chứng đã kiểm
+Thực thi sinh layout & kiểm tra sơ bộ [ĐO ĐƯỢC]: logs/T38_top_alu4.log L2609–2628 (=== ĐÃ SINH THÀNH CÔNG layout/top/top_alu4.mag ===, GEN_EXIT: 0; kiểm tra kèm ./scripts/run_drc_lvs.sh top_alu4 cho DRC: 0 errors, top_alu4_lay.spice 4144 bytes, LVS: Circuits match uniquely., VERIFY_EXIT: 0).
+Cấu trúc phân cấp & diện tích chip [ĐO ĐƯỢC] (RR_T38.md §3–5):
+Bounding box toàn chip: 53.000 × 100.950 µm (5350.350 µm²; vùng lõi 49.000 × 95.600 µm = 4684.400 µm²), chỉ dùng metal1..metal4 (không cần metal5).
+Đúng 10 subcell cấp top (4× slice_alu1b, 4× cell_inv, 1× cell_nor2, 1× cell_nand2) = 488 MOSFET (244P + 244N), 27 nets, đủ 18 external ports (A0..3, B0..3, S0..2, Result0..3, Cout, VDD, GND) khớp tên với top_alu4_sch.spice.
+Kiểm tra trực quan layout toàn chip [ĐO ĐƯỢC]: t38_top_alu4_layout.jpg (1476815 bytes) dùng scripts/plot_common.py (nền sáng đồng bộ, tiêu đề đọc động từ file thật, toàn bộ 18 nhãn port và nhãn 4 slice + Row Top đặt ngoài biên sắc nét, không đè chữ).
+Quản trị Git [ĐO ĐƯỢC]: đã gắn tag pass-T903 trên 25e567c, 0 file .ext tạm (RR_T38.md).
+Sai lệch
+Không có. (Ghi chú nhỏ: RR_T38.md ghi Commit git: Sẽ cập nhật sau commit — khi bắt đầu T40, gắn tag pass-T38 lên đúng commit của T38.)
+Điểm chưa xác minh
+Báo cáo DRC top chính thức (T40) và báo cáo LVS top chính thức (T41) sẽ được nghiệm thu độc lập ở 2 task tiếp theo theo đúng quy trình TASKS.md.
+Task tiếp theo
+Chuyển sang T40 — Xác minh chính thức DRC top (top_alu4): 0 lỗi (drc(full)), kiểm tra sạch lưới/CIF khi xuất GDSII layout/top/top_alu4.gds và đóng dấu báo cáo DRC chính thức.
+TASK CARD — T40
+Task ID: T40
+Bước: P4 — Xác minh chính thức DRC cấp toàn chip top_alu4 (drc(full)) & kiểm chứng xuất GDSII sạch.
+Mục tiêu: Chạy kiểm tra DRC độc lập ở chế độ nghiêm ngặt nhất (drc style drc(full), drc euclidean on) trên toàn bộ phân cấp layout/top/top_alu4.mag, xác nhận 0 lỗi DRC và 0 lỗi offgrid/CIF khi xuất GDSII layout/top/top_alu4.gds (không chỉnh sửa layout đã khóa ở T38).
+Đầu vào:
+Layout toàn chip đã PASS T38: layout/top/top_alu4.mag (và toàn bộ subcell trong layout/slice/, layout/cell/).
+Script xác minh: scripts/run_drc_lvs.sh.
+Commit T38 hiện tại cần gắn tag pass-T38.
+Hành động yêu cầu:
+Cập nhật INBOX.md với VERDICT | T38 | PASS + Task Card T40; gắn tag Git pass-T38 trên commit T38; cập nhật TASKS.md (T38 → [x], T40 → [~]), STATE.md.
+Ghi sha256sum của layout/top/top_alu4.mag trước khi kiểm tra để chứng minh không chỉnh sửa file .mag.
+Chạy kiểm tra DRC chính thức qua ./scripts/run_drc_lvs.sh top_alu4 --drc-only và chạy thêm 1 lượt kiểm tra Magic batch độc lập (in rõ drc style, drc euclidean, drc check, drc catchup, drc count total, drc why, đồng thời kiểm tra xuất GDSII gds write layout/top/top_alu4.gds để xác nhận không có lỗi offgrid/CIF), lưu toàn bộ log vào logs/T40_drc_top.log.
+Xác nhận verification/drc/top_alu4_drc.rpt báo TỔNG SỐ LỖI DRC: 0 (DRC RESULT: CLEAN (0 errors)), file layout/top/top_alu4.gds tồn tại (> 0 B) và sha256sum của layout/top/top_alu4.mag không đổi; không còn sót file .ext tạm.
+Viết reports/RR_T40.md (trích nguyên văn toàn bộ verification/drc/top_alu4_drc.rpt, kích thước & sha256sum của top_alu4.mag và top_alu4.gds), cập nhật TASKS.md (T40 → [R]), STATE.md, CHANGELOG.md và commit Git sạch. (Chưa làm T41.)
+Đầu ra bắt buộc:
+verification/drc/top_alu4_drc.rpt
+layout/top/top_alu4.gds
+logs/T40_drc_top.log và reports/RR_T40.md
+Tiêu chí PASS:
+verification/drc/top_alu4_drc.rpt và logs/T40_drc_top.log xác nhận 0 lỗi DRC (drc(full), drc euclidean on) trên toàn bộ phân cấp top_alu4.
+layout/top/top_alu4.gds xuất thành công (> 0 B), không có lỗi offgrid/CIF; sha256sum của layout/top/top_alu4.mag bất biến so với T38; 0 file .ext tạm.
+Đã gắn tag pass-T38, cập nhật TASKS.md (T38 → [x], T40 → [R]), STATE.md, CHANGELOG.md, reports/RR_T40.md và commit Git sạch.
+Nguồn tài liệu tham chiếu [TỪ TÀI LIỆU]:
+[Magic 8.3 Invocation & Command Reference](https://opencircuitdesign.com/magic/commandref/invoke.html) & [Magic User Guide](https://opencircuitdesign.com/magic/userguide.html) (drc style drc(full), drc count total, gds write).
+[SkyWater SKY130 Periphery Rules](https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html).
+```

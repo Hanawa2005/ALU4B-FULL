@@ -1,0 +1,89 @@
+=== SHA256 BEFORE ===
+cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362  layout/top/top_alu4.mag
+=== [1/2] ./scripts/run_drc_lvs.sh top_alu4 --drc-only ===
+==============================================================================
+BẮT ĐẦU XÁC MINH LAYOUT: top_alu4
+Thời gian: Tue Dec  1 12:50:31 PM CET 2026
+File layout: layout/top/top_alu4.mag
+==============================================================================
+--> [1/2] Đang chạy Magic DRC (drc(full))...
+    [DRC] PASS: 0 lỗi DRC!
+==============================================================================
+KẾT QUẢ TỔNG HỢP: top_alu4
+  - DRC (PASS): 0 errors  -> verification/drc/top_alu4_drc.rpt
+==============================================================================
+OVERALL VERDICT: PASS
+RUN_DRC_EXIT: 0
+=== [2/2] Independent Magic DRC (drc(full) + drc euclidean on) & GDSII Write ===
+
+Magic 8.3 revision 636 - Compiled on Thu Apr 16 09:13:57 PM CEST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Using technology "sky130A", version 1.0.575-2-g7b70722
+Cell top_alu4 read from path layout/top
+Cell slice_alu1b read from path layout/slice
+Warning:  Parent cell lists instance of "slice_alu1b" at bad file path layout/top/slice/slice_alu1b.mag.
+The cell exists in the search paths at layout/slice/slice_alu1b.mag.
+The discovered version will be used.
+Cells cell_inv.mag in layout/top/cell and layout/slice/cell have matching git repository commits and can be considered equivalent.
+Cells cell_nand2.mag in layout/top/cell and layout/slice/cell have matching git repository commits and can be considered equivalent.
+Cells cell_nor2.mag in layout/top/cell and layout/slice/cell have matching git repository commits and can be considered equivalent.
+Warning:  Parent cell lists instance of "cell_xor2" at bad file path layout/slice/cell/cell_xor2.mag.
+The cell exists in the search paths at layout/cell/cell_xor2.mag.
+The discovered version will be used.
+Cell cell_xor2 read from path layout/cell
+Cells cell_nand2.mag in layout/top/cell and layout/cell have matching git repository commits and can be considered equivalent.
+Warning:  Parent cell lists instance of "cell_nand2" at bad file path layout/top/cell/cell_nand2.mag.
+The cell exists in the search paths at layout/cell/cell_nand2.mag.
+The discovered version will be used.
+Cell cell_nand2 read from path layout/cell
+Cell cell_nor2 read from path layout/cell
+Warning:  Parent cell lists instance of "cell_nor2" at bad file path layout/top/cell/cell_nor2.mag.
+The cell exists in the search paths at layout/cell/cell_nor2.mag.
+The discovered version will be used.
+Cell cell_mux2 read from path layout/cell
+Warning:  Parent cell lists instance of "cell_mux2" at bad file path layout/slice/cell/cell_mux2.mag.
+The cell exists in the search paths at layout/cell/cell_mux2.mag.
+The discovered version will be used.
+Cell cell_inv read from path layout/cell
+Warning:  Parent cell lists instance of "cell_inv" at bad file path layout/top/cell/cell_inv.mag.
+The cell exists in the search paths at layout/cell/cell_inv.mag.
+The discovered version will be used.
+Cell cell_fa read from path layout/cell
+Warning:  Parent cell lists instance of "cell_fa" at bad file path layout/slice/cell/cell_fa.mag.
+The cell exists in the search paths at layout/cell/cell_fa.mag.
+The discovered version will be used.
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+The current style is "drc(full)".
+DRC measurements are Euclidean.
+Total DRC errors found: 0
+No errors found.
+   Generating output for cell cell_nand2
+   Generating output for cell cell_xor2
+   Generating output for cell cell_fa
+   Generating output for cell cell_inv
+   Generating output for cell cell_nor2
+   Generating output for cell cell_mux2
+   Generating output for cell slice_alu1b
+   Generating output for cell top_alu4
+MAGIC_BATCH_EXIT: 0
+=== SHA256 AFTER & GDSII CHECK ===
+cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362  layout/top/top_alu4.mag
+922315f1d07669ee1a061d9aff324af7cf8e1b700d6bbca97d4d1d9dfc795ba1  layout/top/top_alu4.gds
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 82166 Dec  1 18:50 layout/top/top_alu4.gds
+-rw-r--r-- 1 hanyuihanawa hanyuihanawa 31076 Dec  1 18:41 layout/top/top_alu4.mag
+EXT_FILES_REMAINING: 0

@@ -1,22 +1,21 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T38 (`[R]` READY_FOR_REVIEW — layout phân cấp `top_alu4` ghép 4× `slice_alu1b` + 6 leaf cell = 488 MOSFET, 18 pins)
-- Bước vừa xong: Bước 4–6 (Chạy `./scripts/run_drc_lvs.sh top_alu4` đạt DRC 0 lỗi `drc(full)` & LVS `Circuits match uniquely.`, xuất `reports/t38_top_alu4_layout.png`, viết `reports/RR_T38.md`, dọn sạch `.ext`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
-- Bước kế tiếp: Chờ Gemini đánh giá `RR_T38.md` (VERDICT cho `T38`) trước khi thực hiện T40/T41
-- File đang dở: Không (T38 đã READY_FOR_REVIEW)
+- Task hiện tại: T40 (`[R]` READY_FOR_REVIEW — Xác minh chính thức DRC toàn chip `top_alu4` + xuất GDSII `layout/top/top_alu4.gds`)
+- Bước vừa xong: Bước 3–5 (Chạy `./scripts/run_drc_lvs.sh top_alu4 --drc-only` và Magic batch độc lập `drc(full)` + `drc euclidean on` đạt 0 lỗi DRC, xuất sạch `layout/top/top_alu4.gds` 82166 B không offgrid/CIF, kiểm chứng `sha256sum` `top_alu4.mag` bất biến, viết `reports/RR_T40.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
+- Bước kế tiếp: Chờ Gemini đánh giá `RR_T40.md` (VERDICT cho `T40`) trước khi chuyển sang `T41`
+- File đang dở: Không (T40 đã READY_FOR_REVIEW)
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T903` trên `25e567c`, cập nhật `TASKS.md` (`T903 → [x]`, `T38 → [~]`), `STATE.md`
-- [x] Bước 2: Đọc `verification/lvs/top_alu4_sch.spice`, kiểm tra quy tắc `via4`/`met5` (nếu dùng) và thiết kế floorplan 4 slice + 1 hàng top
-- [x] Bước 3: Xây dựng `scripts/build_top_alu4.py` / `scripts/gen_top_alu4.tcl` và sinh `layout/top/top_alu4.mag`
-- [x] Bước 4: Chạy thử `./scripts/run_drc_lvs.sh top_alu4` kiểm chứng DRC & LVS sẵn sàng cho T40/T41 → `logs/T38_top_alu4.log`, dọn `.ext`
-- [x] Bước 5: Viết `scripts/plot_layout_top_alu4.py` gọi `scripts/plot_common.py` xuất `reports/t38_top_alu4_layout.png`
-- [x] Bước 6: Viết `reports/RR_T38.md`, cập nhật `TASKS.md` (`T38 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [x] Bước 1: Cập nhật `INBOX.md`, gắn tag `pass-T38` trên `6e23dfa`, cập nhật `TASKS.md` (`T38 → [x]`, `T40 → [~]`), `STATE.md`
+- [x] Bước 2: Ghi `sha256sum` của `layout/top/top_alu4.mag` trước kiểm tra (`cc425d4af614d1dcc00ec43eb9d18de24e8cc67695ad1e6ee19b3e21e02a2362`)
+- [x] Bước 3: Chạy `./scripts/run_drc_lvs.sh top_alu4 --drc-only` + Magic batch `drc euclidean on` + `gds write layout/top/top_alu4.gds` → `logs/T40_drc_top.log`
+- [x] Bước 4: Xác nhận `top_alu4_drc.rpt` CLEAN, `.gds` > 0 B không offgrid/CIF, `sha256sum` `.mag` bất biến, 0 `.ext`
+- [x] Bước 5: Viết `reports/RR_T40.md`, cập nhật `TASKS.md` (`T40 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Cập nhật lần cuối
-Tue Dec  1 18:44:00 +07 2026
+Tue Dec  1 18:50:38 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

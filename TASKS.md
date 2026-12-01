@@ -262,7 +262,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
   - Mỗi layout PASS khi: DRC 0 lỗi; LVS match; báo cáo nằm trong verification/drc|lvs; netlist layout & schematic lưu cạnh nhau
 
 ## P4 – Xác minh top
-- [R] T38 layout top_alu4 (ghép 4 slice, đi dây carry/điều khiển)  dep: T37 *(nguồn: INBOX.md `[Tue Dec  1 18:31:19 +07 2026]`)*
+- [x] T38 layout top_alu4 (ghép 4 slice, đi dây carry/điều khiển)  dep: T37 *(PASS bởi Gemini `[Tue Dec  1 18:49:32 +07 2026]`, tag `pass-T38` trên `6e23dfa`, xem `reports/RR_T38.md`)*
   - Đầu ra: `layout/top/top_alu4.mag`, `scripts/build_top_alu4.py`, `scripts/gen_top_alu4.tcl`, `scripts/plot_layout_top_alu4.py`, `reports/t38_top_alu4_layout.png`, `logs/T38_top_alu4.log`, `reports/RR_T38.md`
   - Checklist thực thi (tách từ Task Card T38):
     - [x] Bước 1: Cập nhật `INBOX.md` (`VERDICT | T903 | PASS` + Task Card T38), gắn tag `pass-T903` trên `25e567c`, cập nhật `TASKS.md` (`T903 → [x]`, `T38 → [~]`), `STATE.md`
@@ -271,7 +271,15 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Chạy thử `./scripts/run_drc_lvs.sh top_alu4` qua `./scripts/run_eda.sh` kiểm chứng cấu trúc phân cấp, DRC sạch và LVS match → lưu `logs/T38_top_alu4.log`, dọn sạch file `.ext` tạm
     - [x] Bước 5: Viết `scripts/plot_layout_top_alu4.py` dùng `scripts/plot_common.py` xuất `reports/t38_top_alu4_layout.png` (kiểm tra trực quan không đè chữ)
     - [x] Bước 6: Viết `reports/RR_T38.md` (W_top × H_top, diện tích, bảng 18 port), cập nhật `TASKS.md` (`T38 → [R]`), `STATE.md`, `CHANGELOG.md` và commit Git sạch (chưa đánh dấu T40/T41)
-- [ ] T40 DRC top: 0 lỗi  dep: T38
+  - PASS: đã được Gemini phán quyết PASS (`pass-T38`)
+- [R] T40 DRC top: 0 lỗi  dep: T38 *(nguồn: INBOX.md `[Tue Dec  1 18:49:32 +07 2026]`)*
+  - Đầu ra: `verification/drc/top_alu4_drc.rpt`, `layout/top/top_alu4.gds`, `logs/T40_drc_top.log`, `reports/RR_T40.md`
+  - Checklist thực thi (tách từ Task Card T40):
+    - [x] Bước 1: Cập nhật `INBOX.md` (`VERDICT | T38 | PASS` + Task Card T40), gắn tag `pass-T38` trên `6e23dfa`, cập nhật `TASKS.md` (`T38 → [x]`, `T40 → [~]`), `STATE.md`
+    - [x] Bước 2: Ghi `sha256sum` của `layout/top/top_alu4.mag` trước khi kiểm tra để chứng minh không chỉnh sửa file `.mag`
+    - [x] Bước 3: Chạy `./scripts/run_drc_lvs.sh top_alu4 --drc-only` và chạy Magic batch độc lập (`drc style drc(full)`, `drc euclidean on`, `drc check`, `drc catchup`, `drc count total`, `drc why`, `gds write layout/top/top_alu4.gds`) → lưu toàn bộ vào `logs/T40_drc_top.log`
+    - [x] Bước 4: Xác nhận `verification/drc/top_alu4_drc.rpt` báo `TỔNG SỐ LỖI DRC: 0` (`DRC RESULT: CLEAN (0 errors)`), `layout/top/top_alu4.gds` > 0 B sạch offgrid/CIF, `sha256sum` `.mag` không đổi, 0 file `.ext` tạm
+    - [x] Bước 5: Viết `reports/RR_T40.md` (trích nguyên văn toàn bộ `top_alu4_drc.rpt`, kích thước & `sha256sum` của `.mag` và `.gds`), cập nhật `TASKS.md` (`T40 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch (chưa làm T41)
 - [ ] T41 LVS top: match (tên chân, số thiết bị khớp schematic T18)  dep: T38
 
 ## P5 – [ADV] Post-layout
