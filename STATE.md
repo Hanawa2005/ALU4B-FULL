@@ -1,21 +1,21 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
-- Task hiện tại: T72 (`[R]` READY_FOR_REVIEW — Tổng hợp tham khảo `alu4_rtl.v` bằng Yosys + `sky130_fd_sc_hd`, mô phỏng Gate-Level 2048 vector & so sánh tham khảo với Full-Custom `top_alu4`)
-- Bước vừa xong: Bước 3–5 (Tổng hợp `rtl/synth/alu4_synth_sky130.v` bằng Yosys 0.64 + `sky130_fd_sc_hd__tt_025C_1v80.lib` [`66` cells, `26` loại, `Chip area = 401.635200` µm², `YOSYS_EXIT: 0`], chạy GLS `iverilog -Wall -DFUNCTIONAL -DUNIT_DELAY=#1` + `vvp` đạt `2048/2048` vector = `10240/10240` bit khớp 100% với RTL T70 & Golden Python, đếm chính xác `460` MOSFET [`229N+231P`] từ PDK `.spice`/`.cdl`, xuất `rtl/results/t72_synth_vs_custom.md`, xác nhận `sha256sum` `122` file bất biến `100%`, viết `reports/RR_T72.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
-- Bước kế tiếp: Chờ Gemini đánh giá `RR_T72.md` (VERDICT cho `T72`) trước khi sang `T73` / `T60`
-- File đang dở: Không (T72 đã READY_FOR_REVIEW)
+- Task hiện tại: T73 (`[R]` READY_FOR_REVIEW — Đóng gói kết quả kiểm chứng ngược RTL T70–T72 phục vụ gói dữ liệu báo cáo T60)
+- Bước vừa xong: Bước 3–5 (Viết & chạy `scripts/rtl_build_report_section.py` đọc động 100% dữ liệu T70–T72 → xuất `rtl/results/t73_rtl_report_data.md` [`17198` B, `EXIT_CODE: 0`] và `logs/T73_rtl_package.log`, cập nhật mô tả T60 trong `TASKS.md` nhúng `t73_rtl_report_data.md`, xác nhận `sha256sum` `162/162` file [`122` thiết kế + `40` báo cáo cũ] bất biến 100% [`SHA256_DIFF_EXIT: 0`], viết `reports/RR_T73.md`, cập nhật `TASKS.md`/`STATE.md`/`CHANGELOG.md`)
+- Bước kế tiếp: Chờ Gemini đánh giá `RR_T73.md` (VERDICT cho `T73`) để hoàn tất giai đoạn RTL và chuyển sang Pha P6 (`T60` → `T61`)
+- File đang dở: Không (T73 đã READY_FOR_REVIEW)
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Bước 1: Ghi `VERDICT | T71 | PASS` + Task Card T72 vào `INBOX.md`, gắn tag `pass-T71` trên `bc19a7b`, cập nhật `TASKS.md` (`T71 → [x]`, `T72 → [~]`), `STATE.md`
-- [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế (`logs/T72_sha256_before.txt`) & kiểm kê thư viện `sky130_fd_sc_hd` trong container
-- [x] Bước 3: Tạo `rtl/synth/synth_alu4.ys` và chạy Yosys 0.64 (`sky130_fd_sc_hd` `tt 1.8V 25°C`) xuất `rtl/synth/alu4_synth_sky130.v` + `stat -liberty`
-- [x] Bước 4: Tạo `rtl/tb/tb_alu4_gls_exhaustive.v`, chạy `iverilog -Wall` + `vvp` 2048 vector → `rtl/results/t72_gls_exhaustive.csv`, chạy `scripts/rtl_verify_gls.py` xuất `rtl/results/t72_synth_vs_custom.md`
-- [x] Bước 5: Kiểm tra `sha256sum` `122` file bất biến 100%, viết `reports/RR_T72.md`, cập nhật `TASKS.md` (`T72 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
+- [x] Bước 1: Ghi `VERDICT | T72 | PASS` + Task Card T73 vào `INBOX.md`, gắn tag `pass-T72` trên `22f46e1`, cập nhật `TASKS.md` (`T72 → [x]`, `T73 → [~]`), `STATE.md`
+- [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế + `40` file báo cáo cũ (`logs/T73_sha256_before.txt`)
+- [x] Bước 3: Viết & chạy `scripts/rtl_build_report_section.py` → xuất `rtl/results/t73_rtl_report_data.md` & `logs/T73_rtl_package.log`
+- [x] Bước 4: Kiểm tra `sha256sum` 162 file (`122` thiết kế + `40` báo cáo cũ) bất biến 100% (`diff -u` rỗng)
+- [x] Bước 5: Viết `reports/RR_T73.md`, cập nhật `TASKS.md` (`T73 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## Cập nhật lần cuối
-Tue Dec  1 20:12:42 +07 2026
+Tue Dec  1 20:19:12 +07 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

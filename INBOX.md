@@ -2547,3 +2547,64 @@ Mô phỏng Gate-Level (iverilog + vvp) đạt 2048/2048 vector khớp 100% vớ
 rtl/results/t72_synth_vs_custom.md lập bảng so sánh tham khảo rõ ràng với top_alu4 full-custom (488 MOSFET, 5350.350 µm²), ghi rõ nguồn file đếm transistor/diện tích và lưu ý chỉ mang tính tham khảo.
 sha256sum của toàn bộ 122 file thiết kế bất biến 100%; đã gắn tag pass-T71, cập nhật INBOX.md, TASKS.md (T71 → [x], T72 → [R]), STATE.md, CHANGELOG.md, reports/RR_T72.md, commit sạch (không tự phán quyết PASS).
 ```
+
+
+## [Tue Dec  1 20:17:25 +07 2026] VERDICT | T72 | PASS + TASK CARD — T73
+```text
+VERDICT | T72 | PASS
+Bằng chứng đã kiểm
+Kiểm kê thư viện sky130_fd_sc_hd & tổng hợp Yosys 0.64 [ĐO ĐƯỢC]: logs/T72_yosys_gls.log (YOSYS_EXIT: 0) xác nhận đã dùng /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib (góc tt, 25 °C, 1.80 V) để tổng hợp rtl/src/alu4_rtl.v thành rtl/synth/alu4_synth_sky130.v (7534 bytes):
+
+Tổng số cell: 66 standard cells thuộc 26 loại (0 cell chưa map).
+
+Diện tích cell pre-P&R (stat -liberty): 401.635200 µm² (0.00% sequential).
+
+Mô phỏng Gate-Level (GLS) vét cạn 2048 vector [ĐO ĐƯỢC]: logs/T72_yosys_gls.log (GLS_IVERILOG_EXIT: 0 với -Wall -DFUNCTIONAL -DUNIT_DELAY=#1 cùng primitives.v & sky130_fd_sc_hd.v, GLS_VVP_EXIT: 0, VERIFY_GLS_EXIT: 0) xác nhận rtl/results/t72_gls_exhaustive.csv khớp 2048/2048 vector (10240/10240 bit = 100.00%) với cả T70 RTL và golden_model_alu4 (scripts/verify_t23_regression.py), kể cả đủ 13/13 trường hợp biên.
+
+Đối chiếu tham khảo với Full-Custom top_alu4 [ĐO ĐƯỢC]: rtl/results/t72_synth_vs_custom.md thống kê từ PDK .spice & .cdl (khớp 26/26 loại cell) cho kết quả 460 MOSFET (229N + 231P) cho bản Yosys tham khảo (so với 488 MOSFET (244N + 244P) của full-custom top_alu4), đồng thời nêu rõ tính chất tham khảo pre-P&R, lưu ý về lpflow_* khi không đặt dont_use, và lý do không so trực tiếp 401.635 µm² với diện tích GDSII sau P&R 5350.350 µm².
+
+Tính bất biến thiết kế & quản trị Git [ĐO ĐƯỢC]: SHA256_DIFF_EXIT: 0 trên toàn bộ 122/122 file thuộc layout/, schematic/, sim/, verification/; RR_T72.md §1 ghi nhận đã gắn tag pass-T71 trên commit bc19a7b và cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Sai lệch
+Không có.
+Điểm chưa xác minh
+Không có.
+Task tiếp theo
+Chuyển sang T73 (mốc cuối của giai đoạn RTL) — Cập nhật gói dữ liệu báo cáo (T60) với toàn bộ kết quả & bảng biểu đã xác minh của phần RTL (T70–T72), tuyệt đối không chạm các báo cáo cũ.
+
+TASK CARD — T73
+Task ID: T73
+Bước: RTL (Kết thúc giai đoạn kiểm chứng ngược RTL — chuẩn bị & tích hợp dữ liệu RTL vào gói dữ liệu báo cáo T60, trước khi chạy T60 và T61).
+Mục tiêu: Đóng gói toàn bộ dữ liệu định lượng và bảng đối chiếu đã kiểm chứng ở T70–T72 thành phần dữ liệu chuẩn hóa cho gói báo cáo T60 (rtl/results/t73_rtl_report_data.md và cập nhật tham chiếu trong TASKS.md/STATE.md), khẳng định trung thực vai trò của RTL là mô hình tham chiếu hành vi ngược và kết quả Yosys (T72) chỉ mang tính so sánh tham khảo, đồng thời không sửa bất kỳ báo cáo cũ (RR_T00..RR_T72, RR_T903, t53_*) hay file thiết kế nào.
+Đầu vào:
+Kết quả đã PASS của giai đoạn RTL: rtl/src/alu4_rtl.v, rtl/results/t70_summary.md, rtl/results/t71_rtl_vs_ngspice.md, rtl/results/t72_synth_vs_custom.md, cùng logs/T70_rtl_exhaustive.log, logs/T71_rtl_vs_ngspice.log, logs/T72_yosys_gls.log.
+Danh sách tài liệu tham chiếu chính thức đã kiểm chứng (IIC-OSIC-TOOLS, iverilog(1), Yosys 0.64, sky130_fd_sc_hd).
+Tag Git cần gắn trước khi chạy T73: pass-T72 lên commit hoàn thành T72 (kiểm tra bằng git log -n 3 --oneline).
+Hành động yêu cầu:
+Ghi VERDICT | T72 | PASS và TASK CARD — T73 vào INBOX.md; gắn tag Git pass-T72 lên commit T72; cập nhật TASKS.md (T72 → [x], T73 → [~]) và STATE.md.
+Chụp sha256sum trước khi chạy của toàn bộ 122 file thiết kế (layout/, schematic/, sim/, verification/) và các báo cáo cũ (reports/RR_*.md, reports/t53_*) để chứng minh không chạm báo cáo cũ.
+Viết script scripts/rtl_build_report_section.py đọc trực tiếp số liệu từ các file kết quả thật (t70_summary.md, t71_rtl_vs_ngspice.md, t72_synth_vs_custom.md, logs/T70..T72*.log) — tuyệt đối không hardcode số đo — để sinh rtl/results/t73_rtl_report_data.md (sẵn sàng để T60 nhúng nguyên vẹn vào gói dữ liệu báo cáo reports/t60_report_data.md), gồm:
+Tuyên bố phương pháp luận rõ ràng: RTL (alu4_rtl.v) là mô hình tham chiếu hành vi ngược đối chiếu cho mạch full-custom đã thiết kế, không phải điểm xuất phát thiết kế.
+Bảng tóm tắt công cụ RTL thực tế trong container (Icarus Verilog 14.0, Verilator 5.046, Yosys 0.64, sky130_fd_sc_hd).
+Kết quả T70 (2048/2048 vector = 100%, 13/13 trường hợp biên).
+Kết quả T71 (đối chiếu 3 chiều 24/24 vector = 120/120 bit khớp giữa RTL ↔ Pre-Ngspice T23 ↔ PEX-Ngspice T51).
+Kết quả T72 (GLS 2048/2048 vector = 100% và bảng so sánh tham khảo 66 stdcells / 460 MOSFET / 401.635 µm² pre-P&R vs 488 MOSFET / 5350.350 µm² full-custom top_alu4, kèm ghi chú chỉ mang tính tham khảo).
+Danh mục tài liệu tham chiếu phần RTL.
+Chạy scripts/rtl_build_report_section.py và lưu log vào logs/T73_rtl_package.log; cập nhật mục mô tả T60 trong TASKS.md (nếu cần) để ghi rõ T60 sẽ tích hợp thêm rtl/results/t73_rtl_report_data.md khi thực thi.
+Kiểm tra sha256sum sau khi chạy của 122 file thiết kế và các báo cáo cũ khớp 100% trước khi chạy (diff -u rỗng).
+Viết reports/RR_T73.md, cập nhật TASKS.md (T73 → [R]), STATE.md, CHANGELOG.md, commit sạch và dừng chờ review.
+Điều kiện dừng: Nếu script kiểm tra/trích xuất gặp lỗi và sửa quá 2 lần vẫn thất bại, DỪNG NGAY và báo cáo nguyên nhân + log lỗi.
+Đã biết / Chưa xác minh cho các lệnh dùng:
+Đã biết [ĐO ĐƯỢC từ T70–T72]: Tất cả file nguồn kết quả (rtl/results/t70_summary.md, t71_rtl_vs_ngspice.md, t72_synth_vs_custom.md, logs/T70..T72*.log) đã tồn tại và kiểm định với exit code 0.
+Chưa xác minh: Không có lệnh EDA mới; chỉ dùng python3 chuẩn đọc/đối chiếu file và sha256sum.
+Đầu ra bắt buộc:
+scripts/rtl_build_report_section.py
+rtl/results/t73_rtl_report_data.md
+logs/T73_rtl_package.log
+reports/RR_T73.md
+Tag Git pass-T72 trên commit T72; cập nhật INBOX.md, TASKS.md, STATE.md, CHANGELOG.md.
+Tiêu chí PASS:
+scripts/rtl_build_report_section.py chạy thoát mã 0, đọc tự động số liệu từ các kết quả T70–T72 thật và xuất rtl/results/t73_rtl_report_data.md đầy đủ, nhất quán 100% với log gốc.
+rtl/results/t73_rtl_report_data.md ghi rõ ràng, trung thực bản chất kiểm chứng ngược của RTL và tính chất so sánh tham khảo của Yosys T72.
+sha256sum của toàn bộ 122 file thiết kế (layout/, schematic/, sim/, verification/) và các báo cáo cũ (RR_T00..RR_T72, RR_T903, t53_*) bất biến 100%.
+Đã gắn tag pass-T72, cập nhật INBOX.md, TASKS.md (T72 → [x], T73 → [R]), STATE.md, CHANGELOG.md, reports/RR_T73.md, commit sạch (không tự phán quyết PASS).
+```

@@ -1,0 +1,11 @@
+=== [T73] BUILD RTL REPORT SECTION ===
+Tue Dec  1 20:19:12 +07 2026
+==============================================================================
+T73 RTL REPORT DATA PACKAGING HOAN TAT
+Tool versions : Icarus Verilog version 14.0 (devel) (s20251012-145-g9b0d46b4-dirty) | Verilator 5.046 2026-02-28 rev v5.046 | Yosys 0.64 (git sha1 6d2c445ae, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3)
+T70 exhaustive: 2048/2048 (13 boundary PASS)
+T71 3-way     : Pre=**120 / 120 bit (`24 / 24` vector = 100.00%)** | PEX=**120 / 120 bit (`24 / 24` vector = 100.00%)**
+T72 Yosys+GLS : 66 cells (26 types), 401.635200 um^2 pre-P&R, 460 MOSFET (229N+231P) vs Custom 488 MOSFET
+Output written: rtl/results/t73_rtl_report_data.md (17198 bytes)
+EXIT_CODE: 0
+BUILD_EXIT: 0

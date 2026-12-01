@@ -348,7 +348,7 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Kiểm tra `24/24` vector (`120/120` bit) khớp 100%, `sha256sum` `122` file bất biến 100% (`diff -u` rỗng)
     - [x] Bước 5: Viết `reports/RR_T71.md`, cập nhật `TASKS.md` (`T71 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
   - PASS: đã được Gemini phán quyết PASS (`pass-T71`)
-- [R] T72 Tổng hợp tham khảo `alu4_rtl.v` bằng Yosys (`sky130_fd_sc_hd`), mô phỏng Gate-Level (GLS) & so sánh tham khảo với Full-Custom `top_alu4`  dep: T71 *(nguồn: INBOX.md `[Tue Dec  1 20:08:21 +07 2026]`)*
+- [x] T72 Tổng hợp tham khảo `alu4_rtl.v` bằng Yosys (`sky130_fd_sc_hd`), mô phỏng Gate-Level (GLS) & so sánh tham khảo với Full-Custom `top_alu4`  dep: T71 *(PASS bởi Gemini `[Tue Dec  1 20:17:25 +07 2026]`, tag `pass-T72` trên commit `22f46e1`, xem `reports/RR_T72.md`)*
   - Đầu ra: `rtl/synth/synth_alu4.ys`, `rtl/synth/alu4_synth_sky130.v`, `rtl/tb/tb_alu4_gls_exhaustive.v`, `scripts/rtl_verify_gls.py`, `rtl/results/t72_gls_exhaustive.csv`, `rtl/results/t72_synth_vs_custom.md`, `logs/T72_yosys_gls.log`, `reports/RR_T72.md`
   - Checklist thực thi (tách từ Task Card T72):
     - [x] Bước 1: Ghi `VERDICT | T71 | PASS` + Task Card T72 vào `INBOX.md`, gắn tag `pass-T71` trên `bc19a7b`, cập nhật `TASKS.md` (`T71 → [x]`, `T72 → [~]`), `STATE.md`
@@ -356,10 +356,18 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 3: Tạo `rtl/synth/synth_alu4.ys` và chạy Yosys 0.64 (`sky130_fd_sc_hd` `tt 1.8V 25°C`) xuất `rtl/synth/alu4_synth_sky130.v` + `stat -liberty` → `logs/T72_yosys_gls.log`
     - [x] Bước 4: Tạo `rtl/tb/tb_alu4_gls_exhaustive.v`, biên dịch `iverilog -Wall` + chạy `vvp` 2048 vector → `rtl/results/t72_gls_exhaustive.csv`; chạy `scripts/rtl_verify_gls.py` đối chiếu 2048/2048 vector & xuất `rtl/results/t72_synth_vs_custom.md`
     - [x] Bước 5: Kiểm tra `sha256sum` `122` file bất biến 100%, viết `reports/RR_T72.md`, cập nhật `TASKS.md` (`T72 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
-- [ ] T73 Tổng hợp kết quả RTL phục vụ báo cáo P6  dep: T71
+  - PASS: đã được Gemini phán quyết PASS (`pass-T72`)
+- [R] T73 Tổng hợp kết quả RTL phục vụ báo cáo P6 (`rtl/results/t73_rtl_report_data.md`, tích hợp vào gói T60)  dep: T71, T72 *(nguồn: INBOX.md `[Tue Dec  1 20:17:25 +07 2026]`)*
+  - Đầu ra: `scripts/rtl_build_report_section.py`, `rtl/results/t73_rtl_report_data.md`, `logs/T73_rtl_package.log`, `reports/RR_T73.md`
+  - Checklist thực thi (tách từ Task Card T73):
+    - [x] Bước 1: Ghi `VERDICT | T72 | PASS` + Task Card T73 vào `INBOX.md`, gắn tag `pass-T72` trên `22f46e1`, cập nhật `TASKS.md` (`T72 → [x]`, `T73 → [~]`), `STATE.md`
+    - [x] Bước 2: Chụp `sha256sum` baseline `122` file thiết kế + `40` file báo cáo cũ (`logs/T73_sha256_before.txt`)
+    - [x] Bước 3: Viết & chạy `scripts/rtl_build_report_section.py` đọc động toàn bộ số liệu T70–T72 từ file nguồn thật → xuất `rtl/results/t73_rtl_report_data.md` & `logs/T73_rtl_package.log`; cập nhật mô tả T60 trong `TASKS.md`
+    - [x] Bước 4: Kiểm tra `sha256sum` 162 file (`122` thiết kế + `40` báo cáo cũ) bất biến 100% (`diff -u` rỗng)
+    - [x] Bước 5: Viết `reports/RR_T73.md`, cập nhật `TASKS.md` (`T73 → [R]`), `STATE.md`, `CHANGELOG.md`, commit sạch
 
 ## P6 – Báo cáo
-- [ ] T60 Gói dữ liệu báo cáo: bảng số liệu, ảnh waveform, ảnh layout, ảnh DRC/LVS, liệt kê file nguồn  dep: T41 (+T53 nếu làm ADV)
+- [ ] T60 Gói dữ liệu báo cáo: bảng số liệu, ảnh waveform, ảnh layout, ảnh DRC/LVS, liệt kê file nguồn (và nhúng nguyên vẹn phần RTL từ `rtl/results/t73_rtl_report_data.md`)  dep: T41, T53, T73
 - [ ] T61 Bản nháp báo cáo theo 7 yêu cầu của đề (mỗi yêu cầu một mục, kèm bằng chứng)  dep: T60
 
 ## Task phát sinh
