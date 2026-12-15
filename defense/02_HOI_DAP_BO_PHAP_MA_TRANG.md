@@ -1,0 +1,1 @@
+../docs/defense_qa_cheatsheet.md

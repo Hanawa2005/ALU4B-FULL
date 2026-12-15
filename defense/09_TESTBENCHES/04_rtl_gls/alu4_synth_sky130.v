@@ -1,0 +1,1 @@
+../../../rtl/synth/alu4_synth_sky130.v

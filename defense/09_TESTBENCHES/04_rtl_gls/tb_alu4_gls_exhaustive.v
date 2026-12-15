@@ -1,0 +1,1 @@
+../../../rtl/tb/tb_alu4_gls_exhaustive.v
