@@ -1,1 +1,133 @@
-../../../sim/post_layout/tb_alu4_pex_critical_path.spice
+* T51: Testbench duong gang + cong suat/PDP post-layout (PEX R+C)
+* Mach: top_alu4_pex (RCX), PDK sky130A (tt, 27C), VDD = 1.8 V, CL = 10 fF tren Result0..3 va Cout
+* Che do: ADD (S2=0, S1=0, S0=0), giu A=1111 (A3..A0=1.8V), B3=B2=B1=0V
+* Kich B0: PULSE(0 1.8 20n 100p 100p 20n 60n), .tran 10p 60n
+
+.include "top_alu4_pex.spice"
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.temp 27
+
+* Nguon cap VDD (dat ten Vvdd de do dong i(Vvdd) tuong duong T25)
+Vvdd VDD 0 1.8
+
+* Ngo vao dieu khien Opcode: ADD (S=000)
+Vs0 S0 0 0
+Vs1 S1 0 0
+Vs2 S2 0 0
+
+* Ngo vao A: giu co dinh 1111 (1.8 V)
+Va0 A0 0 1.8
+Va1 A1 0 1.8
+Va2 A2 0 1.8
+Va3 A3 0 1.8
+
+* Ngo vao B: B3=B2=B1=0, B0 tao xung PULSE
+Vb1 B1 0 0
+Vb2 B2 0 0
+Vb3 B3 0 0
+Vb0 B0 0 PULSE(0 1.8 20n 100p 100p 20n 60n)
+
+* DUT (top_alu4 PEX RCX):
+* .subckt top_alu4 GND VDD A0 B0 A1 B1 A2 B2 A3 B3 Result0 Result1 Result2 Result3 Cout S0 S1 S2
+Xalu 0 VDD A0 B0 A1 B1 A2 B2 A3 B3 Result0 Result1 Result2 Result3 Cout S0 S1 S2 top_alu4
+
+* Tu tai CL = 10 fF tai du 5 ngo ra
+Cload0 Result0 0 10f
+Cload1 Result1 0 10f
+Cload2 Result2 0 10f
+Cload3 Result3 0 10f
+CloadC Cout 0 10f
+
+.tran 10p 60n
+
+* ==============================================================================
+* 1. XAC NHAN LOGIC TRUOC VA SAU CHUYEN DOI (19ns, 39ns, 59ns)
+* ==============================================================================
+.meas tran r0_19n find v(Result0) at=19n
+.meas tran r1_19n find v(Result1) at=19n
+.meas tran r2_19n find v(Result2) at=19n
+.meas tran r3_19n find v(Result3) at=19n
+.meas tran cout_19n find v(Cout) at=19n
+
+.meas tran r0_39n find v(Result0) at=39n
+.meas tran r1_39n find v(Result1) at=39n
+.meas tran r2_39n find v(Result2) at=39n
+.meas tran r3_39n find v(Result3) at=39n
+.meas tran cout_39n find v(Cout) at=39n
+
+.meas tran r0_59n find v(Result0) at=59n
+.meas tran r1_59n find v(Result1) at=59n
+.meas tran r2_59n find v(Result2) at=59n
+.meas tran r3_59n find v(Result3) at=59n
+.meas tran cout_59n find v(Cout) at=59n
+
+* ==============================================================================
+* 2. DO PROPAGATION DELAY & TRANSITION TIME TAI NGUONG 50% VDD (0.9 V)
+* ==============================================================================
+.meas tran tphl_r3 trig v(B0) val=0.9 rise=1 targ v(Result3) val=0.9 fall=1
+.meas tran tplh_r3 trig v(B0) val=0.9 fall=1 targ v(Result3) val=0.9 rise=1
+.meas tran tpd_r3 param='(tphl_r3+tplh_r3)/2'
+
+.meas tran tplh_cout trig v(B0) val=0.9 rise=1 targ v(Cout) val=0.9 rise=1
+.meas tran tphl_cout trig v(B0) val=0.9 fall=1 targ v(Cout) val=0.9 fall=1
+.meas tran tpd_cout param='(tplh_cout+tphl_cout)/2'
+
+.meas tran tf_r3 trig v(Result3) val=1.62 fall=1 targ v(Result3) val=0.18 fall=1
+.meas tran tr_r3 trig v(Result3) val=0.18 rise=1 targ v(Result3) val=1.62 rise=1
+.meas tran tr_cout trig v(Cout) val=0.18 rise=1 targ v(Cout) val=1.62 rise=1
+.meas tran tf_cout trig v(Cout) val=1.62 fall=1 targ v(Cout) val=0.18 fall=1
+
+* ==============================================================================
+* 3. CHUNG MINH CHUOI LAN TRUYEN CARRY BIT 0 -> 3 (CANH LEN B0 TAI 20 ns)
+* ==============================================================================
+.meas tran t_b0 when v(B0)=0.9 rise=1
+.meas tran t_c1 when v(Xalu.slice_alu1b_0.Cout)=0.9 rise=1
+.meas tran t_c2 when v(Xalu.slice_alu1b_1.Cout)=0.9 rise=1
+.meas tran t_c3 when v(Xalu.slice_alu1b_2.Cout)=0.9 rise=1
+.meas tran t_cout when v(Cout)=0.9 rise=1
+.meas tran t_r3 when v(Result3)=0.9 fall=1
+
+.meas tran tdelay_b0_c1 trig v(B0) val=0.9 rise=1 targ v(Xalu.slice_alu1b_0.Cout) val=0.9 rise=1
+.meas tran tdelay_b0_c2 trig v(B0) val=0.9 rise=1 targ v(Xalu.slice_alu1b_1.Cout) val=0.9 rise=1
+.meas tran tdelay_b0_c3 trig v(B0) val=0.9 rise=1 targ v(Xalu.slice_alu1b_2.Cout) val=0.9 rise=1
+
+.meas tran tdelay_c1_c2 param='tdelay_b0_c2 - tdelay_b0_c1'
+.meas tran tdelay_c2_c3 param='tdelay_b0_c3 - tdelay_b0_c2'
+.meas tran tdelay_c3_cout param='tplh_cout - tdelay_b0_c3'
+.meas tran tdelay_c3_r3 param='tphl_r3 - tdelay_b0_c3'
+
+* ==============================================================================
+* 4. DO CONG SUAT TINH, CONG SUAT DONG, NANG LUONG & PDP DUONG TOI HAN (T25)
+* ==============================================================================
+.meas tran i_stat_0 AVG i(Vvdd) FROM=10n TO=19n
+.meas tran p_stat_0 PARAM='-1.8 * i_stat_0'
+
+.meas tran i_stat_1 AVG i(Vvdd) FROM=30n TO=39n
+.meas tran p_stat_1 PARAM='-1.8 * i_stat_1'
+
+.meas tran p_stat_avg PARAM='(p_stat_0 + p_stat_1)/2'
+
+.meas tran i_avg_crit AVG i(Vvdd) FROM=19n TO=59n
+.meas tran p_avg_crit PARAM='-1.8 * i_avg_crit'
+
+.meas tran q_rise INTEG i(Vvdd) FROM=19.5n TO=25n
+.meas tran e_rise PARAM='-1.8 * q_rise'
+
+.meas tran q_fall INTEG i(Vvdd) FROM=39.5n TO=45n
+.meas tran e_fall PARAM='-1.8 * q_fall'
+
+.meas tran e_sw_avg PARAM='(e_rise + e_fall)/2'
+
+.meas tran i_min_crit MIN i(Vvdd) FROM=19n TO=59n
+.meas tran i_peak_crit PARAM='-i_min_crit'
+.meas tran p_peak_crit PARAM='1.8 * i_peak_crit'
+
+.meas tran pdp_crit PARAM='p_avg_crit * tpd_r3'
+.meas tran e_cycle_crit PARAM='p_avg_crit * 40e-9'
+
+.control
+run
+wrdata sim/post_layout/tb_alu4_pex_critical_path_wave.dat v(B0) v(Xalu.slice_alu1b_0.Cout) v(Xalu.slice_alu1b_1.Cout) v(Xalu.slice_alu1b_2.Cout) v(Result0) v(Result1) v(Result2) v(Result3) v(Cout) i(Vvdd)
+quit
+.endc
+.end

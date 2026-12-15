@@ -1,1 +1,42 @@
-../../../sim/tb/tb_xor2.spice
+* T14 Testbench: cell_xor2 truth table & propagation delay (sky130A corner tt)
+* Ref params (DECISIONS.md): VDD=1.8 V, CL=10 fF, tr=tf=100 ps, hold=20 ns/vector
+
+.include "../pre_layout/cell_xor2.spice"
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* Power supply (GND is global reference node 0 in SPICE)
+Vdd VDD 0 1.8
+
+* Input vector sequence: (A,B) = 00 -> 01 -> 11 -> 10 -> 00 (20 ns per vector, 100 ns total)
+VinA A 0 PWL(0 0 40n 0 40.1n 1.8 80n 1.8 80.1n 0 100n 0)
+VinB B 0 PWL(0 0 20n 0 20.1n 1.8 60n 1.8 60.1n 0 100n 0)
+
+* DUT: subcircuit exported from schematic/cell/cell_xor2.sch (4x cell_nand2 = 16 MOSFETs)
+X1 A B Y VDD 0 cell_xor2
+
+* Load capacitance
+Cload Y 0 10f
+
+* Transient simulation
+.tran 10p 100n
+
+* Truth table steady-state checks at end of each 20 ns hold window
+.meas tran y_00      FIND v(Y) AT=19n
+.meas tran y_01      FIND v(Y) AT=39n
+.meas tran y_11      FIND v(Y) AT=59n
+.meas tran y_10      FIND v(Y) AT=79n
+.meas tran y_00_back FIND v(Y) AT=99n
+
+* Propagation delays at 50% VDD (0.9 V): tplh on 00->01 (B rises at 20n), tphl on 01->11 (A rises at 40n)
+.meas tran tplh TRIG v(B) VAL=0.9 RISE=1 TARG v(Y) VAL=0.9 RISE=1
+.meas tran tphl TRIG v(A) VAL=0.9 RISE=1 TARG v(Y) VAL=0.9 FALL=1
+
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata sim/pre_layout/tb_xor2_wave.dat v(A) v(B) v(Y)
+quit
+.endc
+
+.end

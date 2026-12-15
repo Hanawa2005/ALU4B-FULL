@@ -1,1 +1,100 @@
-../../../sim/tb/tb_alu4_shift.spice
+* T22 testbench: tb_alu4_shift (SHL, SHR: bit shifted out, edge zero-fill, Cout gating)
+.include "../pre_layout/top_alu4.spice"
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+Vdd VDD 0 1.8
+
+* Signal sources
+V_S2 S2 0 PWL(0.0n 1.8 20.0n 1.8 20.1n 1.8 40.0n 1.8 40.1n 1.8 60.0n 1.8 60.1n 1.8 80.0n 1.8 80.1n 1.8 100.0n 1.8 100.1n 1.8 120.0n 1.8 120.1n 1.8 140.0n 1.8 140.1n 1.8 160.0n 1.8 160.1n 1.8 180.0n 1.8 180.1n 1.8 200.0n 1.8)
+V_S1 S1 0 PWL(0.0n 1.8 20.0n 1.8 20.1n 1.8 40.0n 1.8 40.1n 1.8 60.0n 1.8 60.1n 1.8 80.0n 1.8 80.1n 1.8 100.0n 1.8 100.1n 1.8 120.0n 1.8 120.1n 1.8 140.0n 1.8 140.1n 1.8 160.0n 1.8 160.1n 1.8 180.0n 1.8 180.1n 1.8 200.0n 1.8)
+V_S0 S0 0 PWL(0.0n 0.0 20.0n 0.0 20.1n 0.0 40.0n 0.0 40.1n 0.0 60.0n 0.0 60.1n 0.0 80.0n 0.0 80.1n 0.0 100.0n 0.0 100.1n 1.8 120.0n 1.8 120.1n 1.8 140.0n 1.8 140.1n 1.8 160.0n 1.8 160.1n 1.8 180.0n 1.8 180.1n 1.8 200.0n 1.8)
+V_A0 A0 0 PWL(0.0n 1.8 20.0n 1.8 20.1n 1.8 40.0n 1.8 40.1n 0.0 60.0n 0.0 60.1n 1.8 80.0n 1.8 80.1n 0.0 100.0n 0.0 100.1n 0.0 120.0n 0.0 120.1n 0.0 140.0n 0.0 140.1n 1.8 160.0n 1.8 160.1n 1.8 180.0n 1.8 180.1n 0.0 200.0n 0.0)
+V_A1 A1 0 PWL(0.0n 0.0 20.0n 0.0 20.1n 0.0 40.0n 0.0 40.1n 0.0 60.0n 0.0 60.1n 1.8 80.0n 1.8 80.1n 0.0 100.0n 0.0 100.1n 0.0 120.0n 0.0 120.1n 1.8 140.0n 1.8 140.1n 0.0 160.0n 0.0 160.1n 1.8 180.0n 1.8 180.1n 0.0 200.0n 0.0)
+V_A2 A2 0 PWL(0.0n 0.0 20.0n 0.0 20.1n 1.8 40.0n 1.8 40.1n 0.0 60.0n 0.0 60.1n 1.8 80.0n 1.8 80.1n 0.0 100.0n 0.0 100.1n 0.0 120.0n 0.0 120.1n 0.0 140.0n 0.0 140.1n 0.0 160.0n 0.0 160.1n 1.8 180.0n 1.8 180.1n 0.0 200.0n 0.0)
+V_A3 A3 0 PWL(0.0n 0.0 20.0n 0.0 20.1n 0.0 40.0n 0.0 40.1n 1.8 60.0n 1.8 60.1n 1.8 80.0n 1.8 80.1n 0.0 100.0n 0.0 100.1n 1.8 120.0n 1.8 120.1n 1.8 140.0n 1.8 140.1n 0.0 160.0n 0.0 160.1n 1.8 180.0n 1.8 180.1n 0.0 200.0n 0.0)
+V_B0 B0 0 PWL(0.0n 0.0 20.0n 0.0 20.1n 1.8 40.0n 1.8 40.1n 1.8 60.0n 1.8 60.1n 1.8 80.0n 1.8 80.1n 0.0 100.0n 0.0 100.1n 0.0 120.0n 0.0 120.1n 1.8 140.0n 1.8 140.1n 1.8 160.0n 1.8 160.1n 1.8 180.0n 1.8 180.1n 1.8 200.0n 1.8)
+V_B1 B1 0 PWL(0.0n 0.0 20.0n 0.0 20.1n 1.8 40.0n 1.8 40.1n 1.8 60.0n 1.8 60.1n 1.8 80.0n 1.8 80.1n 1.8 100.0n 1.8 100.1n 0.0 120.0n 0.0 120.1n 1.8 140.0n 1.8 140.1n 1.8 160.0n 1.8 160.1n 1.8 180.0n 1.8 180.1n 0.0 200.0n 0.0)
+V_B2 B2 0 PWL(0.0n 0.0 20.0n 0.0 20.1n 1.8 40.0n 1.8 40.1n 1.8 60.0n 1.8 60.1n 1.8 80.0n 1.8 80.1n 0.0 100.0n 0.0 100.1n 0.0 120.0n 0.0 120.1n 1.8 140.0n 1.8 140.1n 1.8 160.0n 1.8 160.1n 1.8 180.0n 1.8 180.1n 1.8 200.0n 1.8)
+V_B3 B3 0 PWL(0.0n 0.0 20.0n 0.0 20.1n 1.8 40.0n 1.8 40.1n 1.8 60.0n 1.8 60.1n 1.8 80.0n 1.8 80.1n 1.8 100.0n 1.8 100.1n 0.0 120.0n 0.0 120.1n 1.8 140.0n 1.8 140.1n 1.8 160.0n 1.8 160.1n 1.8 180.0n 1.8 180.1n 0.0 200.0n 0.0)
+
+* Device Under Test (top_alu4)
+* .subckt top_alu4 A0 A1 A2 A3 B0 B1 B2 B3 S0 S1 S2 Result0 Result1 Result2 Result3 Cout VDD GND
+Xalu A0 A1 A2 A3 B0 B1 B2 B3 S0 S1 S2 Result0 Result1 Result2 Result3 Cout VDD 0 top_alu4
+
+* Load capacitors CL = 10 fF
+Cload0 Result0 0 10f
+Cload1 Result1 0 10f
+Cload2 Result2 0 10f
+Cload3 Result3 0 10f
+CloadC Cout 0 10f
+
+.tran 50p 200n
+
+* Measurements for each of the 10 vectors (sampled at end of 20ns hold window)
+* V00: S=110 A=0001 B=0000 (SHL 0001)
+.meas tran r0_v00 find v(Result0) at=19n
+.meas tran r1_v00 find v(Result1) at=19n
+.meas tran r2_v00 find v(Result2) at=19n
+.meas tran r3_v00 find v(Result3) at=19n
+.meas tran cout_v00 find v(Cout) at=19n
+* V01: S=110 A=0101 B=1111 (SHL 0101)
+.meas tran r0_v01 find v(Result0) at=39n
+.meas tran r1_v01 find v(Result1) at=39n
+.meas tran r2_v01 find v(Result2) at=39n
+.meas tran r3_v01 find v(Result3) at=39n
+.meas tran cout_v01 find v(Cout) at=39n
+* V02: S=110 A=1000 B=1111 (SHL 1000)
+.meas tran r0_v02 find v(Result0) at=59n
+.meas tran r1_v02 find v(Result1) at=59n
+.meas tran r2_v02 find v(Result2) at=59n
+.meas tran r3_v02 find v(Result3) at=59n
+.meas tran cout_v02 find v(Cout) at=59n
+* V03: S=110 A=1111 B=1111 (SHL 1111)
+.meas tran r0_v03 find v(Result0) at=79n
+.meas tran r1_v03 find v(Result1) at=79n
+.meas tran r2_v03 find v(Result2) at=79n
+.meas tran r3_v03 find v(Result3) at=79n
+.meas tran cout_v03 find v(Cout) at=79n
+* V04: S=110 A=0000 B=1010 (SHL 0000)
+.meas tran r0_v04 find v(Result0) at=99n
+.meas tran r1_v04 find v(Result1) at=99n
+.meas tran r2_v04 find v(Result2) at=99n
+.meas tran r3_v04 find v(Result3) at=99n
+.meas tran cout_v04 find v(Cout) at=99n
+* V05: S=111 A=1000 B=0000 (SHR 1000)
+.meas tran r0_v05 find v(Result0) at=119n
+.meas tran r1_v05 find v(Result1) at=119n
+.meas tran r2_v05 find v(Result2) at=119n
+.meas tran r3_v05 find v(Result3) at=119n
+.meas tran cout_v05 find v(Cout) at=119n
+* V06: S=111 A=1010 B=1111 (SHR 1010)
+.meas tran r0_v06 find v(Result0) at=139n
+.meas tran r1_v06 find v(Result1) at=139n
+.meas tran r2_v06 find v(Result2) at=139n
+.meas tran r3_v06 find v(Result3) at=139n
+.meas tran cout_v06 find v(Cout) at=139n
+* V07: S=111 A=0001 B=1111 (SHR 0001)
+.meas tran r0_v07 find v(Result0) at=159n
+.meas tran r1_v07 find v(Result1) at=159n
+.meas tran r2_v07 find v(Result2) at=159n
+.meas tran r3_v07 find v(Result3) at=159n
+.meas tran cout_v07 find v(Cout) at=159n
+* V08: S=111 A=1111 B=1111 (SHR 1111)
+.meas tran r0_v08 find v(Result0) at=179n
+.meas tran r1_v08 find v(Result1) at=179n
+.meas tran r2_v08 find v(Result2) at=179n
+.meas tran r3_v08 find v(Result3) at=179n
+.meas tran cout_v08 find v(Cout) at=179n
+* V09: S=111 A=0000 B=0101 (SHR 0000)
+.meas tran r0_v09 find v(Result0) at=199n
+.meas tran r1_v09 find v(Result1) at=199n
+.meas tran r2_v09 find v(Result2) at=199n
+.meas tran r3_v09 find v(Result3) at=199n
+.meas tran cout_v09 find v(Cout) at=199n
+
+.control
+run
+wrdata sim/pre_layout/tb_alu4_shift_wave.dat v(S2) v(S1) v(S0) v(A3) v(A2) v(A1) v(A0) v(B3) v(B2) v(B1) v(B0) v(Result3) v(Result2) v(Result1) v(Result0) v(Cout)
+quit
+.endc
+.end

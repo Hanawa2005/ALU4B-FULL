@@ -1,1 +1,10 @@
-../verification/drc/top_alu4_drc.rpt
+==============================================================================
+BÁO CÁO DRC: top_alu4
+File layout: layout/top/top_alu4.mag
+Thời gian kiểm tra: Tue Dec  1 12:50:32 PM CET 2026
+PDK: /foss/pdks/sky130A
+DRC Style: drc(full)
+==============================================================================
+TỔNG SỐ LỖI DRC: 0
+
+DRC RESULT: CLEAN (0 errors)

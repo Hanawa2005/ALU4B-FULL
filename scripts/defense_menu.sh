@@ -189,7 +189,7 @@ list_defense_files() {
     ls -1 defense/08_ANH_TRINH_CHIEU/
     echo ""
     echo "--- TESTBENCH TRONG defense/09_TESTBENCHES/ ---"
-    find defense/09_TESTBENCHES -maxdepth 2 -type l | sort
+    find defense/09_TESTBENCHES -maxdepth 2 -type f | sort
     pause_enter
 }
 
