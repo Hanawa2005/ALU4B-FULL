@@ -14,3 +14,4 @@ Toàn bộ các file trong thư mục `defense/` đều là **bản sao thật (
 | 07 | [07_LVS_TOP.rpt](07_LVS_TOP.rpt) | Báo cáo Sign-off Netgen LVS 5 cấp phân cấp (`Circuits match uniquely.`, 18 pins) |
 | 08 | [08_ANH_TRINH_CHIEU/](08_ANH_TRINH_CHIEU) | Đủ 13 hình ảnh layout cell/slice/top, waveform & biểu đồ phân tích đánh số `01..13` |
 | 09 | [09_TESTBENCHES/](09_TESTBENCHES) | Toàn bộ 26 file testbench SPICE (Pre/Post/Corners) & RTL/GLS Verilog |
+| 10 | [10_LOGS_DRC_LVS/](10_LOGS_DRC_LVS/README.md) | Tổng hợp đủ 8 báo cáo DRC, 8 báo cáo LVS & 10 file log chạy thật (`T31–T38`, `T40`, `T41`) |

@@ -190,6 +190,9 @@ list_defense_files() {
     echo ""
     echo "--- TESTBENCH TRONG defense/09_TESTBENCHES/ ---"
     find defense/09_TESTBENCHES -maxdepth 2 -type f | sort
+    echo ""
+    echo "--- LOG & BAO CAO DRC/LVS TRONG defense/10_LOGS_DRC_LVS/ ---"
+    find defense/10_LOGS_DRC_LVS -maxdepth 2 -type f | sort
     pause_enter
 }
 

@@ -1,0 +1,10 @@
+==============================================================================
+BÁO CÁO DRC: cell_fa
+File layout: layout/cell/cell_fa.mag
+Thời gian kiểm tra: Mon Nov 30 02:00:56 AM CET 2026
+PDK: /foss/pdks/sky130A
+DRC Style: drc(full)
+==============================================================================
+TỔNG SỐ LỖI DRC: 0
+
+DRC RESULT: CLEAN (0 errors)
