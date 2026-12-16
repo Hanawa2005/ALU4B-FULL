@@ -5,6 +5,7 @@ Toàn bộ các file trong thư mục `defense/` đều là **bản sao thật (
 ## Mục lục mở nhanh
 | STT | Tài liệu | Nội dung chính |
 |---|---|---|
+| **00** | **[00_KICH_BAN_BAO_VE_7_BUOC.md](00_KICH_BAN_BAO_VE_7_BUOC.md)** | **BẮT ĐẦU TỪ ĐÂY:** Bản đồ 7 yêu cầu đề bài, kịch bản nói 4 phút, giải thích từng dòng 3 file TB cốt lõi & 5 lệnh demo nhanh |
 | 01 | [01_BAO_CAO_CUOI_KY.md](01_BAO_CAO_CUOI_KY.md) | Báo cáo kỹ thuật cuối kỳ đầy đủ 7 chương + 13 hình ảnh minh họa |
 | 02 | [02_HOI_DAP_BO_PHAP_MA_TRANG.md](02_HOI_DAP_BO_PHAP_MA_TRANG.md) | Hỏi-đáp tủ: bảng chân trị, testbench, layer, DRC, `2T→488T`, Datapath, Euler `A-C-D-B`, `TT/SS/FF`, Logical Effort |
 | 03 | [03_GOI_SO_LIEU_T60.md](03_GOI_SO_LIEU_T60.md) | Gói dữ liệu báo cáo chuẩn hóa (đối chiếu 100% từ log gốc T00–T73) |
