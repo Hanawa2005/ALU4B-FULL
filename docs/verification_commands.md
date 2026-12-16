@@ -30,9 +30,15 @@ cat reports/t60_report_data.md
 ./scripts/run_eda.sh --gui 'xschem --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" schematic/top/top_alu4.sch'
 ./scripts/run_eda.sh --gui 'xschem --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" schematic/slice/slice_alu1b.sch'
 
-# Mở Layout (top_alu4 và slice_alu1b; nhấn phím 'v' trong Magic để zoom vừa khung hình)
-./scripts/run_eda.sh --gui 'magic -d XR -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" layout/top/top_alu4.mag'
-./scripts/run_eda.sh --gui 'magic -d XR -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" layout/slice/slice_alu1b.mag'
+# Mở Layout (dùng -d X11 thay cho -d XR để tránh lỗi đen canvas do Cairo/XRender trên WSLg; nhấn phím 'f' hoặc 'v' để zoom vừa)
+./scripts/run_eda.sh --gui 'magic -d X11 -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" layout/cell/cell_inv.mag'
+./scripts/run_eda.sh --gui 'magic -d X11 -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" layout/cell/cell_nand2.mag'
+./scripts/run_eda.sh --gui 'magic -d X11 -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" layout/cell/cell_nor2.mag'
+./scripts/run_eda.sh --gui 'magic -d X11 -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" layout/cell/cell_xor2.mag'
+./scripts/run_eda.sh --gui 'magic -d X11 -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" layout/cell/cell_mux2.mag'
+./scripts/run_eda.sh --gui 'magic -d X11 -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" layout/cell/cell_fa.mag'
+./scripts/run_eda.sh --gui 'magic -d X11 -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" layout/slice/slice_alu1b.mag'
+./scripts/run_eda.sh --gui 'magic -d X11 -rcfile "$PDKPATH/libs.tech/magic/sky130A.magicrc" layout/top/top_alu4.mag'
 ```
 
 ---

@@ -90,7 +90,7 @@ open_magic_menu() {
     echo "  addpath layout/cell; addpath layout/slice; addpath layout/top; select area; expand; expand; expand; view"
     echo "(Nhan phim 'f' de zoom vua, '9' de hien tat ca lop, '0/!/\@/#/$' loc kim loai)"
     echo ""
-    ./scripts/run_eda.sh --gui "magic -d XR -rcfile \"\$PDKPATH/libs.tech/magic/sky130A.magicrc\" $mag"
+    ./scripts/run_eda.sh --gui "magic -d X11 -rcfile \"\$PDKPATH/libs.tech/magic/sky130A.magicrc\" $mag"
     pause_enter
 }
 
