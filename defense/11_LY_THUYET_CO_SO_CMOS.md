@@ -158,12 +158,16 @@ Bảng chân trị là mô tả toán học lý tưởng (tức thì, không di�
 
 ### A7. Đường Euler (*Euler Path*), DRC & LVS trên ALU 4-bit
 
-#### 1. Đường Euler (*Common Euler Path*) & Ghép liền Diffusion
-- **Thuật ngữ dễ hiểu:**
-  - **Vùng khuếch tán (`diffusion`: `pdiff` trên / `ndiff` dưới):** là dải silicon pha tạp làm chân Source (`S`) và Drain (`D`) của các transistor.
+#### 1. Đường Euler (*Euler Path*) là gì & Ghép liền Diffusion
+- **Định nghĩa 2 tầng dễ nhớ nhất:**
+  - **Nghĩa gốc trong Toán học ("vẽ 1 nét không nhấc bút"):** Đường Euler là đường đi trên đồ thị đi qua **mỗi cạnh đúng 1 lần, không lặp lại và không nhấc bút** *(từ bài toán 7 cây cầu của Leonhard Euler)*.
+  - **Nghĩa trong thiết kế Layout CMOS (VLSI):** Biến mạch thành đồ thị với **nút điện (`VDD, GND, Y, net1...`) = đỉnh** và **mỗi transistor (`A, B, C, D...`) = cạnh nối `S ↔ D`**. Khi đó, **Đường Euler chung (*Common Euler Path*)** là thứ tự sắp xếp các thanh `poly` giống nhau ở trên và dưới sao cho đi qua hết mọi transistor (mỗi con đúng 1 lần) mà **không phải "nhấc bút" (không cắt đứt dải `diffusion`) trên cả `pdiff` (PMOS) lẫn `ndiff` (NMOS)**.
+  - **Câu chốt 1 dòng:** *"Đường Euler trong layout CMOS là thứ tự sắp xếp các thanh cổng `poly` giống nhau cho cả PMOS và NMOS sao cho mọi transistor kế tiếp nhau đều chia sẻ chung cực Source/Drain — giúp vẽ cả dải `pdiff` và `ndiff` liền một nét không bị cắt đứt, nhờ đó giảm diện tích và tụ ký sinh."*
+
+- **Thuật ngữ trên Layout Magic:**
+  - **Vùng khuếch tán (`diffusion`: `pdiff` trên / `ndiff` dưới):** dải silicon pha tạp làm chân Source (`S`) và Drain (`D`) của các transistor.
   - **Thanh cổng (`poly`):** thanh màu đỏ chạy thẳng đứng từ trên xuống dưới, cắt qua `pdiff` và `ndiff` để tạo ra từng con PMOS/NMOS.
   - **Chia sẻ cực `S/D` (*Diffusion Sharing*):** hai transistor đứng cạnh nhau chỉ nằm chung trên **1 dải diffusion liên tục** khi chúng **có chung ít nhất 1 nút nối (`GND`, `VDD`, `Y`, hoặc nút nội bộ `net1`)**. Nếu không chung nút nào → bắt buộc **cắt đứt** dải diffusion → tốn thêm khe hở DRC (`diff/tap.3`), tốn diện tích ngang, tốn thêm contact/dây và tăng điện dung ký sinh cực `S/D`.
-  - **Đường Euler chung:** là thứ tự sắp xếp các thanh `poly` sao cho đi qua mỗi transistor đúng 1 lần mà **cả dải `pdiff` trên lẫn dải `ndiff` dưới đều liền 1 mạch, 0 vết cắt**.
 
 - **Áp dụng trực tiếp ngay trên 3 leaf cell thật của dự án (`scripts/gen_cell_*.tcl`):**
   1. **`cell_nand2` (`W = 3.000 µm`, thứ tự thanh poly `B` trái – `A` phải):**
