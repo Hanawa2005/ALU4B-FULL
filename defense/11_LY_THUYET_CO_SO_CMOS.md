@@ -156,6 +156,69 @@ Bảng chân trị là mô tả toán học lý tưởng (tức thì, không di�
 
 ---
 
+### A7. Đường Euler (*Euler Path*), DRC & LVS trên ALU 4-bit
+
+#### 1. Đường Euler (*Common Euler Path*) & Ghép liền Diffusion
+- **Thuật ngữ dễ hiểu:**
+  - **Vùng khuếch tán (`diffusion`: `pdiff` trên / `ndiff` dưới):** là dải silicon pha tạp làm chân Source (`S`) và Drain (`D`) của các transistor.
+  - **Thanh cổng (`poly`):** thanh màu đỏ chạy thẳng đứng từ trên xuống dưới, cắt qua `pdiff` và `ndiff` để tạo ra từng con PMOS/NMOS.
+  - **Chia sẻ cực `S/D` (*Diffusion Sharing*):** hai transistor đứng cạnh nhau chỉ nằm chung trên **1 dải diffusion liên tục** khi chúng **có chung ít nhất 1 nút nối (`GND`, `VDD`, `Y`, hoặc nút nội bộ `net1`)**. Nếu không chung nút nào → bắt buộc **cắt đứt** dải diffusion → tốn thêm khe hở DRC (`diff/tap.3`), tốn diện tích ngang, tốn thêm contact/dây và tăng điện dung ký sinh cực `S/D`.
+  - **Đường Euler chung:** là thứ tự sắp xếp các thanh `poly` sao cho đi qua mỗi transistor đúng 1 lần mà **cả dải `pdiff` trên lẫn dải `ndiff` dưới đều liền 1 mạch, 0 vết cắt**.
+
+- **Áp dụng trực tiếp ngay trên 3 leaf cell thật của dự án (`scripts/gen_cell_*.tcl`):**
+  1. **`cell_nand2` (`W = 3.000 µm`, thứ tự thanh poly `B` trái – `A` phải):**
+     ```text
+     PMOS (pdiff liền X=1.00..2.30µm):  VDD ──[Gate B]── Y (chung 1 contact) ──[Gate A]── VDD
+                                                │                                  │
+     Poly (2 thanh thẳng đứng):                 B                                  A
+                                                │                                  │
+     NMOS (ndiff liền X=1.00..2.30µm):  GND ──[Gate B]── net1 (0 cần contact!) ──[Gate A]── Y
+     ```
+     → Cả `pdiff` lẫn `ndiff` đều là **1 dải liền duy nhất**; riêng nút nội bộ `net1` nằm giữa `B` và `A` ở NMOS tự nối thẳng bằng silicon, **không cần đục lỗ contact** → cực nhỏ và giảm tụ ký sinh.
+  2. **`cell_nor2` (`W = 3.000 µm`, thứ tự thanh poly `A` trái – `B` phải):**
+     ```text
+     PMOS (pdiff liền):  VDD ──[Gate A]── net1 (0 cần contact!) ──[Gate B]── Y
+     NMOS (ndiff liền):  GND ──[Gate A]── Y (chung 1 contact)  ──[Gate B]── GND
+     ```
+  3. **`cell_mux2` (`W = 4.900 µm`, 2 công tắc TG ghép chung ngõ ra `Y` ở tâm):**
+     ```text
+     PMOS (pdiff liền X=0.98..4.57µm):  D0 ──[Gate S ]── Y (chung ở giữa) ──[Gate SB]── D1
+     NMOS (ndiff liền X=0.98..4.57µm):  D0 ──[Gate SB]── Y (chung ở giữa) ──[Gate S ]── D1
+     ```
+     → Cả 2 dải `pdiff` và `ndiff` chạy liền 100%, **0 vết cắt diffusion**.
+
+- **Chứng minh thêm trên ví dụ `AOI22` ($Y = \overline{AB + CD}$) trong ảnh mẫu của thầy (nếu thầy hỏi):**
+  - Xếp **`A – B – C – D` (BỊ ĐỨT):**
+    ```text
+    NMOS:  GND ──[A]── n1 ──[B]── Y   ✂ (ĐỨT!)   GND ──[C]── n2 ──[D]── Y
+    ```
+    *(Sau `B` là nút `Y`, nhưng `C` nối `GND–n2` không dính tới `Y` ⇒ bắt buộc cắt diffusion giữa `B` và `C`!)*
+  - Đổi sang **`A – C – D – B` (LIỀN MẠCH 100%):**
+    ```text
+    PMOS:  VDD ──[A]── p1 ──[C]── Y ──[D]── p1 ──[B]── VDD   (liền 1 dải!)
+                  │          │          │          │
+    Poly:         A          C          D          B         (4 thanh thẳng dọc!)
+                  │          │          │          │
+    NMOS:   n1 ──[A]── GND ─[C]── n2 ─[D]── Y ──[B]── n1     (liền 1 dải!)
+    ```
+
+#### 2. DRC (*Design Rule Check*) & Chứng minh loại bỏ lỗi DRC trên ALU 4-bit
+- **3 nhóm luật DRC cốt lõi (`sky130A`, `drc(full)`, `drc euclidean on`, lưới `0.005 µm`):**
+  1. **Min Width (độ rộng tối thiểu):** dây quá mảnh dễ bị đứt khi quang khắc/ăn mòn.
+  2. **Min Spacing (khoảng cách tối thiểu):** 2 dây cùng lớp quá sát dễ bị dính chập cầu.
+  3. **Min Enclosure / Overhang (viền bao quanh contact/via):** tránh hở tiếp điểm khi mặt nạ lệch nhẹ lúc chế tạo.
+- **3 ví dụ lỗi DRC thật đã gặp và sửa về `0` trong dự án:**
+  - `cell_inv` (`RR_T31`): sửa **8 lỗi `li.5`** (`locali` bao `contact` chưa đủ `≥ 0.080 µm`) và **2 lỗi `li.3`** (nâng `locali` Pin A cách Source `0.200 ≥ 0.170 µm`) → `0` lỗi.
+  - `slice_alu1b` (`RR_T37`): sửa **4 lỗi `met2.2`** (`spacing M2 < 0.140 µm`) tại pad `via2` của `Xxor_b/B` & `Xxor_log/B` bằng cách dịch tâm pad lên `yc = 2.795 / 8.795 µm` đạt `0.150 ≥ 0.140 µm` → `0` lỗi.
+  - `top_alu4` (`RR_T38`, `RR_T40`): lấp góc L đường `c4` bằng ô `0.340 × 0.340 µm` xóa `met3.1`, thêm pad `M4` chống `met4.2` → **8/8 khối sạch `0` lỗi**, xuất GDSII `top_alu4.gds` (`82166 B`) sạch `0` lỗi offgrid/CIF.
+- **Cách chứng minh sống trên Magic GUI (`-d X11`):** vẽ thử 1 ô `met1` sát dây kế bên → ô `✓ DRC` lập tức chuyển đỏ + hiện vạch trắng → gõ `drc why` đọc luật vi phạm → nhấn `u` (Undo) quay lại `0 errors` *(không bấm Save)*.
+
+#### 3. LVS (*Layout vs. Schematic*) — Khóa khớp mạch 5 cấp phân cấp
+- **Quy trình 2 bước:** (1) **Magic** đọc `.mag` và trích xuất netlist thật `*_lay.spice` (gồm đúng hình học `W/L` và nút nối thực tế); (2) **Netgen** đối chiếu đồ thị mạch `*_lay.spice` vs `*_sch.spice` theo luật `sky130A_setup.tcl`.
+- **Kết quả Sign-off (`T41`):** **`Circuits match uniquely.`** trên đủ **5 cấp phân cấp (8 khối)**, khớp đúng **488 MOSFET (`244P + 244N`)**, đủ **18 pins** (`A0..3`, `B0..3`, `S0..2`, `Result0..3`, `Cout`, `VDD`, `GND`), **`0` property error**.
+
+---
+
 ## PHẦN B — GIẢI ĐÁP CHI TIẾT & CÁC ĐIỂM HAY NHẦM
 
 ### 1. Cổng `AND` 2 tầng (`NAND → NOT = AND`) & Khác biệt giữa BJT và CMOS
