@@ -223,6 +223,57 @@ Bảng chân trị là mô tả toán học lý tưởng (tức thì, không di�
 
 ---
 
+### A8. Đường găng (*Critical Path*), Ký sinh Post-Layout PEX & Công suất / PDP
+
+#### 1. Đường găng (*Critical Path*) & Lý do chọn vector `ADD: 1111 + 0000 → 0001`
+- **Định nghĩa:** Đường găng là **con đường đi dài nhất (chậm nhất)** từ một ngõ vào tới một ngõ ra trong mạch. Tốc độ tối đa của toàn chip bị khóa bởi chính đường này ($f_{\max} \approx 1 / t_{\text{pd,max}}$).
+- **Vì sao đường găng nằm ở phép `ADD` với `A = 1111`, kích `B0: 0 → 1`?**
+  - Các phép `AND / OR / XOR / NOT / SHL / SHR` chỉ tính độc lập trong 1 bit-slice.
+  - Riêng `ADD / SUB` dùng kiến trúc **Ripple-Carry**: bit nhớ phải truyền nối tiếp từ bit thấp lên bit cao. Khi giữ `A = 1111` và đổi `B: 0000 → 0001`, mọi tầng đều ở trạng thái truyền nhớ ($A_i = 1$), ép tín hiệu chạy xuyên qua cả 4 slice:
+    ```text
+    B0 ──► Xxor_b0 ──► FA0 ──► c1 ──► FA1 ──► c2 ──► FA2 ──► c3 ──► FA3(Sum) ──► 3×MUX2(TG) ──► 2×INV ──► Result3
+    ```
+  - **Chứng minh chuỗi lan truyền đơn điệu chặt** (đo thực tế tại mốc `0.9 V` ở Post-Layout `tt`, `T51_pex_critical_path.log`):
+    `t_b0 (20.05 ns) < t_c1 (20.53 ns) < t_c2 (20.77 ns) < t_c3 (21.02 ns) < t_cout (21.39 ns) < t_r3 (21.77 ns)`.
+
+#### 2. Phân rã 4 chặng đường găng — 2 nút cổ chai (`tt`, cạnh lên `B0`)
+
+| Chặng đường găng | Pre-Layout `tt` (ps) | Tỷ trọng Pre | Post-Layout PEX `tt` (ps) | Tỷ trọng PEX | Lý do vật lý / cấu trúc mạch |
+|---|---:|---:|---:|---:|---|
+| **`B0 → c1` (Cổ chai #2)** | `210.12` | `25.8%` | `478.00` | `27.8%` | Chậm gần gấp đôi `c1 → c2` vì `B0` phải đi thêm qua `Xxor_b` (`B0 ⊕ S0`) + tầng `XOR` đầu của `FA0` rồi mới sinh `c1`. |
+| **`c1 → c2`** | `115.64` | `14.2%` | `246.45` | `14.4%` | Chỉ đi qua nhánh `Cin → Cout` của `FA1` (`2` tầng `NAND2`). |
+| **`c2 → c3`** | `116.45` | `14.3%` | `248.99` | `14.5%` | Tương tự `c1 → c2`, rất đều nhau (chứng tỏ 4 slice đối xứng). |
+| **`c3 → Result3` (Cổ chai #1)** | **`370.95`** | **`45.6%`** | **`743.32`** | **`43.3%`** | **Chiếm gần nửa tổng trễ!** Đi qua `FA3 Sum (XOR2)` → `3` tầng `mux2` TG nối tiếp không khuếch đại → `2× INV` đệm `1×` kéo tải `CL = 10 fF`. |
+| **Tổng (`tphl_r3`)** | **`813.16`** | **`100%`** | **`1716.76`** | **`100%`** | *(Nhánh `c3 → Cout` chỉ mất `370.58 ps` ở PEX `tt`, nhanh gấp đôi `c3 → Result3` vì không đi qua cây `3-MUX` TG!)* |
+
+#### 3. Ảnh hưởng của Ký sinh Post-Layout PEX (`1174 C + 2594 R`) & Công suất / PDP
+- **3 công thức công suất cốt lõi trong CMOS:**
+  - **Công suất động (*Dynamic Power* — chiếm áp đảo khi mạch chạy):**
+    $$P_{\text{dyn}} = \alpha \cdot C_{\text{tot}} \cdot V_{DD}^2 \cdot f$$
+  - **Công suất tĩnh (*Static / Leakage Power* — khi mạch đứng yên):**
+    $$P_{\text{stat}} = V_{DD} \cdot I_{\text{leak}}$$
+  - **Tích Công suất – Trễ (*Power-Delay Product — PDP*, đơn vị `fJ`):**
+    $$\text{PDP} = P_{\text{avg}} \cdot t_{\text{pd}}$$
+    *(Năng lượng tiêu thụ trung bình cho mỗi phép tính / lần chuyển mạch — `PDP` càng nhỏ thì mạch vừa nhanh vừa tiết kiệm điện.)*
+
+- **Bảng đối chiếu Pre-Layout vs Post-Layout PEX (`tt`, `1.8 V`, `27 °C`, `CL = 10 fF`, nguồn `reports/t53_comparison_metrics.csv`):**
+
+| Chỉ số | Pre-Layout (`tt`) | Post-Layout PEX (`tt`) | Tỷ lệ Post / Pre |
+|---|---:|---:|---|
+| **`tpd_r3`** (trễ đường găng) | `822.59 ps` | `1755.04 ps` | **`2.13×`** (chậm hơn) |
+| **`tpd_cout`** | `668.05 ps` | `1370.93 ps` | **`2.05×`** |
+| **`p_stat_avg`** (rò tĩnh) | `95.40 nW` | `92.49 nW` | **`~0.97×`** (gần như không đổi) |
+| **`p_avg_crit`** (công suất TB) | `19.35 µW` | `35.21 µW` | **`1.82×`** (tốn điện hơn) |
+| **`p_peak_crit`** (công suất đỉnh) | `933.11 µW` | `734.63 µW` | **`0.79×`** (**GIẢM ~21%!**) |
+| **`pdp_crit`** (`P_avg × tpd_r3`) | `15.91 fJ` | `61.80 fJ` | **`3.88×`** |
+
+- **3 câu hỏi "ăn điểm tuyệt đối" giải thích bảng trên:**
+  1. **Vì sao `tpd` tăng `2.13×` và `p_avg` tăng `1.82×` sau PEX?** Layout thật thêm **`1174` tụ ký sinh (`879.63 fF`) + `2594` điện trở dây `R`**: tụ lớn làm năng lượng nạp/xả $C_{\text{tot}} V_{DD}^2$ tăng (`1.82×`), tổ hợp $R \times C$ tăng làm trễ tăng (`2.13×`) ⇒ $\text{PDP} = P \times t_{\text{pd}}$ tăng khoảng $1.82 \times 2.13 \approx 3.88\times$.
+  2. **Vì sao `p_stat_avg` gần như KHÔNG đổi (`95.4 nW` vs `92.5 nW`)?** Ở trạng thái tĩnh (điện áp đứng yên), tụ dây hở mạch DC không tiêu thụ dòng; công suất tĩnh chỉ do dòng rò $V_{\text{th}}$ của bản thân 488 MOSFET.
+  3. **Vì sao `p_peak_crit` (công suất đỉnh) sau PEX lại GIẢM `~21%` (`933 → 735 µW`)?** Vì điện trở dây ký sinh `R` cản dòng đỉnh tức thời, đồng thời trễ dây làm các tầng cổng chuyển mạch **trải lệch nhau theo thời gian** thay vì dồn bật cùng một tích tắc như Pre-Layout lý tưởng!
+
+---
+
 ## PHẦN B — GIẢI ĐÁP CHI TIẾT & CÁC ĐIỂM HAY NHẦM
 
 ### 1. Cổng `AND` 2 tầng (`NAND → NOT = AND`) & Khác biệt giữa BJT và CMOS
