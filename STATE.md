@@ -1,6 +1,11 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
+- Task vừa xong: **T917 — Cho phép lệnh run_eda.sh gốc chạy trên máy hiện tại** (`[R]`, READY_FOR_REVIEW).
+- Bước vừa xong: Wrapper chọn image local 2026.02 khi image khóa vắng; Xschem top và Magic cell_inv khởi động bằng đúng cú pháp `run_eda.sh --gui`; DRC `--help` đi qua wrapper. `reports/RR_T917.md` ghi bằng chứng và giới hạn.
+- Bước kế tiếp: Người dùng chạy các lệnh GUI gốc trong `docs/verification_commands.md`; demo menu `/tmp` cần task riêng nếu sử dụng.
+- File đang dở: Không.
+- Lệnh đang chạy/đã chạy dở: Không.
 - Task vừa xong: **T916 — Mở Xschem trên máy hiện tại bằng image local 2026.02** (`[R]`, READY_FOR_REVIEW).
 - Bước vừa xong: Đã thêm `scripts/local_eda.sh` dùng image local 2026.02; smoke trả `/foss/tools/bin/xschem` và `inputs_ok`; thử GUI cho thấy tiến trình `xschem` chạy trong container đến lúc chủ động dừng container. `scripts/run_eda.sh` và `DECISIONS.md` không đổi.
 - Bước kế tiếp: Người dùng chạy lệnh trong `docs/local_machine_setup.md` để mở Xschem từ ALU4_t.
@@ -13,12 +18,12 @@
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] T916: xác định image thiếu và image local có sẵn.
-- [x] T916: wrapper riêng, smoke PDK/Xschem và thử GUI.
-- [x] T916: hướng dẫn, run report và commit.
+- [x] T917: sửa wrapper và ghi chấp thuận image local.
+- [x] T917: smoke và GUI Xschem/Magic theo cú pháp gốc.
+- [x] T917: run report và commit.
 
 ## Cập nhật lần cuối
-Thu Dec 17 23:10:53 +0700 2026
+Thu Dec 17 23:20:46 +0700 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

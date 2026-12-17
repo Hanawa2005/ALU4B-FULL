@@ -1,11 +1,33 @@
 #!/usr/bin/env bash
-# Shared Docker wrapper for hpretl/iic-osic-tools (locked by local RepoDigest/Image ID)
+# Shared Docker wrapper for hpretl/iic-osic-tools.
 # Ref: https://github.com/iic-jku/IIC-OSIC-TOOLS
 
 set -u
 
-# Locked immutable image digest/ID from: docker images --digests --no-trunc hpretl/iic-osic-tools
-IMAGE_REF="hpretl/iic-osic-tools@sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85"
+# The original 2026.04 image remains preferred. The user authorized this exact
+# local 2026.02 image as a fallback when the original is absent. Never pull.
+LOCKED_IMAGE_REF="hpretl/iic-osic-tools@sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85"
+LOCKED_IMAGE_ID="sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85"
+LOCAL_IMAGE_ID="sha256:4c2b983682979102ac923b89054717256e6c1f6073e63f2ba4ed6453b4bee7ac"
+
+if ! command -v docker >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; then
+    echo "Docker is unavailable. Start Docker Desktop/WSL integration and retry." >&2
+    exit 1
+fi
+if docker image inspect "$LOCKED_IMAGE_REF" >/dev/null 2>&1; then
+    IMAGE_REF="$LOCKED_IMAGE_REF"
+    echo "EDA image: locked 2026.04 ($LOCKED_IMAGE_ID)" >&2
+elif docker image inspect "$LOCKED_IMAGE_ID" >/dev/null 2>&1; then
+    IMAGE_REF="$LOCKED_IMAGE_ID"
+    echo "EDA image: locked 2026.04 ($LOCKED_IMAGE_ID)" >&2
+elif docker image inspect "$LOCAL_IMAGE_ID" >/dev/null 2>&1; then
+    IMAGE_REF="$LOCAL_IMAGE_ID"
+    echo "EDA image: local 2026.02 ($LOCAL_IMAGE_ID); different from locked 2026.04" >&2
+else
+    echo "No authorized EDA image is installed: locked 2026.04 or local 2026.02." >&2
+    echo "No image was pulled. See docs/local_machine_setup.md." >&2
+    exit 1
+fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJ_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"

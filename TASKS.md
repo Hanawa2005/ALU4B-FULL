@@ -414,3 +414,8 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
   - [x] Thêm wrapper riêng cho image 2026.02, giữ nguyên wrapper image đã khóa.
   - [x] Thử PDK/Xschem và mở schematic GUI; lưu log.
   - [x] Ghi hướng dẫn, run report, trạng thái và commit.
+- [R] T917 Cho phép lệnh run_eda.sh gốc chạy trên máy hiện tại (nguồn: INBOX.md `[Thu Dec 17 23:18:05 +0700 2026]`)
+  - [x] Thêm chọn image: 2026.04 ưu tiên, 2026.02 local khi thiếu, không pull, thông báo rõ.
+  - [x] Cập nhật lịch sử quyết định và hướng dẫn, giữ nguyên spec mạch và dữ liệu thiết kế.
+  - [x] Thử lệnh gốc Xschem/Magic và điểm vào công cụ khác bằng image local.
+  - [x] Ghi run report, trạng thái và commit.

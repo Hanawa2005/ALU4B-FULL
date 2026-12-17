@@ -1,0 +1,18 @@
+EDA image: local 2026.02 (sha256:4c2b983682979102ac923b89054717256e6c1f6073e63f2ba4ed6453b4bee7ac); different from locked 2026.04
+Cú pháp: /foss/designs/scripts/run_drc_lvs.sh <cell_name> [options]
+
+Tham số bắt buộc:
+  cell_name       Tên khối cần kiểm tra (ví dụ: cell_inv, cell_nand2, slice_alu1b, top_alu4)
+
+Tùy chọn:
+  --mag <file>       Chỉ định file layout .mag (mặc định: tự tìm trong layout/cell, layout/slice, layout/top)
+  --sch <file>       Chỉ định file schematic LVS .spice (mặc định: verification/lvs/<cell>_sch.spice)
+  --sch-cell <name>  Chỉ định tên subcircuit trong schematic (mặc định: giống cell_name)
+  --drc-only         Chỉ thực hiện DRC, bỏ qua LVS
+  --lvs-only         Chỉ thực hiện LVS, bỏ qua DRC
+  --help             Hiển thị thông tin này
+
+Đầu ra:
+  verification/drc/<cell>_drc.rpt
+  verification/lvs/<cell>_lay.spice
+  verification/lvs/<cell>_lvs.rpt

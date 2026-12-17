@@ -51,3 +51,4 @@
 - 2026-11-28 – Chốt mục B, C theo đề xuất; người dùng xác nhận, giảng viên cho tự do.
 - 2026-11-28 – Chọn Docker iic-osic-tools làm môi trường thực thi vì host WSL 
   thiếu xschem/ngspice/magic/netgen (bằng chứng: logs/T00_env_check.log).
+- 2026-12-17 – Người dùng cho phép `scripts/run_eda.sh` ưu tiên image khóa 2026.04; nếu image này không có trên máy, tự dùng đúng image local 2026.02 ID `sha256:4c2b983682979102ac923b89054717256e6c1f6073e63f2ba4ed6453b4bee7ac` đã được cho phép trước đó. Script phải thông báo image được chọn, giữ `--pull=never`; kết quả image 2026.02 ghi rõ khác môi trường gốc. Không đổi spec ALU/PDK.

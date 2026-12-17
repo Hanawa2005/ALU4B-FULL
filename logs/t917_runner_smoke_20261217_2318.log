@@ -1,0 +1,5 @@
+EDA image: local 2026.02 (sha256:4c2b983682979102ac923b89054717256e6c1f6073e63f2ba4ed6453b4bee7ac); different from locked 2026.04
+PDK=sky130A
+/foss/tools/bin/xschem
+/foss/tools/bin/magic
+inputs_ok
