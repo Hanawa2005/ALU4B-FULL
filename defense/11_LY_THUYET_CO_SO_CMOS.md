@@ -79,6 +79,34 @@ Mỗi con MOSFET (cả PMOS và NMOS) trong mạch CMOS đều có đúng **4 ch
 
 ---
 
+### A5. Góc quy trình `FF`, `TT`, `SS` (*Process Corners*)
+
+**`FF`, `TT`, `SS`** là **3 góc quy trình** dùng để kiểm tra xem chip có còn chạy đúng không khi nhà máy đúc ra các con transistor hơi **nhanh hơn** hoặc **chậm hơn** lý thuyết do sai số chế tạo (biến thiên điện áp ngưỡng $V_{\text{th}}$, chiều dài kênh $L$, độ dày oxit $t_{\text{ox}}$, nồng độ pha tạp).
+
+#### 1. Giải mã tên gọi *(chữ thứ 1 = NMOS, chữ thứ 2 = PMOS)*
+- **`FF` (*Fast – Fast*):** cả NMOS và PMOS đều **nhanh nhất**.
+- **`TT` (*Typical – Typical*):** cả NMOS và PMOS ở mức **trung bình / chuẩn** (mặc định).
+- **`SS` (*Slow – Slow*):** cả NMOS và PMOS đều **chậm nhất**.
+*(Mở rộng nếu thầy hỏi: còn có 2 góc lệch chéo `FS` = NMOS nhanh / PMOS chậm và `SF` = NMOS chậm / PMOS nhanh; đồ án khảo sát 3 góc chính `FF / TT / SS` để bao trọn biên tốc độ `SS` và biên dòng rò `FF`.)*
+
+#### 2. Bản chất vật lý & So sánh trực tiếp 3 góc (đo thật trên `top_alu4` Post-Layout PEX, `1.8 V, 27 °C, CL = 10 fF`)
+
+| Góc | Sai lệch vật lý cốt lõi | Trễ `tpd_r3` (PEX) | Rò tĩnh `p_stat_avg` (PEX) | `PDP` (PEX) | Ý nghĩa kiểm chứng |
+|---|---|---:|---:|---:|---|
+| **`FF`** | $|V_{\text{th}}|$ **thấp**, $L$ hơi ngắn, $t_{\text{ox}}$ mỏng → dòng kéo $I_{\text{on}}$ **mạnh nhất** | **`1263.54 ps`** *(nhanh nhất)* | **`2387.77 nW`** *(lớn nhất, gấp **`241.6×`** `SS`)* | `47.58 fJ` | **Biên xấu nhất về công suất rò tĩnh** (vì $I_{\text{sub}} \propto \exp\big(\frac{V_{GS}-V_{\text{th}}}{n V_T}\big)$ tăng hàm mũ khi $V_{\text{th}}$ giảm) |
+| **`TT`** | Thông số danh định chuẩn nhà máy | **`1755.04 ps`** | **`92.49 nW`** | `61.80 fJ` | Mốc tham chiếu tiêu chuẩn |
+| **`SS`** | $|V_{\text{th}}|$ **cao**, $L$ hơi dài, $t_{\text{ox}}$ dày → dòng kéo $I_{\text{on}}$ **yếu nhất** | **`2663.67 ps`** *(chậm nhất, gấp **`2.11×`** `FF`)* | **`9.88 nW`** *(nhỏ nhất)* | **`94.15 fJ`** | **Biên xấu nhất về tốc độ (*worst-case timing*)** — quyết định tần số tối đa an toàn (`~375.4 MHz` tổ hợp) |
+
+- **Đối chiếu Pre-Layout (`tpd_r3`):** `586.12 ps` (`ff`) < `822.59 ps` (`tt`) < `1260.34 ps` (`ss`). Tỷ lệ suy giảm do ký sinh PEX ổn định ở `2.11× – 2.16×` trên cả 3 góc (vì điện dung/điện trở dây `1174 C + 2594 R` phụ thuộc hình học, không phụ thuộc góc transistor).
+- **Cách chạy trong Ngspice:** Chỉ cần đổi đúng 1 chữ ở dòng `.lib`:
+  ```spice
+  .lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice ff   * hoặc tt / ss
+  ```
+
+> **Mẹo nhớ 5 giây:** **`FF`** = chạy **nhanh nhất** nhưng **rò điện lớn nhất** (`2388 nW`); **`SS`** = chạy **chậm nhất** (`2.66 ns`, quyết định tốc độ chốt của chip) nhưng **rò điện nhỏ nhất** (`9.88 nW`); **`TT`** = nằm giữa làm chuẩn.
+
+---
+
 ## PHẦN B — GIẢI ĐÁP CHI TIẾT & CÁC ĐIỂM HAY NHẦM
 
 ### 1. Cổng `AND` 2 tầng (`NAND → NOT = AND`) & Khác biệt giữa BJT và CMOS
