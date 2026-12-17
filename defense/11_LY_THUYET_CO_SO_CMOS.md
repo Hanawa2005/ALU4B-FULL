@@ -61,6 +61,24 @@ Sơ đồ Waveform (Ngspice) thực chất là đồ thị ghi lại điện áp
 
 ---
 
+### A4. Cấu tạo & tác dụng 4 chân MOSFET (`G`, `S`, `D`, `B`) trên Schematic & Layout Magic (`sky130A`)
+
+Mỗi con MOSFET (cả PMOS và NMOS) trong mạch CMOS đều có đúng **4 chân**: **`G, S, D, B`**:
+
+| Chân | Tên tiếng Anh / Việt | Tác dụng chính | Trên sơ đồ `cell_inv` & Layout Magic (`sky130A`) |
+|---|---|---|---|
+| **`G`** | *Gate* (Cực Cổng) | Cần gạt điều khiển bằng điện áp: đặt điện áp để bật (**ON**) hay tắt (**OFF**) kênh dẫn giữa `D` và `S`. Cách điện bằng lớp oxit nên không có dòng chạy qua `G`. | Nối vào tín hiệu điều khiển/đầu vào (`A, B, S...`). Trên layout là **thanh `poly` màu đỏ**. |
+| **`S`** | *Source* (Cực Nguồn) | Nơi xuất phát hạt tải (electron ở NMOS, lỗ trống ở PMOS). | • **PMOS:** thường nối lên `VDD` (`1.8 V`).<br>• **NMOS:** thường nối xuống `GND` (`0 V`).<br>Trên layout là một bên dải `pdiff` / `ndiff`. |
+| **`D`** | *Drain* (Cực Máng) | Nơi thu hạt tải — dòng điện đi giữa `D` và `S` khi transistor ON để nạp/xả điện áp cho nút kế tiếp. | Thường nối chung vào ngõ ra (`Y`) hoặc nút nội bộ. Trên layout là bên còn lại của dải `pdiff` / `ndiff`. |
+| **`B`** | *Body / Bulk* (Cực Nền/Đế) | Ghim áp nền silicon để: **(1)** khóa diode ký sinh (phân cực ngược), **(2)** chống chập cháy *Latch-up*, **(3)** ổn định điện áp ngưỡng $V_{\text{th}}$. | • **PMOS:** luôn nối lên `VDD` (trên layout là khối **`ntap`** trong `nwell`).<br>• **NMOS:** luôn nối xuống `GND` (trên layout là khối **`ptap`** trên nền `p-sub`). |
+
+- **Quy tắc điều khiển nhanh giữa `G` và `S–D`:**
+  - **NMOS** (`Wn = 0.42 µm`, `L = 0.15 µm`): `G = 1` (`1.8 V`) → **ON** (nối thông `D ↔ S` kéo xuống `GND`) · `G = 0` → **OFF**.
+  - **PMOS** (`Wp = 0.84 µm`, `L = 0.15 µm`, có dấu tròn đảo ở `G`): `G = 0` (`0 V`) → **ON** (nối thông `S ↔ D` kéo lên `VDD`) · `G = 1` → **OFF**.
+- **Lưu ý hình học:** Trong MOSFET cấu tạo đối xứng nên trên layout, `S` và `D` hoàn toàn giống nhau — vai trò `S` hay `D` chỉ xác định theo đầu nào có điện áp cao/thấp hơn (**ở PMOS đầu áp cao hơn là `S`, ở NMOS đầu áp thấp hơn là `S`**).
+
+---
+
 ## PHẦN B — GIẢI ĐÁP CHI TIẾT & CÁC ĐIỂM HAY NHẦM
 
 ### 1. Cổng `AND` 2 tầng (`NAND → NOT = AND`) & Khác biệt giữa BJT và CMOS
