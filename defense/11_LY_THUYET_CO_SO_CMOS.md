@@ -40,6 +40,27 @@ Sơ đồ Waveform (Ngspice) thực chất là đồ thị ghi lại điện áp
 
 ---
 
+### A3. Bảng tổng hợp 3 thông số thời gian `tr`, `tf`, `tpd` *(lưu ý ký hiệu đúng là `tpd` — Propagation Delay, không phải `tdp`)*
+
+| Thông số | Tên đầy đủ | Ý nghĩa | Cách đo trên Waveform (`VDD = 1.8 V`) | Bản chất vật lý |
+|---|---|---|---|---|
+| **`tr`** | *Rise Time* (Thời gian lên) | Thời gian cạnh lên của sóng ngõ ra (cạnh dốc hay thoải) | Từ `10% → 90% VDD` (`0.18 V → 1.62 V`) trên sóng ra | Thời gian **PMOS nạp tụ tải** lên mức `1` |
+| **`tf`** | *Fall Time* (Thời gian xuống) | Thời gian cạnh xuống của sóng ngõ ra | Từ `90% → 10% VDD` (`1.62 V → 0.18 V`) trên sóng ra | Thời gian **NMOS xả tụ tải** xuống mức `0` |
+| **`tpd`** | *Propagation Delay* (Trễ lan truyền) | Khoảng thời gian sóng ra xuất hiện chậm hơn sóng vào | Đo từ `50% VDD` (`0.9 V`) của **VÀO** đến `50% VDD` (`0.9 V`) của **RA**: $t_{\text{pd}} = \dfrac{t_{\text{pHL}} + t_{\text{pLH}}}{2}$ | Tổng thời gian tín hiệu chui xuyên qua toàn bộ các tầng mạch từ vào đến ra |
+
+- **Quy luật thay đổi cần nhớ:**
+  - Tụ tải / ký sinh dây càng lớn (`Pre → Post PEX`: `1174 C + 2594 R`) hoặc transistor yếu hơn (góc `FF → TT → SS`) ⇒ **cả `tr`, `tf`, `tpd` đều tăng**.
+  - Tốc độ hoạt động tối đa (tổ hợp lý thuyết) phụ thuộc trực tiếp vào `tpd`: $f_{\max} \approx \dfrac{1}{t_{\text{pd}}}$ (`tpd` càng nhỏ → mạch chạy càng nhanh).
+- **Số liệu đo thật trên ALU 4-bit (`Result3`, `VDD = 1.8 V`, `CL = 10 fF`, nguồn `reports/t53_comparison_metrics.csv`):**
+  - **Pre-Layout (`tt`):** `tpd_r3 = 822.59 ps` (`tphl = 813.16 ps`, `tplh = 832.02 ps`) · `tf_r3 = 101.39 ps`, `tr_r3 = 144.91 ps`.
+  - **Post-Layout PEX (`tt`):** `tpd_r3 = 1755.04 ps` (`~2.13×`) · `tf_r3 = 135.10 ps`, `tr_r3 = 204.47 ps`.
+  - **Post-Layout PEX qua 3 góc (`ff / tt / ss`):** `1263.54 ps` (`ff`) < `1755.04 ps` (`tt`) < `2663.67 ps` (`ss`).
+- **Mẹo nhớ 5 giây (ví dụ xe chạy qua hầm):**
+  - **`tpd`** = thời gian xe chạy xuyên từ **cửa vào sang cửa ra** của hầm (độ lệch từ VÀO sang RA).
+  - **`tr` / `tf`** = thời gian xe **tăng tốc / phanh dừng** ngay tại cửa ra (độ nghiêng của riêng cạnh lên / cạnh xuống).
+
+---
+
 ## PHẦN B — GIẢI ĐÁP CHI TIẾT & CÁC ĐIỂM HAY NHẦM
 
 ### 1. Cổng `AND` 2 tầng (`NAND → NOT = AND`) & Khác biệt giữa BJT và CMOS
