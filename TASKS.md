@@ -419,3 +419,8 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
   - [x] Cập nhật lịch sử quyết định và hướng dẫn, giữ nguyên spec mạch và dữ liệu thiết kế.
   - [x] Thử lệnh gốc Xschem/Magic và điểm vào công cụ khác bằng image local.
   - [x] Ghi run report, trạng thái và commit.
+- [R] T918 Tạo tài liệu ôn vấn đáp ALU 4-bit dạng DOCX (nguồn: INBOX.md `[Thu Dec 17 23:41:11 +0700 2026]`)
+  - [x] Đối chiếu spec, testbench, layout, DRC/LVS, corner và sizing từ hồ sơ.
+  - [x] Soạn nội dung hỏi đáp và chứng cứ trong `hoc_bai.docx`.
+  - [x] Kiểm tra DOCX mở được, số liệu khớp nguồn, không sửa file thiết kế.
+  - [x] Viết run report, cập nhật trạng thái và commit.
