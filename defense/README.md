@@ -16,3 +16,4 @@ Toàn bộ các file trong thư mục `defense/` đều là **bản sao thật (
 | 08 | [08_ANH_TRINH_CHIEU/](08_ANH_TRINH_CHIEU) | Đủ 13 hình ảnh layout cell/slice/top, waveform & biểu đồ phân tích đánh số `01..13` |
 | 09 | [09_TESTBENCHES/](09_TESTBENCHES) | Toàn bộ 26 file testbench SPICE (Pre/Post/Corners) & RTL/GLS Verilog |
 | 10 | [10_LOGS_DRC_LVS/](10_LOGS_DRC_LVS/README.md) | Tổng hợp đủ 8 báo cáo DRC, 8 báo cáo LVS & 10 file log chạy thật (`T31–T38`, `T40`, `T41`) |
+| 11 | [11_LY_THUYET_CO_SO_CMOS.md](11_LY_THUYET_CO_SO_CMOS.md) | Sổ tay lý thuyết cơ sở CMOS: BJT vs CMOS, van nước ON/OFF, điện áp `1.8V/0V`, nạp/xả tụ trên wave, dòng rò `µV` & `PWL/PULSE` |
