@@ -274,6 +274,56 @@ Bảng chân trị là mô tả toán học lý tưởng (tức thì, không di�
 
 ---
 
+### A9. Tối ưu hóa Nỗ lực Logic (*Logical Effort*) & Xác định kích thước ô
+
+#### 1. Hiểu bản chất *Logical Effort* trong 20 giây
+Giả sử có một chuỗi $N$ cổng nối tiếp phải kéo một tụ tải lớn $C_L$ ở ngõ ra:
+- Nếu vẽ **tất cả đều nhỏ (`1×`)** → cổng cuối quá yếu, kéo $C_L$ rất lâu (**chậm!**).
+- Nếu vẽ **tất cả đều to (`10×`)** → tụ ngõ vào của cổng sau quá to đè ngược lên cổng trước (**vừa chậm, vừa tốn diện tích & tốn điện!**).
+
+⇒ **Logical Effort** là phương pháp toán học tính kích thước tối ưu **tăng dần hợp lý** cho từng tầng sao cho **tổng trễ từ đầu đến cuối nhỏ nhất** — giống chạy tiếp sức, **chia đều gánh nặng nỗ lực cho mọi tầng** thì tổng thời gian chạy ngắn nhất.
+
+#### 2. 4 chữ cái cốt lõi (`g`, `h`, `b`, `p`)
+
+| Ký hiệu | Tên gọi | Công thức / Giá trị cần thuộc | Ý nghĩa dễ nhớ |
+|---|---|---|---|
+| **`g`** | *Logical Effort* (Nỗ lực logic) | `INV: 1` · `NAND2: 4/3` · `NOR2: 5/3` | Độ "nặng nhọc" do cấu trúc cổng so với `INV` có cùng sức kéo (`NAND2 = 4/3` nhẹ hơn `NOR2 = 5/3` vì `NAND2` mắc nối tiếp NMOS nhanh, còn `NOR2` mắc nối tiếp PMOS chậm). |
+| **`h`** | *Electrical Effort* (Nỗ lực điện) | $h = \dfrac{C_{\text{out}}}{C_{\text{in}}}$ | Tỷ số giữa tụ tải phải kéo và tụ ngõ vào của chính cổng đó. |
+| **`b`** | *Branching Effort* (Nỗ lực rẽ nhánh) | $b = \dfrac{C_{\text{on-path}} + C_{\text{off-path}}}{C_{\text{on-path}}}$ | Dây đi thẳng sang 1 cổng thì `b = 1`; rẽ đôi sang 2 cổng giống nhau thì `b = 2`. |
+| **`p`** | *Parasitic Delay* (Trễ ký sinh nội tại) | `INV: 1` · `NAND2 / NOR2: 2` | Trễ do tự bản thân cực D/S của cổng đó gây ra (kể cả khi chưa gắn tải ngoài). |
+
+- **Trễ chuẩn hóa của 1 tầng cổng:** $d = g \cdot h + p$.
+
+#### 3. 3 bước tính tối ưu kích thước cho đường găng $N$ tầng
+1. **Bước 1 — Tính Tổng nỗ lực đường đi $F$:**
+   $$G = \prod_{i=1}^{N} g_i, \qquad B = \prod_{i=1}^{N} b_i, \qquad H = \frac{C_L}{C_{\text{in,đầu}}}, \qquad F = G \cdot B \cdot H$$
+2. **Bước 2 — Chia đều nỗ lực tối ưu $\hat{f}$ cho từng tầng:**
+   $$\hat{f} = F^{1/N} \implies D_{\min} = N \cdot F^{1/N} + \sum_{i=1}^{N} p_i$$
+3. **Bước 3 — Tính ngược kích thước từng ô từ tầng cuối ($i = N$) về đầu:**
+   $$C_{\text{in},i} = \frac{g_i \cdot b_i}{\hat{f}} \cdot C_{\text{out},i} \implies W_i \propto C_{\text{in},i}$$
+   *(Trong đó tầng cuối $C_{\text{out},N} = C_L$, còn các tầng trước $C_{\text{out},i} = C_{\text{in},i+1}$.)*
+
+- **Ví dụ bấm nhanh trên bảng** *(áp dụng lên 2 tầng cuối `Xnand_cout → Xinv_cout → CL = 10 fF`, giả sử minh họa $C_{\text{in,đầu}} = 2\ \text{fF}$)*:
+  - Tầng 1 (`NAND2`): $g_1 = 4/3,\ b_1 = 1$ · Tầng 2 (`INV`): $g_2 = 1,\ b_2 = 1$.
+  - $G = \frac{4}{3} \times 1 = \frac{4}{3}$, $B = 1$, $H = \frac{10}{2} = 5 \implies F = \frac{4}{3} \times 1 \times 5 = 6.67$.
+  - $N = 2$ tầng $\implies \hat{f} = \sqrt{6.67} \approx 2.58$.
+  - Tính ngược tầng 2 (`Xinv_cout`): $C_{\text{in},2} = \frac{1 \times 1}{2.58} \times 10 \approx 3.88\ \text{fF}$ *(tức nên làm gấp ~`1.9×` cổng cơ sở thay vì giữ `1×`; kiểm tra lại tầng 1: $C_{\text{in},1} = \frac{(4/3)\times 1}{2.58} \times 3.88 \approx 2.00\ \text{fF}$, khớp chính xác!)*.
+
+#### 4. Cách trả lời trung thực & ăn điểm cao khi gắn vào ALU 4-bit của bạn
+*(Tuyệt đối không nói dối là đã tối ưu sizing Logical Effort cho cả `488T`, vì thầy nhìn netlist thấy toàn `0.42/0.84` sẽ bắt bẻ ngay!)*
+
+1. **Lý do chọn kích thước ô cơ sở đồng nhất `1×` (`L = 0.15 µm`, `Wn = 0.42 µm`, `Wp = 0.84 µm`):**
+   - `0.42 µm` đủ rộng sạch contact/margin trong `sky130A`; tỷ lệ $W_p / W_n = 2:1$ để bù $\mu_n \approx 2\mu_p$, giúp cân bằng sườn xuống/lên (`tphl_r3 = 813.16 ps` vs `tplh_r3 = 832.02 ps` ở Pre `tt`).
+   - Giữ đồng nhất `1×` giúp chuẩn hóa toàn bộ leaf cell chung chiều cao `H = 3.600 µm`, ghép khít nhanh và sạch DRC/LVS 5 cấp.
+2. **Dùng chính *Logical Effort* lý giải 2 nút cổ chai đã đo được (`RR_T53.md`):**
+   - **Cổ chai #1 (`c3 → Result3`, `43–46%`):** tín hiệu đi qua `3` tầng `mux2` TG nối tiếp không khuếch đại dòng, rồi đến `Xbuf1 → Xbuf2` đang giữ cùng size `1×` phải gánh tải $C_L = 10\ \text{fF} + C_{\text{wire}}$ → nỗ lực điện $h$ ở tầng cuối rất cao!
+   - **Cổ chai #2 (`B0 → c1`, `26–28%`):** đi qua `Xxor_b` (`4× NAND2`), nơi nút nội bộ `n1` rẽ nhánh $b = 2$ và đi qua `2` tầng `NAND2` ($g = 4/3$) → $G \cdot B \approx (4/3)^2 \times 2 \approx 3.56$.
+3. **Đề xuất tối ưu cho thế hệ 2 bằng công thức *Logical Effort*:**
+   - Áp dụng $C_{\text{in},i} = \frac{g_i b_i}{\hat{f}} C_{\text{out},i}$ để **tăng kích thước đệm cuối `Xbuf2` lên `2×–4×`** và chèn đệm tái tạo giữa cây MUX (hoặc đổi sang MUX CMOS tĩnh).
+   - Thay `cell_xor2` (`4× NAND2`) + Ripple-Carry bằng **Mirror-FA** hoặc **Carry-Lookahead 4-bit** để rút ngắn trực tiếp số tầng $N$ trên đường găng.
+
+---
+
 ## PHẦN B — GIẢI ĐÁP CHI TIẾT & CÁC ĐIỂM HAY NHẦM
 
 ### 1. Cổng `AND` 2 tầng (`NAND → NOT = AND`) & Khác biệt giữa BJT và CMOS
