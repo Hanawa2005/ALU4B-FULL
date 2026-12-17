@@ -107,6 +107,55 @@ Mỗi con MOSFET (cả PMOS và NMOS) trong mạch CMOS đều có đúng **4 ch
 
 ---
 
+### A6. Biên dịch Bảng chân trị, So sánh Lý thuyết vs Mạch thật & Lý do chọn Logic / Layer
+
+#### 1. Biên dịch Bảng chân trị (*Truth Table → Phương trình Boolean → Mạch CMOS*) — 4 bước chuẩn VLSI
+1. **Bước 1 — Lập bảng chân trị:** liệt kê tổ hợp ngõ vào → ngõ ra mong muốn.
+2. **Bước 2 — Chuyển sang biểu thức Boolean (SOP — tổng các tích):** gom các dòng có ngõ ra `= 1`, rút gọn đại số hoặc bìa Karnaugh.
+3. **Bước 3 — Đổi sang cổng CMOS thuận lợi (`INV`, `NAND`, `NOR`):** áp dụng định lý De Morgan ($\overline{A \cdot B} = \overline{A} + \overline{B}$ và $X + Y = \overline{\overline{X} \cdot \overline{Y}}$) vì cổng CMOS tĩnh luôn có dấu đảo tự nhiên ở đầu ra (`NAND2` chỉ tốn `4T`, còn `AND2` tốn `6T`).
+4. **Bước 4 — Ánh xạ sang transistor (nếu dựng leaf cell):** nửa dưới NMOS làm điều kiện kéo về `0` (nối tiếp = `AND`, song song = `OR`), nửa trên PMOS mắc ngược lại (đối ngẫu).
+
+- **Ví dụ thực tế ngay trên `cell_fa` (cô Trang rất hay hỏi):**
+  - `Sum = 1` ở 4 dòng có số bit `1` lẻ (`001, 010, 100, 111`) ⇒ $\text{Sum} = A \oplus B \oplus C_{\text{in}} = (A \oplus B) \oplus C_{\text{in}}$.
+  - `Cout = 1` ở 4 dòng có từ 2 bit `1` trở lên (`011, 101, 110, 111`) ⇒
+    $$C_{\text{out}} = AB + (A \oplus B) C_{\text{in}} \overset{\text{De Morgan}}{=} \overline{\overline{AB} \cdot \overline{(A \oplus B) C_{\text{in}}}}$$
+  - **Biên dịch ra mạch thật (`cell_fa`):** thay vì dùng `AND + OR`, sau khi đổi De Morgan chỉ cần đúng **`2 × cell_xor2 + 3 × cell_nand2 = 44T`** — gọn và tái sử dụng đúng 2 khối đã có.
+
+#### 2. So sánh Bảng chân trị (Lý thuyết) vs Làm mạch transistor thực tế (`top_alu4`)
+Bảng chân trị là mô tả toán học lý tưởng (tức thì, không diện tích, không vật lý). Mạch transistor thực tế phải giải quyết **5 bài toán**: *(1) tái sử dụng phần cứng, (2) khóa tín hiệu chạy ngầm, (3) đệm dòng/khôi phục biên độ, (4) sai lệch áp thực (`1–3.6 µV`), (5) trễ `tpd` và công suất nạp/xả tụ*.
+
+| Hạng mục | Trên Bảng chân trị (Lý thuyết) | Khi làm Mạch transistor thực tế (`top_alu4`) |
+|---|---|---|
+| **Phép `ADD (000)` & `SUB (001)`** | Viết thành 2 dòng riêng biệt (`A + B` và `A - B`). | Dùng chung đúng **1 bộ cộng `cell_fa`** nhờ biến đổi $A - B = A + \overline{B} + 1$: chỉ thêm `Xxor_b = B ⊕ S0` và nối `S0 → Cin0` → tiết kiệm gần nửa phần cứng số học. |
+| **Phép dịch `SHL (110)`, `SHR (111)`** | Viết là 2 phép toán dịch bit. | Tốn **`0` transistor** — chỉ nối chéo dây `A_prev / A_next` từ slice kề (2 đầu biên nối `GND`) đưa thẳng vào `Xmux_11`. |
+| **Cờ `Cout = 0` ở 6 phép `AND..SHR`** | Chỉ ghi gọn 1 chữ `Cout = 0`. | Trong mạch thật, `cell_fa` vẫn chạy ngầm nên `c4` vẫn lên `1` khi `A = 1111, B = 1111`. Bắt buộc lắp thêm **mạch gating `Cout`** (`NOR2 + NAND2 + INV = 10T`) ở `top_alu4` để khóa `Cout = 0`. |
+| **Chọn 1 trong 8 kết quả** | Chỉ mô tả bằng lệnh chọn `S[2:0]`. | Dùng cây **`6 × cell_mux2` TG (`24T`)** (tiết kiệm 1 MUX vì `ADD/SUB` dùng chung dây `Sum`) + bắt buộc thêm **`2 × cell_inv` đệm ngõ ra** khôi phục dòng kéo tải `CL = 10 fF`. |
+| **Mức logic & thời gian** | `0 / 1` lý tưởng, ra kết quả tức thì. | Đo thực tế Ngspice: mức `1 = 1.8000 V`, mức `0 = 0.14–3.58 µV`, cần thời gian lan truyền `tpd_r3 = 822.6 ps` (Pre) / `1755.0 ps` (PEX `tt`). |
+
+#### 3. Lý do chọn cấu trúc Logic (4 quyết định thiết kế)
+1. **Dùng `NAND2` làm gạch xây cho `XOR2` (`4× NAND2 = 16T`) và `FA` (`2× XOR2 + 3× NAND2 = 44T`):** trong CMOS, `NAND2` nhanh hơn `NOR2` vì `NAND2` mắc nối tiếp 2 NMOS linh động cao ($\mu_n \approx 2\mu_p$), còn `NOR2` mắc nối tiếp 2 PMOS chậm. Tái sử dụng `NAND2` giảm tối đa số leaf cell cần vẽ tay & kiểm DRC/LVS.
+2. **Dùng Transmission-Gate `cell_mux2` (`4T`) cho cây MUX 8:1:** 1 MUX2 CMOS tĩnh tốn `~12T`, còn TG chỉ tốn **`4T`** (6 con chỉ `24T` thay vì `~72T`), lại truyền đủ biên độ `0 V ↔ 1.8 V` không sụt áp $V_{\text{th}}$.
+3. **Đặt `2 × cell_inv` đệm ở ngõ ra mỗi slice:** bù nhược điểm 3 tầng TG nối tiếp không khuếch đại dòng và tăng trở kháng $R_{\text{on}}$; 2 inverter cuối giữ nguyên cực tính và tái tạo sườn xung mạnh kéo tải `10 fF`.
+4. **Dùng chung `3 × cell_inv` tạo `S0B, S1B, S2B` ở tầng top:** thay vì đặt 3 inverter trong từng slice (`4 × 3 = 12` inverter), đặt chung ở tầng top chỉ tốn `3` inverter (`6T`), tiết kiệm **`18T`** và diện tích.
+
+#### 4. Lý do vẽ trên từng Layer (`sky130A`: `diff → poly → li1 → M1 → M2 → M3 → M4`)
+- **4 nguyên tắc phân tầng Layer:**
+  1. Tầng càng thấp (`poly`, `li1`) → điện trở suất càng cao → chỉ nối cự ly siêu ngắn bên trong cell.
+  2. Tầng kim loại càng cao (`M1 → M4`) → càng thoáng, ít vướng linh kiện bên dưới → dùng cho dây dài, bus toàn cục & I/O.
+  3. **Định tuyến trực giao (*Manhattan routing*):** 2 tầng kim loại kề nhau đi vuông góc (ngang ↔ dọc) để bắt chéo không chập, chỉ đục via khi đổi hướng.
+  4. **Dùng số tầng tối thiểu đủ sạch:** dừng ở `M4` (không leo lên `M5`) để giảm số lớp mặt nạ và giảm điện trở `via4`.
+
+| Layer | Hướng ưu tiên | Nhiệm vụ cụ thể trong ALU 4-bit | Lý do chọn đúng layer này |
+|---|---|---|---|
+| **`poly + diff`** | `poly` dọc, `diff` ngang | Tạo thân MOSFET (`L = 0.15 µm`, `Wn = 0.42`, `Wp = 0.84 µm`) | Bắt buộc theo vật lý transistor; `poly` điện trở cao nên không đi dây dài, chỉ làm cực Gate. |
+| **`li1` (`locali`)** | Tự do (ngắn nội bộ) | Nối cực `D/S/G` bên trong từng leaf cell (`inv`, `nand2`, `nor2`, `mux2`) | Lớp đặc trưng của `sky130A`: gom hết dây nhỏ nội bộ xuống `li1` để giải phóng hoàn toàn `M1` cho ray nguồn và pin. |
+| **`metal1`** | **Ngang** | 2 ray nguồn `GND` (`Y = 0..0.48 µm`) và `VDD` (`Y = 3.12..3.60 µm`) chạy suốt chiều ngang `H = 3.6 µm` + pad pin cell | Khi xếp các leaf cell sát cạnh (*abutment*), 2 ray `VDD/GND` trên `M1` tự động nối thông thành 1 dải liên tục. |
+| **`metal2`** | Ngang hành lang / Dọc nối cell | Đi dây nội bộ giữa 16 subcell trong `slice_alu1b` (`Channel 1`: 3 track, `Channel 2`: 7 track) + thanh nguồn dọc hai biên | Nằm ngay trên `M1`, pitch mịn, phù hợp mật độ dây dày trong 1 bit-slice. |
+| **`metal3`** | Ngang trong `cell_fa` & Pin I/O top | Đi `Track 1..4` trong `cell_fa` (vuông góc dây dọc `M2`) + đưa 13 pin ngoài (`A0..3`, `B0..3`, `Result0..3`, `Cout`) ra hai biên trái/phải | Tránh kẹt đường với `M2` ở vùng đông dây (`cell_fa`) và đưa I/O ra biên thoáng sạch DRC. |
+| **`metal4`** | **Dọc** | Chạy thẳng đứng 6 bus chọn `S0..S2B` từ hàng top xuyên suốt cả 4 slice + bus dịch bit `A_prev/A_next` | Dây dài đi qua toàn chip (`~100 µm`) cần tầng cao thoáng không vướng `M1–M3`. Dừng ở `M4` tránh được `via4/met5`, gọn `53.0 × 100.95 µm`. |
+
+---
+
 ## PHẦN B — GIẢI ĐÁP CHI TIẾT & CÁC ĐIỂM HAY NHẦM
 
 ### 1. Cổng `AND` 2 tầng (`NAND → NOT = AND`) & Khác biệt giữa BJT và CMOS
