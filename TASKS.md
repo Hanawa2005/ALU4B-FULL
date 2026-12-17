@@ -409,3 +409,8 @@ Mỗi task xong phải có reports/RR_<ID>.md và commit git.
     - [x] Bước 4: Chạy sinh cả 7 ảnh trong Docker qua `./scripts/run_eda.sh` → `logs/T903_plot.log` và tự kiểm trực quan từng ảnh (2 vòng chỉnh sửa sạch 100%)
     - [x] Bước 5: Chụp `logs/T903_sha256_after.txt` & đối chiếu `diff -u` (= rỗng), kiểm tra `git status`/`git diff --stat` đúng phạm vi (0 `.ext`), viết `reports/RR_T903.md`, cập nhật `TASKS.md` (`T903 → [R]`), `STATE.md`, `CHANGELOG.md`, commit `"T903: ve lai anh layout"` và dừng chờ kiểm tra
   - PASS: đã được Gemini phán quyết PASS (`pass-T903`)
+- [R] T916 Mở Xschem trên máy hiện tại bằng image local được cho phép (nguồn: INBOX.md `[Thu Dec 17 23:08:07 +0700 2026]`)
+  - [x] Xác định lỗi Docker image gốc và image local có sẵn.
+  - [x] Thêm wrapper riêng cho image 2026.02, giữ nguyên wrapper image đã khóa.
+  - [x] Thử PDK/Xschem và mở schematic GUI; lưu log.
+  - [x] Ghi hướng dẫn, run report, trạng thái và commit.

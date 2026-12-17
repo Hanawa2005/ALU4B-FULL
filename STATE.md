@@ -1,6 +1,11 @@
 # STATE.md – TRẠNG THÁI HIỆN TẠI (cập nhật trước/sau mỗi bước)
 
 ## RESUME HERE
+- Task vừa xong: **T916 — Mở Xschem trên máy hiện tại bằng image local 2026.02** (`[R]`, READY_FOR_REVIEW).
+- Bước vừa xong: Đã thêm `scripts/local_eda.sh` dùng image local 2026.02; smoke trả `/foss/tools/bin/xschem` và `inputs_ok`; thử GUI cho thấy tiến trình `xschem` chạy trong container đến lúc chủ động dừng container. `scripts/run_eda.sh` và `DECISIONS.md` không đổi.
+- Bước kế tiếp: Người dùng chạy lệnh trong `docs/local_machine_setup.md` để mở Xschem từ ALU4_t.
+- File đang dở: Không.
+- Lệnh đang chạy/đã chạy dở: Không.
 - Task hiện tại: **HOÀN TẤT TOÀN BỘ ĐỒ ÁN** (`T61 [x]` PASS bởi Gemini, tag `pass-T61` trên commit `16bdaf9`)
 - Bước vừa xong: Ghi nhận `VERDICT | T61 | PASS` vào `INBOX.md`, gắn tag `pass-T61` trên `16bdaf9`, cập nhật `TASKS.md` (`T61 → [x]`), `STATE.md`, `CHANGELOG.md` — toàn bộ `P0–P6`, `[ADV] T50–T53`, `T901/T903` và `RTL T70–T73` đều đã đạt `PASS`.
 - Bước kế tiếp: Không còn task tồn đọng; sản phẩm cuối sẵn sàng nộp gồm `reports/FINAL_REPORT_ALU4.md`, `reports/t60_report_data.md`, `layout/top/top_alu4.gds` (`5350.350 µm²`, `488` MOSFET, DRC=0, LVS match 5 cấp) và toàn bộ mã nguồn/log kiểm chứng.
@@ -8,12 +13,12 @@
 - Lệnh đang chạy/đã chạy dở: Không
 
 ## Checklist con của task hiện tại
-- [x] Toàn bộ Pha P0–P5 (`T00–T53`) & Task phát sinh (`T901`, `T903`): `PASS`
-- [x] Toàn bộ giai đoạn RTL (`T70–T73`): `PASS`
-- [x] Toàn bộ Pha P6 Báo cáo cuối kỳ (`T60`, `T61`): `PASS` (`pass-T61` trên `16bdaf9`)
+- [x] T916: xác định image thiếu và image local có sẵn.
+- [x] T916: wrapper riêng, smoke PDK/Xschem và thử GUI.
+- [x] T916: hướng dẫn, run report và commit.
 
 ## Cập nhật lần cuối
-Tue Dec  1 20:36:41 +07 2026
+Thu Dec 17 23:10:53 +0700 2026
 
 ## Vấn đề đang chờ quyết định
 - (không — tuân thủ quy chuẩn `DECISIONS.md` mục A, B, C; dùng `sky130.lib.spice tt`, `nfet_01v8`/`pfet_01v8`)

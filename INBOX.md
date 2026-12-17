@@ -2766,3 +2766,8 @@ Không có.
 Điểm chưa xác minh
 Không có.
 ```
+[Thu Dec 17 23:08:07 +0700 2026] Nguồn: USER → T916
+minhtri@Admin-PC:\~/Bai_tap/VLSI_ck/ALU4_t$ ./scripts/run_eda.sh --gui 'xschem --rcfile "$PDKPATH/libs.tech/xschem/xschemrc" schematic/top/top_alu4.sch'\
+docker: Error response from daemon: No such image: hpretl/iic-osic-tools@sha256:2a37a0e0ed9ed562448e574ec3d5380b4803538f36ba025fc75cc1f9cf937c85.\
+See 'docker run --help'.
+cái này sao lỗi thế e
