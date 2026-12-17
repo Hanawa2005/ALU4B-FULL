@@ -1,10 +1,48 @@
 # SỔ TAY LÝ THUYẾT CƠ SỞ CMOS & BẢN CHẤT HOẠT ĐỘNG (ÔN NHANH BẢO VỆ)
 
-> Tài liệu tổng hợp toàn bộ phần giải đáp nền tảng về **BJT vs CMOS**, **ON/OFF của PMOS–NMOS**, **nguyên lý truyền tin bằng điện áp**, **nạp/xả tụ trên waveform**, **dòng rò `µV`**, và **cách điều khiển đầu vào `PWL/PULSE`** — gắn trực tiếp với đồ án **ALU 4-bit Full-Custom (`sky130A`, `VDD = 1.8 V`)**.
+> Tài liệu tổng hợp toàn bộ phần nền tảng về **nguyên tắc làm việc của CMOS (`sky130A`, `VDD = 1.8 V`)**, **giải thích trực tiếp hình dạng Waveform**, **BJT vs CMOS**, **van nước ON/OFF**, **dòng rò `µV`**, và **điều khiển đầu vào `PWL/PULSE`** — gắn trực tiếp với đồ án **ALU 4-bit Full-Custom**.
 
 ---
 
-## 1. Cổng `AND` 2 tầng (`NAND → NOT = AND`) & Khác biệt giữa BJT và CMOS
+## PHẦN A — TÓM TẮT CỐT LÕI (TRÌNH BÀY TRỰC TIẾP TRƯỚC GIẢNG VIÊN)
+
+### A1. Lý thuyết & Nguyên tắc làm việc của mạch CMOS (`SKY130`, `VDD = 1.8 V`)
+
+#### (a) Cấu trúc 2 nửa đối lập (*Complementary MOS*)
+Mọi cổng CMOS tĩnh gồm 2 mạng transistor mắc ngược vai trò nhau:
+- **Nửa trên — PMOS (nối `VDD = 1.8 V`):** **BẬT (ON)** khi `G = 0 V`, làm nhiệm vụ kéo ngõ ra lên mức **`1` (`1.8 V`)**. Làm rộng gấp đôi (`Wp = 0.84 µm` vs `Wn = 0.42 µm`) để bù độ linh động $\mu_n \approx 2\mu_p$, giúp kéo lên và kéo xuống nhanh cân bằng nhau.
+- **Nửa dưới — NMOS (nối `GND = 0 V`):** **BẬT (ON)** khi `G = 1.8 V`, làm nhiệm vụ kéo ngõ ra xuống mức **`0` (`0 V`)**.
+- **Quy tắc đối ngẫu:** nửa dưới NMOS nối tiếp (`AND`) ↔ nửa trên PMOS song song; nửa dưới song song (`OR`) ↔ nửa trên nối tiếp.
+
+#### (b) 4 nguyên tắc vật lý cốt lõi
+1. **Truyền thông tin bằng ĐIỆN ÁP (`1.8 V = 1`, `0 V = 0`), không bằng dòng điện liên tục:** chân `G` cách điện bằng lớp oxit nên không có dòng đi qua `G`; khối phía sau chỉ cần cảm nhận mức áp `1.8 V` hoặc `0 V` trên dây dẫn.
+2. **Luôn có 1 nửa BẬT và 1 nửa TẮT ở trạng thái ổn định:** nửa đang BẬT ghim chặt ngõ ra ở `1.8 V` hoặc `0 V`, nửa đang TẮT chặn đường ngắn mạch `VDD → GND` → dòng tĩnh gần bằng `0` (chỉ còn dòng rò dưới ngưỡng cỡ `nA` không mong muốn).
+3. **Cấm để hở đầu vào (*floating*):** đầu vào luôn phải nối chủ động tới `0 V` hoặc `1.8 V` (bởi cổng CMOS tầng trước, thanh ghi + `Clock`, hoặc nguồn `PWL/PULSE`). Nếu để hở lơ lửng quanh `~0.9 V`, cả PMOS và NMOS cùng dẫn gây ngắn mạch liên tục và ra logic rác.
+4. **Chuyển trạng thái = Nạp / Xả tụ tải:** dây nối + chân `G` của khối kế tiếp tạo thành tụ tải `C_load`. Muốn đổi ngõ ra `0 → 1`, PMOS phải bơm dòng từ `VDD` nạp tụ lên `1.8 V`; muốn đổi `1 → 0`, NMOS phải xả tụ xuống `GND` về `0 V`.
+
+---
+
+### A2. Vì sao hoạt động của CMOS hiện lên đúng như hình trên sơ đồ Waveform?
+
+Sơ đồ Waveform (Ngspice) thực chất là đồ thị ghi lại điện áp `V(t)` và dòng/công suất `P(t)` theo thời gian của quá trình nạp/xả tụ trên:
+
+| Hình ảnh nhìn thấy trên Waveform | Bản chất vật lý bên trong mạch CMOS |
+|---|---|
+| **Đoạn phẳng ngang trên đỉnh (`1.8000 V`)** | Tụ đã nạp đầy 100%, PMOS đang nối thông giữ áp `1.8 V`, NMOS khóa → giữ mức `1` liên tục, dòng `≈ 0`. Độ dài đoạn này phụ thuộc thời gian giữ đầu vào. |
+| **Đoạn phẳng ngang dưới đáy (`~1–3.6 µV ≈ 0 V`)** | Tụ đã xả cạn, NMOS đang nối thông giữ áp về `GND`, PMOS khóa → giữ mức `0` liên tục. Còn dư vài `µV` là do dòng rò nhỏ của PMOS chảy qua $R_{\text{on}}$ của NMOS. |
+| **Cạnh lên nghiêng (`tr`: `10% → 90% VDD`)** | PMOS đang **nạp tụ tải** qua điện trở kênh dẫn $R_{\text{on},p}$ (`0 V → 1.8 V`) — tụ không thể nạp tức thì trong `0 ps` nên cạnh phải có độ nghiêng. |
+| **Cạnh xuống nghiêng (`tf`: `90% → 10% VDD`)** | NMOS đang **xả tụ tải** qua điện trở kênh dẫn $R_{\text{on},n}$ (`1.8 V → 0 V`). |
+| **Khoảng lệch ngang giữa sóng vào và sóng ra (`tpd` tại mốc `0.9 V`)** | **Trễ lan truyền (*Propagation Delay*)** — tổng thời gian nạp/xả nối tiếp qua từng tầng cổng từ đầu vào (`B0`) đến ngõ ra (`Result3`). Khi thêm `1174` tụ + `2594` trở ký sinh (Post-Layout), nạp/xả lâu hơn nên sóng ra bị dịch sang phải rõ rệt (`822.6 ps → 1755.0 ps`). |
+| **Các mũi nhọn dựng lên trên đồ thị công suất `P(t)`** | Xảy ra đúng lúc có cạnh chuyển mạch: dòng từ `VDD` vọt lên để nạp các tụ (cộng chút dòng ngắn mạch thoáng qua lúc lướt qua `0.9 V`), nạp xong lại tụt bẹp xuống mức tĩnh `~92 nW`. |
+
+> **Câu chốt 1 dòng (tổng kết toàn bộ nguyên lý):**
+> Mạch CMOS điều khiển bằng **điện áp (`0 V / 1.8 V`)** để đóng–mở luân phiên PMOS/NMOS nhằm **nạp hoặc xả tụ ngõ ra**; đồ thị Waveform chính là hình ảnh trực tiếp của quá trình **giữ áp tĩnh** (đoạn ngang, dòng `≈ 0`) xen kẽ với các nhịp **nạp/xả tụ khi chuyển trạng thái** (cạnh lên/xuống `tr/tf`, độ lệch `tpd`, và các mũi nhọn công suất động).
+
+---
+
+## PHẦN B — GIẢI ĐÁP CHI TIẾT & CÁC ĐIỂM HAY NHẦM
+
+### 1. Cổng `AND` 2 tầng (`NAND → NOT = AND`) & Khác biệt giữa BJT và CMOS
 
 - **Tư duy ghép 2 tầng:**
   - Tầng 1 (`NAND`): \(N = \overline{A \cdot B}\)
@@ -24,7 +62,7 @@
 
 ---
 
-## 2. Hiểu `cell_inv` (`Mp` / `Mn`) bằng quy tắc **ON / OFF** & **2 cái van nước**
+### 2. Hiểu `cell_inv` (`Mp` / `Mn`) bằng quy tắc **ON / OFF** & **2 cái van nước**
 
 > **Tránh dùng chữ "mở"** (dễ nhầm giữa *mở công tắc = ngắt* và *mở transistor = dẫn*). Luôn dùng **ON (DẪN)** và **OFF (NGẮT/KHÓA)**.
 
@@ -51,7 +89,7 @@
 
 ---
 
-## 3. Nguyên tắc cốt lõi: CMOS truyền tin bằng **ĐIỆN ÁP**, cấm **chân hở (*Floating*)**
+### 3. Nguyên tắc cốt lõi: CMOS truyền tin bằng **ĐIỆN ÁP**, cấm **chân hở (*Floating*)**
 
 1. **Giữ tín hiệu liên tục không cần dòng chảy liên tục:**
    - **Điện áp (`V`)** giống như **áp suất nước**; **dòng điện (`I`)** giống như **nước chảy**.
@@ -63,7 +101,7 @@
 
 ---
 
-## 4. Mức điện áp chuẩn CMOS `1.8 V` (`sky130A`) — Tránh nhầm `0.8 V` của TTL `5 V`
+### 4. Mức điện áp chuẩn CMOS `1.8 V` (`sky130A`) — Tránh nhầm `0.8 V` của TTL `5 V`
 
 | Đại lượng | Hệ **CMOS `1.8 V` (`sky130A` — đồ án của bạn)** | Lưu ý tránh nhầm |
 |---|---|---|
@@ -73,7 +111,7 @@
 
 ---
 
-## 5. Sườn chuyển `100 ps` vs Thời gian giữ `20 ns` & Bản chất Waveform nạp/xả tụ
+### 5. Sườn chuyển `100 ps` vs Thời gian giữ `20 ns` & Bản chất Waveform nạp/xả tụ
 
 ```text
 1.8 V ──────────────┐                        ┌──────────────
@@ -95,7 +133,7 @@
 
 ---
 
-## 6. Tại sao log mức `0` ra `1.2–3.6 µV` (chứ không bằng đúng `0.0 V`) & Vai trò thật của Dòng rò
+### 6. Tại sao log mức `0` ra `1.2–3.6 µV` (chứ không bằng đúng `0.0 V`) & Vai trò thật của Dòng rò
 
 - Trong bảng đo thật (`reports/t23_regression_table.md`), các mức `0` có giá trị **`0.14 – 3.58 µV`** (`1.2e-6 V` nhỏ hơn `1.8 V` gần 1 triệu lần → làm tròn là mức `0`).
 - **Nguyên nhân vật lý:** Con **PMOS đang TẮT (OFF)** vẫn rỉ một **dòng rò dưới ngưỡng siêu nhỏ** (*subthreshold leakage* \(I_{\text{rò}}\), cỡ vài `nA`) từ `VDD` chảy qua điện trở dẫn \(R_{\text{on}}\) của **NMOS đang BẬT (ON)** xuống `GND`:
@@ -106,7 +144,7 @@
 
 ---
 
-## 7. 4 Phương pháp điều khiển điện áp đầu vào CMOS liên tục
+### 7. 4 Phương pháp điều khiển điện áp đầu vào CMOS liên tục
 
 Mọi cách điều khiển đều phải thỏa 2 luật: **(1) luôn lái chủ động `0 V` hoặc `1.8 V` (không để hở)** và **(2) thời gian giữ mỗi trạng thái lớn hơn trễ đường găng (`T_giữ > 2.664 ns` ở PEX `ss`, tương ứng tối đa ~`375 MHz`)**.
 
