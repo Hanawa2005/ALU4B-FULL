@@ -107,6 +107,223 @@ Mỗi con MOSFET (cả PMOS và NMOS) trong mạch CMOS đều có đúng **4 ch
 
 ---
 
+### A6. Biên dịch Bảng chân trị, So sánh Lý thuyết vs Mạch thật & Lý do chọn Logic / Layer
+
+#### 1. Biên dịch Bảng chân trị (*Truth Table → Phương trình Boolean → Mạch CMOS*) — 4 bước chuẩn VLSI
+1. **Bước 1 — Lập bảng chân trị:** liệt kê tổ hợp ngõ vào → ngõ ra mong muốn.
+2. **Bước 2 — Chuyển sang biểu thức Boolean (SOP — tổng các tích):** gom các dòng có ngõ ra `= 1`, rút gọn đại số hoặc bìa Karnaugh.
+3. **Bước 3 — Đổi sang cổng CMOS thuận lợi (`INV`, `NAND`, `NOR`):** áp dụng định lý De Morgan ($\overline{A \cdot B} = \overline{A} + \overline{B}$ và $X + Y = \overline{\overline{X} \cdot \overline{Y}}$) vì cổng CMOS tĩnh luôn có dấu đảo tự nhiên ở đầu ra (`NAND2` chỉ tốn `4T`, còn `AND2` tốn `6T`).
+4. **Bước 4 — Ánh xạ sang transistor (nếu dựng leaf cell):** nửa dưới NMOS làm điều kiện kéo về `0` (nối tiếp = `AND`, song song = `OR`), nửa trên PMOS mắc ngược lại (đối ngẫu).
+
+- **Ví dụ thực tế ngay trên `cell_fa` (cô Trang rất hay hỏi):**
+  - `Sum = 1` ở 4 dòng có số bit `1` lẻ (`001, 010, 100, 111`) ⇒ $\text{Sum} = A \oplus B \oplus C_{\text{in}} = (A \oplus B) \oplus C_{\text{in}}$.
+  - `Cout = 1` ở 4 dòng có từ 2 bit `1` trở lên (`011, 101, 110, 111`) ⇒
+    $$C_{\text{out}} = AB + (A \oplus B) C_{\text{in}} \overset{\text{De Morgan}}{=} \overline{\overline{AB} \cdot \overline{(A \oplus B) C_{\text{in}}}}$$
+  - **Biên dịch ra mạch thật (`cell_fa`):** thay vì dùng `AND + OR`, sau khi đổi De Morgan chỉ cần đúng **`2 × cell_xor2 + 3 × cell_nand2 = 44T`** — gọn và tái sử dụng đúng 2 khối đã có.
+
+#### 2. So sánh Bảng chân trị (Lý thuyết) vs Làm mạch transistor thực tế (`top_alu4`)
+Bảng chân trị là mô tả toán học lý tưởng (tức thì, không diện tích, không vật lý). Mạch transistor thực tế phải giải quyết **5 bài toán**: *(1) tái sử dụng phần cứng, (2) khóa tín hiệu chạy ngầm, (3) đệm dòng/khôi phục biên độ, (4) sai lệch áp thực (`1–3.6 µV`), (5) trễ `tpd` và công suất nạp/xả tụ*.
+
+| Hạng mục | Trên Bảng chân trị (Lý thuyết) | Khi làm Mạch transistor thực tế (`top_alu4`) |
+|---|---|---|
+| **Phép `ADD (000)` & `SUB (001)`** | Viết thành 2 dòng riêng biệt (`A + B` và `A - B`). | Dùng chung đúng **1 bộ cộng `cell_fa`** nhờ biến đổi $A - B = A + \overline{B} + 1$: chỉ thêm `Xxor_b = B ⊕ S0` và nối `S0 → Cin0` → tiết kiệm gần nửa phần cứng số học. |
+| **Phép dịch `SHL (110)`, `SHR (111)`** | Viết là 2 phép toán dịch bit. | Tốn **`0` transistor** — chỉ nối chéo dây `A_prev / A_next` từ slice kề (2 đầu biên nối `GND`) đưa thẳng vào `Xmux_11`. |
+| **Cờ `Cout = 0` ở 6 phép `AND..SHR`** | Chỉ ghi gọn 1 chữ `Cout = 0`. | Trong mạch thật, `cell_fa` vẫn chạy ngầm nên `c4` vẫn lên `1` khi `A = 1111, B = 1111`. Bắt buộc lắp thêm **mạch gating `Cout`** (`NOR2 + NAND2 + INV = 10T`) ở `top_alu4` để khóa `Cout = 0`. |
+| **Chọn 1 trong 8 kết quả** | Chỉ mô tả bằng lệnh chọn `S[2:0]`. | Dùng cây **`6 × cell_mux2` TG (`24T`)** (tiết kiệm 1 MUX vì `ADD/SUB` dùng chung dây `Sum`) + bắt buộc thêm **`2 × cell_inv` đệm ngõ ra** khôi phục dòng kéo tải `CL = 10 fF`. |
+| **Mức logic & thời gian** | `0 / 1` lý tưởng, ra kết quả tức thì. | Đo thực tế Ngspice: mức `1 = 1.8000 V`, mức `0 = 0.14–3.58 µV`, cần thời gian lan truyền `tpd_r3 = 822.6 ps` (Pre) / `1755.0 ps` (PEX `tt`). |
+
+#### 3. Lý do chọn cấu trúc Logic (4 quyết định thiết kế)
+1. **Dùng `NAND2` làm gạch xây cho `XOR2` (`4× NAND2 = 16T`) và `FA` (`2× XOR2 + 3× NAND2 = 44T`):** trong CMOS, `NAND2` nhanh hơn `NOR2` vì `NAND2` mắc nối tiếp 2 NMOS linh động cao ($\mu_n \approx 2\mu_p$), còn `NOR2` mắc nối tiếp 2 PMOS chậm. Tái sử dụng `NAND2` giảm tối đa số leaf cell cần vẽ tay & kiểm DRC/LVS.
+2. **Dùng Transmission-Gate `cell_mux2` (`4T`) cho cây MUX 8:1:** 1 MUX2 CMOS tĩnh tốn `~12T`, còn TG chỉ tốn **`4T`** (6 con chỉ `24T` thay vì `~72T`), lại truyền đủ biên độ `0 V ↔ 1.8 V` không sụt áp $V_{\text{th}}$.
+3. **Đặt `2 × cell_inv` đệm ở ngõ ra mỗi slice:** bù nhược điểm 3 tầng TG nối tiếp không khuếch đại dòng và tăng trở kháng $R_{\text{on}}$; 2 inverter cuối giữ nguyên cực tính và tái tạo sườn xung mạnh kéo tải `10 fF`.
+4. **Dùng chung `3 × cell_inv` tạo `S0B, S1B, S2B` ở tầng top:** thay vì đặt 3 inverter trong từng slice (`4 × 3 = 12` inverter), đặt chung ở tầng top chỉ tốn `3` inverter (`6T`), tiết kiệm **`18T`** và diện tích.
+
+#### 4. Lý do vẽ trên từng Layer (`sky130A`: `diff → poly → li1 → M1 → M2 → M3 → M4`)
+- **4 nguyên tắc phân tầng Layer:**
+  1. Tầng càng thấp (`poly`, `li1`) → điện trở suất càng cao → chỉ nối cự ly siêu ngắn bên trong cell.
+  2. Tầng kim loại càng cao (`M1 → M4`) → càng thoáng, ít vướng linh kiện bên dưới → dùng cho dây dài, bus toàn cục & I/O.
+  3. **Định tuyến trực giao (*Manhattan routing*):** 2 tầng kim loại kề nhau đi vuông góc (ngang ↔ dọc) để bắt chéo không chập, chỉ đục via khi đổi hướng.
+  4. **Dùng số tầng tối thiểu đủ sạch:** dừng ở `M4` (không leo lên `M5`) để giảm số lớp mặt nạ và giảm điện trở `via4`.
+
+| Layer | Hướng ưu tiên | Nhiệm vụ cụ thể trong ALU 4-bit | Lý do chọn đúng layer này |
+|---|---|---|---|
+| **`poly + diff`** | `poly` dọc, `diff` ngang | Tạo thân MOSFET (`L = 0.15 µm`, `Wn = 0.42`, `Wp = 0.84 µm`) | Bắt buộc theo vật lý transistor; `poly` điện trở cao nên không đi dây dài, chỉ làm cực Gate. |
+| **`li1` (`locali`)** | Tự do (ngắn nội bộ) | Nối cực `D/S/G` bên trong từng leaf cell (`inv`, `nand2`, `nor2`, `mux2`) | Lớp đặc trưng của `sky130A`: gom hết dây nhỏ nội bộ xuống `li1` để giải phóng hoàn toàn `M1` cho ray nguồn và pin. |
+| **`metal1`** | **Ngang** | 2 ray nguồn `GND` (`Y = 0..0.48 µm`) và `VDD` (`Y = 3.12..3.60 µm`) chạy suốt chiều ngang `H = 3.6 µm` + pad pin cell | Khi xếp các leaf cell sát cạnh (*abutment*), 2 ray `VDD/GND` trên `M1` tự động nối thông thành 1 dải liên tục. |
+| **`metal2`** | Ngang hành lang / Dọc nối cell | Đi dây nội bộ giữa 16 subcell trong `slice_alu1b` (`Channel 1`: 3 track, `Channel 2`: 7 track) + thanh nguồn dọc hai biên | Nằm ngay trên `M1`, pitch mịn, phù hợp mật độ dây dày trong 1 bit-slice. |
+| **`metal3`** | Ngang trong `cell_fa` & Pin I/O top | Đi `Track 1..4` trong `cell_fa` (vuông góc dây dọc `M2`) + đưa 13 pin ngoài (`A0..3`, `B0..3`, `Result0..3`, `Cout`) ra hai biên trái/phải | Tránh kẹt đường với `M2` ở vùng đông dây (`cell_fa`) và đưa I/O ra biên thoáng sạch DRC. |
+| **`metal4`** | **Dọc** | Chạy thẳng đứng 6 bus chọn `S0..S2B` từ hàng top xuyên suốt cả 4 slice + bus dịch bit `A_prev/A_next` | Dây dài đi qua toàn chip (`~100 µm`) cần tầng cao thoáng không vướng `M1–M3`. Dừng ở `M4` tránh được `via4/met5`, gọn `53.0 × 100.95 µm`. |
+
+---
+
+### A7. Đường Euler (*Euler Path*), DRC & LVS trên ALU 4-bit
+
+#### 1. Đường Euler (*Euler Path*) là gì & Ghép liền Diffusion
+- **Định nghĩa 2 tầng dễ nhớ nhất:**
+  - **Nghĩa gốc trong Toán học ("vẽ 1 nét không nhấc bút"):** Đường Euler là đường đi trên đồ thị đi qua **mỗi cạnh đúng 1 lần, không lặp lại và không nhấc bút** *(từ bài toán 7 cây cầu của Leonhard Euler)*.
+  - **Nghĩa trong thiết kế Layout CMOS (VLSI):** Biến mạch thành đồ thị với **nút điện (`VDD, GND, Y, net1...`) = đỉnh** và **mỗi transistor (`A, B, C, D...`) = cạnh nối `S ↔ D`**. Khi đó, **Đường Euler chung (*Common Euler Path*)** là thứ tự sắp xếp các thanh `poly` giống nhau ở trên và dưới sao cho đi qua hết mọi transistor (mỗi con đúng 1 lần) mà **không phải "nhấc bút" (không cắt đứt dải `diffusion`) trên cả `pdiff` (PMOS) lẫn `ndiff` (NMOS)**.
+  - **Câu chốt 1 dòng:** *"Đường Euler trong layout CMOS là thứ tự sắp xếp các thanh cổng `poly` giống nhau cho cả PMOS và NMOS sao cho mọi transistor kế tiếp nhau đều chia sẻ chung cực Source/Drain — giúp vẽ cả dải `pdiff` và `ndiff` liền một nét không bị cắt đứt, nhờ đó giảm diện tích và tụ ký sinh."*
+
+- **Thuật ngữ trên Layout Magic:**
+  - **Vùng khuếch tán (`diffusion`: `pdiff` trên / `ndiff` dưới):** dải silicon pha tạp làm chân Source (`S`) và Drain (`D`) của các transistor.
+  - **Thanh cổng (`poly`):** thanh màu đỏ chạy thẳng đứng từ trên xuống dưới, cắt qua `pdiff` và `ndiff` để tạo ra từng con PMOS/NMOS.
+  - **Chia sẻ cực `S/D` (*Diffusion Sharing*):** hai transistor đứng cạnh nhau chỉ nằm chung trên **1 dải diffusion liên tục** khi chúng **có chung ít nhất 1 nút nối (`GND`, `VDD`, `Y`, hoặc nút nội bộ `net1`)**. Nếu không chung nút nào → bắt buộc **cắt đứt** dải diffusion → tốn thêm khe hở DRC (`diff/tap.3`), tốn diện tích ngang, tốn thêm contact/dây và tăng điện dung ký sinh cực `S/D`.
+
+- **Áp dụng trực tiếp ngay trên 3 leaf cell thật của dự án (`scripts/gen_cell_*.tcl`):**
+  1. **`cell_nand2` (`W = 3.000 µm`, thứ tự thanh poly `B` trái – `A` phải):**
+     ```text
+     PMOS (pdiff liền X=1.00..2.30µm):  VDD ──[Gate B]── Y (chung 1 contact) ──[Gate A]── VDD
+                                                │                                  │
+     Poly (2 thanh thẳng đứng):                 B                                  A
+                                                │                                  │
+     NMOS (ndiff liền X=1.00..2.30µm):  GND ──[Gate B]── net1 (0 cần contact!) ──[Gate A]── Y
+     ```
+     → Cả `pdiff` lẫn `ndiff` đều là **1 dải liền duy nhất**; riêng nút nội bộ `net1` nằm giữa `B` và `A` ở NMOS tự nối thẳng bằng silicon, **không cần đục lỗ contact** → cực nhỏ và giảm tụ ký sinh.
+  2. **`cell_nor2` (`W = 3.000 µm`, thứ tự thanh poly `A` trái – `B` phải):**
+     ```text
+     PMOS (pdiff liền):  VDD ──[Gate A]── net1 (0 cần contact!) ──[Gate B]── Y
+     NMOS (ndiff liền):  GND ──[Gate A]── Y (chung 1 contact)  ──[Gate B]── GND
+     ```
+  3. **`cell_mux2` (`W = 4.900 µm`, 2 công tắc TG ghép chung ngõ ra `Y` ở tâm):**
+     ```text
+     PMOS (pdiff liền X=0.98..4.57µm):  D0 ──[Gate S ]── Y (chung ở giữa) ──[Gate SB]── D1
+     NMOS (ndiff liền X=0.98..4.57µm):  D0 ──[Gate SB]── Y (chung ở giữa) ──[Gate S ]── D1
+     ```
+     → Cả 2 dải `pdiff` và `ndiff` chạy liền 100%, **0 vết cắt diffusion**.
+
+- **Chứng minh thêm trên ví dụ `AOI22` ($Y = \overline{AB + CD}$) trong ảnh mẫu của thầy (nếu thầy hỏi):**
+  - Xếp **`A – B – C – D` (BỊ ĐỨT):**
+    ```text
+    NMOS:  GND ──[A]── n1 ──[B]── Y   ✂ (ĐỨT!)   GND ──[C]── n2 ──[D]── Y
+    ```
+    *(Sau `B` là nút `Y`, nhưng `C` nối `GND–n2` không dính tới `Y` ⇒ bắt buộc cắt diffusion giữa `B` và `C`!)*
+  - Đổi sang **`A – C – D – B` (LIỀN MẠCH 100%):**
+    ```text
+    PMOS:  VDD ──[A]── p1 ──[C]── Y ──[D]── p1 ──[B]── VDD   (liền 1 dải!)
+                  │          │          │          │
+    Poly:         A          C          D          B         (4 thanh thẳng dọc!)
+                  │          │          │          │
+    NMOS:   n1 ──[A]── GND ─[C]── n2 ─[D]── Y ──[B]── n1     (liền 1 dải!)
+    ```
+
+#### 2. DRC (*Design Rule Check*) & Chứng minh loại bỏ lỗi DRC trên ALU 4-bit
+- **3 nhóm luật DRC cốt lõi (`sky130A`, `drc(full)`, `drc euclidean on`, lưới `0.005 µm`):**
+  1. **Min Width (độ rộng tối thiểu):** dây quá mảnh dễ bị đứt khi quang khắc/ăn mòn.
+  2. **Min Spacing (khoảng cách tối thiểu):** 2 dây cùng lớp quá sát dễ bị dính chập cầu.
+  3. **Min Enclosure / Overhang (viền bao quanh contact/via):** tránh hở tiếp điểm khi mặt nạ lệch nhẹ lúc chế tạo.
+- **3 ví dụ lỗi DRC thật đã gặp và sửa về `0` trong dự án:**
+  - `cell_inv` (`RR_T31`): sửa **8 lỗi `li.5`** (`locali` bao `contact` chưa đủ `≥ 0.080 µm`) và **2 lỗi `li.3`** (nâng `locali` Pin A cách Source `0.200 ≥ 0.170 µm`) → `0` lỗi.
+  - `slice_alu1b` (`RR_T37`): sửa **4 lỗi `met2.2`** (`spacing M2 < 0.140 µm`) tại pad `via2` của `Xxor_b/B` & `Xxor_log/B` bằng cách dịch tâm pad lên `yc = 2.795 / 8.795 µm` đạt `0.150 ≥ 0.140 µm` → `0` lỗi.
+  - `top_alu4` (`RR_T38`, `RR_T40`): lấp góc L đường `c4` bằng ô `0.340 × 0.340 µm` xóa `met3.1`, thêm pad `M4` chống `met4.2` → **8/8 khối sạch `0` lỗi**, xuất GDSII `top_alu4.gds` (`82166 B`) sạch `0` lỗi offgrid/CIF.
+- **Cách chứng minh sống trên Magic GUI (`-d X11`):** vẽ thử 1 ô `met1` sát dây kế bên → ô `✓ DRC` lập tức chuyển đỏ + hiện vạch trắng → gõ `drc why` đọc luật vi phạm → nhấn `u` (Undo) quay lại `0 errors` *(không bấm Save)*.
+
+#### 3. LVS (*Layout vs. Schematic*) — Khóa khớp mạch 5 cấp phân cấp
+- **Quy trình 2 bước:** (1) **Magic** đọc `.mag` và trích xuất netlist thật `*_lay.spice` (gồm đúng hình học `W/L` và nút nối thực tế); (2) **Netgen** đối chiếu đồ thị mạch `*_lay.spice` vs `*_sch.spice` theo luật `sky130A_setup.tcl`.
+- **Kết quả Sign-off (`T41`):** **`Circuits match uniquely.`** trên đủ **5 cấp phân cấp (8 khối)**, khớp đúng **488 MOSFET (`244P + 244N`)**, đủ **18 pins** (`A0..3`, `B0..3`, `S0..2`, `Result0..3`, `Cout`, `VDD`, `GND`), **`0` property error**.
+
+---
+
+### A8. Đường găng (*Critical Path*), Ký sinh Post-Layout PEX & Công suất / PDP
+
+#### 1. Đường găng (*Critical Path*) & Lý do chọn vector `ADD: 1111 + 0000 → 0001`
+- **Định nghĩa:** Đường găng là **con đường đi dài nhất (chậm nhất)** từ một ngõ vào tới một ngõ ra trong mạch. Tốc độ tối đa của toàn chip bị khóa bởi chính đường này ($f_{\max} \approx 1 / t_{\text{pd,max}}$).
+- **Vì sao đường găng nằm ở phép `ADD` với `A = 1111`, kích `B0: 0 → 1`?**
+  - Các phép `AND / OR / XOR / NOT / SHL / SHR` chỉ tính độc lập trong 1 bit-slice.
+  - Riêng `ADD / SUB` dùng kiến trúc **Ripple-Carry**: bit nhớ phải truyền nối tiếp từ bit thấp lên bit cao. Khi giữ `A = 1111` và đổi `B: 0000 → 0001`, mọi tầng đều ở trạng thái truyền nhớ ($A_i = 1$), ép tín hiệu chạy xuyên qua cả 4 slice:
+    ```text
+    B0 ──► Xxor_b0 ──► FA0 ──► c1 ──► FA1 ──► c2 ──► FA2 ──► c3 ──► FA3(Sum) ──► 3×MUX2(TG) ──► 2×INV ──► Result3
+    ```
+  - **Chứng minh chuỗi lan truyền đơn điệu chặt** (đo thực tế tại mốc `0.9 V` ở Post-Layout `tt`, `T51_pex_critical_path.log`):
+    `t_b0 (20.05 ns) < t_c1 (20.53 ns) < t_c2 (20.77 ns) < t_c3 (21.02 ns) < t_cout (21.39 ns) < t_r3 (21.77 ns)`.
+
+#### 2. Phân rã 4 chặng đường găng — 2 nút cổ chai (`tt`, cạnh lên `B0`)
+
+| Chặng đường găng | Pre-Layout `tt` (ps) | Tỷ trọng Pre | Post-Layout PEX `tt` (ps) | Tỷ trọng PEX | Lý do vật lý / cấu trúc mạch |
+|---|---:|---:|---:|---:|---|
+| **`B0 → c1` (Cổ chai #2)** | `210.12` | `25.8%` | `478.00` | `27.8%` | Chậm gần gấp đôi `c1 → c2` vì `B0` phải đi thêm qua `Xxor_b` (`B0 ⊕ S0`) + tầng `XOR` đầu của `FA0` rồi mới sinh `c1`. |
+| **`c1 → c2`** | `115.64` | `14.2%` | `246.45` | `14.4%` | Chỉ đi qua nhánh `Cin → Cout` của `FA1` (`2` tầng `NAND2`). |
+| **`c2 → c3`** | `116.45` | `14.3%` | `248.99` | `14.5%` | Tương tự `c1 → c2`, rất đều nhau (chứng tỏ 4 slice đối xứng). |
+| **`c3 → Result3` (Cổ chai #1)** | **`370.95`** | **`45.6%`** | **`743.32`** | **`43.3%`** | **Chiếm gần nửa tổng trễ!** Đi qua `FA3 Sum (XOR2)` → `3` tầng `mux2` TG nối tiếp không khuếch đại → `2× INV` đệm `1×` kéo tải `CL = 10 fF`. |
+| **Tổng (`tphl_r3`)** | **`813.16`** | **`100%`** | **`1716.76`** | **`100%`** | *(Nhánh `c3 → Cout` chỉ mất `370.58 ps` ở PEX `tt`, nhanh gấp đôi `c3 → Result3` vì không đi qua cây `3-MUX` TG!)* |
+
+#### 3. Ảnh hưởng của Ký sinh Post-Layout PEX (`1174 C + 2594 R`) & Công suất / PDP
+- **3 công thức công suất cốt lõi trong CMOS:**
+  - **Công suất động (*Dynamic Power* — chiếm áp đảo khi mạch chạy):**
+    $$P_{\text{dyn}} = \alpha \cdot C_{\text{tot}} \cdot V_{DD}^2 \cdot f$$
+  - **Công suất tĩnh (*Static / Leakage Power* — khi mạch đứng yên):**
+    $$P_{\text{stat}} = V_{DD} \cdot I_{\text{leak}}$$
+  - **Tích Công suất – Trễ (*Power-Delay Product — PDP*, đơn vị `fJ`):**
+    $$\text{PDP} = P_{\text{avg}} \cdot t_{\text{pd}}$$
+    *(Năng lượng tiêu thụ trung bình cho mỗi phép tính / lần chuyển mạch — `PDP` càng nhỏ thì mạch vừa nhanh vừa tiết kiệm điện.)*
+
+- **Bảng đối chiếu Pre-Layout vs Post-Layout PEX (`tt`, `1.8 V`, `27 °C`, `CL = 10 fF`, nguồn `reports/t53_comparison_metrics.csv`):**
+
+| Chỉ số | Pre-Layout (`tt`) | Post-Layout PEX (`tt`) | Tỷ lệ Post / Pre |
+|---|---:|---:|---|
+| **`tpd_r3`** (trễ đường găng) | `822.59 ps` | `1755.04 ps` | **`2.13×`** (chậm hơn) |
+| **`tpd_cout`** | `668.05 ps` | `1370.93 ps` | **`2.05×`** |
+| **`p_stat_avg`** (rò tĩnh) | `95.40 nW` | `92.49 nW` | **`~0.97×`** (gần như không đổi) |
+| **`p_avg_crit`** (công suất TB) | `19.35 µW` | `35.21 µW` | **`1.82×`** (tốn điện hơn) |
+| **`p_peak_crit`** (công suất đỉnh) | `933.11 µW` | `734.63 µW` | **`0.79×`** (**GIẢM ~21%!**) |
+| **`pdp_crit`** (`P_avg × tpd_r3`) | `15.91 fJ` | `61.80 fJ` | **`3.88×`** |
+
+- **3 câu hỏi "ăn điểm tuyệt đối" giải thích bảng trên:**
+  1. **Vì sao `tpd` tăng `2.13×` và `p_avg` tăng `1.82×` sau PEX?** Layout thật thêm **`1174` tụ ký sinh (`879.63 fF`) + `2594` điện trở dây `R`**: tụ lớn làm năng lượng nạp/xả $C_{\text{tot}} V_{DD}^2$ tăng (`1.82×`), tổ hợp $R \times C$ tăng làm trễ tăng (`2.13×`) ⇒ $\text{PDP} = P \times t_{\text{pd}}$ tăng khoảng $1.82 \times 2.13 \approx 3.88\times$.
+  2. **Vì sao `p_stat_avg` gần như KHÔNG đổi (`95.4 nW` vs `92.5 nW`)?** Ở trạng thái tĩnh (điện áp đứng yên), tụ dây hở mạch DC không tiêu thụ dòng; công suất tĩnh chỉ do dòng rò $V_{\text{th}}$ của bản thân 488 MOSFET.
+  3. **Vì sao `p_peak_crit` (công suất đỉnh) sau PEX lại GIẢM `~21%` (`933 → 735 µW`)?** Vì điện trở dây ký sinh `R` cản dòng đỉnh tức thời, đồng thời trễ dây làm các tầng cổng chuyển mạch **trải lệch nhau theo thời gian** thay vì dồn bật cùng một tích tắc như Pre-Layout lý tưởng!
+
+---
+
+### A9. Tối ưu hóa Nỗ lực Logic (*Logical Effort*) & Xác định kích thước ô
+
+#### 1. Hiểu bản chất *Logical Effort* trong 20 giây
+Giả sử có một chuỗi $N$ cổng nối tiếp phải kéo một tụ tải lớn $C_L$ ở ngõ ra:
+- Nếu vẽ **tất cả đều nhỏ (`1×`)** → cổng cuối quá yếu, kéo $C_L$ rất lâu (**chậm!**).
+- Nếu vẽ **tất cả đều to (`10×`)** → tụ ngõ vào của cổng sau quá to đè ngược lên cổng trước (**vừa chậm, vừa tốn diện tích & tốn điện!**).
+
+⇒ **Logical Effort** là phương pháp toán học tính kích thước tối ưu **tăng dần hợp lý** cho từng tầng sao cho **tổng trễ từ đầu đến cuối nhỏ nhất** — giống chạy tiếp sức, **chia đều gánh nặng nỗ lực cho mọi tầng** thì tổng thời gian chạy ngắn nhất.
+
+#### 2. 4 chữ cái cốt lõi (`g`, `h`, `b`, `p`)
+
+| Ký hiệu | Tên gọi | Công thức / Giá trị cần thuộc | Ý nghĩa dễ nhớ |
+|---|---|---|---|
+| **`g`** | *Logical Effort* (Nỗ lực logic) | `INV: 1` · `NAND2: 4/3` · `NOR2: 5/3` | Độ "nặng nhọc" do cấu trúc cổng so với `INV` có cùng sức kéo (`NAND2 = 4/3` nhẹ hơn `NOR2 = 5/3` vì `NAND2` mắc nối tiếp NMOS nhanh, còn `NOR2` mắc nối tiếp PMOS chậm). |
+| **`h`** | *Electrical Effort* (Nỗ lực điện) | $h = \dfrac{C_{\text{out}}}{C_{\text{in}}}$ | Tỷ số giữa tụ tải phải kéo và tụ ngõ vào của chính cổng đó. |
+| **`b`** | *Branching Effort* (Nỗ lực rẽ nhánh) | $b = \dfrac{C_{\text{on-path}} + C_{\text{off-path}}}{C_{\text{on-path}}}$ | Dây đi thẳng sang 1 cổng thì `b = 1`; rẽ đôi sang 2 cổng giống nhau thì `b = 2`. |
+| **`p`** | *Parasitic Delay* (Trễ ký sinh nội tại) | `INV: 1` · `NAND2 / NOR2: 2` | Trễ do tự bản thân cực D/S của cổng đó gây ra (kể cả khi chưa gắn tải ngoài). |
+
+- **Trễ chuẩn hóa của 1 tầng cổng:** $d = g \cdot h + p$.
+
+#### 3. 3 bước tính tối ưu kích thước cho đường găng $N$ tầng
+1. **Bước 1 — Tính Tổng nỗ lực đường đi $F$:**
+   $$G = \prod_{i=1}^{N} g_i, \qquad B = \prod_{i=1}^{N} b_i, \qquad H = \frac{C_L}{C_{\text{in,đầu}}}, \qquad F = G \cdot B \cdot H$$
+2. **Bước 2 — Chia đều nỗ lực tối ưu $\hat{f}$ cho từng tầng:**
+   $$\hat{f} = F^{1/N} \implies D_{\min} = N \cdot F^{1/N} + \sum_{i=1}^{N} p_i$$
+3. **Bước 3 — Tính ngược kích thước từng ô từ tầng cuối ($i = N$) về đầu:**
+   $$C_{\text{in},i} = \frac{g_i \cdot b_i}{\hat{f}} \cdot C_{\text{out},i} \implies W_i \propto C_{\text{in},i}$$
+   *(Trong đó tầng cuối $C_{\text{out},N} = C_L$, còn các tầng trước $C_{\text{out},i} = C_{\text{in},i+1}$.)*
+
+- **Ví dụ bấm nhanh trên bảng** *(áp dụng lên 2 tầng cuối `Xnand_cout → Xinv_cout → CL = 10 fF`, giả sử minh họa $C_{\text{in,đầu}} = 2\ \text{fF}$)*:
+  - Tầng 1 (`NAND2`): $g_1 = 4/3,\ b_1 = 1$ · Tầng 2 (`INV`): $g_2 = 1,\ b_2 = 1$.
+  - $G = \frac{4}{3} \times 1 = \frac{4}{3}$, $B = 1$, $H = \frac{10}{2} = 5 \implies F = \frac{4}{3} \times 1 \times 5 = 6.67$.
+  - $N = 2$ tầng $\implies \hat{f} = \sqrt{6.67} \approx 2.58$.
+  - Tính ngược tầng 2 (`Xinv_cout`): $C_{\text{in},2} = \frac{1 \times 1}{2.58} \times 10 \approx 3.88\ \text{fF}$ *(tức nên làm gấp ~`1.9×` cổng cơ sở thay vì giữ `1×`; kiểm tra lại tầng 1: $C_{\text{in},1} = \frac{(4/3)\times 1}{2.58} \times 3.88 \approx 2.00\ \text{fF}$, khớp chính xác!)*.
+
+#### 4. Cách trả lời trung thực & ăn điểm cao khi gắn vào ALU 4-bit của bạn
+*(Tuyệt đối không nói dối là đã tối ưu sizing Logical Effort cho cả `488T`, vì thầy nhìn netlist thấy toàn `0.42/0.84` sẽ bắt bẻ ngay!)*
+
+1. **Lý do chọn kích thước ô cơ sở đồng nhất `1×` (`L = 0.15 µm`, `Wn = 0.42 µm`, `Wp = 0.84 µm`):**
+   - `0.42 µm` đủ rộng sạch contact/margin trong `sky130A`; tỷ lệ $W_p / W_n = 2:1$ để bù $\mu_n \approx 2\mu_p$, giúp cân bằng sườn xuống/lên (`tphl_r3 = 813.16 ps` vs `tplh_r3 = 832.02 ps` ở Pre `tt`).
+   - Giữ đồng nhất `1×` giúp chuẩn hóa toàn bộ leaf cell chung chiều cao `H = 3.600 µm`, ghép khít nhanh và sạch DRC/LVS 5 cấp.
+2. **Dùng chính *Logical Effort* lý giải 2 nút cổ chai đã đo được (`RR_T53.md`):**
+   - **Cổ chai #1 (`c3 → Result3`, `43–46%`):** tín hiệu đi qua `3` tầng `mux2` TG nối tiếp không khuếch đại dòng, rồi đến `Xbuf1 → Xbuf2` đang giữ cùng size `1×` phải gánh tải $C_L = 10\ \text{fF} + C_{\text{wire}}$ → nỗ lực điện $h$ ở tầng cuối rất cao!
+   - **Cổ chai #2 (`B0 → c1`, `26–28%`):** đi qua `Xxor_b` (`4× NAND2`), nơi nút nội bộ `n1` rẽ nhánh $b = 2$ và đi qua `2` tầng `NAND2` ($g = 4/3$) → $G \cdot B \approx (4/3)^2 \times 2 \approx 3.56$.
+3. **Đề xuất tối ưu cho thế hệ 2 bằng công thức *Logical Effort*:**
+   - Áp dụng $C_{\text{in},i} = \frac{g_i b_i}{\hat{f}} C_{\text{out},i}$ để **tăng kích thước đệm cuối `Xbuf2` lên `2×–4×`** và chèn đệm tái tạo giữa cây MUX (hoặc đổi sang MUX CMOS tĩnh).
+   - Thay `cell_xor2` (`4× NAND2`) + Ripple-Carry bằng **Mirror-FA** hoặc **Carry-Lookahead 4-bit** để rút ngắn trực tiếp số tầng $N$ trên đường găng.
+
+---
+
 ## PHẦN B — GIẢI ĐÁP CHI TIẾT & CÁC ĐIỂM HAY NHẦM
 
 ### 1. Cổng `AND` 2 tầng (`NAND → NOT = AND`) & Khác biệt giữa BJT và CMOS
@@ -221,3 +438,103 @@ Mọi cách điều khiển đều phải thỏa 2 luật: **(1) luôn lái ch�
 | **2. Giao tiếp từ ngoài vào chip** | **Vi điều khiển / FPGA (GPIO)** + `I/O Buffer` / `Level Shifter` về `1.8 V` | Đưa dữ liệu từ mạch ngoài vào chân chip. |
 | **3. Thử nghiệm tay trên board** | **Công tắc gạt 2 chiều** (`VDD / GND`) hoặc **nút nhấn + điện trở kéo (`pull-down/up 10 kΩ`)** | Đổi `11 → 10 → 01` mà chân không bao giờ bị thả hở. |
 | **4. Mô phỏng Ngspice (đồ án)** | Nguồn áp **`DC`**, **`PULSE`**, và **`PWL`** *(Piecewise Linear — bảng hẹn giờ cặp `thời_điểm điện_áp`)* | Ví dụ đổi `(A, B)` theo thứ tự `11 → 10 → 01`:<br>`VinA A 0 PWL(0n 1.8 40n 1.8 40.1n 0 60n 0)`<br>`VinB B 0 PWL(0n 1.8 20n 1.8 20.1n 0 40n 0 40.1n 1.8 60n 1.8)` |
+
+---
+
+## PHẦN C — GIẢI THÍCH TỪNG THUẬT NGỮ THEO QUY TRÌNH 7 BƯỚC (CHO NGƯỜI MỚI)
+
+### 0. Nền tảng trước khi bắt đầu
+- **VLSI (Very Large Scale Integration) / Full-Custom:** Thiết kế vi mạch tích hợp quy mô lớn. **Full-Custom** nghĩa là bạn tự tay thiết kế từ từng linh kiện nhỏ nhất (transistor) chứ không để phần mềm tự động ghép sẵn — tốn công hơn nhưng hiểu sâu và kiểm soát tối đa.
+- **PDK (`sky130A` – Process Design Kit):** "Bộ luật và thư viện linh kiện" do nhà máy đúc chip (SkyWater, công nghệ 130 nm) cung cấp. Nó chứa thông số điện của transistor (`nfet_01v8`, `pfet_01v8`) và quy tắc khoảng cách tối thiểu khi vẽ mạch vật lý.
+- **Docker (`iic-osic-tools`):** "Chiếc hộp môi trường" đóng gói sẵn tất cả phần mềm thiết kế chip (`Xschem`, `Ngspice`, `Magic`, `Netgen`) và `PDK`. Nhờ nó, dự án chạy giống hệt nhau trên mọi máy tính.
+
+### Bước 1 & 2: Vẽ sơ đồ nguyên lý & tạo khối (`Xschem`)
+- **MOSFET (NMOS / PMOS):** Công tắc điện tử siêu nhỏ bằng silicon — là "viên gạch" cơ bản nhất cấu tạo nên mọi mạch số.
+- **Transistor-level Schematic (`.sch`):** Bản vẽ sơ đồ mạch điện cho thấy từng con NMOS, PMOS được nối với nhau thế nào để tạo thành cổng logic (`INV`, `NAND`, `XOR`, `Full Adder`...) rồi ghép thành ALU 4-bit.
+- **Symbol (`.sym` – Ký hiệu khối):** "Chiếc hộp đại diện" gom cả một sơ đồ phức tạp bên trong thành 1 hình gọn có các chân vào/ra (**Pin**). Giống như đóng gói một cụm LEGO để mang đi lắp lặp lại nhiều lần (thiết kế phân cấp: `cell` → `bit-slice` → `top_alu4`).
+- **Netlist (`.spice`):** Bản dịch từ sơ đồ hình vẽ sang dạng văn bản (liệt kê linh kiện nào nối với dây nào) để phần mềm mô phỏng đọc được.
+
+### Bước 3 & 4: Thiết kế bàn thử & kiểm tra chức năng (`Ngspice`, `Python`)
+- **Testbench (`tb_*.spice`):** "Bàn thí nghiệm ảo". Tại đây bạn gắn mạch ALU vào nguồn điện (`VDD = 1.8 V`), cấp các chuỗi tín hiệu đầu vào thử nghiệm (**test vector**), và gắn tụ tải (`CL = 10 fF`) ở đầu ra để giả lập mạch khác nối sau nó.
+- **Simulation / Transient Response (`.tran` – Mô phỏng quá độ):** Cho mạch chạy theo dòng thời gian (tính bằng nano-giây) để xem khi đầu vào bật/tắt `0 ↔ 1`, điện áp đầu ra biến thiên thế nào.
+- **Verify Functionality (Kiểm chứng chức năng):** Đối chiếu đầu ra mô phỏng của mạch với kết quả đúng theo toán học (**Golden Model**) để chắc chắn cả 8 phép toán (`ADD, SUB, AND, OR, XOR, NOT, SHL, SHR`) hoạt động đúng 100%.
+- **RTL / Icarus Verilog / Yosys *(phần mở rộng kiểm chứng ngược)*:** Viết lại hành vi ALU bằng code phần cứng (Verilog) để máy chạy quét nhanh toàn bộ 2048 tổ hợp đầu vào và đối chiếu ngược lại với mạch transistor.
+
+### Bước 5: Thiết kế mặt bằng vật lý (`Magic`, `Tcl`)
+- **Layout (`.mag`):** Bản vẽ mặt bằng hình học thật của con chip (kích thước tính bằng micromet `µm`). Thay vì vẽ ký hiệu dây nối trừu tượng, bạn vẽ các hình chữ nhật xếp chồng theo nhiều lớp vật liệu thật: vùng bán dẫn, cực cổng Poly, các tầng dây kim loại (`M1`–`M4`) và các trụ nối giữa các tầng (**Via**).
+- **Tcl script (`gen_*.tcl`):** Đoạn mã tự động hóa lệnh vẽ trong Magic, giúp dựng lại bản vẽ layout chính xác từng micromet mà không cần kéo chuột thủ công mỗi lần sửa.
+- **GDSII (`.gds`):** Định dạng file tiêu chuẩn công nghiệp cuối cùng của bản vẽ layout — đây là file dùng để gửi sang nhà máy sản xuất chip (tape-out).
+
+### Bước 6: Kiểm tra hợp lệ vật lý & đối khớp mạch (`Magic`, `Netgen`)
+- **DRC (Design Rule Check – Kiểm tra luật thiết kế):** Quét bản vẽ layout xem có vi phạm giới hạn chế tạo của nhà máy không (ví dụ: dây mảnh quá dễ đứt, hai dây sát nhau quá dễ chập mạch). Yêu cầu bắt buộc: **0 lỗi**.
+- **LVS (Layout vs. Schematic – So khớp Layout với Sơ đồ):** Phần mềm (`Magic`) đọc ngược bản vẽ layout để suy ra một netlist mới, rồi `Netgen` đem so sánh với netlist sơ đồ gốc ở Bước 1. Mục đích: bảo đảm vẽ layout không thiếu transistor, không nối nhầm dây hay thiếu chân. Đạt khi báo **`Circuits match uniquely`**.
+
+### Bước 7: Phân tích dạng sóng, hiệu năng & độ trễ (`Ngspice`, `Magic PEX`, `Python/Matplotlib`)
+- **Waveform (Dạng sóng):** Đồ thị vẽ điện áp (hoặc dòng điện) theo thời gian, giúp quan sát trực quan tín hiệu chuyển mức sạch hay bị méo/trễ.
+- **Propagation Delay (`tpd`, `tphl`, `tplh` – Trễ lan truyền):** Thời gian tính từ lúc đầu vào đổi mức (đi qua ngưỡng 50% `VDD = 0.9 V`) cho tới khi đầu ra đổi theo.
+  - `tphl`: trễ khi đầu ra chuyển từ mức cao xuống thấp (`1 → 0`).
+  - `tplh`: trễ khi đầu ra chuyển từ mức thấp lên cao (`0 → 1`).
+  - `tpd`: trễ trung bình = `(tphl + tplh) / 2`. Trễ càng nhỏ, chip chạy càng nhanh.
+- **Rise / Fall time (`tr`, `tf`):** Thời gian để cạnh xung tăng từ 10% lên 90% `VDD` (hoặc giảm từ 90% xuống 10% `VDD`) — cho biết xung "dốc" hay "bị tù".
+- **Critical Path (Đường găng):** Đường truyền tín hiệu dài nhất / chậm nhất trong mạch (với ALU 4-bit là đường bit nhớ `carry` lan lần lượt từ bit 0 → bit 1 → bit 2 → bit 3). Đường này quyết định tốc độ tối đa của cả ALU.
+- **Power & PDP:**
+  - **Static Power (`p_stat`):** Công suất rò khi mạch đứng yên không chuyển trạng thái.
+  - **Average Power (`p_avg`):** Công suất tiêu thụ trung bình khi mạch hoạt động.
+  - **PDP (Power–Delay Product):** `Công suất × Độ trễ` (đơn vị năng lượng, fJ) — cho biết tốn bao nhiêu năng lượng cho một phép chuyển mạch; càng nhỏ càng tốt.
+- **Pre-Layout vs. Post-Layout PEX (Parasitic Extraction – Trích xuất ký sinh):**
+  - **Pre-Layout:** Mô phỏng khi chỉ có sơ đồ lý tưởng (coi dây nối hoàn hảo, không cản trở dòng điện).
+  - **Post-Layout PEX:** Sau khi có layout thật, `Magic` tính thêm **điện trở (`R`) và điện dung (`C`) ký sinh** tự sinh ra từ độ dài dây kim loại và khoảng cách giữa các lớp dây, rồi mô phỏng lại. Kết quả PEX chậm hơn nhưng phản ánh gần nhất hiệu năng chip thật.
+- **Process Corners (`tt`, `ff`, `ss` – Góc quy trình sản xuất):** Khi đúc chip hàng loạt, thông số transistor luôn dao động nhẹ quanh giá trị chuẩn:
+  - **`tt` (Typical–Typical):** Điều kiện tiêu chuẩn.
+  - **`ff` (Fast–Fast):** Transistor chạy nhanh nhất (nhưng dòng rò điện tĩnh lớn nhất).
+  - **`ss` (Slow–Slow):** Transistor chạy chậm nhất (dùng để kiểm tra tốc độ ở kịch bản xấu nhất).
+
+---
+
+## PHẦN C — GIẢI THÍCH TỪNG THUẬT NGỮ THEO QUY TRÌNH 7 BƯỚC (CHO NGƯỜI MỚI)
+
+### 0. Nền tảng trước khi bắt đầu
+- **VLSI (Very Large Scale Integration) / Full-Custom:** Thiết kế vi mạch tích hợp quy mô lớn. **Full-Custom** nghĩa là bạn tự tay thiết kế từ từng linh kiện nhỏ nhất (transistor) chứ không để phần mềm tự động ghép sẵn — tốn công hơn nhưng hiểu sâu và kiểm soát tối đa.
+- **PDK (`sky130A` – Process Design Kit):** "Bộ luật và thư viện linh kiện" do nhà máy đúc chip (SkyWater, công nghệ 130 nm) cung cấp. Nó chứa thông số điện của transistor (`nfet_01v8`, `pfet_01v8`) và quy tắc khoảng cách tối thiểu khi vẽ mạch vật lý.
+- **Docker (`iic-osic-tools`):** "Chiếc hộp môi trường" đóng gói sẵn tất cả phần mềm thiết kế chip (`Xschem`, `Ngspice`, `Magic`, `Netgen`) và `PDK`. Nhờ nó, dự án chạy giống hệt nhau trên mọi máy tính.
+
+### Bước 1 & 2: Vẽ sơ đồ nguyên lý & tạo khối (`Xschem`)
+- **MOSFET (NMOS / PMOS):** Công tắc điện tử siêu nhỏ bằng silicon — là "viên gạch" cơ bản nhất cấu tạo nên mọi mạch số.
+- **Transistor-level Schematic (`.sch`):** Bản vẽ sơ đồ mạch điện cho thấy từng con NMOS, PMOS được nối với nhau thế nào để tạo thành cổng logic (`INV`, `NAND`, `XOR`, `Full Adder`...) rồi ghép thành ALU 4-bit.
+- **Symbol (`.sym` – Ký hiệu khối):** "Chiếc hộp đại diện" gom cả một sơ đồ phức tạp bên trong thành 1 hình gọn có các chân vào/ra (**Pin**). Giống như đóng gói một cụm LEGO để mang đi lắp lặp lại nhiều lần (thiết kế phân cấp: `cell` → `bit-slice` → `top_alu4`).
+- **Netlist (`.spice`):** Bản dịch từ sơ đồ hình vẽ sang dạng văn bản (liệt kê linh kiện nào nối với dây nào) để phần mềm mô phỏng đọc được.
+
+### Bước 3 & 4: Thiết kế bàn thử & kiểm tra chức năng (`Ngspice`, `Python`)
+- **Testbench (`tb_*.spice`):** "Bàn thí nghiệm ảo". Tại đây bạn gắn mạch ALU vào nguồn điện (`VDD = 1.8 V`), cấp các chuỗi tín hiệu đầu vào thử nghiệm (**test vector**), và gắn tụ tải (`CL = 10 fF`) ở đầu ra để giả lập mạch khác nối sau nó.
+- **Simulation / Transient Response (`.tran` – Mô phỏng quá độ):** Cho mạch chạy theo dòng thời gian (tính bằng nano-giây) để xem khi đầu vào bật/tắt `0 ↔ 1`, điện áp đầu ra biến thiên thế nào.
+- **Verify Functionality (Kiểm chứng chức năng):** Đối chiếu đầu ra mô phỏng của mạch với kết quả đúng theo toán học (**Golden Model**) để chắc chắn cả 8 phép toán (`ADD, SUB, AND, OR, XOR, NOT, SHL, SHR`) hoạt động đúng 100%.
+- **RTL / Icarus Verilog / Yosys *(phần mở rộng kiểm chứng ngược)*:** Viết lại hành vi ALU bằng code phần cứng (Verilog) để máy chạy quét nhanh toàn bộ 2048 tổ hợp đầu vào và đối chiếu ngược lại với mạch transistor.
+
+### Bước 5: Thiết kế mặt bằng vật lý (`Magic`, `Tcl`)
+- **Layout (`.mag`):** Bản vẽ mặt bằng hình học thật của con chip (kích thước tính bằng micromet `µm`). Thay vì vẽ ký hiệu dây nối trừu tượng, bạn vẽ các hình chữ nhật xếp chồng theo nhiều lớp vật liệu thật: vùng bán dẫn, cực cổng Poly, các tầng dây kim loại (`M1`–`M4`) và các trụ nối giữa các tầng (**Via**).
+- **Tcl script (`gen_*.tcl`):** Đoạn mã tự động hóa lệnh vẽ trong Magic, giúp dựng lại bản vẽ layout chính xác từng micromet mà không cần kéo chuột thủ công mỗi lần sửa.
+- **GDSII (`.gds`):** Định dạng file tiêu chuẩn công nghiệp cuối cùng của bản vẽ layout — đây là file dùng để gửi sang nhà máy sản xuất chip (tape-out).
+
+### Bước 6: Kiểm tra hợp lệ vật lý & đối khớp mạch (`Magic`, `Netgen`)
+- **DRC (Design Rule Check – Kiểm tra luật thiết kế):** Quét bản vẽ layout xem có vi phạm giới hạn chế tạo của nhà máy không (ví dụ: dây mảnh quá dễ đứt, hai dây sát nhau quá dễ chập mạch). Yêu cầu bắt buộc: **0 lỗi**.
+- **LVS (Layout vs. Schematic – So khớp Layout với Sơ đồ):** Phần mềm (`Magic`) đọc ngược bản vẽ layout để suy ra một netlist mới, rồi `Netgen` đem so sánh với netlist sơ đồ gốc ở Bước 1. Mục đích: bảo đảm vẽ layout không thiếu transistor, không nối nhầm dây hay thiếu chân. Đạt khi báo **`Circuits match uniquely`**.
+
+### Bước 7: Phân tích dạng sóng, hiệu năng & độ trễ (`Ngspice`, `Magic PEX`, `Python/Matplotlib`)
+- **Waveform (Dạng sóng):** Đồ thị vẽ điện áp (hoặc dòng điện) theo thời gian, giúp quan sát trực quan tín hiệu chuyển mức sạch hay bị méo/trễ.
+- **Propagation Delay (`tpd`, `tphl`, `tplh` – Trễ lan truyền):** Thời gian tính từ lúc đầu vào đổi mức (đi qua ngưỡng 50% `VDD = 0.9 V`) cho tới khi đầu ra đổi theo.
+  - `tphl`: trễ khi đầu ra chuyển từ mức cao xuống thấp (`1 → 0`).
+  - `tplh`: trễ khi đầu ra chuyển từ mức thấp lên cao (`0 → 1`).
+  - `tpd`: trễ trung bình = `(tphl + tplh) / 2`. Trễ càng nhỏ, chip chạy càng nhanh.
+- **Rise / Fall time (`tr`, `tf`):** Thời gian để cạnh xung tăng từ 10% lên 90% `VDD` (hoặc giảm từ 90% xuống 10% `VDD`) — cho biết xung "dốc" hay "bị tù".
+- **Critical Path (Đường găng):** Đường truyền tín hiệu dài nhất / chậm nhất trong mạch (với ALU 4-bit là đường bit nhớ `carry` lan lần lượt từ bit 0 → bit 1 → bit 2 → bit 3). Đường này quyết định tốc độ tối đa của cả ALU.
+- **Power & PDP:**
+  - **Static Power (`p_stat`):** Công suất rò khi mạch đứng yên không chuyển trạng thái.
+  - **Average Power (`p_avg`):** Công suất tiêu thụ trung bình khi mạch hoạt động.
+  - **PDP (Power–Delay Product):** `Công suất × Độ trễ` (đơn vị năng lượng, fJ) — cho biết tốn bao nhiêu năng lượng cho một phép chuyển mạch; càng nhỏ càng tốt.
+- **Pre-Layout vs. Post-Layout PEX (Parasitic Extraction – Trích xuất ký sinh):**
+  - **Pre-Layout:** Mô phỏng khi chỉ có sơ đồ lý tưởng (coi dây nối hoàn hảo, không cản trở dòng điện).
+  - **Post-Layout PEX:** Sau khi có layout thật, `Magic` tính thêm **điện trở (`R`) và điện dung (`C`) ký sinh** tự sinh ra từ độ dài dây kim loại và khoảng cách giữa các lớp dây, rồi mô phỏng lại. Kết quả PEX chậm hơn nhưng phản ánh gần nhất hiệu năng chip thật.
+- **Process Corners (`tt`, `ff`, `ss` – Góc quy trình sản xuất):** Khi đúc chip hàng loạt, thông số transistor luôn dao động nhẹ quanh giá trị chuẩn:
+  - **`tt` (Typical–Typical):** Điều kiện tiêu chuẩn.
+  - **`ff` (Fast–Fast):** Transistor chạy nhanh nhất (nhưng dòng rò điện tĩnh lớn nhất).
+  - **`ss` (Slow–Slow):** Transistor chạy chậm nhất (dùng để kiểm tra tốc độ ở kịch bản xấu nhất).
