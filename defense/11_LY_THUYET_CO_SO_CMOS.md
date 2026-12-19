@@ -488,3 +488,60 @@ Mọi cách điều khiển đều phải thỏa 2 luật: **(1) luôn lái ch�
   - **`tt` (Typical–Typical):** Điều kiện tiêu chuẩn.
   - **`ff` (Fast–Fast):** Transistor chạy nhanh nhất (nhưng dòng rò điện tĩnh lớn nhất).
   - **`ss` (Slow–Slow):** Transistor chạy chậm nhất (dùng để kiểm tra tốc độ ở kịch bản xấu nhất).
+
+---
+
+## PHẦN D — LÝ THUYẾT QUY TRÌNH RTL-TO-GDSII & SO SÁNH VỚI LUỒNG FULL-CUSTOM CỦA DỰ ÁN
+
+Trong thiết kế vi mạch (VLSI), có **2 luồng chính** để đi tới file cuối cùng là **GDSII (`.gds`)**:
+- **Luồng RTL-to-GDSII (Semi-Custom / Standard-Cell ASIC Flow):** Thiết kế từ code hành vi (Verilog), dùng công cụ tự động tổng hợp thành cổng chuẩn có sẵn và tự động đặt khối – đi dây (P&R). Phù hợp chip số lớn (CPU, SoC hàng triệu–tỷ transistor).
+- **Luồng Full-Custom (Transistor-to-GDSII — luồng chính của dự án):** Thiết kế thủ công từ từng transistor (`W/L`), tự ghép phân cấp, mô phỏng dạng sóng điện áp thật bằng SPICE và tự vẽ layout. Phù hợp để nắm bản chất vật lý CMOS, tối ưu từng nút mạch, hoặc thiết kế các khối cơ bản (standard cell, SRAM, analog).
+
+### 1. Lý thuyết quy trình chuẩn RTL-to-GDSII (10 bước)
+
+Quy trình RTL-to-GDSII chia làm 2 nửa rõ rệt: **Front-End (Logic)** và **Back-End (Vật lý / P&R)**.
+
+#### A. Front-End (Thiết kế & xác minh logic)
+1. **Spec & Architecture:** Chốt đặc tả (chức năng, giao diện chân, tốc độ mục tiêu, công suất).
+2. **RTL Design (Verilog / SystemVerilog):** Mô tả hoạt động của mạch ở mức truyền thanh ghi (*Register Transfer Level*), chưa quan tâm đến transistor hay hình học.
+3. **RTL Functional Simulation:** Chạy testbench logic (`0/1`) bằng trình mô phỏng số (`Icarus Verilog`, `Verilator`, `VCS`) để kiểm chứng 100% đúng bảng chân trị.
+4. **Logic Synthesis & GLS (Gate-Level Simulation):** Công cụ tổng hợp (`Yosys`, `Design Compiler`) kết hợp thư viện Standard Cell (`.lib`, ví dụ `sky130_fd_sc_hd`) để dịch code RTL thành **Gate-Level Netlist** (danh sách các cổng có sẵn như `nand2_1`, `a21oi_1`, `xnor2_1`...), rồi mô phỏng lại (GLS) để chắc chắn không lệch logic.
+
+#### B. Back-End / Physical Design (Place & Route → Sign-off)
+5. **Floorplanning & PDN:** Xác định kích thước khung chip, đặt vị trí chân I/O và dựng lưới cấp nguồn `VDD`/`GND`.
+6. **Placement:** Phần mềm tự động sắp xếp toàn bộ Standard Cell thành hàng và chèn các ô phụ trợ (`welltap`, `decap`, `filler`).
+7. **CTS (Clock Tree Synthesis):** Xây dựng cây phân phối xung nhịp đều tới mọi Flip-Flop *(mạch tổ hợp thuần không có clock như ALU này thì không cần bước này)*.
+8. **Routing:** Tự động đi dây kim loại (`M1–M5`) nối tất cả các cổng lại với nhau (Global Routing → Detailed Routing).
+9. **Parasitic Extraction (SPEF) & STA (Static Timing Analysis):** Trích xuất điện trở/điện dung ký sinh ra file `.spef`, dùng công cụ phân tích thời gian tĩnh (`OpenSTA`, `PrimeTime`) kiểm tra đường găng, slack, setup/hold ở các góc `tt/ss/ff` mà không cần chạy SPICE từng xung.
+10. **Physical Sign-off (DRC / LVS / Antenna) & GDSII Tape-out:** Kiểm sạch DRC/LVS (`Magic`/`KLayout`/`Netgen`) và xuất file `.gds` gửi nhà máy đúc chip.
+
+### 2. So sánh từng giai đoạn: RTL-to-GDSII vs. Dự án ALU 4-bit
+
+| Giai đoạn | Luồng RTL-to-GDSII (Chuẩn ASIC số) | Luồng chính trong dự án (Full-Custom `T00–T61`) | Phần mở rộng RTL trong dự án (`T70–T73`) |
+|---|---|---|---|
+| **1. Đặc tả** | Spec kiến trúc, timing, area | Chốt spec 8 phép toán, `SKY130A`, `VDD = 1.8 V`, `CL = 10 fF` ([DECISIONS.md](../DECISIONS.md)) | Dùng chung đúng spec 8 phép toán |
+| **2. Mô tả thiết kế** | Viết code **RTL Verilog** | Tự thiết kế **Transistor-level Schematic & Symbol** 5 cấp (`cell` → `slice` → `top`, `488` MOSFET) bằng **Xschem** | Viết [alu4_rtl.v](../rtl/src/alu4_rtl.v) để kiểm chứng ngược |
+| **3. Mô phỏng chức năng** | Mô phỏng logic `0/1` trên RTL (nhanh, quét hàng nghìn–triệu vector) | Mô phỏng **SPICE quá độ** trên **Ngspice-46** (điện áp thực `0 V / 1.8 V`, hồi quy `24` vector / `120` bit = `100%`) | Chạy **Icarus Verilog** vét cạn **2048/2048** tổ hợp, đối chiếu 3 chiều với Ngspice |
+| **4. Tổng hợp logic** | **Yosys / ABC** tự động ánh xạ RTL sang thư viện Standard Cell `.lib` | **Không dùng tổng hợp tự động** — tự tối ưu mạch bằng tay ở mức transistor (định cỡ `Wn/Wp/L`, cây MUX transmission-gate, chia sẻ bộ cộng `ADD/SUB`) | Chạy **Yosys 0.64** (`sky130_fd_sc_hd`) + GLS `2048/2048` chỉ để **làm mốc so sánh (benchmark)** |
+| **5. Thiết kế vật lý (Layout / P&R)** | Tự động **Floorplan → Place → CTS → Route** (OpenLane / OpenROAD) | Tự thiết kế layout từng cell (`H = 3.6 µm`), ghép `4× slice_alu1b` + khối điều khiển và đi dây `M1–M4` bằng **Magic + Tcl** | *(Không chạy P&R ở nhánh RTL)* |
+| **6. Kiểm tra DRC & LVS** | Chạy cuối luồng P&R (Magic / KLayout / Netgen) | Chạy **bottom-up** sạch từng khối con (`8/8` khối `DRC = 0`, `LVS match uniquely` 5 cấp) bằng **Magic + Netgen** | *(Chỉ mới dừng ở mức logic GLS)* |
+| **7. Ký sinh & Timing / Power** | Trích xuất `.spef` → phân tích tĩnh **STA** (`OpenSTA`) theo thư viện `.lib` | Trích xuất **PEX R+C thật** bằng **Magic** (`1174 C + 2594 R`) → chạy mô phỏng **SPICE động** trên **Ngspice** cho `tpd`, `tr/tf`, `Power`, `PDP` qua 3 góc `ff/tt/ss` | *(Chưa có P&R nên chưa có PEX/STA)* |
+| **8. Đầu ra cuối** | File `.gds` sinh từ P&R | File [top_alu4.gds](../layout/top/top_alu4.gds) (`82166 B`, `5350.350 µm²`) sạch DRC/LVS | Netlist cổng [alu4_synth_sky130.v](../rtl/synth/alu4_synth_sky130.v) |
+
+### 3. Đối chiếu số liệu thật trong dự án ([t72_synth_vs_custom.md](../rtl/results/t72_synth_vs_custom.md))
+
+| Tiêu chí | Nhánh RTL + Yosys (`sky130_fd_sc_hd`, tham khảo) | Thiết kế chính Full-Custom (`top_alu4`) | Giải thích ngắn gọn |
+|---|---|---|---|
+| **Số khối / cell** | `66` standard cells (`26` loại) | `10` khối top (`4× slice_alu1b` + 6 cổng điều khiển; trải phẳng `64` cell cơ bản) | Yosys tận dụng cổng phức hợp có sẵn (`a21oi`, `maj3`, `xnor2`) |
+| **Tổng MOSFET** | **`460` MOSFET** (`229N + 231P`) | **`488` MOSFET** (`244N + 244P`) | Bản Yosys ít hơn ~`5.7%` vì tối ưu phẳng trực tiếp bảng chân trị; bản Full-Custom ưu tiên kiến trúc **bit-slice đều đặn, dễ ghép & dễ kiểm chứng** |
+| **Diện tích** | `401.635 µm²` *(chỉ là tổng diện tích lõi cell pre-P&R)* | `5350.350 µm²` tổng chip (`4684.400 µm²` vùng lõi, đã có dây `M1–M4`, nguồn, pin) | **Không so 1:1** vì số của Yosys chưa tính dây nối, tap/decap/filler và mật độ P&R |
+| **Độ tin cậy vật lý** | Chỉ mới xác minh logic (GLS) | Đủ toàn bộ chuỗi sign-off: **DRC=0, LVS 5 cấp, PEX R+C, 3 corner `ff/tt/ss`, GDSII** | Chỉ bản Full-Custom có dữ liệu chip hoàn chỉnh |
+
+### 4. Tóm tắt ưu – nhược điểm (rất hay gặp khi giảng viên hỏi vấn đáp)
+- **RTL-to-GDSII:**
+  - *Ưu:* Rất nhanh, mở rộng dễ lên mạch hàng triệu cổng, tối ưu logic tự động tốt, kiểm tra timing nhanh bằng STA.
+  - *Nhược:* Phụ thuộc thư viện Standard Cell có sẵn, khó can thiệp sâu vào kích thước từng transistor hay cấu trúc đặc biệt (như transmission-gate).
+- **Full-Custom (luồng chính dự án):**
+  - *Ưu:* Kiểm soát 100% từ kích thước từng transistor, đường đi dây, lớp kim loại đến dạng sóng điện áp/dòng điện thật ở mức picosecond (`Ngspice`).
+  - *Nhược:* Tốn nhiều công sức thiết kế và layout, không phù hợp để vẽ tay cho chip hàng triệu cổng.
+- **Điểm cộng của đồ án:** Chọn **Full-Custom** làm trục chính (đúng tinh thần môn *VLSI Design*), đồng thời làm thêm nhánh **RTL + Yosys (`T70–T73`)** để **kiểm chứng ngược độc lập 2048/2048 tổ hợp** và có số liệu thực tế so sánh hai phương pháp thiết kế.
